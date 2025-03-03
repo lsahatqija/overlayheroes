@@ -42,7 +42,7 @@ public class TransparentWindow : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        MessageBox(new IntPtr(0), "Windows+Shift+Arrows per te ndryshuar ne cilin monitor behet display", "Zgjedhjet 2025", 0);
+        //MessageBox(new IntPtr(0), "Windows+Shift+Arrows per te ndryshuar ne cilin monitor behet display", "Zgjedhjet 2025", 0);
 
 #if !UNITY_EDITOR
         hWnd = GetActiveWindow();
@@ -53,6 +53,7 @@ public class TransparentWindow : MonoBehaviour
         
         SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, 0);
 #endif 
+        Application.runInBackground = true;
     }
 
     private void Update()
