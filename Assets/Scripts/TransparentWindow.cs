@@ -18,6 +18,9 @@ public class TransparentWindow : MonoBehaviour
 
     [DllImport("user32.dll", SetLastError = true)]
     static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+    [DllImport("user32.dll")]
+    static extern int SetLayeredWindowAttributes(IntPtr hwnd, uint crKey, byte bAlpha, uint dwFlags);
        
     private struct Margins
     {
@@ -37,6 +40,8 @@ public class TransparentWindow : MonoBehaviour
 
     static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
 
+    const uint LWA_COLORKEY = 0x00000001;
+
     IntPtr hWnd;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,6 +55,7 @@ public class TransparentWindow : MonoBehaviour
         DwmExtendFrameIntoClientArea(hWnd, ref margins);
 
         SetWindowLong(hWnd, GWL_EXSTYLE, WS_EX_LAYERED | WS_EX_TRANSPARENT);
+        //SetLayeredWindowAttributes(hWnd, 0, 0, LWA_COLORKEY);
         
         SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, 0);
 #endif 
@@ -58,7 +64,9 @@ public class TransparentWindow : MonoBehaviour
 
     private void Update()
     {
-        SetClickThrough(Physics2D.OverlapPoint(Input.mousePosition) == null);
+        //SetClickThrough(Physics2D.OverlapPoint(CodeMonkey.Utils.UtilsClass.GetMouseWorldPosition()) == null);
+        SetClickThrough(!CodeMonkey.Utils.UtilsClass.IsPointerOverUI());
+
     }
 
     void SetClickThrough(bool clickthrough)
