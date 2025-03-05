@@ -17,4 +17,11 @@ public class HeroManager : MonoBehaviour
     {
         
     }
+
+    public void AddHeroToParty(Hero _hero)
+    {
+
+    }
+
+
 }

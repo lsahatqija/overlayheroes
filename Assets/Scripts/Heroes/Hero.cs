@@ -6,29 +6,35 @@ using UnityEditor;
 
 public class Hero : MonoBehaviour
 {
-    [SerializeField] AttributesTable heroAttributes;
+    [SerializeField] HeroData m_heroData; 
+    AttributesTable heroAttributes;
 
-    [SerializeField] AttributeList PrimaryAttribute;
-    [SerializeField] AttributeList SecondaryAttribute;
-    [SerializeField] AttributeList TertiaryAttribute;
+    protected HeroStats m_CurrentHeroStats;
 
     [Range(1, 100)] int currentLevel;
     [Min(0)] int currentXP;
+    int requiredXP;
     int BaseXP = 100;
-    float XPGrowthFactor = 1.5f;
+    float XPGrowthFactor = 1.35f;
+
+    public float m_CurrentHealth;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        AddXP(1000);        
+        InitializeHero();
+        //AddXP(1000);        
     }
 
-    // Update is called once per frame
-    void Update()
+    public void InitializeHero()
     {
-        
+        currentLevel = 1;
+        currentXP = 0;
 
+        heroAttributes = m_heroData.heroAttributes;
+        UpdateStats();
+        m_CurrentHealth = m_CurrentHeroStats.s_MaximumHealth;
     }
 
     #region Leveling
@@ -40,14 +46,15 @@ public class Hero : MonoBehaviour
 
     void CheckLevelUp()
     {
-        int requiredXp = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
-        if (currentXP >= requiredXp)
+        if (currentXP >= requiredXP)
         {
             LevelUp();
+            UpdateStats();
 
             currentLevel++;
-            currentXP -= requiredXp;
+            currentXP -= requiredXP;
             CheckLevelUp();
         }
     }
@@ -55,7 +62,7 @@ public class Hero : MonoBehaviour
     public void LevelUp()
     {
         // increase primary by 2 levels
-        switch (PrimaryAttribute)
+        switch (m_heroData.PrimaryAttribute)
         {
             case AttributeList.Vitality:
                 heroAttributes.Vitality += 2;
@@ -87,7 +94,7 @@ public class Hero : MonoBehaviour
         }
 
         // increase secondary by 1 level
-        switch (SecondaryAttribute)
+        switch (m_heroData.SecondaryAttribute)
         {
             case AttributeList.Vitality:
                 heroAttributes.Vitality += 1;
@@ -121,7 +128,7 @@ public class Hero : MonoBehaviour
         // increase tertiary by 1 every other level
         if (currentLevel % 2 == 0)
         {
-            switch (TertiaryAttribute)
+            switch (m_heroData.TertiaryAttribute)
             {
                 case AttributeList.Vitality:
                     heroAttributes.Vitality += 1;
@@ -155,8 +162,55 @@ public class Hero : MonoBehaviour
             // also increase vitality in this situation regardless of other attributes
             heroAttributes.Vitality += 1;
         }
+
+        // every 10 levels increase all attributes by 1
+        if (currentLevel % 10 == 0)
+        {
+            heroAttributes.Vitality += 1;
+            heroAttributes.Strength += 1;
+            heroAttributes.Dexterity += 1;
+            heroAttributes.Intelligence += 1;
+            heroAttributes.Faith += 1;
+            heroAttributes.Endurance += 1;
+            heroAttributes.Willpower += 1;
+            heroAttributes.Constitution += 1;
+            heroAttributes.Luck += 1;
+        }
     }
     #endregion
+
+    public void UpdateStats()
+    {
+        // Max health only governed by Vitality
+        m_CurrentHeroStats.s_MaximumHealth = 100 + 10 * heroAttributes.Vitality;
+        m_CurrentHeroStats.s_HealthRegeneration = 0 + .75f * heroAttributes.Vitality + 0.5f * heroAttributes.Willpower + 0.5f * heroAttributes.Constitution;
+
+
+        m_CurrentHeroStats.s_AttackDamage = 1f + .1f * heroAttributes.Strength;
+        m_CurrentHeroStats.s_ArmorPenetration = 0f + .01f * heroAttributes.Strength + .01f * heroAttributes.Intelligence;
+        m_CurrentHeroStats.s_AttackSpeed = 1f + .01f * heroAttributes.Dexterity;
+        m_CurrentHeroStats.s_CriticalChance = .01f + .01f * heroAttributes.Dexterity + .01f * heroAttributes.Intelligence + .02f * heroAttributes.Luck;
+        m_CurrentHeroStats.s_CriticalDamageMultiplier = 1f + .01f * heroAttributes.Strength + .01f * heroAttributes.Faith + .02f * heroAttributes.Willpower;
+        
+        m_CurrentHeroStats.s_MagicDamage = 1f + .1f * heroAttributes.Intelligence + .1f * heroAttributes.Faith;
+        m_CurrentHeroStats.s_SpellEfficiency = 1f + .1f * heroAttributes.Endurance + .1f * heroAttributes.Willpower;
+
+        m_CurrentHeroStats.s_DodgeChance = 0f + .01f * heroAttributes.Dexterity + .02f * heroAttributes.Luck;        
+        
+        m_CurrentHeroStats.s_HealingEfficiency = 1f + .1f * heroAttributes.Faith + .1f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_MaximumStamina = 100 + 10f * heroAttributes.Endurance;
+        m_CurrentHeroStats.s_StaminaRegeneration = 1 + 1.5f * heroAttributes.Endurance + 0.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_BuffDuration = 60f + 2.5f * heroAttributes.Willpower;
+
+        m_CurrentHeroStats.s_ResistanceCurse = 0f + 2.5f * heroAttributes.Willpower + 1.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_ResistanceBleed = 0f + 2.5f * heroAttributes.Endurance + 1.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_ResistanceBurn = 0f + 2.5f * heroAttributes.Faith + 1.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_ResistancePoison = 0f + 2.5f * heroAttributes.Intelligence + 1.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_ResistanceShock = 0f + 2.5f * heroAttributes.Dexterity + 1.5f * heroAttributes.Constitution;
+        m_CurrentHeroStats.s_ResistanceFreeze = 0f + 2.5f * heroAttributes.Strength + 1.5f * heroAttributes.Constitution;
+
+        m_CurrentHeroStats.s_ItemDropChance = .01f + .01f * heroAttributes.Luck;
+    }
 
     public void Attack()
     {
@@ -190,4 +244,30 @@ public enum AttributeList
     Willpower,
     Constitution,
     Luck
+}
+
+[Serializable]
+public struct HeroStats
+{
+    public float s_MaximumHealth;
+    public float s_HealthRegeneration;
+    public float s_AttackDamage;
+    public float s_ArmorPenetration;
+    public float s_AttackSpeed;
+    public float s_CriticalChance;
+    public float s_CriticalDamageMultiplier;
+    public float s_DodgeChance;
+    public float s_MagicDamage;
+    public float s_SpellEfficiency;
+    public float s_HealingEfficiency;
+    public float s_MaximumStamina;
+    public float s_StaminaRegeneration;
+    public float s_BuffDuration;
+    public float s_ResistanceCurse;
+    public float s_ResistanceFreeze;
+    public float s_ResistancePoison;
+    public float s_ResistanceBurn;
+    public float s_ResistanceShock;
+    public float s_ResistanceBleed;
+    public float s_ItemDropChance;
 }
