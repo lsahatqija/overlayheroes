@@ -1,0 +1,20 @@
+using UnityEngine;
+
+public class HeroBuffHandler : MonoBehaviour
+{
+    public HeroBuffHandler()
+    {
+        EventBus.Subscribe(GameEvent.BuffApplied, ReceiveBuff);
+    }
+
+    private void ReceiveBuff(object parameter)
+    {
+        BuffInfo buff = parameter as BuffInfo;
+        if (buff != null && buff.Target == this.gameObject)
+        {
+            Debug.Log($"{buff.Target.name} received {buff.BuffType} buff from {buff.Caster.name} for {buff.Duration} seconds");
+
+            // Apply buff logic here (increase stats, visual effects, etc.)
+        }
+    }
+}

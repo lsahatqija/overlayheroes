@@ -20,15 +20,24 @@ public class Hero : MonoBehaviour
     public float m_CurrentHealth;
 
 
+    private Animator animator;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InitializeHero();
-        //AddXP(1000);        
     }
 
     public void InitializeHero()
     {
+        animator = GetComponent<Animator>();
+
+        foreach (var ability in m_heroData.abilities)
+        {
+            ability.Initialize(this);
+        }
+
         currentLevel = 1;
         currentXP = 0;
 
@@ -51,16 +60,16 @@ public class Hero : MonoBehaviour
         if (currentXP >= requiredXP)
         {
             LevelUp();
-            UpdateStats();
 
-            currentLevel++;
             currentXP -= requiredXP;
             CheckLevelUp();
         }
     }
 
+    [ContextMenu("Level Up")]
     public void LevelUp()
     {
+        currentLevel++;
         // increase primary by 2 levels
         switch (m_heroData.PrimaryAttribute)
         {
@@ -176,6 +185,8 @@ public class Hero : MonoBehaviour
             heroAttributes.Constitution += 1;
             heroAttributes.Luck += 1;
         }
+
+        UpdateStats();
     }
     #endregion
 
@@ -212,9 +223,62 @@ public class Hero : MonoBehaviour
         m_CurrentHeroStats.s_ItemDropChance = .01f + .01f * heroAttributes.Luck;
     }
 
-    public void Attack()
+    public void CastAbility()
     {
-        Debug.Log("Bonk");
+        foreach (var ability in m_heroData.abilities)
+        {
+            if (ability.CanUse())
+            {
+                ability.Use();
+                break;
+            }
+        }
+    }
+
+    public void TriggerAbilityAnimation(string triggerName, Ability ability)
+    {
+        animator.SetTrigger(triggerName);
+        StartCoroutine(WaitForAnimationFrame(triggerName, ability));
+    }
+
+    private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
+    {
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
+
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        float abilityActivationTime = stateInfo.length * 0.5f; // Activate at 50% of the animation
+        yield return new WaitForSeconds(abilityActivationTime);
+
+        ability.ApplyEffect();
+    }
+
+    public GameObject FindClosestEnemy(float range)
+    {
+        // Implement logic to find the closest enemy within range
+        return null;
+    }
+
+    public GameObject FindWoundedAlly()
+    {
+        // Implement logic to find an ally with missing health
+        return null;
+    }
+
+    public void TakeDamage(float damage)
+    {
+        m_CurrentHealth -= damage;
+        if (m_CurrentHealth <= 0)
+            Die();
+    }
+
+    public void Heal(float amount)
+    {
+        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount, 1f, m_CurrentHeroStats.s_MaximumHealth);
+    }
+
+    public void Die()
+    {
+        // TODO
     }
 }
 

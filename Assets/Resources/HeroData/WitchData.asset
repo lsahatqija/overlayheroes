@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: WitchData
   m_EditorClassIdentifier: 
-  HeroClass: 
+  HeroClass: Witch
   heroAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
-  PrimaryAttribute: 0
-  SecondaryAttribute: 0
-  TertiaryAttribute: 0
+    Vitality: 5
+    Strength: 1
+    Dexterity: 10
+    Intelligence: 10
+    Faith: 4
+    Endurance: 3
+    Willpower: 7
+    Constitution: 2
+    Luck: 5
+  PrimaryAttribute: 4
+  SecondaryAttribute: 7
+  TertiaryAttribute: 8
+  HeroType: 2
+  abilities: []

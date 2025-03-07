@@ -4,21 +4,19 @@ using System.Collections.Generic;
 
 public class HeroManager : MonoBehaviour
 {
-    List<Hero> party;
+    List<Hero> m_Party;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void InitializeHeroManager()
     {
-        
+        EventBus.Subscribe(GameEvent.HeroRecruited, AddHeroToParty);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void AddHeroToParty(object parameter)
     {
-        
+        Hero _hero = parameter as Hero;
     }
 
-    public void AddHeroToParty(Hero _hero)
+    public void RemoveHeroFromParty(Hero _hero)
     {
 
     }

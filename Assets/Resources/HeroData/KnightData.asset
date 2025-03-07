@@ -12,17 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: KnightData
   m_EditorClassIdentifier: 
-  HeroClass: 
+  HeroClass: Knight
   heroAttributes:
-    Vitality: 10
-    Strength: 10
+    Vitality: 5
+    Strength: 5
     Dexterity: 1
     Intelligence: 1
     Faith: 1
-    Endurance: 10
-    Willpower: 10
-    Constitution: 10
+    Endurance: 5
+    Willpower: 5
+    Constitution: 5
     Luck: 5
   PrimaryAttribute: 2
   SecondaryAttribute: 7
   TertiaryAttribute: 1
+  HeroType: 0
+  abilities:
+  - {fileID: 11400000, guid: 40c3dcd5504e99a42a5feeee389d4be5, type: 2}

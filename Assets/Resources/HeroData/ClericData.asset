@@ -12,17 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: ClericData
   m_EditorClassIdentifier: 
-  HeroClass: 
+  HeroClass: Cleric
   heroAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
-  PrimaryAttribute: 0
-  SecondaryAttribute: 0
-  TertiaryAttribute: 0
+    Vitality: 3
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 5
+    Faith: 5
+    Endurance: 3
+    Willpower: 5
+    Constitution: 5
+    Luck: 1
+  PrimaryAttribute: 5
+  SecondaryAttribute: 7
+  TertiaryAttribute: 8
+  HeroType: 3
+  abilities:
+  - {fileID: 0}

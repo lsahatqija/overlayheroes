@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: RogueData
   m_EditorClassIdentifier: 
-  HeroClass: 
+  HeroClass: Rogue
   heroAttributes:
-    Vitality: 3
-    Strength: 1
+    Vitality: 0
+    Strength: 0
     Dexterity: 5
-    Intelligence: 5
-    Faith: 1
-    Endurance: 5
-    Willpower: 5
-    Constitution: 5
+    Intelligence: 3
+    Faith: 0
+    Endurance: 0
+    Willpower: 0
+    Constitution: 0
     Luck: 5
   PrimaryAttribute: 3
   SecondaryAttribute: 9
-  TertiaryAttribute: 8
+  TertiaryAttribute: 4
+  HeroType: 0
+  abilities: []
