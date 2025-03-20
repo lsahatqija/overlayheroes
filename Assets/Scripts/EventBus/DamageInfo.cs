@@ -2,18 +2,35 @@ using UnityEngine;
 
 public class DamageInfo
 {
-    public GameObject Attacker; // Hero or Enemy dealing damage
-    public GameObject Target;   // Hero or Enemy receiving damage
+    public Actor Attacker; // Hero or Enemy dealing damage
+    public Actor Target;   // Hero or Enemy receiving damage
     public float DamageAmount;
-    public bool IsCrit;
-    public string DamageType; // Physical, Fire, Poison, etc.
+    public float CritChance;
+    public float CritMultiplier;
+    public float ArmorPenetration;
+    public DamageType DamageType; // Physical, Fire, Poison, etc.
 
-    public DamageInfo(GameObject attacker, GameObject target, float damage, bool isCrit, string damageType)
+    public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, float armorPen, DamageType damageType)
     {
         Attacker = attacker;
         Target = target;
         DamageAmount = damage;
-        IsCrit = isCrit;
+        CritChance = critChance;
+        CritMultiplier = critMult;
+        ArmorPenetration = armorPen;
         DamageType = damageType;
     }
+}
+
+public enum DamageType
+{
+    Physical,
+    Magic,
+    Holy,
+    Burn,
+    Poison,
+    Freeze,
+    Shock,
+    Curse,
+    Bleed
 }

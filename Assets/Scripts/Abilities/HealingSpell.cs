@@ -13,7 +13,7 @@ public class HealingSpell : Ability
         if (ally != null)
         {
             float healAmount = BaseHealAmount;
-            healAmount *= casterStats.s_SpellEfficiency;
+            healAmount *= casterStats.s_MagicEfficiency;
             ally.Heal(healAmount);
         }
     }

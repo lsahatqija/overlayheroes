@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 public class HeroManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class HeroManager : MonoBehaviour
     public void InitializeHeroManager()
     {
         EventBus.Subscribe(GameEvent.HeroRecruited, AddHeroToParty);
+        EventBus.Subscribe(GameEvent.HeroDied, RemoveHeroFromParty);
     }
 
     public void AddHeroToParty(object parameter)
@@ -16,9 +18,11 @@ public class HeroManager : MonoBehaviour
         Hero _hero = parameter as Hero;
     }
 
-    public void RemoveHeroFromParty(Hero _hero)
+    public void RemoveHeroFromParty(object parameter)
     {
-
+        Hero _hero = parameter as Hero;
+        if (m_Party.Contains(_hero))
+            m_Party.Remove(_hero);
     }
 
 

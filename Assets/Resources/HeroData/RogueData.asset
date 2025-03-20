@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: Rogue
   heroAttributes:
-    Vitality: 0
-    Strength: 0
+    Vitality: 1
+    Strength: 1
     Dexterity: 5
     Intelligence: 3
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
     Luck: 5
   PrimaryAttribute: 3
   SecondaryAttribute: 9

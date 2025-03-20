@@ -51,16 +51,21 @@ public enum GameEvent
     HeroRecruited,
     HeroLeveledUp,
     ItemEquipped,
-    EnemyDefeated,
+    ConsumableUsed,
 
     // Combat events
     HeroDamaged,
+    HeroDied,
     EnemyDamaged,
-    BuffApplied,
-    DebuffApplied,
+    EnemyDefeated,
 
     // Status Effects
+    BuffApplied,
     StatusEffectApplied,
-    StatusEffectExpired
+    StatusEffectExpired,
+
+    // Game
+    GameStarted,
+    GameOver,
 }
 

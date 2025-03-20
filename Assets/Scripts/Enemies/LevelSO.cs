@@ -1,0 +1,9 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "Level", menuName = "ScriptableObjects/LevelSO", order = 1)]
+public class LevelSO : ScriptableObject
+{
+    public List<EnemyWave> Waves;
+}

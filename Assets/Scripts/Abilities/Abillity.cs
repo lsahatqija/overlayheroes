@@ -9,11 +9,13 @@ public abstract class Ability : ScriptableObject
     public string animationTrigger; // Animation state to play
 
     protected float lastUsedTime;
-    protected Hero owner;
+    protected Actor owner;
 
-    protected HeroStats casterStats;
+    protected ActorStats casterStats;
 
-    public void Initialize(Hero hero)
+    public DamageType damageType;
+
+    public void Initialize(Actor hero)
     {
         owner = hero;
     }
@@ -30,6 +32,8 @@ public abstract class Ability : ScriptableObject
             lastUsedTime = Time.time;
             owner.TriggerAbilityAnimation(animationTrigger, this);
         }
+        else
+            return;
     }
 
     // Each ability will implement its own condition check and effect application

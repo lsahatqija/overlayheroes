@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class StatusEffectInfo
 {
-    public GameObject Caster;      // Who applied the effect
-    public GameObject Target;      // Who is affected
-    public string EffectType;      // Burn, Poison, Freeze, etc.
+    public Actor Caster;      // Who applied the effect
+    public Actor Target;      // Who is affected
+    public StatusEffectType EffectType;      // Burn, Poison, Freeze, etc.
     public float Duration;         // How long it lasts
     public float TickInterval;     // How often damage/effects occur
     public float Magnitude;        // How strong the effect is
 
-    public StatusEffectInfo(GameObject caster, GameObject target, string effectType, float duration, float tickInterval, float magnitude)
+    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float duration, float tickInterval, float magnitude)
     {
         Caster = caster;
         Target = target;
@@ -18,4 +18,14 @@ public class StatusEffectInfo
         TickInterval = tickInterval;
         Magnitude = magnitude;
     }
+}
+
+public enum StatusEffectType
+{
+    Burn,
+    Poison,
+    Freeze,
+    Shock,
+    Curse,
+    Bleed
 }

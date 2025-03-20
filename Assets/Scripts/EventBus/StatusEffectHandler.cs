@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class StatusEffectHandler : MonoBehaviour
 {
-    private Dictionary<string, Coroutine> activeEffects = new Dictionary<string, Coroutine>();
+    private Dictionary<StatusEffectType, Coroutine> activeEffects = new Dictionary<StatusEffectType, Coroutine>();
 
     private void OnEnable()
     {
@@ -53,22 +53,22 @@ public class StatusEffectHandler : MonoBehaviour
     {
         switch (effect.EffectType)
         {
-            case "Burn":
+            case StatusEffectType.Burn:
                 ApplyBurn(effect);
                 break;
-            case "Poison":
+            case StatusEffectType.Poison:
                 ApplyPoison(effect);
                 break;
-            case "Freeze":
+            case StatusEffectType.Freeze:
                 ApplyFreeze(effect);
                 break;
-            case "Shock":
+            case StatusEffectType.Shock:
                 ApplyShock(effect);
                 break;
-            case "Curse":
+            case StatusEffectType.Curse:
                 ApplyCurse(effect);
                 break;
-            case "Bleed":
+            case StatusEffectType.Bleed:
                 ApplyBleed(effect);
                 break;
         }
@@ -77,38 +77,40 @@ public class StatusEffectHandler : MonoBehaviour
     private void ApplyBurn(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} takes {effect.Magnitude} Burn damage.");
-        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, false, "Fire"));
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Burn));
     }
 
     private void ApplyPoison(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} takes {effect.Magnitude} Poison damage and Weakness debuff.");
-        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, false, "Poison"));
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Poison));
         // Reduce damage output by 10%
     }
 
     private void ApplyFreeze(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} is Frozen and loses turn.");
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Freeze));
         // Disable actions for duration
     }
 
     private void ApplyShock(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} is Shocked, lowering evasion and taking {effect.Magnitude} damage.");
-        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, false, "Electric"));
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Shock));
         // Reduce evasion
     }
 
     private void ApplyCurse(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} is Cursed, reducing healing received.");
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Curse));
         // Reduce healing effectiveness
     }
 
     private void ApplyBleed(StatusEffectInfo effect)
     {
         Debug.Log($"{effect.Target.name} is Bleeding, taking {effect.Magnitude} physical damage.");
-        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, false, "Physical"));
+        EventBus.Publish(GameEvent.HeroDamaged, new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, 1f, DamageType.Bleed));
     }
 }
