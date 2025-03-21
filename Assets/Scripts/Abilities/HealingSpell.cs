@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu (fileName = "Healing Spell", menuName = "Ability/HealingSpell")]
@@ -7,22 +9,31 @@ public class HealingSpell : Ability
 
     public override void ApplyEffect()
     {
-        GameObject target = owner.FindWoundedAlly();
-        target.TryGetComponent(out Hero ally);
+        Actor target = owner;
 
-        if (ally != null)
+        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
         {
-            float healAmount = BaseHealAmount;
-            healAmount *= casterStats.s_MagicEfficiency;
-            ally.Heal(healAmount);
+            // get lowest health hero
+            if (hero.HealthPercentage() < target.HealthPercentage() && hero != owner)
+                target = hero;
         }
+        
+        float healAmount = BaseHealAmount;
+        healAmount *= owner.GetCurrentStats().s_MagicEfficiency;
+        target.Heal(healAmount);
+
+        // also heal owner for half the amount
+        owner.Heal(healAmount * .5f);
     }
 
     public override bool CheckCondition()
     {
-        GameObject target = owner.FindWoundedAlly();
-        target.TryGetComponent(out Hero ally);
+        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
+        {
+            if (hero.HealthPercentage() < 1f)
+                return true;
+        }
 
-        return ally != null;
+        return false;
     }
 }

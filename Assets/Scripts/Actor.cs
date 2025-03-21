@@ -1,27 +1,72 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Actor : MonoBehaviour
 {
-    public float m_CurrentHealth;
+    public float m_CurrentHealth { get; protected set; }
+    public float m_CurrentStamina { get; protected set; }
     protected Animator animator;
     protected ActorStats m_CurrentActorStats;
     public bool PreventOneShot = false;
-    
+    protected bool m_Busy;
+    protected bool m_IsAlive;
+
+    protected List<Ability> m_Abilities;
+
     public Actor()
     {
         // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
     }
+    private void Update()
+    {
+        if (!m_IsAlive)
+        {
+            return;
+        }
+
+        // cast abilities
+        CastAbility();
+
+        // regenerate health over time
+        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_HealingEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
+
+        // regenerate stamina over time
+        m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumStamina);
+    }
+
+    public virtual void InitializeActor()
+    {
+        animator = GetComponent<Animator>();
+    }
+
+    public virtual void CastAbility()
+    {
+        if (m_Busy)
+            return;
+
+        foreach (var ability in m_Abilities)
+        {
+            if (ability.CanUse())
+            {
+                m_Busy = true;
+                ability.Use();
+                ProcessStamina(ability.staminaCost);
+                break;
+            }
+        }
+    }
 
     public void TakeDamage(object parameter)
     {
-        if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
-            return;
-
         DamageInfo damage = parameter as DamageInfo;
         if (damage != null && damage.Target == this.gameObject)
         {
+            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
+                return;
+
             bool IsCrit = UnityEngine.Random.value < damage.CritChance;
             float finalDamage = IsCrit ? damage.DamageAmount * damage.CritMultiplier : damage.DamageAmount;
             switch (damage.DamageType)
@@ -72,7 +117,12 @@ public class Actor : MonoBehaviour
     }
     public void Heal(float amount)
     {
-        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount, 1f, m_CurrentActorStats.s_MaximumHealth);
+        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
+    }
+    public void ProcessStamina(float delta)
+    {
+        // reduce or increase (or neither) stamina based on delta
+        m_CurrentStamina -= delta;
     }
 
     public void Die(object parameter)
@@ -80,6 +130,8 @@ public class Actor : MonoBehaviour
         // TODO
         DamageInfo damage = parameter as DamageInfo;
         Debug.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
+
+        m_IsAlive = false;
     }
 
     public void TriggerAbilityAnimation(string triggerName, Ability ability)
@@ -93,22 +145,28 @@ public class Actor : MonoBehaviour
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
 
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float abilityActivationTime = stateInfo.length * 0.5f; // Activate at 50% of the animation
+        float abilityActivationTime = stateInfo.length * 0.95f; // Activate at 95% of the animation
         yield return new WaitForSeconds(abilityActivationTime);
 
         ability.ApplyEffect();
+
+        yield return new WaitForSeconds(.5f);
+        m_Busy = false;
     }
 
-    public GameObject FindClosestEnemy(float range)
+    public float HealthPercentage()
     {
-        // Implement logic to find the closest enemy within range
-        return null;
+        return m_CurrentHealth / m_CurrentActorStats.s_MaximumHealth;
     }
 
-    public GameObject FindWoundedAlly()
+    public float StaminaPercentage()
     {
-        // Implement logic to find an ally with missing health
-        return null;
+        return m_CurrentStamina / m_CurrentActorStats.s_MaximumStamina;
+    }
+
+    public ActorStats GetCurrentStats()
+    {
+        return m_CurrentActorStats;
     }
 }
 

@@ -6,6 +6,18 @@ using System.Data.Common;
 
 public class EnemyManager : MonoBehaviour
 {
+    #region Singleton
+    public static EnemyManager Instance;
+
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
+    #endregion
+
     List<Enemy> m_Enemies;
     [SerializeField] Transform enemySpawnTransform;
 
@@ -45,5 +57,10 @@ public class EnemyManager : MonoBehaviour
         Enemy _enemy = parameter as Enemy;
         if (m_Enemies.Contains(_enemy))
             m_Enemies.Remove(_enemy);
+    }
+
+    public List<Enemy> GetEnemyList()
+    {
+        return m_Enemies;
     }
 }

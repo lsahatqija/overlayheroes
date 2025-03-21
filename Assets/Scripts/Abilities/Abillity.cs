@@ -10,8 +10,7 @@ public abstract class Ability : ScriptableObject
 
     protected float lastUsedTime;
     protected Actor owner;
-
-    protected ActorStats casterStats;
+    public float staminaCost;
 
     public DamageType damageType;
 

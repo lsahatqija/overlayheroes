@@ -27,4 +27,5 @@ MonoBehaviour:
   SecondaryAttribute: 7
   TertiaryAttribute: 1
   HeroType: 0
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: 1d914967f7293814bbdbf0f0ae0867f1, type: 2}

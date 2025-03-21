@@ -18,14 +18,15 @@ public class Hero : Actor
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InitializeHero();
+        InitializeActor();
     }
 
-    public void InitializeHero()
+    public override void InitializeActor()
     {
         animator = GetComponent<Animator>();
+        m_Abilities = m_heroData.abilities;
 
-        foreach (var ability in m_heroData.abilities)
+        foreach (var ability in m_Abilities)
         {
             ability.Initialize(this);
         }
@@ -36,6 +37,7 @@ public class Hero : Actor
         heroAttributes = m_heroData.heroAttributes;
         UpdateStats();
         m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
         PreventOneShot = true;
 
         // Subcribe to events here
@@ -193,7 +195,6 @@ public class Hero : Actor
         m_CurrentActorStats.s_MaximumHealth = 100 + 10 * heroAttributes.Vitality;
         m_CurrentActorStats.s_HealthRegeneration = 0 + .75f * heroAttributes.Vitality + 0.5f * heroAttributes.Willpower + 0.5f * heroAttributes.Constitution;
 
-
         m_CurrentActorStats.s_AttackDamage = 1f + .1f * heroAttributes.Strength;
         m_CurrentActorStats.s_ArmorPenetration = 0f + .01f * heroAttributes.Strength + .01f * heroAttributes.Intelligence;
         m_CurrentActorStats.s_AttackSpeed = 1f + .01f * heroAttributes.Dexterity;
@@ -221,19 +222,7 @@ public class Hero : Actor
         m_CurrentActorStats.s_ResistanceFreeze = 0f + 2.5f * heroAttributes.Strength + 1.5f * heroAttributes.Constitution;
 
         m_CurrentActorStats.s_ItemDropChance = .01f + .01f * heroAttributes.Luck;
-    }
-
-    public void CastAbility()
-    {
-        foreach (var ability in m_heroData.abilities)
-        {
-            if (ability.CanUse())
-            {
-                ability.Use();
-                break;
-            }
-        }
-    }
+    }    
 
     public void Deinitialize(object parameter)
     {
