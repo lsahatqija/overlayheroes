@@ -16,16 +16,17 @@ MonoBehaviour:
   heroAttributes:
     Vitality: 3
     Strength: 1
-    Dexterity: 1
+    Dexterity: 5
     Intelligence: 5
-    Faith: 5
+    Faith: 10
     Endurance: 3
     Willpower: 5
     Constitution: 5
-    Luck: 1
+    Luck: 5
   PrimaryAttribute: 5
   SecondaryAttribute: 7
   TertiaryAttribute: 8
   HeroType: 3
   abilities:
   - {fileID: 11400000, guid: 40c3dcd5504e99a42a5feeee389d4be5, type: 2}
+  positionPreference: 16

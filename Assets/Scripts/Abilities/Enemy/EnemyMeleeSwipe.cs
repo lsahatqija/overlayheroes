@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Melee Strike")]
-public class MeleeStrike : Ability
+[CreateAssetMenu(fileName = "Melee Swipe", menuName = "Ability/Enemy/Melee Swipe")]
+public class EnemyMeleeSwipe : Ability
 {
     public float BaseDamage = 10f;
 
@@ -10,14 +10,16 @@ public class MeleeStrike : Ability
         Actor target = null;
 
         // find nearest enemy
-        target = EnemyManager.Instance.GetEnemyList()[0];
+        target = HeroManager.Instance.GetHeroParty()[0];
 
         if (target != null)
         {
             float damage = BaseDamage;
             ActorStats ownerStats = owner.GetCurrentStats();
             damage *= ownerStats.s_AttackDamage;
-            target.TakeDamage(new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType));
+
+            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
+            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
     }
 

@@ -55,7 +55,11 @@ public enum GameEvent
 
     // Combat events
     HeroDamaged,
+    HeroHealed,
     HeroDied,
+
+    EnemySpawned,
+    EnemyHealed,
     EnemyDamaged,
     EnemyDefeated,
 

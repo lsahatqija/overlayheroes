@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Waves:
   - IsBossWave: 0
-    m_Enemies: []
+    m_Enemies:
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}

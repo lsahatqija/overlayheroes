@@ -7,13 +7,14 @@ using UnityEditor;
 public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
-    AttributesTable heroAttributes;
 
     [Range(1, 100)] int currentLevel;
     [Min(0)] int currentXP;
     int requiredXP;
     int BaseXP = 100;
     float XPGrowthFactor = 1.35f;
+
+    public int currentPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,9 +40,11 @@ public class Hero : Actor
         m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
         m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
         PreventOneShot = true;
+        m_IsAlive = true;
 
         // Subcribe to events here
         EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
+        EventBus.Subscribe(GameEvent.HeroHealed, Heal);
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
     }
 
@@ -222,40 +225,24 @@ public class Hero : Actor
         m_CurrentActorStats.s_ResistanceFreeze = 0f + 2.5f * heroAttributes.Strength + 1.5f * heroAttributes.Constitution;
 
         m_CurrentActorStats.s_ItemDropChance = .01f + .01f * heroAttributes.Luck;
-    }    
-
-    public void Deinitialize(object parameter)
-    {
-        EventBus.Unsubscribe(GameEvent.HeroDamaged, TakeDamage);
-        EventBus.Unsubscribe(GameEvent.HeroDied, Die);
     }
 
-}
+    public override void Die(object parameter)
+    {
+        base.Die(parameter);
 
-[Serializable]
-public struct AttributesTable
-{
-    [Range(1, 100)] public int Vitality;
-    [Range(1, 100)] public int Strength;
-    [Range(1, 100)] public int Dexterity;
-    [Range(1, 100)] public int Intelligence;
-    [Range(1, 100)] public int Faith;
-    [Range(1, 100)] public int Endurance;
-    [Range(1, 100)] public int Willpower;
-    [Range(1, 100)] public int Constitution;
-    [Range(1, 100)] public int Luck;
-}
+        EventBus.Publish(GameEvent.HeroDied, this);
+    }
 
-public enum AttributeList
-{
-    None,
-    Vitality,
-    Strength,
-    Dexterity,
-    Intelligence,
-    Faith,
-    Endurance,
-    Willpower,
-    Constitution,
-    Luck
+    public override void Deinitialize(object parameter)
+    {
+        EventBus.Unsubscribe(GameEvent.HeroDamaged, TakeDamage);
+        EventBus.Unsubscribe(GameEvent.HeroHealed, Heal);
+        EventBus.Unsubscribe(GameEvent.HeroDied, Deinitialize);
+    }
+
+    public int GetPreferredPosition()
+    {
+        return m_heroData.positionPreference;
+    }
 }

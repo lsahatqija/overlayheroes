@@ -50,7 +50,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PreventOneShot: 0
-  m_heroData: {fileID: 11400000, guid: 273e29d13171fb440a0978f3d29ce040, type: 2}
+  m_heroData: {fileID: 11400000, guid: b82650c0c046af94f8eecff2b2b72419, type: 2}
+  currentPosition: 0
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0

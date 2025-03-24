@@ -7,6 +7,9 @@ public class EnemyData : ScriptableObject
     public string EnemyClass;
     public EnemyType EnemyType;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector
+
+    [Tooltip("The enemy's position preference in the team. 1 is the most forward position, 5 is the most back position.")]
+    [Range(1, 5)] public int positionPreference;
 }
 
 public enum EnemyType

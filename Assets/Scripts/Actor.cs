@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,6 +9,7 @@ public class Actor : MonoBehaviour
     public float m_CurrentStamina { get; protected set; }
     protected Animator animator;
     protected ActorStats m_CurrentActorStats;
+    protected AttributesTable heroAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
     protected bool m_IsAlive;
@@ -51,12 +51,20 @@ public class Actor : MonoBehaviour
         {
             if (ability.CanUse())
             {
-                m_Busy = true;
+                Debug.Log($"{this.gameObject.name} is casting {ability.abilityName}");
+                StartCoroutine(BusyCooldown(ability.cooldown + 1f));
                 ability.Use();
                 ProcessStamina(ability.staminaCost);
                 break;
             }
         }
+    }
+
+    IEnumerator BusyCooldown(float cooldown = 1f)
+    {
+        m_Busy = true;
+        yield return new WaitForSeconds(cooldown);
+        m_Busy = false;
     }
 
     public void TakeDamage(object parameter)
@@ -119,13 +127,31 @@ public class Actor : MonoBehaviour
     {
         m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
     }
+
+    public void Heal(object parameter)
+    {
+        HealInfo healInfo = parameter as HealInfo;
+
+        if (healInfo != null || healInfo.Target == this.gameObject)
+        {
+            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
+                return;
+
+            bool IsCrit = UnityEngine.Random.value < healInfo.CritChance;
+            float finalHeal = IsCrit ? healInfo.HealAmount * healInfo.CritMultiplier : healInfo.HealAmount;
+            Debug.Log($"{healInfo.Target.name} was healed for {finalHeal} by {healInfo.Healer.name}");
+            // Apply heal logic here (increase health, trigger animations, etc.)
+            m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + finalHeal * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
+        }
+    }
+
     public void ProcessStamina(float delta)
     {
         // reduce or increase (or neither) stamina based on delta
         m_CurrentStamina -= delta;
     }
 
-    public void Die(object parameter)
+    public virtual void Die(object parameter)
     {
         // TODO
         DamageInfo damage = parameter as DamageInfo;
@@ -168,6 +194,16 @@ public class Actor : MonoBehaviour
     {
         return m_CurrentActorStats;
     }
+
+    public AttributesTable GetAttributes()
+    {
+        return heroAttributes;
+    }
+
+    public virtual void Deinitialize(object parameter)
+    {
+        
+    }
 }
 
 [Serializable]
@@ -196,4 +232,32 @@ public struct ActorStats
     public float s_ResistanceShock;
     public float s_ResistanceBleed;
     public float s_ItemDropChance;
+}
+
+[Serializable]
+public struct AttributesTable
+{
+    [Range(1, 100)] public int Vitality;
+    [Range(1, 100)] public int Strength;
+    [Range(1, 100)] public int Dexterity;
+    [Range(1, 100)] public int Intelligence;
+    [Range(1, 100)] public int Faith;
+    [Range(1, 100)] public int Endurance;
+    [Range(1, 100)] public int Willpower;
+    [Range(1, 100)] public int Constitution;
+    [Range(1, 100)] public int Luck;
+}
+
+public enum AttributeList
+{
+    None,
+    Vitality,
+    Strength,
+    Dexterity,
+    Intelligence,
+    Faith,
+    Endurance,
+    Willpower,
+    Constitution,
+    Luck
 }

@@ -14,17 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: Witch
   heroAttributes:
-    Vitality: 5
+    Vitality: 3
     Strength: 1
-    Dexterity: 10
+    Dexterity: 5
     Intelligence: 10
-    Faith: 4
+    Faith: 1
     Endurance: 3
     Willpower: 7
     Constitution: 2
     Luck: 5
   PrimaryAttribute: 4
   SecondaryAttribute: 7
-  TertiaryAttribute: 8
+  TertiaryAttribute: 3
   HeroType: 2
   abilities: []
+  positionPreference: 9

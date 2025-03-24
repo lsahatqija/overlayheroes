@@ -14,6 +14,10 @@ public abstract class Ability : ScriptableObject
 
     public DamageType damageType;
 
+    public AttributeList scalingAttribute;
+    protected int scalingValue = 1;
+    public float scalingFactor = .1f;
+
     public void Initialize(Actor hero)
     {
         owner = hero;
@@ -28,11 +32,50 @@ public abstract class Ability : ScriptableObject
     {
         if (CheckCondition())
         {
+            SetScalingValue();
             lastUsedTime = Time.time;
-            owner.TriggerAbilityAnimation(animationTrigger, this);
+            //owner.TriggerAbilityAnimation(animationTrigger, this);
+            ApplyEffect();
         }
         else
             return;
+    }
+
+    private void SetScalingValue()
+    {
+        switch (scalingAttribute)
+        {
+            case AttributeList.Vitality:
+                scalingValue = owner.GetAttributes().Vitality;
+                break;
+            case AttributeList.Strength:
+                scalingValue = owner.GetAttributes().Strength;
+                break;
+            case AttributeList.Dexterity:
+                scalingValue = owner.GetAttributes().Dexterity;
+                break;
+            case AttributeList.Intelligence:
+                scalingValue = owner.GetAttributes().Intelligence;
+                break;
+            case AttributeList.Faith:
+                scalingValue = owner.GetAttributes().Faith;
+                break;
+            case AttributeList.Endurance:
+                scalingValue = owner.GetAttributes().Endurance;
+                break;
+            case AttributeList.Willpower:
+                scalingValue = owner.GetAttributes().Willpower;
+                break;
+            case AttributeList.Constitution:
+                scalingValue = owner.GetAttributes().Constitution;
+                break;
+            case AttributeList.Luck:
+                scalingValue = owner.GetAttributes().Luck;
+                break;
+            default:
+                scalingValue = 1;
+                break;
+        }
     }
 
     // Each ability will implement its own condition check and effect application

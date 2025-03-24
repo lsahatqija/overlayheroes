@@ -18,8 +18,14 @@ public class HeroManager : MonoBehaviour
     #endregion
 
     List<Hero> m_Party;
-
     [SerializeField] List<Transform> m_heroSlots;
+
+    private void Start()
+    {
+        m_Party = new List<Hero>();
+        // replace with a game manager that initializes all managers
+        InitializeHeroManager();
+    }
 
     public void InitializeHeroManager()
     {
@@ -29,18 +35,69 @@ public class HeroManager : MonoBehaviour
 
     public void AddHeroToParty(object parameter)
     {
-        Hero _hero = parameter as Hero;
+        if (m_Party.Count >= GameManager.Instance.maxHeroesInParty)
+            return;
+        if (m_Party == null)
+            m_Party = new List<Hero>();
+
+        GameObject _heroGameObject = Instantiate(parameter as GameObject);
+        _heroGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
+        _heroGameObject.TryGetComponent(out Hero _hero);
+
+        if (_hero == null)
+            return;
+
+        m_Party.Add(_hero);
+        OrderHeroes();
     }
 
     public void RemoveHeroFromParty(object parameter)
     {
         Hero _hero = parameter as Hero;
-        if (m_Party.Contains(_hero))
+        if (m_Party.Contains(_hero)) 
+        {
             m_Party.Remove(_hero);
+        }
+        OrderHeroes();
     }
 
     public List<Hero> GetHeroParty()
     {
         return m_Party;
+    }
+
+    public Actor GetHeroAtPosition(int index)
+    {
+        if (index < 0 || index >= m_Party.Count)
+            return null;
+
+        if (m_Party[index] != null)
+            return m_Party[index];
+
+        return null;
+    }
+
+    private void OrderHeroes()
+    {
+        // order party by preferred position
+        for (int i = 0; i < m_Party.Count; i++)
+        {
+            for (int j = 0; j < m_Party.Count - 1; j++)
+            {
+                if (m_Party[j].GetPreferredPosition() > m_Party[j + 1].GetPreferredPosition())
+                {
+                    Hero temp = m_Party[j];
+                    m_Party[j] = m_Party[j + 1];
+                    m_Party[j + 1] = temp;
+                }
+            }
+        }
+
+        // set hero positions
+        for (int i = 0; i < m_Party.Count; i++)
+        {
+            m_Party[i].transform.position = m_heroSlots[i].position;
+            m_Party[i].currentPosition = i;
+        }
     }
 }

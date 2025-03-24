@@ -5,5 +5,5 @@ using UnityEngine;
 public class EnemyWave
 {
     public bool IsBossWave;
-    public List<Enemy> m_Enemies;
+    public List<GameObject> m_Enemies;
 }

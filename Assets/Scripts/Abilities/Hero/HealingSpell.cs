@@ -19,11 +19,14 @@ public class HealingSpell : Ability
         }
         
         float healAmount = BaseHealAmount;
-        healAmount *= owner.GetCurrentStats().s_MagicEfficiency;
-        target.Heal(healAmount);
+        healAmount *= owner.GetCurrentStats().s_MagicEfficiency * (1f + scalingFactor * scalingValue);
+
+        HealInfo healInfo = new HealInfo(owner, target, healAmount, owner.GetCurrentStats().s_CriticalChance, owner.GetCurrentStats().s_CriticalDamageMultiplier);
+        EventBus.Publish(GameEvent.HeroHealed, healInfo);
 
         // also heal owner for half the amount
-        owner.Heal(healAmount * .5f);
+        HealInfo selfHealInfo = new HealInfo(owner, owner, healAmount * .5f, owner.GetCurrentStats().s_CriticalChance, owner.GetCurrentStats().s_CriticalDamageMultiplier);
+        EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
     }
 
     public override bool CheckCondition()
