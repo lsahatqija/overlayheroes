@@ -10,16 +10,19 @@ public class EnemyMeleeSwipe : Ability
         Actor target = null;
 
         // find nearest enemy
+        if (HeroManager.Instance.GetHeroParty().Count == 0)
+            return;
+
         target = HeroManager.Instance.GetHeroParty()[0];
 
         if (target != null)
         {
             float damage = BaseDamage;
-            ActorStats ownerStats = owner.GetCurrentStats();
+            ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
         }
     }
 

@@ -16,4 +16,4 @@ MonoBehaviour:
   EnemyType: 0
   abilities:
   - {fileID: 11400000, guid: d4daaaff72c26a444aeebd6820f27d0c, type: 2}
-  positionPreference: 0
+  positionPreference: 1

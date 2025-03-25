@@ -196,7 +196,7 @@ public class Hero : Actor
     {
         // Max health only governed by Vitality
         m_CurrentActorStats.s_MaximumHealth = 100 + 10 * heroAttributes.Vitality;
-        m_CurrentActorStats.s_HealthRegeneration = 0 + .75f * heroAttributes.Vitality + 0.5f * heroAttributes.Willpower + 0.5f * heroAttributes.Constitution;
+        m_CurrentActorStats.s_HealthRegeneration = 0 + .1f * heroAttributes.Vitality + 0.1f * heroAttributes.Willpower + 0.1f * heroAttributes.Constitution;
 
         m_CurrentActorStats.s_AttackDamage = 1f + .1f * heroAttributes.Strength;
         m_CurrentActorStats.s_ArmorPenetration = 0f + .01f * heroAttributes.Strength + .01f * heroAttributes.Intelligence;
@@ -210,7 +210,7 @@ public class Hero : Actor
                 
         m_CurrentActorStats.s_HealingEfficiency = 1f + .1f * heroAttributes.Faith + .1f * heroAttributes.Constitution;
         m_CurrentActorStats.s_MaximumStamina = 100 + 10f * heroAttributes.Endurance;
-        m_CurrentActorStats.s_StaminaRegeneration = 1 + 1.5f * heroAttributes.Endurance + 0.5f * heroAttributes.Constitution;
+        m_CurrentActorStats.s_StaminaRegeneration = 1 + .25f * heroAttributes.Endurance + 0.25f * heroAttributes.Constitution;
         m_CurrentActorStats.s_BuffDuration = 60f + 2.5f * heroAttributes.Willpower;
 
         m_CurrentActorStats.s_PhysicalDamageResistance = 1f + .1f * heroAttributes.Constitution;     // divide incoming physical damage by this

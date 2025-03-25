@@ -17,4 +17,6 @@ MonoBehaviour:
   animationTrigger: Melee
   staminaCost: 15
   damageType: 0
+  scalingAttribute: 2
+  scalingFactor: 0.1
   BaseDamage: 10

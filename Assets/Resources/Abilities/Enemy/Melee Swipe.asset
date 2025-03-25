@@ -15,7 +15,8 @@ MonoBehaviour:
   abilityName: Swipe
   cooldown: 1
   animationTrigger: Attack
-  staminaCost: 0
+  staminaCost: 20
   damageType: 0
   scalingAttribute: 0
+  scalingFactor: 0.1
   BaseDamage: 5

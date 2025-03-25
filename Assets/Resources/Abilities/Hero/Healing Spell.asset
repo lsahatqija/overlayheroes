@@ -17,4 +17,6 @@ MonoBehaviour:
   animationTrigger: Spell
   staminaCost: 10
   damageType: 2
+  scalingAttribute: 5
+  scalingFactor: 0.1
   BaseHealAmount: 10

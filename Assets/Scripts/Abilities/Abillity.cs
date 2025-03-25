@@ -18,9 +18,12 @@ public abstract class Ability : ScriptableObject
     protected int scalingValue = 1;
     public float scalingFactor = .1f;
 
+    protected ActorStats currentStats;
+
     public void Initialize(Actor hero)
     {
         owner = hero;
+        lastUsedTime = 0;
     }
 
     public bool CanUse()
@@ -28,10 +31,11 @@ public abstract class Ability : ScriptableObject
         return Time.time >= lastUsedTime + cooldown && CheckCondition();
     }
 
-    public void Use()
+    public void Use(ActorStats stats)
     {
         if (CheckCondition())
         {
+            currentStats = stats;
             SetScalingValue();
             lastUsedTime = Time.time;
             //owner.TriggerAbilityAnimation(animationTrigger, this);

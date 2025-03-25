@@ -1,20 +1,25 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Actor : MonoBehaviour
 {
     public float m_CurrentHealth { get; protected set; }
     public float m_CurrentStamina { get; protected set; }
     protected Animator animator;
-    protected ActorStats m_CurrentActorStats;
+    [SerializeField] protected ActorStats m_CurrentActorStats;
     protected AttributesTable heroAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
     protected bool m_IsAlive;
 
     protected List<Ability> m_Abilities;
+
+    [SerializeField] Slider m_HealthBar;
+    [SerializeField] Slider m_StaminaBar;
 
     public Actor()
     {
@@ -32,9 +37,10 @@ public class Actor : MonoBehaviour
 
         // regenerate health over time
         m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_HealingEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
-
+        UpdateHealthBar();
         // regenerate stamina over time
         m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumStamina);
+        UpdateStaminaBar();
     }
 
     public virtual void InitializeActor()
@@ -51,9 +57,8 @@ public class Actor : MonoBehaviour
         {
             if (ability.CanUse())
             {
-                Debug.Log($"{this.gameObject.name} is casting {ability.abilityName}");
                 StartCoroutine(BusyCooldown(ability.cooldown + 1f));
-                ability.Use();
+                ability.Use(m_CurrentActorStats);
                 ProcessStamina(ability.staminaCost);
                 break;
             }
@@ -70,10 +75,10 @@ public class Actor : MonoBehaviour
     public void TakeDamage(object parameter)
     {
         DamageInfo damage = parameter as DamageInfo;
-        if (damage != null && damage.Target == this.gameObject)
+        if (damage != null && damage.Target == this)
         {
-            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
-                return;
+            //if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
+            //    return;
 
             bool IsCrit = UnityEngine.Random.value < damage.CritChance;
             float finalDamage = IsCrit ? damage.DamageAmount * damage.CritMultiplier : damage.DamageAmount;
@@ -113,8 +118,6 @@ public class Actor : MonoBehaviour
                 finalDamage = m_CurrentHealth - 1;
             }
 
-            Debug.Log($"{damage.Target.name} took {finalDamage} {damage.DamageType} damage from {damage.Attacker.name}");
-
             // Apply damage logic here (reduce health, trigger animations, etc.)
             m_CurrentHealth -= finalDamage;
             if (m_CurrentHealth <= 0)
@@ -139,7 +142,7 @@ public class Actor : MonoBehaviour
 
             bool IsCrit = UnityEngine.Random.value < healInfo.CritChance;
             float finalHeal = IsCrit ? healInfo.HealAmount * healInfo.CritMultiplier : healInfo.HealAmount;
-            Debug.Log($"{healInfo.Target.name} was healed for {finalHeal} by {healInfo.Healer.name}");
+            //Debug.Log($"{healInfo.Target.name} was healed for {finalHeal} by {healInfo.Healer.name}");
             // Apply heal logic here (increase health, trigger animations, etc.)
             m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + finalHeal * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
         }
@@ -155,7 +158,7 @@ public class Actor : MonoBehaviour
     {
         // TODO
         DamageInfo damage = parameter as DamageInfo;
-        Debug.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
+        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
 
         m_IsAlive = false;
     }
@@ -204,6 +207,22 @@ public class Actor : MonoBehaviour
     {
         
     }
+
+    void UpdateHealthBar()
+    {
+        if (m_HealthBar != null)
+        {
+            m_HealthBar.value = HealthPercentage();
+        }
+    }
+
+    void UpdateStaminaBar()
+    {
+        if (m_StaminaBar != null)
+        {
+            m_StaminaBar.value = StaminaPercentage();
+        }
+    }
 }
 
 [Serializable]
@@ -222,16 +241,16 @@ public struct ActorStats
     public float s_MaximumStamina;
     public float s_StaminaRegeneration;
     public float s_BuffDuration;
-    public float s_PhysicalDamageResistance;
-    public float s_MagicDamageResistance;
-    public float s_HolyDamageResistance;
-    public float s_ResistanceCurse;
-    public float s_ResistanceFreeze;
-    public float s_ResistancePoison;
-    public float s_ResistanceBurn;
-    public float s_ResistanceShock;
-    public float s_ResistanceBleed;
-    public float s_ItemDropChance;
+    [Range(1f, 100f)] public float s_PhysicalDamageResistance;
+    [Range(1f, 100f)] public float s_MagicDamageResistance;
+    [Range(1f, 100f)] public float s_HolyDamageResistance;
+    [Range(1f, 100f)] public float s_ResistanceCurse;
+    [Range(1f, 100f)] public float s_ResistanceFreeze;
+    [Range(1f, 100f)] public float s_ResistancePoison;
+    [Range(1f, 100f)] public float s_ResistanceBurn;
+    [Range(1f, 100f)] public float s_ResistanceShock;
+    [Range(1f, 100f)] public float s_ResistanceBleed;
+    [Range(1f, 100f)] public float s_ItemDropChance;
 }
 
 [Serializable]

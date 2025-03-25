@@ -10,17 +10,19 @@ public class MeleeStrike : Ability
         Actor target = null;
 
         // find nearest enemy
-        target = EnemyManager.Instance.GetEnemyList()[0];
+        target = EnemyManager.Instance.GetEnemyAtPosition(0);
 
         if (target != null)
         {
             float damage = BaseDamage;
-            ActorStats ownerStats = owner.GetCurrentStats();
-            damage *= ownerStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+            //ActorStats ownerStats = owner.GetCurrentStats();
+            damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
+        else
+            Logging.Instance.Log($"No target found by {owner.name} for Melee Strike");
     }
 
     public override bool CheckCondition()

@@ -82,8 +82,11 @@ public class EnemyManager : MonoBehaviour
     {
         Enemy _enemy = parameter as Enemy;
         if (m_Enemies.Contains(_enemy))
+        {
             m_Enemies.Remove(_enemy);
-
+            Destroy(_enemy.gameObject);
+        }
+        OrderEnemies();
         if (m_Enemies.Count == 0)
         {
             ProgressLevel();
@@ -107,7 +110,7 @@ public class EnemyManager : MonoBehaviour
 
     private void OrderEnemies()
     {
-        Debug.Log("Ordering enemies");
+        Logging.Instance.Log("Ordering enemies");
 
         // order party by preferred position
         for (int i = 0; i < m_Enemies.Count; i++)
