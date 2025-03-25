@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 5c0da7fb2ae643840bb8e5e7188f56de
+guid: a56d4204425f1274093addd575979418
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8304484955568483094
-    second: Cleric_Transparent_0
-  - first:
-      213: 5594405413483055297
-    second: Cleric_Transparent_1
-  - first:
-      213: -575326715371790738
-    second: Cleric_Transparent_2
-  - first:
-      213: 6762388642553239862
-    second: Cleric_Transparent_3
+      213: -5711848221618334454
+    second: Knight_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -105,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cleric_Transparent_0
+      name: Knight_0
       rect:
         serializedVersion: 2
-        x: 682
-        y: 977
-        width: 11
-        height: 10
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,74 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ae4d3c49eea80cc80800000000000000
-      internalID: -8304484955568483094
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cleric_Transparent_1
-      rect:
-        serializedVersion: 2
-        x: 684
-        y: 960
-        width: 10
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1c80e28451253ad40800000000000000
-      internalID: 5594405413483055297
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cleric_Transparent_2
-      rect:
-        serializedVersion: 2
-        x: 197
-        y: 41
-        width: 613
-        height: 909
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e6ed87c86670408f0800000000000000
-      internalID: -575326715371790738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cleric_Transparent_3
-      rect:
-        serializedVersion: 2
-        x: 685
-        y: 947
-        width: 8
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 639958844a4d8dd50800000000000000
-      internalID: 6762388642553239862
+      spriteID: a051e7b1e407bb0b0800000000000000
+      internalID: -5711848221618334454
       vertices: []
       indices: 
       edges: []
