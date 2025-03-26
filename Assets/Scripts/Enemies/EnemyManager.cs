@@ -41,7 +41,7 @@ public class EnemyManager : MonoBehaviour
     public void InitializeLevel(object parameter)
     {
         // TODO
-        SpawnWave(m_Levels[0].Waves[0]);
+        ProgressLevel();
         // this is a placeholder obviously
         Debug.Log("Starting level 1");
     }
@@ -49,8 +49,14 @@ public class EnemyManager : MonoBehaviour
     public void ProgressLevel()
     {
         // TODO: Replace with progress through levels and waves
-        SpawnWave(m_Levels[0].Waves[0]);
         Debug.Log("Progressing level");
+        StartCoroutine(LevelProgressCountdown());
+    }
+
+    IEnumerator LevelProgressCountdown()
+    {
+        yield return new WaitForSeconds(5f);
+        SpawnWave(m_Levels[0].Waves[0]);
     }
 
     public void SpawnWave(EnemyWave wave)

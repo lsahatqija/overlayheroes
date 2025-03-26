@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0e0154b945e5fd5408a567331f7a1395
+guid: 388b8cf8b443dda4e8f6b79486220dfc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1364186699980225264
-    second: Wraith_0
+      213: 6004419970182393218
+    second: RevenantKing-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wraith_0
+      name: RevenantKing-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 015cd549c6f611de0800000000000000
-      internalID: -1364186699980225264
+      spriteID: 28dabfc662cf35350800000000000000
+      internalID: 6004419970182393218
       vertices: []
       indices: 
       edges: []

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5d33e0d81420b944ba0791ca8a68856e
+guid: 51bb12fb919f4e5429d58b93fab20eb1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6201857198974045655
-    second: Necromancer_0
+      213: 6951125648304334272
+    second: SkeletonWarrior-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Necromancer_0
+      name: SkeletonWarrior-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 922f3738cb39ee9a0800000000000000
-      internalID: -6201857198974045655
+      spriteID: 0c56940d2fb577060800000000000000
+      internalID: 6951125648304334272
       vertices: []
       indices: 
       edges: []

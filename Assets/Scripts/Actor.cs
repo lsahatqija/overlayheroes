@@ -12,7 +12,8 @@ public class Actor : MonoBehaviour
     public float m_CurrentHealth { get; protected set; }
     public float m_CurrentStamina { get; protected set; }
     protected Animator animator;
-    [SerializeField] protected ActorStats m_CurrentActorStats;
+    [SerializeField] protected ActorStats m_BaseActorStats;
+    protected ActorStats m_CurrentActorStats;
     protected AttributesTable heroAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
@@ -51,6 +52,7 @@ public class Actor : MonoBehaviour
     public virtual void InitializeActor()
     {
         animator = GetComponent<Animator>();
+        InitializeStats();
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -61,6 +63,35 @@ public class Actor : MonoBehaviour
                 m_SpriteRenderers.Add(sprites[i]);
             }
         }
+    }
+
+    protected void InitializeStats()
+    {
+        m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth;
+        m_CurrentActorStats.s_MaximumStamina = m_BaseActorStats.s_MaximumStamina;
+        m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration;
+        m_CurrentActorStats.s_StaminaRegeneration = m_BaseActorStats.s_StaminaRegeneration;
+        m_CurrentActorStats.s_AttackDamage = m_BaseActorStats.s_AttackDamage;
+        m_CurrentActorStats.s_ArmorPenetration = m_BaseActorStats.s_ArmorPenetration;
+        m_CurrentActorStats.s_AttackSpeed = m_BaseActorStats.s_AttackSpeed;
+        m_CurrentActorStats.s_CriticalChance = m_BaseActorStats.s_CriticalChance;
+        m_CurrentActorStats.s_CriticalDamageMultiplier = m_BaseActorStats.s_CriticalDamageMultiplier;
+        m_CurrentActorStats.s_DodgeChance = m_BaseActorStats.s_DodgeChance;
+        m_CurrentActorStats.s_MagicEfficiency = m_BaseActorStats.s_MagicEfficiency;
+        m_CurrentActorStats.s_HealingEfficiency = m_BaseActorStats.s_HealingEfficiency;
+        m_CurrentActorStats.s_PhysicalDamageResistance = m_BaseActorStats.s_PhysicalDamageResistance;
+        m_CurrentActorStats.s_MagicDamageResistance = m_BaseActorStats.s_MagicDamageResistance;
+        m_CurrentActorStats.s_HolyDamageResistance = m_BaseActorStats.s_HolyDamageResistance;
+        m_CurrentActorStats.s_ResistanceCurse = m_BaseActorStats.s_ResistanceCurse;
+        m_CurrentActorStats.s_ResistanceFreeze = m_BaseActorStats.s_ResistanceFreeze;
+        m_CurrentActorStats.s_ResistancePoison = m_BaseActorStats.s_ResistancePoison;
+        m_CurrentActorStats.s_ResistanceBurn = m_BaseActorStats.s_ResistanceBurn;
+        m_CurrentActorStats.s_ResistanceShock = m_BaseActorStats.s_ResistanceShock;
+        m_CurrentActorStats.s_ResistanceBleed = m_BaseActorStats.s_ResistanceBleed;
+        m_CurrentActorStats.s_ItemDropChance = m_BaseActorStats.s_ItemDropChance;
+
+        m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
     }
 
     public virtual void CastAbility()

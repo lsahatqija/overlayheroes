@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 061913fcc4834604e8cb92a291ada462
+guid: 701ca29e761cf884394a97eeb78998a4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6730420171470803180
-    second: Lich_02_0
+      213: 5368507931068041398
+    second: BoneGolem_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lich_02_0
+      name: BoneGolem_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 64
         y: 0
-        width: 1024
-        height: 1024
+        width: 920
+        height: 973
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 41feb5a638eb892a0800000000000000
-      internalID: -6730420171470803180
+      spriteID: 6b88d2d0585c08a40800000000000000
+      internalID: 5368507931068041398
       vertices: []
       indices: 
       edges: []
@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BoneGolem_0: 5368507931068041398
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

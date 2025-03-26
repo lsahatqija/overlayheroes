@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 45083b83261faf240b87248206fae8d4
+guid: 57dade3bdaa84c9428b7da3168b5f18f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9007758023294344855
-    second: RevenantKing_0
+      213: -596822603871605836
+    second: Sorceress_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RevenantKing_0
+      name: Sorceress_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 238
         y: 0
-        width: 1024
-        height: 1024
+        width: 537
+        height: 972
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 961adde8dc30ef280800000000000000
-      internalID: -9007758023294344855
+      spriteID: 4bb2f4ef009a7b7f0800000000000000
+      internalID: -596822603871605836
       vertices: []
       indices: 
       edges: []
@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Sorceress_0: -596822603871605836
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

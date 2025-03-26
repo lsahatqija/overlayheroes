@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 68cef79980dd7504b855e9982be6c1ab
+guid: ac008a4fa118a804b8103d0e0d66420c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6685025930883475201
-    second: SkeletonArcher_0
+      213: -8726652634634455926
+    second: Ghoul-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SkeletonArcher_0
+      name: Ghoul-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 107a5945aabf5cc50800000000000000
-      internalID: 6685025930883475201
+      spriteID: a84f2622aa3b4e680800000000000000
+      internalID: -8726652634634455926
       vertices: []
       indices: 
       edges: []

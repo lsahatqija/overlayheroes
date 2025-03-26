@@ -19,9 +19,6 @@ public class Enemy : Actor
     {
         base.InitializeActor();
 
-        m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
-
         m_Abilities = m_enemyData.abilities;
         foreach (var ability in m_Abilities)
         {

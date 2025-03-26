@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 832c06c2c779dcf43ac6e76d292f420e
+guid: af28ca47d4233784a98dd20ce026af3c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3739781295443412967
-    second: Lich_03_0
+      213: 1023073048830575011
+    second: Necromancer-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lich_03_0
+      name: Necromancer-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 918f17bd9b0a91cc0800000000000000
-      internalID: -3739781295443412967
+      spriteID: 3a182d6748fa23e00800000000000000
+      internalID: 1023073048830575011
       vertices: []
       indices: 
       edges: []

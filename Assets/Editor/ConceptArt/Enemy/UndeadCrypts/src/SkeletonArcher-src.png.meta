@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e5d3a0b50450d1641bc8081da652da0e
+guid: c2b423b3c85f5e842a38e66891ed3eaa
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2388416421774884644
-    second: Acolyte_0
+      213: -8458199806872663271
+    second: SkeletonArcher-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Acolyte_0
+      name: SkeletonArcher-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42ff99bc41c552120800000000000000
-      internalID: 2388416421774884644
+      spriteID: 91bc310d6107e9a80800000000000000
+      internalID: -8458199806872663271
       vertices: []
       indices: 
       edges: []

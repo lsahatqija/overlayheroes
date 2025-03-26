@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7f54072045b730f4fb4509e93a5d7ce0
+guid: 5e8bbb411d0cbc3439bcf21fa9ee4963
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8185484998265166673
-    second: DeathKnight_0
+      213: 8855956984797728568
+    second: Acolyte-src_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DeathKnight_0
+      name: Acolyte-src_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fa4ad1c33c0576e80800000000000000
-      internalID: -8185484998265166673
+      spriteID: 83f0201f4fda6ea70800000000000000
+      internalID: 8855956984797728568
       vertices: []
       indices: 
       edges: []
