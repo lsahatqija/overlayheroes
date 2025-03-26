@@ -19,4 +19,4 @@ MonoBehaviour:
   damageType: 2
   scalingAttribute: 5
   scalingFactor: 0.1
-  BaseHealAmount: 10
+  BaseHealAmount: 2

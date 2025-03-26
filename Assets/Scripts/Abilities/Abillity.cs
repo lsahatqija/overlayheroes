@@ -28,7 +28,7 @@ public abstract class Ability : ScriptableObject
 
     public bool CanUse()
     {
-        return Time.time >= lastUsedTime + cooldown && CheckCondition();
+        return CheckCondition();
     }
 
     public void Use(ActorStats stats)

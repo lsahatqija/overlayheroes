@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.NetworkInformation;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class Actor : MonoBehaviour
@@ -21,10 +23,13 @@ public class Actor : MonoBehaviour
     [SerializeField] Slider m_HealthBar;
     [SerializeField] Slider m_StaminaBar;
 
+    List<SpriteRenderer> m_SpriteRenderers;
+
     public Actor()
     {
         // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
     }
+
     private void Update()
     {
         if (!m_IsAlive)
@@ -46,11 +51,21 @@ public class Actor : MonoBehaviour
     public virtual void InitializeActor()
     {
         animator = GetComponent<Animator>();
+
+        m_SpriteRenderers = new List<SpriteRenderer>();
+        SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            if (sprites[i].gameObject != gameObject)
+            {
+                m_SpriteRenderers.Add(sprites[i]);
+            }
+        }
     }
 
     public virtual void CastAbility()
     {
-        if (m_Busy)
+        if (m_Busy || m_Abilities.Count == 0)
             return;
 
         foreach (var ability in m_Abilities)
@@ -221,6 +236,22 @@ public class Actor : MonoBehaviour
         if (m_StaminaBar != null)
         {
             m_StaminaBar.value = StaminaPercentage();
+        }
+    }
+
+    private void OnMouseEnter()
+    {
+        foreach (var spriteRenderer in m_SpriteRenderers)
+        {
+            spriteRenderer.color = new Color(1, 1, 1, .2f);
+        }
+    }
+
+    private void OnMouseExit()
+    {
+        foreach (var spriteRenderer in m_SpriteRenderers)
+        {
+            spriteRenderer.color = new Color(1, 1, 1, 1f);
         }
     }
 }

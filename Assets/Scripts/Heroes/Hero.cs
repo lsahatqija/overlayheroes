@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEditor;
+using UnityEngine.EventSystems;
 
 public class Hero : Actor
 {
@@ -24,6 +25,7 @@ public class Hero : Actor
 
     public override void InitializeActor()
     {
+        base.InitializeActor();
         animator = GetComponent<Animator>();
         m_Abilities = m_heroData.abilities;
 
@@ -43,7 +45,7 @@ public class Hero : Actor
         m_IsAlive = true;
 
         // Subcribe to events here
-        EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
+        // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
         EventBus.Subscribe(GameEvent.HeroHealed, Heal);
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
     }

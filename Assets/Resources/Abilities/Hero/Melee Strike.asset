@@ -19,4 +19,4 @@ MonoBehaviour:
   damageType: 0
   scalingAttribute: 2
   scalingFactor: 0.1
-  BaseDamage: 10
+  BaseDamage: 5

@@ -31,6 +31,8 @@ public class HeroManager : MonoBehaviour
     {
         EventBus.Subscribe(GameEvent.HeroRecruited, AddHeroToParty);
         EventBus.Subscribe(GameEvent.HeroDied, RemoveHeroFromParty);
+
+        EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
     }
 
     public void AddHeroToParty(object parameter)
@@ -99,6 +101,17 @@ public class HeroManager : MonoBehaviour
         {
             m_Party[i].transform.position = m_heroSlots[i].position;
             m_Party[i].currentPosition = i;
+        }
+    }
+
+    public void HeroDamageReceived(object parameter)
+    {
+        DamageInfo damageInfo = parameter as DamageInfo;
+
+        Hero _hero = damageInfo.Target as Hero;
+        if (m_Party.Contains(_hero))
+        {
+            _hero.TakeDamage(damageInfo);
         }
     }
 }

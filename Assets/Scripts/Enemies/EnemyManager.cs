@@ -35,6 +35,7 @@ public class EnemyManager : MonoBehaviour
         m_Enemies = new List<Enemy>();
         EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
         EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
+        EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
     }
 
     public void InitializeLevel(object parameter)
@@ -130,6 +131,17 @@ public class EnemyManager : MonoBehaviour
         for (int i = 0; i < m_Enemies.Count; i++)
         {
             m_Enemies[i].transform.position = enemySpawnSlots[i].position;
+        }
+    }
+
+    public void EnemyDamageReceived(object parameter)
+    {
+        DamageInfo damageInfo = parameter as DamageInfo;
+
+        Enemy _enemy = damageInfo.Target as Enemy;
+        if (m_Enemies.Contains(_enemy))
+        {
+            _enemy.TakeDamage(damageInfo);
         }
     }
 }

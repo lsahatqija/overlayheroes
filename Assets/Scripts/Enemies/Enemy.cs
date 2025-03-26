@@ -1,4 +1,9 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using System;
+using UnityEditor;
+using UnityEngine.EventSystems;
 
 public class Enemy : Actor
 {
@@ -25,7 +30,7 @@ public class Enemy : Actor
 
         m_IsAlive = true;
 
-        EventBus.Subscribe(GameEvent.EnemyDamaged, TakeDamage);
+        //EventBus.Subscribe(GameEvent.EnemyDamaged, TakeDamage);
         EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
         EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
     }

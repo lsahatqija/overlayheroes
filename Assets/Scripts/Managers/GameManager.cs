@@ -18,7 +18,7 @@ public class GameManager : MonoBehaviour
 
     public int currentLevel = 1;
 
-    [SerializeField] [Range(0.1f, 2f)] public float ActorSize = 1f;
+    [SerializeField] public float ActorSize = 1f;
 
     private void Start()
     {

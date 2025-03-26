@@ -498,9 +498,9 @@ MonoBehaviour:
   _physicalDamageColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
   _magicDamageColor: {r: 0.3469651, g: 0.5968657, b: 0.6509434, a: 1}
   _healColor: {r: 0.8584906, g: 0.7833052, b: 0.2956123, a: 1}
-  timeOnScreen: 4
-  numberSpeed: 0.5
-  heightOffset: 3.5
+  timeOnScreen: 2
+  numberSpeed: 0.45
+  heightOffset: 4
 --- !u!4 &419971114
 Transform:
   m_ObjectHideFlags: 0
@@ -1977,6 +1977,7 @@ MonoBehaviour:
   - {fileID: 677744575}
   m_Levels:
   - {fileID: 11400000, guid: 10078821c4f5ee248a56ee5b1182e3af, type: 2}
+  - {fileID: 11400000, guid: f73d30d80dbbab649ad50237636249a2, type: 2}
 --- !u!4 &1420643302
 Transform:
   m_ObjectHideFlags: 0
@@ -2450,7 +2451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHeroesInParty: 4
   currentLevel: 1
-  ActorSize: 0.85
+  ActorSize: 0.6
 --- !u!4 &1823053891
 Transform:
   m_ObjectHideFlags: 0
