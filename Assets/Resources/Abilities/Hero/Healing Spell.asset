@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: Healing Spell
   cooldown: 1
   animationTrigger: Spell
-  staminaCost: 10
+  staminaCost: 20
   damageType: 2
   scalingAttribute: 5
   scalingFactor: 0.1

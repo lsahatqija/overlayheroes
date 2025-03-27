@@ -311,6 +311,8 @@ MonoBehaviour:
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   PreventOneShot: 0
+  m_Targetable: 0
+  m_IsAlive: 0
   m_HealthBar: {fileID: 502909344167770100}
   m_StaminaBar: {fileID: 7315246051026523807}
   m_heroData: {fileID: 11400000, guid: 441f71682f0217c42957681ac9ad0ee7, type: 2}
@@ -483,7 +485,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -596822603871605836, guid: 57dade3bdaa84c9428b7da3168b5f18f, type: 3}
+  m_Sprite: {fileID: -379299910325194490, guid: 52067bd7001670d4b8cc2db4cbe5a49e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

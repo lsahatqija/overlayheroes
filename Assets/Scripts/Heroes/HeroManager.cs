@@ -20,6 +20,8 @@ public class HeroManager : MonoBehaviour
     List<Hero> m_Party;
     [SerializeField] List<Transform> m_heroSlots;
 
+    private bool m_AbilityTokenAvailable;
+
     private void Start()
     {
         m_Party = new List<Hero>();
@@ -33,6 +35,8 @@ public class HeroManager : MonoBehaviour
         EventBus.Subscribe(GameEvent.HeroDied, RemoveHeroFromParty);
 
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
+
+        StartCoroutine(ResetAbilityToken());
     }
 
     public void AddHeroToParty(object parameter)
@@ -113,5 +117,20 @@ public class HeroManager : MonoBehaviour
         {
             _hero.TakeDamage(damageInfo);
         }
+    }
+
+    public bool RequestAbilityUse()
+    {
+        if (!m_AbilityTokenAvailable)
+            return false;
+        StartCoroutine(ResetAbilityToken());
+        return true;
+    }
+
+    IEnumerator ResetAbilityToken()
+    {
+        m_AbilityTokenAvailable = false;
+        yield return new WaitForSeconds(.5f);
+        m_AbilityTokenAvailable = true;
     }
 }

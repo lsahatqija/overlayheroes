@@ -22,7 +22,7 @@ public class MeleeStrike : Ability
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
         else
-            Logging.Instance.Log($"No target found by {owner.name} for Melee Strike");
+            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike");
     }
 
     public override bool CheckCondition()

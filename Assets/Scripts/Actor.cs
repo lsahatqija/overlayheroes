@@ -17,21 +17,24 @@ public class Actor : MonoBehaviour
     protected AttributesTable heroAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
-    protected bool m_IsAlive;
+    [HideInInspector] public bool m_Targetable;
+    [HideInInspector] public bool m_IsAlive;
 
     protected List<Ability> m_Abilities;
 
     [SerializeField] Slider m_HealthBar;
     [SerializeField] Slider m_StaminaBar;
+    private bool m_Resting;
+    private float m_RestStaminaBonus = 5f;
 
     List<SpriteRenderer> m_SpriteRenderers;
 
     public Actor()
     {
-        // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
+        
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         if (!m_IsAlive)
         {
@@ -39,13 +42,23 @@ public class Actor : MonoBehaviour
         }
 
         // cast abilities
-        CastAbility();
+        if (!m_Resting)
+            CastAbility();
 
         // regenerate health over time
         m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_HealingEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
         UpdateHealthBar();
         // regenerate stamina over time
-        m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumStamina);
+        float staminaRegen = m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime;
+        if (m_Resting)
+        {
+            staminaRegen *= m_RestStaminaBonus;
+            if (m_CurrentStamina >= m_CurrentActorStats.s_MaximumStamina)
+            {
+                m_Resting = false;
+            }
+        }
+        m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + staminaRegen, 0, m_CurrentActorStats.s_MaximumStamina);
         UpdateStaminaBar();
     }
 
@@ -198,6 +211,11 @@ public class Actor : MonoBehaviour
     {
         // reduce or increase (or neither) stamina based on delta
         m_CurrentStamina -= delta;
+        if (m_CurrentStamina < 0)
+        {
+            m_CurrentStamina = 0;
+            m_Resting = true;
+        }
     }
 
     public virtual void Die(object parameter)

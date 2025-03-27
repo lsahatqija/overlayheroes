@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: Melee Strike
   cooldown: 2
   animationTrigger: Melee
-  staminaCost: 15
+  staminaCost: 20
   damageType: 0
   scalingAttribute: 2
   scalingFactor: 0.1
