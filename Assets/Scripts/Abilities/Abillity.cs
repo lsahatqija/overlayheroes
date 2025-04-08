@@ -6,7 +6,7 @@ public abstract class Ability : ScriptableObject
 {
     public string abilityName;
     public float cooldown;
-    public string animationTrigger; // Animation state to play
+    public string animationName; // Animation state to play
 
     protected float lastUsedTime;
     protected Actor owner;
@@ -38,8 +38,8 @@ public abstract class Ability : ScriptableObject
             currentStats = stats;
             SetScalingValue();
             lastUsedTime = Time.time;
-            //owner.TriggerAbilityAnimation(animationTrigger, this);
-            ApplyEffect();
+            owner.TriggerAbilityAnimation(animationName, this);
+            //ApplyEffect();
         }
         else
             return;

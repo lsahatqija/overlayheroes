@@ -26,7 +26,7 @@ public class Hero : Actor
     public override void InitializeActor()
     {
         base.InitializeActor();
-        animator = GetComponent<Animator>();
+        //animator = GetComponent<Animator>();
         m_Abilities = m_heroData.abilities;
 
         foreach (var ability in m_Abilities)

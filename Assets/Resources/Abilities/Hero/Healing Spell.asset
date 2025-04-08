@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Healing Spell
   cooldown: 1
-  animationTrigger: Spell
+  animationName: Attack
   staminaCost: 20
   damageType: 2
   scalingAttribute: 5
