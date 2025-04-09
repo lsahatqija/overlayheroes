@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Wraith-src_0: 6311064531056563442
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

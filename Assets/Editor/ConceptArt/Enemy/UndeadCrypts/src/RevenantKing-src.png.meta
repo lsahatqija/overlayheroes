@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      RevenantKing-src_0: 6004419970182393218
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

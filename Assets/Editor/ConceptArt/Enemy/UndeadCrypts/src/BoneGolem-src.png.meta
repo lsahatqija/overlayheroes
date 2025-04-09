@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BoneGolem-src_0: 1932608751773329933
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

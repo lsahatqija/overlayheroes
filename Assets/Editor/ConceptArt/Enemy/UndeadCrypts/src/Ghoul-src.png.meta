@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Ghoul-src_0: -8726652634634455926
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

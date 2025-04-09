@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SkeletonArcher-src_0: -8458199806872663271
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

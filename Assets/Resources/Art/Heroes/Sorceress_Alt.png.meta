@@ -172,7 +172,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Sorceress_Alt_0: -3754952050431591853
+      Sorceress_Alt_1: -379299910325194490
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

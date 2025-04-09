@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SkeletonWarrior-src_0: 6951125648304334272
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

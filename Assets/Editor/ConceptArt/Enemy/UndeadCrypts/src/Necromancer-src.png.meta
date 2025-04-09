@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Necromancer-src_0: 1023073048830575011
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
