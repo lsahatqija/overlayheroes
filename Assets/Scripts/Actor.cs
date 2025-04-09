@@ -11,7 +11,7 @@ public class Actor : MonoBehaviour
 {
     public float m_CurrentHealth { get; protected set; }
     public float m_CurrentStamina { get; protected set; }
-    protected Animator animator;
+    [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
     protected ActorStats m_CurrentActorStats;
     protected AttributesTable heroAttributes;
@@ -56,6 +56,7 @@ public class Actor : MonoBehaviour
             if (m_CurrentStamina >= m_CurrentActorStats.s_MaximumStamina)
             {
                 m_Resting = false;
+                animator.SetBool("Recovery", false);
             }
         }
         m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + staminaRegen, 0, m_CurrentActorStats.s_MaximumStamina);
@@ -64,8 +65,11 @@ public class Actor : MonoBehaviour
 
     public virtual void InitializeActor()
     {
-        animator = GetComponent<Animator>();
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
         InitializeStats();
+
+        StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f) ));
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -182,9 +186,13 @@ public class Actor : MonoBehaviour
             if (m_CurrentHealth <= 0)
             {
                 Die(damage);
+                animator.SetBool("Death", true);
             }
+            else
+                animator.Play("Damaged");
         }
     }
+
     public void Heal(float amount)
     {
         m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
@@ -215,6 +223,7 @@ public class Actor : MonoBehaviour
         {
             m_CurrentStamina = 0;
             m_Resting = true;
+            animator.SetBool("Recovery", true);
         }
     }
 
@@ -229,16 +238,19 @@ public class Actor : MonoBehaviour
 
     public void TriggerAbilityAnimation(string triggerName, Ability ability)
     {
-        animator.SetTrigger(triggerName);
+        //animator.Play("Attack");
+        triggerName = "Attack";
         StartCoroutine(WaitForAnimationFrame(triggerName, ability));
     }
 
     private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
     {
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
+        //yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
+
+        animator.Play(animationName);
 
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float abilityActivationTime = stateInfo.length * 0.95f; // Activate at 95% of the animation
+        float abilityActivationTime = stateInfo.length * 0.5f; // Activate at 50% of the animation
         yield return new WaitForSeconds(abilityActivationTime);
 
         ability.ApplyEffect();

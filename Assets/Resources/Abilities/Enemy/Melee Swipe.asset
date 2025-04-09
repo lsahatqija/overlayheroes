@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Swipe
   cooldown: 1
-  animationTrigger: Attack
+  animationName: Attack
   staminaCost: 20
   damageType: 0
   scalingAttribute: 0
