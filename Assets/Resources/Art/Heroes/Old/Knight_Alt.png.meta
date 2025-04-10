@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a7e5943b2bc60c042ba4bf8d98908895
+guid: 087ff08b56ba30a45b514833f265c07c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4172882893978702077
-    second: Knight_Transparent_0
+      213: -1991218777067165622
+    second: Knight_Alt_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 1
+    crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Knight_Transparent_0
+      name: Knight_Alt_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 17
-        width: 1019
-        height: 1002
+        x: 187
+        y: 0
+        width: 656
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 30f6817ed11f616c0800000000000000
-      internalID: -4172882893978702077
+      spriteID: a48e2da7215cd54e0800000000000000
+      internalID: -1991218777067165622
       vertices: []
       indices: 
       edges: []
@@ -147,8 +147,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Knight_Transparent_0: -4172882893978702077
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

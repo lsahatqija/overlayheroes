@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d9311b20dde29fb4cac170f1dc1169e4
+guid: 601da04cd8584554da00670213908c8f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6044554968346395329
-    second: KnightPSD_0
+      213: 4979363154352999712
+    second: Rogue_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KnightPSD_0
+      name: Rogue_0
       rect:
         serializedVersion: 2
-        x: 184
-        y: 3
-        width: 657
-        height: 1021
+        x: 300
+        y: 0
+        width: 717
+        height: 1003
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3df36e184d6d1ca0800000000000000
-      internalID: -6044554968346395329
+      spriteID: 02d01e638604a1540800000000000000
+      internalID: 4979363154352999712
       vertices: []
       indices: 
       edges: []
@@ -147,8 +147,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      KnightPSD_0: -6044554968346395329
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

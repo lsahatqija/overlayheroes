@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 52067bd7001670d4b8cc2db4cbe5a49e
+guid: 7d04c5b712bf17b4f9bdc4fa1c3bd6d6
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -172,9 +172,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Sorceress_Alt_0: -3754952050431591853
-      Sorceress_Alt_1: -379299910325194490
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

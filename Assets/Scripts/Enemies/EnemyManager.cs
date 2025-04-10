@@ -93,7 +93,7 @@ public class EnemyManager : MonoBehaviour
             m_Enemies.Remove(_enemy);
             Destroy(_enemy.gameObject);
         }
-        OrderEnemies();
+        //OrderEnemies();
         if (m_Enemies.Count == 0)
         {
             ProgressLevel();

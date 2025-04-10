@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 69c6d0148c3509e46b012112c253c0ec
+guid: e6f015920891a354d92d9d27d0cd651c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8304484955568483094
-    second: Cleric_Transparent_0
+      213: 7694014812932834686
+    second: Cleric_0
   - first:
-      213: 5594405413483055297
-    second: Cleric_Transparent_1
+      213: 6731791565155783152
+    second: Cleric_1
   - first:
-      213: -575326715371790738
-    second: Cleric_Transparent_2
+      213: -1519525364621444245
+    second: Cleric_2
   - first:
-      213: 6762388642553239862
-    second: Cleric_Transparent_3
+      213: 211497326420027533
+    second: Cleric_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -81,12 +81,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 1
+    crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -122,7 +122,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cleric_Transparent_0
+      name: Cleric_0
       rect:
         serializedVersion: 2
         x: 682
@@ -137,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ae4d3c49eea80cc80800000000000000
-      internalID: -8304484955568483094
+      spriteID: e75847d25b1a6ca60800000000000000
+      internalID: 7694014812932834686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cleric_Transparent_1
+      name: Cleric_1
       rect:
         serializedVersion: 2
         x: 684
@@ -159,14 +159,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1c80e28451253ad40800000000000000
-      internalID: 5594405413483055297
+      spriteID: 0f1d41f03c02c6d50800000000000000
+      internalID: 6731791565155783152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cleric_Transparent_2
+      name: Cleric_2
       rect:
         serializedVersion: 2
         x: 197
@@ -181,14 +181,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6ed87c86670408f0800000000000000
-      internalID: -575326715371790738
+      spriteID: b6bfa8e4bbf89eae0800000000000000
+      internalID: -1519525364621444245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cleric_Transparent_3
+      name: Cleric_3
       rect:
         serializedVersion: 2
         x: 685
@@ -203,8 +203,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 639958844a4d8dd50800000000000000
-      internalID: 6762388642553239862
+      spriteID: d88e534a2b36fe200800000000000000
+      internalID: 211497326420027533
       vertices: []
       indices: 
       edges: []
@@ -222,11 +222,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Cleric_Transparent_0: -8304484955568483094
-      Cleric_Transparent_1: 5594405413483055297
-      Cleric_Transparent_2: -575326715371790738
-      Cleric_Transparent_3: 6762388642553239862
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
