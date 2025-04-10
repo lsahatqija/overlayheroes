@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Healing Spell
   m_EditorClassIdentifier: 
   abilityName: Healing Spell
-  cooldown: 1
+  cooldown: 3
   animationName: Attack
   staminaCost: 20
   damageType: 2

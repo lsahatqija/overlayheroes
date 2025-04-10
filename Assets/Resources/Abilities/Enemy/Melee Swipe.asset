@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Melee Swipe
   m_EditorClassIdentifier: 
   abilityName: Swipe
-  cooldown: 1
+  cooldown: 5
   animationName: Attack
   staminaCost: 20
   damageType: 0

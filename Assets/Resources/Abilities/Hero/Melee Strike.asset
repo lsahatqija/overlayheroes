@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Melee Strike
   m_EditorClassIdentifier: 
   abilityName: Melee Strike
-  cooldown: 2
+  cooldown: 3.5
   animationName: Attack
   staminaCost: 20
   damageType: 0

@@ -178,7 +178,7 @@ GameObject:
   - component: {fileID: 6605617846973701524}
   - component: {fileID: 237091081810896248}
   m_Layer: 0
-  m_Name: Skeleton
+  m_Name: Acolyte
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_IsAlive: 0
   m_HealthBar: {fileID: 2958141769060063212}
   m_StaminaBar: {fileID: 5819682405111493661}
-  m_enemyData: {fileID: 11400000, guid: a94fc84effd560b468f3d0043737ecb1, type: 2}
+  m_enemyData: {fileID: 11400000, guid: e540f0b94a8671b4b8bf8368506b1d58, type: 2}
 --- !u!114 &782140848439949211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,7 +340,7 @@ Transform:
   m_GameObject: {fileID: 1982492988181156854}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.51, y: 1.64, z: 0}
+  m_LocalPosition: {x: -0.012, y: 1.684, z: 0}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -390,12 +390,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2990187910563544236, guid: c1ee1764f4c58b54b845a015b48a16b5, type: 3}
+  m_Sprite: {fileID: 7154872256459602568, guid: 92c9f9585e59adf4f9e4a52289d9e31e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6.95, y: 9.77}
+  m_Size: {x: 6.87, y: 9.72}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

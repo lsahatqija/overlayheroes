@@ -122,6 +122,7 @@ public class Actor : MonoBehaviour
             {
                 StartCoroutine(BusyCooldown(ability.cooldown + 1f));
                 ability.Use(m_CurrentActorStats);
+                Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}");
                 ProcessStamina(ability.staminaCost);
                 break;
             }
@@ -255,8 +256,8 @@ public class Actor : MonoBehaviour
 
         ability.ApplyEffect();
 
-        yield return new WaitForSeconds(.5f);
-        m_Busy = false;
+        //yield return new WaitForSeconds(.5f);
+        //m_Busy = false;
     }
 
     public float HealthPercentage()
