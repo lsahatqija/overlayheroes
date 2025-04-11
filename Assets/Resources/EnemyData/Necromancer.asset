@@ -15,4 +15,4 @@ MonoBehaviour:
   EnemyClass: Necromancer
   EnemyType: 1
   abilities: []
-  positionPreference: 1
+  positionPreference: 3

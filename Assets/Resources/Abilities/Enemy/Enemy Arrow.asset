@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63ff1f1dcd12784d8de5315c1a9c9e7, type: 3}
   m_Name: Enemy Arrow
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Death Arrow
+  cooldown: 5
   animationName: Attack
-  staminaCost: 0
+  staminaCost: 30
   damageType: 0
   scalingAttribute: 0
   scalingFactor: 0.1

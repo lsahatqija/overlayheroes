@@ -27,5 +27,6 @@ MonoBehaviour:
   SecondaryAttribute: 7
   TertiaryAttribute: 3
   HeroType: 2
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: b0ba145e68bb0c34090b49d7392476db, type: 2}
   positionPreference: 9

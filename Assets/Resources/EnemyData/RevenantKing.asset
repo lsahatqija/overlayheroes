@@ -15,4 +15,4 @@ MonoBehaviour:
   EnemyClass: Revenant King
   EnemyType: 2
   abilities: []
-  positionPreference: 1
+  positionPreference: 3

@@ -15,4 +15,4 @@ MonoBehaviour:
   EnemyClass: Wraith
   EnemyType: 0
   abilities: []
-  positionPreference: 1
+  positionPreference: 2

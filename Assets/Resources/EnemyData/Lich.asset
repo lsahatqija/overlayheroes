@@ -15,4 +15,4 @@ MonoBehaviour:
   EnemyClass: The Lich
   EnemyType: 3
   abilities: []
-  positionPreference: 1
+  positionPreference: 5

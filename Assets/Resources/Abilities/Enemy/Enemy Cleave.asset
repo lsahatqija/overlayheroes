@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5219cb1f34e3e8e4f92324d9fcff645e, type: 3}
   m_Name: Enemy Cleave
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Bone Cleaver
+  cooldown: 7
   animationName: Attack
-  staminaCost: 0
+  staminaCost: 25
   damageType: 0
   scalingAttribute: 0
   scalingFactor: 0.1
   effectPrefab: {fileID: 0}
-  BaseDamage: 10
+  BaseDamage: 7

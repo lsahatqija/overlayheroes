@@ -20,4 +20,4 @@ MonoBehaviour:
   scalingAttribute: 4
   scalingFactor: 0.2
   effectPrefab: {fileID: 0}
-  BaseDamage: 10
+  BaseDamage: 6
