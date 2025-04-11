@@ -63,6 +63,9 @@ public class DamageNumbersManager : MonoBehaviour
 
     IEnumerator NumberFXAndFade(GameObject _damageNumber, NumberInfo numberInfo)
     {
+        // small horizontal position variation
+        _damageNumber.transform.position += new Vector3(Random.Range(-.25f, .25f), 0, 0);
+
         _damageNumber.TryGetComponent(out TextMeshPro textMesh);
         if (textMesh == null)
         {
