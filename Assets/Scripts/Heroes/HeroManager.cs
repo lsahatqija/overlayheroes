@@ -47,6 +47,7 @@ public class HeroManager : MonoBehaviour
             m_Party = new List<Hero>();
 
         GameObject _heroGameObject = Instantiate(parameter as GameObject);
+        _heroGameObject.transform.position = m_heroSlots[m_Party.Count].position;
         _heroGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
         _heroGameObject.TryGetComponent(out Hero _hero);
 
@@ -103,9 +104,20 @@ public class HeroManager : MonoBehaviour
         // set hero positions
         for (int i = 0; i < m_Party.Count; i++)
         {
-            m_Party[i].transform.position = m_heroSlots[i].position;
+            //m_Party[i].transform.position = m_heroSlots[i].position;
+            StartCoroutine(MoveHeroToPosition(m_Party[i], m_heroSlots[i].position));
             m_Party[i].currentPosition = i;
         }
+    }
+
+    IEnumerator MoveHeroToPosition(Hero H, Vector3 pos)
+    {
+        while (Vector3.Distance(H.transform.position, pos) > .1f)
+        {
+            H.transform.position = Vector3.Lerp(H.transform.position, pos, Time.deltaTime * 5f);
+            yield return null;
+        }
+        H.transform.position = pos;
     }
 
     public void HeroDamageReceived(object parameter)

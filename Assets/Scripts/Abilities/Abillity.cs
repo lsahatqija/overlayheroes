@@ -20,6 +20,8 @@ public abstract class Ability : ScriptableObject
 
     protected ActorStats currentStats;
 
+    public GameObject effectPrefab; // Prefab to instantiate for visual effects
+
     public void Initialize(Actor hero)
     {
         owner = hero;
