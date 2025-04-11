@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ed09d9a7feb8954187a868179cdd8e5, type: 3}
-  m_Name: Healing Spell
+  m_Script: {fileID: 11500000, guid: 5219cb1f34e3e8e4f92324d9fcff645e, type: 3}
+  m_Name: Enemy Cleave
   m_EditorClassIdentifier: 
-  abilityName: Healing Spell
-  cooldown: 3
+  abilityName: 
+  cooldown: 0
   animationName: Attack
-  staminaCost: 20
-  damageType: 2
-  scalingAttribute: 5
+  staminaCost: 0
+  damageType: 0
+  scalingAttribute: 0
   scalingFactor: 0.1
-  BaseHealAmount: 2
+  effectPrefab: {fileID: 0}
+  BaseDamage: 10

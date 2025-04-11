@@ -34,19 +34,22 @@ public class DamageNumbersManager : MonoBehaviour
 
     void InitializeDamageNumbers()
     {
-        EventBus.Subscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
-        EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
+        //EventBus.Subscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
+        //EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
+
+        EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
     }
 
     void ShowDamageNumber(object parameter)
     {
-        DamageInfo damageInfo = parameter as DamageInfo;
-        if (damageInfo == null)
+        //DamageInfo damageInfo = parameter as DamageInfo;
+        DamageObject damageObject = parameter as DamageObject;
+        if (damageObject == null)
             return;
 
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageInfo.Target.transform.position + Vector3.up * heightOffset * GameManager.Instance.ActorSize, Quaternion.identity);
-        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageInfo.DamageAmount, numberType = damageInfo.DamageType }));
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * heightOffset * GameManager.Instance.ActorSize, Quaternion.identity);
+        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
     }
 
     void ShowHealingNumber(object parameter)
@@ -55,12 +58,20 @@ public class DamageNumbersManager : MonoBehaviour
         if (healInfo == null)
             return;
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * heightOffset * GameManager.Instance.ActorSize, Quaternion.identity);
-        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, numberType = DamageType.Holy }));
+        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
     }
 
     IEnumerator NumberFXAndFade(GameObject _damageNumber, NumberInfo numberInfo)
     {
-        _damageNumber.GetComponent<TextMeshPro>().SetText(ProcessNumber(numberInfo.Number));
+        _damageNumber.TryGetComponent(out TextMeshPro textMesh);
+        if (textMesh == null)
+        {
+            Debug.LogError("TextMeshPro component not found on the damage number prefab.");
+            yield break;
+        }
+
+        string displayText = ProcessNumber(numberInfo.Number);
+        textMesh.SetText(displayText);
         Color numberColor = Color.white;
         switch (numberInfo.numberType)
         {
@@ -75,7 +86,17 @@ public class DamageNumbersManager : MonoBehaviour
                 break;
         }
 
-        _damageNumber.GetComponent<TextMeshPro>().color = numberColor;
+        if (numberInfo.Miss)
+        {
+            textMesh.SetText("MISS");
+            numberColor = Color.gray;
+        }
+        else if (numberInfo.Crit)
+        {
+            textMesh.SetText("<b><u>"+displayText+"</u></b>!");
+        }
+
+        textMesh.color = numberColor;
 
         float elapsedTime = 0f;
         while (elapsedTime < timeOnScreen)
@@ -85,10 +106,9 @@ public class DamageNumbersManager : MonoBehaviour
             yield return null;
         }
 
-        TextMeshPro text = _damageNumber.GetComponent<TextMeshPro>();
-        while (text.color.a > 0)
+        while (textMesh.color.a > 0)
         {
-            text.color -= new Color(0, 0, 0, 1) * Time.deltaTime * 3f;
+            textMesh.color -= new Color(0, 0, 0, 1) * Time.deltaTime * 3f;
             yield return null;
         }
 
@@ -126,5 +146,7 @@ public class DamageNumbersManager : MonoBehaviour
 class NumberInfo
 {
     public float Number;
+    public bool Crit;
+    public bool Miss;
     public DamageType numberType;
 }

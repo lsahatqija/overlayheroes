@@ -6,7 +6,7 @@ public abstract class Ability : ScriptableObject
 {
     public string abilityName;
     public float cooldown;
-    public string animationName; // Animation state to play
+    public string animationName = "Attack"; // Animation state to play
 
     protected float lastUsedTime;
     protected Actor owner;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Melee Strike")]
+[CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Knight/Melee Strike")]
 public class MeleeStrike : Ability
 {
     public float BaseDamage = 10f;

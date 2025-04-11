@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 340f6a154d157ad468943753bcba9bd2, type: 3}
-  m_Name: Melee Strike
+  m_Script: {fileID: 11500000, guid: 7ed09d9a7feb8954187a868179cdd8e5, type: 3}
+  m_Name: Cleric-Healing Spell
   m_EditorClassIdentifier: 
-  abilityName: Melee Strike
-  cooldown: 3.5
+  abilityName: Healing Spell
+  cooldown: 3
   animationName: Attack
   staminaCost: 20
-  damageType: 0
-  scalingAttribute: 2
+  damageType: 2
+  scalingAttribute: 5
   scalingFactor: 0.1
-  BaseDamage: 5
+  BaseHealAmount: 2

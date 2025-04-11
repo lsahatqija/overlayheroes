@@ -15,6 +15,7 @@ MonoBehaviour:
   Waves:
   - IsBossWave: 0
     m_Enemies:
-    - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
-    - {fileID: 1464232234106250975, guid: 732f2098e0b0aad4a941a5226896e7f3, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}

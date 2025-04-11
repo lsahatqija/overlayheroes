@@ -2,7 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu (fileName = "Healing Spell", menuName = "Ability/HealingSpell")]
+[CreateAssetMenu (fileName = "Healing Spell", menuName = "Ability/Cleric/HealingSpell")]
 public class HealingSpell : Ability
 {
     public float BaseHealAmount = 10f;

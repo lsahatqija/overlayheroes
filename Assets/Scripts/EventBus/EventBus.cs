@@ -63,6 +63,8 @@ public enum GameEvent
     EnemyDamaged,
     EnemyDefeated,
 
+    DamageEvent,
+
     // Status Effects
     BuffApplied,
     StatusEffectApplied,

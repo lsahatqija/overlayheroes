@@ -120,7 +120,7 @@ public class Actor : MonoBehaviour
         {
             if (ability.CanUse())
             {
-                StartCoroutine(BusyCooldown(ability.cooldown + 1f));
+                StartCoroutine(BusyCooldown(ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
                 ability.Use(m_CurrentActorStats);
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}");
                 ProcessStamina(ability.staminaCost);
@@ -141,56 +141,69 @@ public class Actor : MonoBehaviour
         DamageInfo damage = parameter as DamageInfo;
         if (damage != null && damage.Target == this)
         {
-            //if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
-            //    return;
+            DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, damage.DamageAmount, false, false, damage.DamageType);
 
-            bool IsCrit = UnityEngine.Random.value < damage.CritChance;
-            float finalDamage = IsCrit ? damage.DamageAmount * damage.CritMultiplier : damage.DamageAmount;
-            switch (damage.DamageType)
+            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
             {
-                case DamageType.Physical:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_PhysicalDamageResistance, 1f, finalDamage);
-                    break;
-                case DamageType.Magic:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_MagicDamageResistance, 1f, finalDamage);
-                    break;
-                case DamageType.Holy:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_HolyDamageResistance, 1f, finalDamage);
-                    break;
-                case DamageType.Burn:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBurn, 1f, finalDamage);
-                    break;
-                case DamageType.Poison:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistancePoison, 1f, finalDamage);
-                    break;
-                case DamageType.Freeze:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceFreeze, 1f, finalDamage);
-                    break;
-                case DamageType.Shock:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceShock, 1f, finalDamage);
-                    break;
-                case DamageType.Curse:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceCurse, 1f, finalDamage);
-                    break;
-                case DamageType.Bleed:
-                    finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBleed, 1f, finalDamage);
-                    break;
-            }       // apply resistances
-
-            if (PreventOneShot && finalDamage >= m_CurrentHealth && m_CurrentHealth > m_CurrentActorStats.s_MaximumHealth * .95f)
-            {
-                finalDamage = m_CurrentHealth - 1;
-            }
-
-            // Apply damage logic here (reduce health, trigger animations, etc.)
-            m_CurrentHealth -= finalDamage;
-            if (m_CurrentHealth <= 0)
-            {
-                Die(damage);
-                animator.SetBool("Death", true);
+                damageObject.Miss = true;
             }
             else
-                animator.Play("Damaged");
+            {
+                bool IsCrit = UnityEngine.Random.value < damage.CritChance;
+                float finalDamage = IsCrit ? damage.DamageAmount * damage.CritMultiplier : damage.DamageAmount;
+                if (IsCrit)
+                {
+                    damageObject.Crit = true;
+                    damageObject.DamageAmount = finalDamage;
+                }
+                switch (damage.DamageType)
+                {
+                    case DamageType.Physical:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_PhysicalDamageResistance, 1f, finalDamage);
+                        break;
+                    case DamageType.Magic:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_MagicDamageResistance, 1f, finalDamage);
+                        break;
+                    case DamageType.Holy:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_HolyDamageResistance, 1f, finalDamage);
+                        break;
+                    case DamageType.Burn:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBurn, 1f, finalDamage);
+                        break;
+                    case DamageType.Poison:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistancePoison, 1f, finalDamage);
+                        break;
+                    case DamageType.Freeze:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceFreeze, 1f, finalDamage);
+                        break;
+                    case DamageType.Shock:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceShock, 1f, finalDamage);
+                        break;
+                    case DamageType.Curse:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceCurse, 1f, finalDamage);
+                        break;
+                    case DamageType.Bleed:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBleed, 1f, finalDamage);
+                        break;
+                }       // apply resistances
+
+                if (PreventOneShot && finalDamage >= m_CurrentHealth && m_CurrentHealth > m_CurrentActorStats.s_MaximumHealth * .95f)
+                {
+                    finalDamage = m_CurrentHealth - 1;
+                }
+
+                // Apply damage logic here (reduce health, trigger animations, etc.)
+                m_CurrentHealth -= finalDamage;
+                if (m_CurrentHealth <= 0)
+                {
+                    Die(damage);
+                    animator.SetBool("Death", true);
+                }
+                else
+                    animator.Play("Damaged");
+            }
+
+            EventBus.Publish(GameEvent.DamageEvent, damageObject);
         }
     }
 
@@ -241,7 +254,8 @@ public class Actor : MonoBehaviour
     {
         //animator.Play("Attack");
         triggerName = "Attack";
-        StartCoroutine(WaitForAnimationFrame(triggerName, ability));
+        if (ability != null)
+            StartCoroutine(WaitForAnimationFrame(triggerName, ability));
     }
 
     private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
@@ -316,6 +330,7 @@ public class Actor : MonoBehaviour
             spriteRenderer.color = new Color(1, 1, 1, 1f);
         }
     }
+
 }
 
 [Serializable]
