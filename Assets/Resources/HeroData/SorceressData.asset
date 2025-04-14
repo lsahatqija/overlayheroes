@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: SorceressData
   m_EditorClassIdentifier: 
-  HeroClass: Witch
+  HeroClass: Sorceress
   heroAttributes:
     Vitality: 3
     Strength: 1
@@ -28,5 +28,6 @@ MonoBehaviour:
   TertiaryAttribute: 3
   HeroType: 2
   abilities:
+  - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
   - {fileID: 11400000, guid: b0ba145e68bb0c34090b49d7392476db, type: 2}
   positionPreference: 9

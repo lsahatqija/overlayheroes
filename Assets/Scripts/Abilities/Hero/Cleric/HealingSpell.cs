@@ -33,7 +33,7 @@ public class HealingSpell : Ability
     {
         foreach (Hero hero in HeroManager.Instance.GetHeroParty())
         {
-            if (hero.HealthPercentage() < 1f)
+            if (hero.HealthPercentage() < .9f)
                 return true;
         }
 

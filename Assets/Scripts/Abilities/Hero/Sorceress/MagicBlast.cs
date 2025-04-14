@@ -11,16 +11,17 @@ public class MagicBlast : Ability
     {
         float damage = BaseDamage;
 
-        // target two middle enemies. if only one middle enemy, double damage
+        // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
-        if (EnemyManager.Instance.GetEnemyList().Count == 4)
+
+        if (EnemyManager.Instance.GetEnemyList().Count > 2)
         {
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(1));
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(2));
+            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, 2)));
+            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(Random.Range(2, EnemyManager.Instance.GetEnemyList().Count)));
         }
-        else if (EnemyManager.Instance.GetEnemyList().Count == 3)
+        else
         {
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(1));
+            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count)));
             damage *= 2f;
         }
         damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
@@ -34,7 +35,7 @@ public class MagicBlast : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 3)
+        if (EnemyManager.Instance.GetEnemyList().Count >= 1)
             return true;
 
         return false;

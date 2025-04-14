@@ -21,6 +21,13 @@ public class DamageNumbersManager : MonoBehaviour
     [SerializeField] Color _physicalDamageColor;
     [SerializeField] Color _magicDamageColor;
     [SerializeField] Color _healColor;
+    [SerializeField] Color _missColor = Color.gray;
+    [SerializeField] Color _freezeDamageColor = Color.cyan;
+    [SerializeField] Color _burnDamageColor = Color.red;
+    [SerializeField] Color _poisonDamageColor = new Color(0.5f, 1f, 0f); // Light green
+    [SerializeField] Color _shockDamageColor = new Color(0.5f, 0.5f, 1f); // Light blue
+    [SerializeField] Color _curseDamageColor = new Color(0.5f, 0f, 0.5f); // Purple
+    [SerializeField] Color _bleedDamageColor = new Color(1f, 0f, 0f); // Red
 
     [SerializeField] float timeOnScreen = 5f;
     [SerializeField] float numberSpeed = .2f;
@@ -84,6 +91,24 @@ public class DamageNumbersManager : MonoBehaviour
             case DamageType.Magic:
                 numberColor = _magicDamageColor;
                 break;
+            case DamageType.Burn:
+                numberColor = _burnDamageColor;
+                break;
+            case DamageType.Poison:
+                numberColor = _poisonDamageColor;
+                break;
+            case DamageType.Freeze:
+                numberColor = _freezeDamageColor;
+                break;
+            case DamageType.Shock:
+                numberColor = _shockDamageColor;
+                break;
+            case DamageType.Curse:
+                numberColor = _curseDamageColor;
+                break;
+            case DamageType.Bleed:
+                numberColor = _bleedDamageColor;
+                break;
             default:
                 numberColor = _healColor;
                 break;
@@ -92,7 +117,7 @@ public class DamageNumbersManager : MonoBehaviour
         if (numberInfo.Miss)
         {
             textMesh.SetText("MISS");
-            numberColor = Color.gray;
+            numberColor = _missColor;
         }
         else if (numberInfo.Crit)
         {

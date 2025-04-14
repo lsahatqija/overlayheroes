@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 using UnityEngine.Rendering;
 
 public abstract class Ability : ScriptableObject
@@ -87,4 +88,16 @@ public abstract class Ability : ScriptableObject
     // Each ability will implement its own condition check and effect application
     public abstract bool CheckCondition();
     public abstract void ApplyEffect();
+
+    public virtual void ApplyParticleEffect(List<Actor> targets = null)
+    {
+        if (effectPrefab == null)
+            return;
+
+        foreach (Actor T in targets)
+        {
+            GameObject effect = Instantiate(effectPrefab, T.transform.position, Quaternion.identity);
+            Destroy(effect, 2f); // Destroy the effect after 2 seconds
+        }
+    }
 }

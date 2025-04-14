@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Enemy Arrow", menuName = "Ability/Enemy/Enemy Arrow")]

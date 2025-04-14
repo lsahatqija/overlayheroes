@@ -1,7 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Knight/Melee Strike")]
-public class MeleeStrike : Ability
+[CreateAssetMenu(fileName = "Knife Throw", menuName = "Ability/Rogue/Knife Throw")]
+public class KnifeThrow : Ability
 {
     public float BaseDamage = 10f;
 
@@ -9,8 +10,11 @@ public class MeleeStrike : Ability
     {
         Actor target = null;
 
-        // find nearest enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(0);
+        // find furthest enemy
+        target = EnemyManager.Instance.GetEnemyAtPosition(EnemyManager.Instance.GetEnemyList().Count - 1);
+        // randomize the target half the time
+        if (Random.Range(0f, 1f) < 0.5f)
+            target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
 
         if (target != null)
         {
@@ -27,7 +31,7 @@ public class MeleeStrike : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (EnemyManager.Instance.GetEnemyList().Count > 1)
             return true;
 
         return false;

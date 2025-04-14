@@ -28,5 +28,6 @@ MonoBehaviour:
   TertiaryAttribute: 8
   HeroType: 1
   abilities:
+  - {fileID: 11400000, guid: 53ac51a2ab8f6704188e56f909917f55, type: 2}
   - {fileID: 11400000, guid: 5f348724b20c9ef408e9ca90ce4d1d31, type: 2}
   positionPreference: 5
