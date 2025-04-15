@@ -19,4 +19,5 @@ MonoBehaviour:
   damageType: 2
   scalingAttribute: 5
   scalingFactor: 0.1
+  effectPrefab: {fileID: 2024851325633165371, guid: a61018e1f4d5cea4eb6403f2c7e3d6f7, type: 3}
   BaseHealAmount: 2

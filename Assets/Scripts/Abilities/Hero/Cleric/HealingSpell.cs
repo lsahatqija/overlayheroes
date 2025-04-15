@@ -27,6 +27,12 @@ public class HealingSpell : Ability
         // also heal owner for half the amount
         HealInfo selfHealInfo = new HealInfo(owner, owner, healAmount * .5f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
         EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
+
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        if (target != owner)
+            actors.Add(owner);
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

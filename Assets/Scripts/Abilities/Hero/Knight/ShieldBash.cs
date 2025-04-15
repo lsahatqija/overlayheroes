@@ -22,6 +22,7 @@ public class ShieldBash : Ability
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
             enemy.ProcessStamina(BaseStaminaAmount * currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue));
         }
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

@@ -91,6 +91,7 @@ public abstract class Ability : ScriptableObject
 
     public virtual void ApplyParticleEffect(List<Actor> targets = null)
     {
+        Debug.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}");
         if (effectPrefab == null)
             return;
 

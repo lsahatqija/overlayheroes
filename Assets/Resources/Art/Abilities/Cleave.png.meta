@@ -1,10 +1,52 @@
 fileFormatVersion: 2
-guid: be625cd91d8f1f84b8d8d784b0ad50b2
+guid: 49a5e10f675b8f7448c2152a5ed23f5f
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -6035990243504366515
     second: Cleave_0
+  - first:
+      213: 4025854163704144870
+    second: Cleave_1
+  - first:
+      213: 7534700466095373184
+    second: Cleave_2
+  - first:
+      213: 1513122709363674017
+    second: Cleave_3
+  - first:
+      213: -8137764855075787233
+    second: Cleave_4
+  - first:
+      213: -8822858577384872832
+    second: Cleave_5
+  - first:
+      213: -7652628617502262364
+    second: Cleave_6
+  - first:
+      213: 543469907983705979
+    second: Cleave_7
+  - first:
+      213: -848387246468017054
+    second: Cleave_8
+  - first:
+      213: -1171530643887654524
+    second: Cleave_9
+  - first:
+      213: -558392731876122253
+    second: Cleave_10
+  - first:
+      213: -1411704252119170779
+    second: Cleave_11
+  - first:
+      213: -295027382667247336
+    second: Cleave_12
+  - first:
+      213: -2174889675396525006
+    second: Cleave_13
+  - first:
+      213: -7667099135719543065
+    second: Cleave_14
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,7 +160,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1024
+        width: 512
         height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -126,10 +168,54 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d4cd2348adadb3ca0800000000000000
-      internalID: -6035990243504366515
+      spriteID: 2446a91db2f37f641b600a672a729576
+      internalID: -389205826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleave_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b1d292a03ae9846802f077d9232804
+      internalID: 2007860731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleave_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3fff2a75476a65468883c23506ae924
+      internalID: -609971064
       vertices: []
       indices: 
       edges: []
@@ -138,7 +224,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 180468b3183bdc8448f6491dd45116ff
     internalID: 0
     vertices: []
     indices: 
@@ -147,7 +233,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Cleave_0: -389205826
+      Cleave_1: 2007860731
+      Cleave_2: -609971064
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
