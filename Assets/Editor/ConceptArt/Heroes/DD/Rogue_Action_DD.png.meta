@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: fd42b491bf27b0e49a13a3f50177f869
+guid: a21dda7bf7b002042987f3828e54dbcd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3914022029613608523
-    second: 4753e2c2-ad85-47d5-8823-7cc8742813db_0
-  - first:
-      213: 2871096504598039655
-    second: 4753e2c2-ad85-47d5-8823-7cc8742813db_1
+      213: -5563311969360544612
+    second: Rogue_Action_DD_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -116,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 4753e2c2-ad85-47d5-8823-7cc8742813db_0
+      name: Rogue_Action_DD_0
       rect:
         serializedVersion: 2
-        x: 228
-        y: 116
-        width: 17
-        height: 7
+        x: 0
+        y: 0
+        width: 1536
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -131,30 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5b1d3d193b99ea9c0800000000000000
-      internalID: -3914022029613608523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 4753e2c2-ad85-47d5-8823-7cc8742813db_1
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 23
-        width: 543
-        height: 1001
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 76c8e682f0f28d720800000000000000
-      internalID: 2871096504598039655
+      spriteID: c9cf5935d352bc2b0800000000000000
+      internalID: -5563311969360544612
       vertices: []
       indices: 
       edges: []

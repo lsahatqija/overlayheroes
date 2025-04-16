@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: e9748d24f6716d34abc9a7086e1c597d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8908429323239053978
+    second: KnightShield-DD_0
+  - first:
+      213: -4362680054056856357
+    second: KnightShield-DD_1
+  - first:
+      213: -7208439839021198620
+    second: KnightShield-DD_2
+  - first:
+      213: 3127335539276250467
+    second: KnightShield-DD_3
+  - first:
+      213: -5116705354393726194
+    second: KnightShield-DD_4
+  - first:
+      213: -271113347225979187
+    second: KnightShield-DD_5
+  - first:
+      213: -4508263696009722970
+    second: KnightShield-DD_6
+  - first:
+      213: 5048170258688398286
+    second: KnightShield-DD_7
+  - first:
+      213: 687391103494202228
+    second: KnightShield-DD_8
+  - first:
+      213: 6908413270376040349
+    second: KnightShield-DD_9
+  - first:
+      213: 7786065411040001798
+    second: KnightShield-DD_10
+  - first:
+      213: -8826766518485492745
+    second: KnightShield-DD_11
+  - first:
+      213: 2915781297393661727
+    second: KnightShield-DD_12
+  - first:
+      213: -9029826718666794586
+    second: KnightShield-DD_13
+  - first:
+      213: -6551351367600762526
+    second: KnightShield-DD_14
+  - first:
+      213: -5097286802689672009
+    second: KnightShield-DD_15
+  - first:
+      213: -6236647287776864737
+    second: KnightShield-DD_16
+  - first:
+      213: 6890938573451495218
+    second: KnightShield-DD_17
+  - first:
+      213: -4756097599291600709
+    second: KnightShield-DD_18
+  - first:
+      213: 9165261182524952208
+    second: KnightShield-DD_19
+  - first:
+      213: 8260055430244984245
+    second: KnightShield-DD_20
+  - first:
+      213: 7510529604211981434
+    second: KnightShield-DD_21
+  - first:
+      213: 6499039402176028706
+    second: KnightShield-DD_22
+  - first:
+      213: 3639878977410625546
+    second: KnightShield-DD_23
+  - first:
+      213: 5302775048235767493
+    second: KnightShield-DD_24
+  - first:
+      213: -882359283443379475
+    second: KnightShield-DD_25
+  - first:
+      213: -1735805629481759692
+    second: KnightShield-DD_26
+  - first:
+      213: -2475494494906855274
+    second: KnightShield-DD_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KnightShield-DD_0
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 0
+        width: 807
+        height: 1019
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a5656454911ab70800000000000000
+      internalID: 8908429323239053978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_1
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 822
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd45245fa95a473c0800000000000000
+      internalID: -4362680054056856357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_2
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 734
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e21e5a882a76fb90800000000000000
+      internalID: -7208439839021198620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_3
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 740
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36df3088a17866b20800000000000000
+      internalID: 3127335539276250467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_4
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 722
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03d503f69fcdf8b0800000000000000
+      internalID: -5116705354393726194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_5
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 705
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc67abcd8dfcc3cf0800000000000000
+      internalID: -271113347225979187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_6
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 549
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a30d85ed0e6f61c0800000000000000
+      internalID: -4508263696009722970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_7
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 556
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec350da9a14be0640800000000000000
+      internalID: 5048170258688398286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_8
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 555
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4732981119a1a8900800000000000000
+      internalID: 687391103494202228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_9
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 548
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97cb5e544d9fdf50800000000000000
+      internalID: 6908413270376040349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_10
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 419
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fbefe2d39ad0c60800000000000000
+      internalID: 7786065411040001798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_11
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 411
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb5c5e1e96018580800000000000000
+      internalID: -8826766518485492745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_12
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 302
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1770e934afe67820800000000000000
+      internalID: 2915781297393661727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_13
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 285
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9d882017c9fa280800000000000000
+      internalID: -9029826718666794586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_14
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 234
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261136744ace415a0800000000000000
+      internalID: -6551351367600762526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_15
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 217
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc3567d8acc249b0800000000000000
+      internalID: -5097286802689672009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_16
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 174
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1618aeb55af279a0800000000000000
+      internalID: -6236647287776864737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_17
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 166
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2370d9f6f1881af50800000000000000
+      internalID: 6890938573451495218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_18
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 156
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0d22dae62fefdb0800000000000000
+      internalID: -4756097599291600709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_19
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e83126c7c813f70800000000000000
+      internalID: 9165261182524952208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_20
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 87
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5e9c076ac91a270800000000000000
+      internalID: 8260055430244984245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_21
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 78
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c3c1ee1e2ca3860800000000000000
+      internalID: 7510529604211981434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_22
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22028f327e9313a50800000000000000
+      internalID: 6499039402176028706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_23
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 60
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00f8f125a2738230800000000000000
+      internalID: 3639878977410625546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_24
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 51
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6d5e1afcd379940800000000000000
+      internalID: 5302775048235767493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_25
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 24
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2d61a18ea31c3f0800000000000000
+      internalID: -882359283443379475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_26
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 2
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ccd970afd29e7e0800000000000000
+      internalID: -1735805629481759692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightShield-DD_27
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 9
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69054a36fd645add0800000000000000
+      internalID: -2475494494906855274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KnightShield-DD_0: 8908429323239053978
+      KnightShield-DD_1: -4362680054056856357
+      KnightShield-DD_10: 7786065411040001798
+      KnightShield-DD_11: -8826766518485492745
+      KnightShield-DD_12: 2915781297393661727
+      KnightShield-DD_13: -9029826718666794586
+      KnightShield-DD_14: -6551351367600762526
+      KnightShield-DD_15: -5097286802689672009
+      KnightShield-DD_16: -6236647287776864737
+      KnightShield-DD_17: 6890938573451495218
+      KnightShield-DD_18: -4756097599291600709
+      KnightShield-DD_19: 9165261182524952208
+      KnightShield-DD_2: -7208439839021198620
+      KnightShield-DD_20: 8260055430244984245
+      KnightShield-DD_21: 7510529604211981434
+      KnightShield-DD_22: 6499039402176028706
+      KnightShield-DD_23: 3639878977410625546
+      KnightShield-DD_24: 5302775048235767493
+      KnightShield-DD_25: -882359283443379475
+      KnightShield-DD_26: -1735805629481759692
+      KnightShield-DD_27: -2475494494906855274
+      KnightShield-DD_3: 3127335539276250467
+      KnightShield-DD_4: -5116705354393726194
+      KnightShield-DD_5: -271113347225979187
+      KnightShield-DD_6: -4508263696009722970
+      KnightShield-DD_7: 5048170258688398286
+      KnightShield-DD_8: 687391103494202228
+      KnightShield-DD_9: 6908413270376040349
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
