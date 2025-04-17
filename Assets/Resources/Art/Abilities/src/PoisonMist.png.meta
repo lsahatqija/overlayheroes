@@ -158,20 +158,20 @@ TextureImporter:
       name: PoisonMist_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 616
-        width: 508
-        height: 408
+        x: 0
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 813f836615989ef00800000000000000
-      internalID: 1146598562842866456
+      spriteID: f2df77d8194af9e4783643a4640ee0dc
+      internalID: 769818927
       vertices: []
       indices: 
       edges: []
@@ -180,20 +180,20 @@ TextureImporter:
       name: PoisonMist_1
       rect:
         serializedVersion: 2
-        x: 401
-        y: 971
-        width: 7
-        height: 6
+        x: 256
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 44ee270fd283a3010800000000000000
-      internalID: 1169308823214812740
+      spriteID: 7ac30293a7dbbee449532fadaac88fee
+      internalID: 93242351
       vertices: []
       indices: 
       edges: []
@@ -202,20 +202,20 @@ TextureImporter:
       name: PoisonMist_2
       rect:
         serializedVersion: 2
-        x: 506
-        y: 688
-        width: 223
-        height: 334
+        x: 512
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2253bf5eab50ca630800000000000000
-      internalID: 3939530074322842914
+      spriteID: 36088df9a568b23459073785b13e8a91
+      internalID: -973247961
       vertices: []
       indices: 
       edges: []
@@ -224,20 +224,20 @@ TextureImporter:
       name: PoisonMist_3
       rect:
         serializedVersion: 2
-        x: 723
-        y: 0
-        width: 301
-        height: 1024
+        x: 768
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6bd77f8106b489050800000000000000
-      internalID: 5807474595602070966
+      spriteID: d1da685d6aae45d4588a9455a231773b
+      internalID: -2071555340
       vertices: []
       indices: 
       edges: []
@@ -246,20 +246,20 @@ TextureImporter:
       name: PoisonMist_4
       rect:
         serializedVersion: 2
-        x: 78
-        y: 714
-        width: 163
-        height: 103
+        x: 0
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4774cd548b9f1a200800000000000000
-      internalID: 189707229167634292
+      spriteID: 82c5dd8c7f40a77489a2ec17882c5d1e
+      internalID: -2037630489
       vertices: []
       indices: 
       edges: []
@@ -268,20 +268,20 @@ TextureImporter:
       name: PoisonMist_5
       rect:
         serializedVersion: 2
-        x: 1
-        y: 144
-        width: 285
-        height: 513
+        x: 256
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9128b7f1260e389b0800000000000000
-      internalID: -5078969242704182759
+      spriteID: 57f07e23d0b7b254f9789507b1561383
+      internalID: 18498092
       vertices: []
       indices: 
       edges: []
@@ -290,20 +290,20 @@ TextureImporter:
       name: PoisonMist_6
       rect:
         serializedVersion: 2
-        x: 281
-        y: 344
-        width: 216
-        height: 342
+        x: 512
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b4a6612491e289d60800000000000000
-      internalID: 7897112632611990091
+      spriteID: 7740b8d7f6528884daf7259f58b51248
+      internalID: -861767968
       vertices: []
       indices: 
       edges: []
@@ -312,20 +312,20 @@ TextureImporter:
       name: PoisonMist_7
       rect:
         serializedVersion: 2
-        x: 498
-        y: 0
-        width: 255
-        height: 689
+        x: 768
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 142cfe3e084ed1720800000000000000
-      internalID: 2818660184034886209
+      spriteID: ba54fce724e7cb347a8e0b06e8074b3a
+      internalID: 789110360
       vertices: []
       indices: 
       edges: []
@@ -334,20 +334,20 @@ TextureImporter:
       name: PoisonMist_8
       rect:
         serializedVersion: 2
-        x: 755
-        y: 384
-        width: 211
-        height: 289
+        x: 0
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d41958ce9c1d4e710800000000000000
-      internalID: 1721731622749180237
+      spriteID: 85e9f1e8b9cd86341a8950bed1321e56
+      internalID: 1398589555
       vertices: []
       indices: 
       edges: []
@@ -356,20 +356,20 @@ TextureImporter:
       name: PoisonMist_9
       rect:
         serializedVersion: 2
-        x: 947
-        y: 458
-        width: 6
-        height: 6
+        x: 256
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 96b0c39f9fdbf6790800000000000000
-      internalID: -7534594770241582231
+      spriteID: 86cb57798bcecde449721c3ccff0631e
+      internalID: -155999320
       vertices: []
       indices: 
       edges: []
@@ -378,20 +378,20 @@ TextureImporter:
       name: PoisonMist_10
       rect:
         serializedVersion: 2
-        x: 3
-        y: 0
-        width: 278
-        height: 345
+        x: 512
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d7f129ff280e2720800000000000000
-      internalID: 2823203018544117719
+      spriteID: 17c5baac27b6901408dc631616624d7c
+      internalID: 1851218374
       vertices: []
       indices: 
       edges: []
@@ -400,86 +400,20 @@ TextureImporter:
       name: PoisonMist_11
       rect:
         serializedVersion: 2
-        x: 283
-        y: 0
-        width: 222
-        height: 347
+        x: 768
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4c729e4e14429f4b0800000000000000
-      internalID: -5406250012249610300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PoisonMist_12
-      rect:
-        serializedVersion: 2
-        x: 555
-        y: 19
-        width: 134
-        height: 304
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1b6a5d702cd6c3d30800000000000000
-      internalID: 4412522415038768817
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PoisonMist_13
-      rect:
-        serializedVersion: 2
-        x: 618
-        y: 35
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9a7fb1cfb341576f0800000000000000
-      internalID: -687621120238815319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PoisonMist_14
-      rect:
-        serializedVersion: 2
-        x: 806
-        y: 42
-        width: 107
-        height: 183
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe03b647bc99e8f80800000000000000
-      internalID: -8102369580482350865
+      spriteID: b64a66dc879e4ff4d9c0ad506504224d
+      internalID: 180885608
       vertices: []
       indices: 
       edges: []
@@ -488,7 +422,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2d8f174e89e42fe4db0a88f577da1694
     internalID: 0
     vertices: []
     indices: 
@@ -497,7 +431,19 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PoisonMist_0: 769818927
+      PoisonMist_1: 93242351
+      PoisonMist_10: 1851218374
+      PoisonMist_11: 180885608
+      PoisonMist_2: -973247961
+      PoisonMist_3: -2071555340
+      PoisonMist_4: -2037630489
+      PoisonMist_5: 18498092
+      PoisonMist_6: -861767968
+      PoisonMist_7: 789110360
+      PoisonMist_8: 1398589555
+      PoisonMist_9: -155999320
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

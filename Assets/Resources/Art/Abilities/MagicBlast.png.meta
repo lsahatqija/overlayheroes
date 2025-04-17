@@ -266,20 +266,20 @@ TextureImporter:
       name: MagicBlast_0
       rect:
         serializedVersion: 2
-        x: 169
-        y: 1466
-        width: 9
-        height: 6
+        x: 0
+        y: 1280
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 405c8bf5e1cabd680800000000000000
-      internalID: -8729194206272633596
+      spriteID: 63d2f68925ab55b46a295c31f28a768d
+      internalID: -1121490755
       vertices: []
       indices: 
       edges: []
@@ -288,20 +288,20 @@ TextureImporter:
       name: MagicBlast_1
       rect:
         serializedVersion: 2
-        x: 179
-        y: 1449
-        width: 49
-        height: 22
+        x: 0
+        y: 1024
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cee5e410be13480e0800000000000000
-      internalID: -2268633426878898452
+      spriteID: 3f092ad4f425f0e41b5a22b6eb1ce956
+      internalID: -1614707637
       vertices: []
       indices: 
       edges: []
@@ -311,19 +311,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1365
-        width: 307
-        height: 97
+        y: 768
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a02cccf8d0eee84a0800000000000000
-      internalID: -6589067462781910518
+      spriteID: 1dd1186454db75e4abc1e4d82b1a61d8
+      internalID: -1872785048
       vertices: []
       indices: 
       edges: []
@@ -332,20 +332,20 @@ TextureImporter:
       name: MagicBlast_3
       rect:
         serializedVersion: 2
-        x: 95
-        y: 1459
-        width: 7
-        height: 6
+        x: 0
+        y: 512
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dd2be1738488bcc90800000000000000
-      internalID: -7148470139776748835
+      spriteID: 5abbafe7f908b7443b23b927dc865e1a
+      internalID: 106054044
       vertices: []
       indices: 
       edges: []
@@ -354,20 +354,20 @@ TextureImporter:
       name: MagicBlast_4
       rect:
         serializedVersion: 2
-        x: 300
-        y: 1390
-        width: 11
-        height: 10
+        x: 0
+        y: 256
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 327a5fd209f7f5c10800000000000000
-      internalID: 2044493013072586531
+      spriteID: f731f42afd4a74f45b98160e7ff1dfe8
+      internalID: 686720386
       vertices: []
       indices: 
       edges: []
@@ -376,1010 +376,20 @@ TextureImporter:
       name: MagicBlast_5
       rect:
         serializedVersion: 2
-        x: 115
-        y: 1359
-        width: 10
-        height: 6
+        x: 0
+        y: 0
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9e1188d2f7e310e80800000000000000
-      internalID: -8214215529401413143
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_6
-      rect:
-        serializedVersion: 2
-        x: 167
-        y: 1355
-        width: 21
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a8569b9bc966448e0800000000000000
-      internalID: -1710129135177079414
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_7
-      rect:
-        serializedVersion: 2
-        x: 211
-        y: 1344
-        width: 42
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a0e2734f4cc93f1e0800000000000000
-      internalID: -2165214626110296566
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_8
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 1142
-        width: 35
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 17f69ef81ba26a730800000000000000
-      internalID: 4009939460332023665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_9
-      rect:
-        serializedVersion: 2
-        x: 119
-        y: 1074
-        width: 337
-        height: 133
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b3bbfe3fea7ce9980800000000000000
-      internalID: -8530161089962329285
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_10
-      rect:
-        serializedVersion: 2
-        x: 455
-        y: 1148
-        width: 7
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d75d3269712334d40800000000000000
-      internalID: 5567348641244632445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_11
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 1137
-        width: 6
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 73eea1de6fbdcc4f0800000000000000
-      internalID: -807028379619758537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_12
-      rect:
-        serializedVersion: 2
-        x: 47
-        y: 1133
-        width: 33
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8dc08bee4915bdb10800000000000000
-      internalID: 2007287759025736920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_13
-      rect:
-        serializedVersion: 2
-        x: 89
-        y: 1121
-        width: 51
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c11d34f2da78466e0800000000000000
-      internalID: -1845200769422995172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_14
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 1128
-        width: 10
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f4fd13aa0d9d09da0800000000000000
-      internalID: -5940008418269864113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_15
-      rect:
-        serializedVersion: 2
-        x: 450
-        y: 1100
-        width: 11
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a04adc1ee49b70650800000000000000
-      internalID: 6199127160545715210
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_16
-      rect:
-        serializedVersion: 2
-        x: 303
-        y: 1080
-        width: 23
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 29729392c9a5407a0800000000000000
-      internalID: -6411900342715734126
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_17
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 1075
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7ddd320ca54ca4fe0800000000000000
-      internalID: -1203934056318509609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_18
-      rect:
-        serializedVersion: 2
-        x: 347
-        y: 1070
-        width: 24
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 112705806ce352300800000000000000
-      internalID: 226656376516014609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_19
-      rect:
-        serializedVersion: 2
-        x: 201
-        y: 828
-        width: 399
-        height: 141
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa263bc7ef6029d20800000000000000
-      internalID: 3283694768390103722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_20
-      rect:
-        serializedVersion: 2
-        x: 450
-        y: 965
-        width: 16
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 80dd1513ad81a3500800000000000000
-      internalID: 376640844248243464
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_21
-      rect:
-        serializedVersion: 2
-        x: 362
-        y: 955
-        width: 10
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e98e5fe08ec34ce40800000000000000
-      internalID: 5675728397774743710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_22
-      rect:
-        serializedVersion: 2
-        x: 173
-        y: 926
-        width: 20
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d6b9237e51c276ac0800000000000000
-      internalID: -3862069682862122131
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_23
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 893
-        width: 44
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: db7910f400f531650800000000000000
-      internalID: 6202405566749448125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_24
-      rect:
-        serializedVersion: 2
-        x: 593
-        y: 902
-        width: 7
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 32374858731917990800000000000000
-      internalID: -7389965845888994525
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_25
-      rect:
-        serializedVersion: 2
-        x: 599
-        y: 892
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98953aed1a31e6ca0800000000000000
-      internalID: -6021854065801864823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_26
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 859
-        width: 7
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 88f4db1b8ab8d37c0800000000000000
-      internalID: -4089959329929801848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_27
-      rect:
-        serializedVersion: 2
-        x: 339
-        y: 837
-        width: 11
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1dc4cbe3c252c2910800000000000000
-      internalID: 1813865621884783825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_28
-      rect:
-        serializedVersion: 2
-        x: 459
-        y: 826
-        width: 15
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b697e1e7de9f0fbc0800000000000000
-      internalID: -3751223691181131413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_29
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 829
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0ac47bfd90e16f5f0800000000000000
-      internalID: -723357662389515104
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_30
-      rect:
-        serializedVersion: 2
-        x: 345
-        y: 565
-        width: 379
-        height: 144
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb8f48e7128174490800000000000000
-      internalID: -7762208900614129474
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_31
-      rect:
-        serializedVersion: 2
-        x: 604
-        y: 705
-        width: 19
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 417d95ca0d2ce0470800000000000000
-      internalID: 8362835759574144788
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_32
-      rect:
-        serializedVersion: 2
-        x: 298
-        y: 639
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24dd9925a3f8efb90800000000000000
-      internalID: -7206164873089524414
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_33
-      rect:
-        serializedVersion: 2
-        x: 312
-        y: 641
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3abdfe24dbabf04a0800000000000000
-      internalID: -6624871204804109405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_34
-      rect:
-        serializedVersion: 2
-        x: 718
-        y: 626
-        width: 8
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e18a422787d56b670800000000000000
-      internalID: 8554127314129299486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_35
-      rect:
-        serializedVersion: 2
-        x: 598
-        y: 571
-        width: 29
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 227775e7cd71be020800000000000000
-      internalID: 2372015864520603426
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_36
-      rect:
-        serializedVersion: 2
-        x: 447
-        y: 311
-        width: 402
-        height: 108
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 991a4c98d6d1e10b0800000000000000
-      internalID: -5756130917432909415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_37
-      rect:
-        serializedVersion: 2
-        x: 720
-        y: 412
-        width: 14
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 367f2974e49b535e0800000000000000
-      internalID: -1930433119398987933
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_38
-      rect:
-        serializedVersion: 2
-        x: 431
-        y: 367
-        width: 28
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e4d96f61ce0f9ab70800000000000000
-      internalID: 8910918234517445966
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_39
-      rect:
-        serializedVersion: 2
-        x: 449
-        y: 364
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3ea0f8b8cf98aaf30800000000000000
-      internalID: 4587630888196442851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_40
-      rect:
-        serializedVersion: 2
-        x: 763
-        y: 310
-        width: 22
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0b24e1a45b5478cd0800000000000000
-      internalID: -2555997618574572880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_41
-      rect:
-        serializedVersion: 2
-        x: 582
-        y: 112
-        width: 107
-        height: 50
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 41c829467aef78df0800000000000000
-      internalID: -177893665357525996
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_42
-      rect:
-        serializedVersion: 2
-        x: 653
-        y: 158
-        width: 12
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 721b827c984631db0800000000000000
-      internalID: -4822400233069039321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_43
-      rect:
-        serializedVersion: 2
-        x: 673
-        y: 104
-        width: 334
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5ca16dcf7277c2ae0800000000000000
-      internalID: -1572751156229825851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_44
-      rect:
-        serializedVersion: 2
-        x: 695
-        y: 161
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 43262d0b66eda4f50800000000000000
-      internalID: 6866545114514350644
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_45
-      rect:
-        serializedVersion: 2
-        x: 765
-        y: 154
-        width: 12
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f2cf3085c08cb6a00800000000000000
-      internalID: 750913718229138479
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_46
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 156
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a1ea390de45370b70800000000000000
-      internalID: 8865113004125171226
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_47
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 161
-        width: 21
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 74bfd7416b280d5b0800000000000000
-      internalID: -5345629039149319353
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_48
-      rect:
-        serializedVersion: 2
-        x: 869
-        y: 156
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d89a463d5f8126320800000000000000
-      internalID: 2549627783137765773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_49
-      rect:
-        serializedVersion: 2
-        x: 907
-        y: 158
-        width: 24
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 863b94176785fdd50800000000000000
-      internalID: 6764222431063815016
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBlast_50
-      rect:
-        serializedVersion: 2
-        x: 530
-        y: 125
-        width: 73
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 21464b78ac1445190800000000000000
-      internalID: -7974676702050360302
+      spriteID: ebf456fa89aee0f469de12c0fbc1db4e
+      internalID: 1323478607
       vertices: []
       indices: 
       edges: []
@@ -1388,7 +398,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c045147d219b05a4c91733b698bfff97
     internalID: 0
     vertices: []
     indices: 
@@ -1397,7 +407,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      MagicBlast_0: -1121490755
+      MagicBlast_1: -1614707637
+      MagicBlast_2: -1872785048
+      MagicBlast_3: 106054044
+      MagicBlast_4: 686720386
+      MagicBlast_5: 1323478607
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

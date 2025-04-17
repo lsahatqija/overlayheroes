@@ -131,20 +131,20 @@ TextureImporter:
       name: LightBlastTransparent_0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 226
-        width: 183
-        height: 521
+        x: 0
+        y: 0
+        width: 190
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec9b6075357d17a60800000000000000
-      internalID: 7670148393330981326
+      spriteID: 223d74ac463801a40bed4081570b905d
+      internalID: 2128597771
       vertices: []
       indices: 
       edges: []
@@ -153,20 +153,20 @@ TextureImporter:
       name: LightBlastTransparent_1
       rect:
         serializedVersion: 2
-        x: 220
-        y: 216
-        width: 762
-        height: 603
+        x: 190
+        y: 0
+        width: 190
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd357a780753e3210800000000000000
-      internalID: 1314546898667262940
+      spriteID: f424dcb2893c7ac47bbaab3fde9b31d7
+      internalID: -999215707
       vertices: []
       indices: 
       edges: []
@@ -175,20 +175,20 @@ TextureImporter:
       name: LightBlastTransparent_2
       rect:
         serializedVersion: 2
-        x: 964
-        y: 402
-        width: 11
-        height: 12
+        x: 380
+        y: 0
+        width: 190
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 16e1b9e5c35ab5b20800000000000000
-      internalID: 3124272445215415905
+      spriteID: 2921ea08b58c69146b2116238dcb008a
+      internalID: -395787881
       vertices: []
       indices: 
       edges: []
@@ -197,20 +197,20 @@ TextureImporter:
       name: LightBlastTransparent_3
       rect:
         serializedVersion: 2
-        x: 969
-        y: 370
-        width: 10
-        height: 11
+        x: 570
+        y: 0
+        width: 190
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3dbc4eb560b5e6970800000000000000
-      internalID: 8750031208897104851
+      spriteID: 6909c57ed9df94b4399f1711cef92fcb
+      internalID: 970261320
       vertices: []
       indices: 
       edges: []
@@ -219,42 +219,20 @@ TextureImporter:
       name: LightBlastTransparent_4
       rect:
         serializedVersion: 2
-        x: 191
-        y: 258
-        width: 7
-        height: 12
+        x: 760
+        y: 0
+        width: 190
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a7776aca2bfefce30800000000000000
-      internalID: 4526099701210445690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightBlastTransparent_5
-      rect:
-        serializedVersion: 2
-        x: 60
-        y: 246
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63eb2b79840756d00800000000000000
-      internalID: 965301152225869366
+      spriteID: 280b11f5750a84443ba1b5ad992864c7
+      internalID: -1362607861
       vertices: []
       indices: 
       edges: []
@@ -263,7 +241,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 79bb58ff628d3d94ba47b2758a5af6b6
     internalID: 0
     vertices: []
     indices: 
@@ -272,7 +250,12 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      LightBlastTransparent_0: 2128597771
+      LightBlastTransparent_1: -999215707
+      LightBlastTransparent_2: -395787881
+      LightBlastTransparent_3: 970261320
+      LightBlastTransparent_4: -1362607861
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

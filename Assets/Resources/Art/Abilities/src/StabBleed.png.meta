@@ -1,0 +1,1555 @@
+fileFormatVersion: 2
+guid: c7e27f84442e9cb42acac00366764b79
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5840977490071688133
+    second: StabBleed_0
+  - first:
+      213: 4388575626826123966
+    second: StabBleed_1
+  - first:
+      213: 6435189861061670686
+    second: StabBleed_2
+  - first:
+      213: 7760581591516907958
+    second: StabBleed_3
+  - first:
+      213: 5558224427309799736
+    second: StabBleed_4
+  - first:
+      213: -9014981706324722899
+    second: StabBleed_5
+  - first:
+      213: -3891084740717284360
+    second: StabBleed_6
+  - first:
+      213: -1281507417091725352
+    second: StabBleed_7
+  - first:
+      213: 1154378087058645766
+    second: StabBleed_8
+  - first:
+      213: -902994167575143044
+    second: StabBleed_9
+  - first:
+      213: 1476262487382304711
+    second: StabBleed_10
+  - first:
+      213: 5675197158267521952
+    second: StabBleed_11
+  - first:
+      213: -2920308495142831571
+    second: StabBleed_12
+  - first:
+      213: 1376246529700279310
+    second: StabBleed_13
+  - first:
+      213: -9001732824945947032
+    second: StabBleed_14
+  - first:
+      213: 6189132080562923774
+    second: StabBleed_15
+  - first:
+      213: 6784885041990479502
+    second: StabBleed_16
+  - first:
+      213: 3161906388269551816
+    second: StabBleed_17
+  - first:
+      213: -2396350322056547650
+    second: StabBleed_18
+  - first:
+      213: -8179168890717120925
+    second: StabBleed_19
+  - first:
+      213: 3257372644109769176
+    second: StabBleed_20
+  - first:
+      213: -2838273523687006252
+    second: StabBleed_21
+  - first:
+      213: 7506831137866773464
+    second: StabBleed_22
+  - first:
+      213: -5366496499816651980
+    second: StabBleed_23
+  - first:
+      213: 7665141523729025991
+    second: StabBleed_24
+  - first:
+      213: -8923195316659240343
+    second: StabBleed_25
+  - first:
+      213: -7281398400420904627
+    second: StabBleed_26
+  - first:
+      213: 7421961536223038852
+    second: StabBleed_27
+  - first:
+      213: 4969498347666439250
+    second: StabBleed_28
+  - first:
+      213: -6921740183453331603
+    second: StabBleed_29
+  - first:
+      213: -4041182077548631761
+    second: StabBleed_30
+  - first:
+      213: 5036061323507644357
+    second: StabBleed_31
+  - first:
+      213: 477398532163865624
+    second: StabBleed_32
+  - first:
+      213: -992116220987095766
+    second: StabBleed_33
+  - first:
+      213: -2035791803125632364
+    second: StabBleed_34
+  - first:
+      213: -7388589896718620467
+    second: StabBleed_35
+  - first:
+      213: 5763751236548961594
+    second: StabBleed_36
+  - first:
+      213: -7482724182818548006
+    second: StabBleed_37
+  - first:
+      213: -8572529330344549158
+    second: StabBleed_38
+  - first:
+      213: 8587522291763838844
+    second: StabBleed_39
+  - first:
+      213: 6258601289659384236
+    second: StabBleed_40
+  - first:
+      213: -551893873675242634
+    second: StabBleed_41
+  - first:
+      213: -46273782215684716
+    second: StabBleed_42
+  - first:
+      213: -864054757303335669
+    second: StabBleed_43
+  - first:
+      213: 6294551550605026254
+    second: StabBleed_44
+  - first:
+      213: -2232878717568361753
+    second: StabBleed_45
+  - first:
+      213: -1284050161515677227
+    second: StabBleed_46
+  - first:
+      213: 5466915570250583171
+    second: StabBleed_47
+  - first:
+      213: -7529726150555232480
+    second: StabBleed_48
+  - first:
+      213: 4395567824692206230
+    second: StabBleed_49
+  - first:
+      213: -2151880375247824975
+    second: StabBleed_50
+  - first:
+      213: 7998299906914033578
+    second: StabBleed_51
+  - first:
+      213: 7940885249612909340
+    second: StabBleed_52
+  - first:
+      213: -616415374984655120
+    second: StabBleed_53
+  - first:
+      213: 758822234924569855
+    second: StabBleed_54
+  - first:
+      213: 4829926176964442638
+    second: StabBleed_55
+  - first:
+      213: 7592578674617723080
+    second: StabBleed_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StabBleed_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 656
+        width: 252
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c396c494125f0150800000000000000
+      internalID: 5840977490071688133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_1
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 256
+        width: 246
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba88eae74a57ec30800000000000000
+      internalID: 4388575626826123966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 728
+        width: 214
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17b6c265136e4950800000000000000
+      internalID: 6435189861061670686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_3
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 536
+        width: 262
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b90dc417df13bb60800000000000000
+      internalID: 7760581591516907958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_4
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 0
+        width: 309
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83913bbfaa7c22d40800000000000000
+      internalID: 5558224427309799736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 304
+        width: 223
+        height: 422
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bbed9c6e954e280800000000000000
+      internalID: -9014981706324722899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_6
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 0
+        width: 262
+        height: 719
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f37a9e4b07100ac0800000000000000
+      internalID: -3891084740717284360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_7
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 713
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7283b3bcb273ee0800000000000000
+      internalID: -1281507417091725352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_8
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 705
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60320a701cc250010800000000000000
+      internalID: 1154378087058645766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_9
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 661
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d1f6fb69be773f0800000000000000
+      internalID: -902994167575143044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_10
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 664
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c728a329ecbc7410800000000000000
+      internalID: 1476262487382304711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_11
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 655
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab87d83fb952ce40800000000000000
+      internalID: 5675197158267521952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_12
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 536
+        width: 157
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ab47865eaf877d0800000000000000
+      internalID: -2920308495142831571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_13
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 430
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0436265de8691310800000000000000
+      internalID: 1376246529700279310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_14
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 448
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e8f1e50bb631380800000000000000
+      internalID: -9001732824945947032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_15
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 429
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef86de9f5d634e550800000000000000
+      internalID: 6189132080562923774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_16
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 417
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e24b17ff0c82e50800000000000000
+      internalID: 6784885041990479502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_17
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 432
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c058dd8b1951eb20800000000000000
+      internalID: 3161906388269551816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_18
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 431
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb23d6814147ebed0800000000000000
+      internalID: -2396350322056547650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_19
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 423
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36651ee9a31cd7e80800000000000000
+      internalID: -8179168890717120925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_20
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 429
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9dc395923843d20800000000000000
+      internalID: 3257372644109769176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_21
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 0
+        width: 238
+        height: 435
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df5d3d944d6c98d0800000000000000
+      internalID: -2838273523687006252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_22
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 429
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3f361a52f9d2860800000000000000
+      internalID: 7506831137866773464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_23
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 415
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4332d08cddf5685b0800000000000000
+      internalID: -5366496499816651980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_24
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 373
+        width: 62
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb07faaa9d006a60800000000000000
+      internalID: 7665141523729025991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_25
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 365
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962c819f2217a2480800000000000000
+      internalID: -8923195316659240343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_26
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 375
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4180dabbb643fa90800000000000000
+      internalID: -7281398400420904627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_27
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 359
+        width: 40
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dcf27a1ba100760800000000000000
+      internalID: 7421961536223038852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_28
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 367
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c7c8cea6437f440800000000000000
+      internalID: 4969498347666439250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_29
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 0
+        width: 222
+        height: 368
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f87b1e9f901ff90800000000000000
+      internalID: -6921740183453331603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_30
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 287
+        width: 171
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29e903cf46dae7c0800000000000000
+      internalID: -4041182077548631761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_31
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 287
+        width: 148
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7b1ce671fa3e540800000000000000
+      internalID: 5036061323507644357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_32
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 159
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c8be58f6f00a600800000000000000
+      internalID: 477398532163865624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_33
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 152
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a254920bd8b4b32f0800000000000000
+      internalID: -992116220987095766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_34
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 151
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4927b02242a6fb3e0800000000000000
+      internalID: -2035791803125632364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_35
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 151
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8eb07a2a4767990800000000000000
+      internalID: -7388589896718620467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_36
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 106
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3528344635fcff40800000000000000
+      internalID: 5763751236548961594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_37
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 87
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad610ea3006082890800000000000000
+      internalID: -7482724182818548006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_38
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 87
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad422364ef1480980800000000000000
+      internalID: -8572529330344549158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_39
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 90
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ff45596020d2770800000000000000
+      internalID: 8587522291763838844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_40
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 95
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca103f4a6b40bd650800000000000000
+      internalID: 6258601289659384236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_41
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 29
+        width: 157
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6737fd922774758f0800000000000000
+      internalID: -551893873675242634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_42
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 87
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49dce908d3a9b5ff0800000000000000
+      internalID: -46273782215684716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_43
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 85
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05c274b6c24204f0800000000000000
+      internalID: -864054757303335669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_44
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 85
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3623a094dba5750800000000000000
+      internalID: 6294551550605026254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_45
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 87
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eadeccf2a83301e0800000000000000
+      internalID: -2232878717568361753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_46
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 26
+        width: 135
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d933196e232e2ee0800000000000000
+      internalID: -1284050161515677227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_47
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 90
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c86d50fb26edb40800000000000000
+      internalID: 5466915570250583171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_48
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 89
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0279f24d5f9018790800000000000000
+      internalID: -7529726150555232480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_49
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 59
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a5ae8d5a1300d30800000000000000
+      internalID: 4395567824692206230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_50
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 34
+        width: 139
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7183a233cf222e0800000000000000
+      internalID: -2151880375247824975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_51
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 32
+        width: 104
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf96a6736baffe60800000000000000
+      internalID: 7998299906914033578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_52
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 65
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b0159df01b33e60800000000000000
+      internalID: 7940885249612909340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_53
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 58
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe43fb7b7d0277f0800000000000000
+      internalID: -616415374984655120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_54
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 55
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4d8506dc0e78a00800000000000000
+      internalID: 758822234924569855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_55
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 31
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a73559448570340800000000000000
+      internalID: 4829926176964442638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StabBleed_56
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 31
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8abcdc3124e5960800000000000000
+      internalID: 7592578674617723080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

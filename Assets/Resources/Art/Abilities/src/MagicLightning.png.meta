@@ -167,20 +167,20 @@ TextureImporter:
       name: MagicLightning_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 592
-        width: 182
-        height: 406
+        x: 0
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9b13aa7123eb9e1a0800000000000000
-      internalID: -6779678641674899015
+      spriteID: 54409bddc82305040861b599350f5e5d
+      internalID: 668500166
       vertices: []
       indices: 
       edges: []
@@ -189,20 +189,20 @@ TextureImporter:
       name: MagicLightning_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 232
-        width: 160
-        height: 375
+        x: 256
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eebba2b2cad989f20800000000000000
-      internalID: 3429664479026789358
+      spriteID: 748bb8c62a2a8d94282e181ed5f08ca1
+      internalID: -1005051674
       vertices: []
       indices: 
       edges: []
@@ -211,20 +211,20 @@ TextureImporter:
       name: MagicLightning_2
       rect:
         serializedVersion: 2
-        x: 227
-        y: 16
-        width: 267
-        height: 598
+        x: 512
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e048e361c159b4b30800000000000000
-      internalID: 4272672619355866126
+      spriteID: a308664df227eab44a568dcd42889fc2
+      internalID: -281672483
       vertices: []
       indices: 
       edges: []
@@ -233,20 +233,20 @@ TextureImporter:
       name: MagicLightning_3
       rect:
         serializedVersion: 2
-        x: 267
-        y: 600
-        width: 251
-        height: 419
+        x: 768
+        y: 683
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3ba2659ea0388c3c0800000000000000
-      internalID: -4339074158083822925
+      spriteID: 70e441279c25a7b4e9b71eff744328d1
+      internalID: -1981944413
       vertices: []
       indices: 
       edges: []
@@ -255,20 +255,20 @@ TextureImporter:
       name: MagicLightning_4
       rect:
         serializedVersion: 2
-        x: 415
-        y: 623
-        width: 10
-        height: 15
+        x: 0
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: daf5a5baed9b67b00800000000000000
-      internalID: 826051947677769645
+      spriteID: 428577550b76e3841bd98fc15e4e82ae
+      internalID: -45801212
       vertices: []
       indices: 
       edges: []
@@ -277,20 +277,20 @@ TextureImporter:
       name: MagicLightning_5
       rect:
         serializedVersion: 2
-        x: 507
-        y: 544
-        width: 243
-        height: 470
+        x: 256
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4466925161295c010800000000000000
-      internalID: 1208532698560816708
+      spriteID: cd35109a5b36093449f80d9d344ad84a
+      internalID: -20286626
       vertices: []
       indices: 
       edges: []
@@ -299,20 +299,20 @@ TextureImporter:
       name: MagicLightning_6
       rect:
         serializedVersion: 2
-        x: 644
-        y: 578
-        width: 12
-        height: 18
+        x: 512
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8f107e1e0fa1d10800000000000000
-      internalID: 2097253429528361204
+      spriteID: 3d46917ab3d99344cbeb005bf19403ac
+      internalID: -300646721
       vertices: []
       indices: 
       edges: []
@@ -321,20 +321,20 @@ TextureImporter:
       name: MagicLightning_7
       rect:
         serializedVersion: 2
-        x: 772
-        y: 496
-        width: 250
-        height: 472
+        x: 768
+        y: 342
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec11140de1ca2f960800000000000000
-      internalID: 7634353566689333710
+      spriteID: aaffc6ccebc611143b203c39736cee1d
+      internalID: -56135964
       vertices: []
       indices: 
       edges: []
@@ -343,20 +343,20 @@ TextureImporter:
       name: MagicLightning_8
       rect:
         serializedVersion: 2
-        x: 806
-        y: 583
-        width: 30
-        height: 25
+        x: 0
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a33ca85cadb04cf90800000000000000
-      internalID: -6934404491998739654
+      spriteID: 8e594696ec1167149bd7b75f37c0610b
+      internalID: -121157000
       vertices: []
       indices: 
       edges: []
@@ -365,20 +365,20 @@ TextureImporter:
       name: MagicLightning_9
       rect:
         serializedVersion: 2
-        x: 531
-        y: 0
-        width: 238
-        height: 580
+        x: 256
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6827d7c0616f5c890800000000000000
-      internalID: -7438268634973244794
+      spriteID: 853640747c02aa342a56ad007c3e9f4c
+      internalID: 447124762
       vertices: []
       indices: 
       edges: []
@@ -387,20 +387,20 @@ TextureImporter:
       name: MagicLightning_10
       rect:
         serializedVersion: 2
-        x: 636
-        y: 561
-        width: 10
-        height: 23
+        x: 512
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bf85c3305a0a2f010800000000000000
-      internalID: 1221215079555160315
+      spriteID: 99933f889ad778f41950e1677c467fcd
+      internalID: -1721491762
       vertices: []
       indices: 
       edges: []
@@ -409,152 +409,20 @@ TextureImporter:
       name: MagicLightning_11
       rect:
         serializedVersion: 2
-        x: 819
-        y: 536
-        width: 22
-        height: 35
+        x: 768
+        y: 1
+        width: 256
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 29bee6d40222e6a80800000000000000
-      internalID: -8471796326903911534
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_12
-      rect:
-        serializedVersion: 2
-        x: 709
-        y: 491
-        width: 23
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e4c17524136efe470800000000000000
-      internalID: 8426206527074278478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_13
-      rect:
-        serializedVersion: 2
-        x: 779
-        y: 0
-        width: 211
-        height: 536
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4dd83cc29d08bfef0800000000000000
-      internalID: -73323298674209324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_14
-      rect:
-        serializedVersion: 2
-        x: 846
-        y: 495
-        width: 57
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 13f6f03d1df430a10800000000000000
-      internalID: 1874429632524021553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_15
-      rect:
-        serializedVersion: 2
-        x: 19
-        y: 0
-        width: 163
-        height: 228
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7e3357a509fbdcc70800000000000000
-      internalID: 8993054657642574823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_16
-      rect:
-        serializedVersion: 2
-        x: 359
-        y: 135
-        width: 15
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 071bd7de52d09c9b0800000000000000
-      internalID: -5059498249824652944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicLightning_17
-      rect:
-        serializedVersion: 2
-        x: 374
-        y: 153
-        width: 41
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f713b177988614b0800000000000000
-      internalID: -5470034513365886991
+      spriteID: 84c8b0a973a123c48b93cbe53d5baad0
+      internalID: -414936708
       vertices: []
       indices: 
       edges: []
@@ -563,7 +431,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f6d4be2ac5c66f0419d084bf35b71d33
     internalID: 0
     vertices: []
     indices: 
@@ -572,7 +440,19 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      MagicLightning_0: 668500166
+      MagicLightning_1: -1005051674
+      MagicLightning_10: -1721491762
+      MagicLightning_11: -414936708
+      MagicLightning_2: -281672483
+      MagicLightning_3: -1981944413
+      MagicLightning_4: -45801212
+      MagicLightning_5: -20286626
+      MagicLightning_6: -300646721
+      MagicLightning_7: -56135964
+      MagicLightning_8: -121157000
+      MagicLightning_9: 447124762
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -31,6 +31,8 @@ public class MagicBlast : Ability
             DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
+
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

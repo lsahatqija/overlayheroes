@@ -19,6 +19,10 @@ public class HolyStrike : Ability
         EventBus.Publish(GameEvent.EnemyDamaged, dmgInfo);
 
         target.ProcessStamina(BaseStaminaAmount * currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue));
+        
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        ApplyParticleEffect(actors);
     }
     public override bool CheckCondition()
     {

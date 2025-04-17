@@ -24,6 +24,9 @@ public class MagicArrow : Ability
         DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+
         // but also pierce the target and hit the enemy right behind them
         if (targetIndex >= EnemyManager.Instance.GetEnemyList().Count)
             return;
@@ -32,7 +35,10 @@ public class MagicArrow : Ability
         {
             DamageInfo damageInfo2 = new DamageInfo(owner, target2, damage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo2);
+            actors.Add(target2);
         }
+
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

@@ -19,6 +19,6 @@ MonoBehaviour:
   damageType: 2
   scalingAttribute: 7
   scalingFactor: 0.2
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 7073750409046302560, guid: cbda492c856393a419c49c444c477fa4, type: 3}
   BaseDamageAmount: 10
   BaseStaminaAmount: 25

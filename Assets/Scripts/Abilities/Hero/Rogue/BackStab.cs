@@ -21,6 +21,10 @@ public class BackStab : Ability
 
         DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

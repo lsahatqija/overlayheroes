@@ -23,7 +23,11 @@ public class KnifeThrow : Ability
             damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo); 
+            
+            List<Actor> actors = new List<Actor>();
+            actors.Add(target);
+            ApplyParticleEffect(actors);
         }
         else
             Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike");
