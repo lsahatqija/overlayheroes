@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Knight_Shield-DD1_0: -7745464256289994648
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

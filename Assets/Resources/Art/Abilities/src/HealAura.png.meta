@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      HealAura_0: 671613596806939370
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

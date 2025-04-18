@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      DeathKnight-DD_0: -80791757173754245
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

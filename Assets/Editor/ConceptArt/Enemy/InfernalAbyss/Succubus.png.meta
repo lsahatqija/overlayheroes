@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Succubus_0: -7916881772379570058
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

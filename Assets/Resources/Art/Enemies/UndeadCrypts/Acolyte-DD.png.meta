@@ -322,7 +322,15 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Acolyte-DD_0: -384325474080440342
+      Acolyte-DD_1: 7154872256459602568
+      Acolyte-DD_2: 3982867862935973046
+      Acolyte-DD_3: 1457928208994356194
+      Acolyte-DD_4: 5706904685443361803
+      Acolyte-DD_5: 9026734165998063097
+      Acolyte-DD_6: 7094386459557916359
+      Acolyte-DD_7: 1701727303255812822
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

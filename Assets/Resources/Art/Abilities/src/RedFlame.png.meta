@@ -847,7 +847,36 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      RedFlame_0: -691790039952596666
+      RedFlame_1: 665489780910747773
+      RedFlame_10: -127630244563572747
+      RedFlame_11: 2091982788858887375
+      RedFlame_12: -7488346447694176699
+      RedFlame_13: 2150987583088229145
+      RedFlame_14: -122970985511040487
+      RedFlame_15: 7288363655865065233
+      RedFlame_16: 8532727739111901811
+      RedFlame_17: 9089477810594441238
+      RedFlame_18: -8578361912527698773
+      RedFlame_19: -8526219628759170019
+      RedFlame_2: 7769181321946587126
+      RedFlame_20: 4205389393685543401
+      RedFlame_21: -3753592042418972048
+      RedFlame_22: -9167052051226488842
+      RedFlame_23: -8504125993488495524
+      RedFlame_24: -6898513614799804453
+      RedFlame_25: -6336424933592856270
+      RedFlame_26: 113341469049519608
+      RedFlame_27: 5479072185661819631
+      RedFlame_28: 5554263798944302743
+      RedFlame_3: -7065589634987555048
+      RedFlame_4: -8919317516251152403
+      RedFlame_5: -5415937402626029056
+      RedFlame_6: 6192114433377017579
+      RedFlame_7: -1945487292452842795
+      RedFlame_8: -343387831771382096
+      RedFlame_9: 5352254462361305259
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

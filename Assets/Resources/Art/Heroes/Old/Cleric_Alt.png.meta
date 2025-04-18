@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Cleric_Alt_0: -3737826618127737709
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

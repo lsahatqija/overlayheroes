@@ -197,7 +197,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Gholem-DD_0: -5323619898977554264
+      Gholem-DD_1: 4082039172017799439
+      Gholem-DD_2: 7551101219215190657
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

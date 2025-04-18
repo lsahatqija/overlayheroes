@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Rogue_Action_DD_0: -5563311969360544612
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

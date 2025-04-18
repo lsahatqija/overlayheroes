@@ -222,7 +222,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Cleric_0: 7694014812932834686
+      Cleric_1: 6731791565155783152
+      Cleric_2: -1519525364621444245
+      Cleric_3: 211497326420027533
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

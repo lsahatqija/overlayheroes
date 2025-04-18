@@ -747,7 +747,32 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      LightAura_0: -2560360986466321965
+      LightAura_1: 5617020721987301128
+      LightAura_10: 5636336790610158523
+      LightAura_11: -7015095568391710718
+      LightAura_12: -324197620110838364
+      LightAura_13: 3352788768212105576
+      LightAura_14: 3117238535880381171
+      LightAura_15: 6910468018637286367
+      LightAura_16: 1090439014354768630
+      LightAura_17: -6691048424144332066
+      LightAura_18: 1153004336226734603
+      LightAura_19: -4951625112693705562
+      LightAura_2: -9170130229938250637
+      LightAura_20: 3875184812657774588
+      LightAura_21: -5893360262460049775
+      LightAura_22: -6214826128347394896
+      LightAura_23: -6664526275022249598
+      LightAura_24: -3660822775397711239
+      LightAura_3: -8894495976942983451
+      LightAura_4: -1493276990992241792
+      LightAura_5: -2692413840391867889
+      LightAura_6: -7445792162335057571
+      LightAura_7: -8816443317997801201
+      LightAura_8: 1921964425153970190
+      LightAura_9: 3647593285096867951
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
