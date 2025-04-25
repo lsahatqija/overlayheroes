@@ -6,6 +6,15 @@ public class StatusEffectHandler : MonoBehaviour
 {
     private Dictionary<StatusEffectType, Coroutine> activeEffects = new Dictionary<StatusEffectType, Coroutine>();
 
+    private float m_BurnMeter;
+    private float m_PoisonMeter;
+    private float m_FreezeMeter;
+    private float m_ShockMeter;
+    private float m_CurseMeter;
+    private float m_BleedMeter;
+
+    private float m_DecayRate = 1f;
+
     private void OnEnable()
     {
         EventBus.Subscribe(GameEvent.StatusEffectApplied, ApplyEffect);
@@ -16,11 +25,58 @@ public class StatusEffectHandler : MonoBehaviour
         EventBus.Unsubscribe(GameEvent.StatusEffectApplied, ApplyEffect);
     }
 
+    private void Update()
+    {
+        // Decay current status effect build up if not active
+        if (!activeEffects.ContainsKey(StatusEffectType.Burn))
+            m_BurnMeter = Mathf.Max(0, m_BurnMeter - m_DecayRate * Time.deltaTime);
+
+        if (!activeEffects.ContainsKey(StatusEffectType.Poison))
+            m_PoisonMeter = Mathf.Max(0, m_PoisonMeter - m_DecayRate * Time.deltaTime);
+
+        if (!activeEffects.ContainsKey(StatusEffectType.Freeze))
+            m_FreezeMeter = Mathf.Max(0, m_FreezeMeter - m_DecayRate * Time.deltaTime);
+
+        if (!activeEffects.ContainsKey(StatusEffectType.Shock))
+            m_ShockMeter = Mathf.Max(0, m_ShockMeter - m_DecayRate * Time.deltaTime);
+        
+        if (!activeEffects.ContainsKey(StatusEffectType.Curse))
+            m_CurseMeter = Mathf.Max(0, m_CurseMeter - m_DecayRate * Time.deltaTime);
+        
+        if (!activeEffects.ContainsKey(StatusEffectType.Bleed))
+            m_BleedMeter = Mathf.Max(0, m_BleedMeter - m_DecayRate * Time.deltaTime);
+    }
+
     private void ApplyEffect(object parameter)
     {
         StatusEffectInfo effect = parameter as StatusEffectInfo;
         if (effect != null && effect.Target == this.gameObject)
         {
+            switch (effect.EffectType)
+            {
+                case StatusEffectType.Burn:
+                    m_BurnMeter += effect.Magnitude;
+                    break;
+                case StatusEffectType.Poison:
+                    m_PoisonMeter += effect.Magnitude;
+                    break;
+                case StatusEffectType.Freeze:
+                    m_FreezeMeter += effect.Magnitude;
+                    break;
+                case StatusEffectType.Shock:
+                    m_ShockMeter += effect.Magnitude;
+                    break;
+                case StatusEffectType.Bleed:
+                    m_BleedMeter += effect.Magnitude;
+                    break;
+                case StatusEffectType.Curse:
+                    m_CurseMeter += effect.Magnitude;
+                    break;
+                default:
+                    Debug.LogError($"Unknown status effect type: {effect.EffectType}");
+                    break;
+            }
+
             Debug.Log($"{gameObject.name} is affected by {effect.EffectType} for {effect.Duration} seconds.");
 
             if (activeEffects.ContainsKey(effect.EffectType))

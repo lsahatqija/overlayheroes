@@ -9,14 +9,14 @@ public class StatusEffectInfo
     public float TickInterval;     // How often damage/effects occur
     public float Magnitude;        // How strong the effect is
 
-    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float duration, float tickInterval, float magnitude)
+    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration, float tickInterval)
     {
         Caster = caster;
         Target = target;
         EffectType = effectType;
+        Magnitude = magnitude;
         Duration = duration;
         TickInterval = tickInterval;
-        Magnitude = magnitude;
     }
 }
 

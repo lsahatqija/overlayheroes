@@ -116,12 +116,12 @@ public class DamageNumbersManager : MonoBehaviour
 
         if (numberInfo.Miss)
         {
-            textMesh.SetText("MISS");
+            textMesh.SetText("Dodge");
             numberColor = _missColor;
         }
         else if (numberInfo.Crit)
         {
-            textMesh.SetText("<b><u>"+displayText+"</u></b>!");
+            textMesh.SetText("<b>~"+displayText+"~</b>");
         }
 
         textMesh.color = numberColor;

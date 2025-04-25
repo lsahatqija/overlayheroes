@@ -260,8 +260,6 @@ public class Actor : MonoBehaviour
 
     private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
     {
-        //yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
-
         animator.Play(animationName);
 
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
@@ -269,9 +267,6 @@ public class Actor : MonoBehaviour
         yield return new WaitForSeconds(abilityActivationTime);
 
         ability.ApplyEffect();
-
-        //yield return new WaitForSeconds(.5f);
-        //m_Busy = false;
     }
 
     public float HealthPercentage()
@@ -320,6 +315,7 @@ public class Actor : MonoBehaviour
         foreach (var spriteRenderer in m_SpriteRenderers)
         {
             spriteRenderer.color = new Color(1, 1, 1, .2f);
+            Debug.Log("Making sprite transparent");
         }
     }
 
