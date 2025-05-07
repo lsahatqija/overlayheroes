@@ -9,8 +9,9 @@ public class DamageInfo
     public float CritMultiplier;
     public float ArmorPenetration;
     public DamageType DamageType; // Physical, Fire, Poison, etc.
+    public bool CanBeDodged;
 
-    public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, float armorPen, DamageType damageType)
+    public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, float armorPen, DamageType damageType, bool canBeDodged = true)
     {
         Attacker = attacker;
         Target = target;
@@ -19,6 +20,7 @@ public class DamageInfo
         CritMultiplier = critMult;
         ArmorPenetration = armorPen;
         DamageType = damageType;
+        CanBeDodged = canBeDodged;
     }
 }
 

@@ -13,7 +13,7 @@ public class Actor : MonoBehaviour
     public float m_CurrentStamina { get; protected set; }
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
-    protected ActorStats m_CurrentActorStats;
+    public ActorStats m_CurrentActorStats;
     protected AttributesTable heroAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
@@ -143,7 +143,7 @@ public class Actor : MonoBehaviour
         {
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, damage.DamageAmount, false, false, damage.DamageType);
 
-            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
+            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance && damage.CanBeDodged)
             {
                 damageObject.Miss = true;
             }
@@ -345,16 +345,16 @@ public struct ActorStats
     public float s_MaximumStamina;
     public float s_StaminaRegeneration;
     public float s_BuffDuration;
-    [Range(1f, 100f)] public float s_PhysicalDamageResistance;
-    [Range(1f, 100f)] public float s_MagicDamageResistance;
-    [Range(1f, 100f)] public float s_HolyDamageResistance;
-    [Range(1f, 100f)] public float s_ResistanceCurse;
-    [Range(1f, 100f)] public float s_ResistanceFreeze;
-    [Range(1f, 100f)] public float s_ResistancePoison;
-    [Range(1f, 100f)] public float s_ResistanceBurn;
-    [Range(1f, 100f)] public float s_ResistanceShock;
-    [Range(1f, 100f)] public float s_ResistanceBleed;
-    [Range(1f, 100f)] public float s_ItemDropChance;
+    [Range(.1f, 100f)] public float s_PhysicalDamageResistance;
+    [Range(.1f, 100f)] public float s_MagicDamageResistance;
+    [Range(.1f, 100f)] public float s_HolyDamageResistance;
+    [Range(.1f, 100f)] public float s_ResistanceCurse;
+    [Range(.1f, 100f)] public float s_ResistanceFreeze;
+    [Range(.1f, 100f)] public float s_ResistancePoison;
+    [Range(.1f, 100f)] public float s_ResistanceBurn;
+    [Range(.1f, 100f)] public float s_ResistanceShock;
+    [Range(.1f, 100f)] public float s_ResistanceBleed;
+    [Range(.1f, 100f)] public float s_ItemDropChance;
 }
 
 [Serializable]

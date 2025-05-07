@@ -14,6 +14,7 @@ public abstract class Ability : ScriptableObject
     public float staminaCost;
 
     public DamageType damageType;
+    public StatusEffectType statusEffectType; // Type of status effect to apply
 
     public AttributeList scalingAttribute;
     protected int scalingValue = 1;
