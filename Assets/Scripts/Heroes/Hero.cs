@@ -28,6 +28,7 @@ public class Hero : Actor
         base.InitializeActor();
         //animator = GetComponent<Animator>();
         m_Abilities = m_heroData.abilities;
+        InitializeAbilities();
 
         foreach (var ability in m_Abilities)
         {

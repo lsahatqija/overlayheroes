@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+
 public class Actor : MonoBehaviour
 {
     public float m_CurrentHealth { get; protected set; }
@@ -82,6 +83,16 @@ public class Actor : MonoBehaviour
         }
     }
 
+    protected void InitializeAbilities()
+    {
+        List<Ability> abilities = new List<Ability>();
+        foreach (var ability in m_Abilities)
+        {
+            abilities.Add(Instantiate(ability));
+        }
+        m_Abilities = abilities;
+    }
+
     protected void InitializeStats()
     {
         m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth;
@@ -120,7 +131,8 @@ public class Actor : MonoBehaviour
         {
             if (ability.CanUse())
             {
-                StartCoroutine(BusyCooldown(ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
+                StartCoroutine(BusyCooldown(1f * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
+                StartCoroutine(AbilityCooldown(ability, ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
                 ability.Use(m_CurrentActorStats);
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}");
                 ProcessStamina(ability.staminaCost);
@@ -134,6 +146,13 @@ public class Actor : MonoBehaviour
         m_Busy = true;
         yield return new WaitForSeconds(cooldown);
         m_Busy = false;
+    }
+
+    IEnumerator AbilityCooldown(Ability a, float cooldown = 1f)
+    {
+        a.isUseable = false;
+        yield return new WaitForSeconds(cooldown);
+        a.isUseable = true;
     }
 
     public void TakeDamage(object parameter)

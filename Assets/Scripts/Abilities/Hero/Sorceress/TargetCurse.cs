@@ -32,7 +32,6 @@ public class TargetCurse : Ability
 
     public override bool CheckCondition()
     {
-
         if (EnemyManager.Instance.GetEnemyList().Count >= 1)
             return true;
 

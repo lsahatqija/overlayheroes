@@ -24,15 +24,18 @@ public abstract class Ability : ScriptableObject
 
     public GameObject effectPrefab; // Prefab to instantiate for visual effects
 
+    public bool isUseable;
+
     public void Initialize(Actor hero)
     {
         owner = hero;
         lastUsedTime = 0;
+        isUseable = true;
     }
 
     public bool CanUse()
     {
-        return CheckCondition();
+        return CheckCondition() && isUseable;
     }
 
     public void Use(ActorStats stats)

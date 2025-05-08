@@ -20,6 +20,8 @@ public class Enemy : Actor
         base.InitializeActor();
 
         m_Abilities = m_enemyData.abilities;
+        InitializeAbilities();
+
         foreach (var ability in m_Abilities)
         {
             ability.Initialize(this);
