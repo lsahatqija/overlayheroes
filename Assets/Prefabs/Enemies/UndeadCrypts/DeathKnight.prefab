@@ -238,11 +238,36 @@ MonoBehaviour:
     s_ResistanceShock: 1
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
+  m_CurrentActorStats:
+    s_MaximumHealth: 0
+    s_HealthRegeneration: 0
+    s_AttackDamage: 0
+    s_ArmorPenetration: 0
+    s_AttackSpeed: 0
+    s_CriticalChance: 0
+    s_CriticalDamageMultiplier: 0
+    s_DodgeChance: 0
+    s_MagicEfficiency: 0
+    s_HealingEfficiency: 0
+    s_MaximumStamina: 0
+    s_StaminaRegeneration: 0
+    s_BuffDuration: 0
+    s_PhysicalDamageResistance: 0
+    s_MagicDamageResistance: 0
+    s_HolyDamageResistance: 0
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBurn: 0
+    s_ResistanceShock: 0
+    s_ResistanceBleed: 0
+    s_ItemDropChance: 0
   PreventOneShot: 0
   m_Targetable: 0
   m_IsAlive: 0
   m_HealthBar: {fileID: 2958141769060063212}
   m_StaminaBar: {fileID: 5819682405111493661}
+  xpValue: 200
   m_enemyData: {fileID: 11400000, guid: 4539017398d34634bb85381c454423b9, type: 2}
 --- !u!114 &782140848439949211
 MonoBehaviour:

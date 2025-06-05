@@ -37,6 +37,7 @@ public class Hero : Actor
 
         currentLevel = 1;
         currentXP = 0;
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
         heroAttributes = m_heroData.heroAttributes;
         PreventOneShot = true;
@@ -204,6 +205,8 @@ public class Hero : Actor
 
     public void UpdateStats()
     {
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
+
         // Max health only governed by Vitality
         m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth + 10 * heroAttributes.Vitality;
         m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration + .1f * heroAttributes.Vitality + 0.1f * heroAttributes.Willpower + 0.1f * heroAttributes.Constitution;
@@ -244,7 +247,7 @@ public class Hero : Actor
     {
         base.Die(parameter);
 
-        EventBus.Publish(GameEvent.HeroDied, this);
+        EventBus.Publish(GameEvent.HeroDied, parameter);
     }
 
     public override void Deinitialize(object parameter)
@@ -257,5 +260,15 @@ public class Hero : Actor
     public int GetPreferredPosition()
     {
         return m_heroData.positionPreference;
+    }
+
+    public int GetRequiredXP()
+    {
+        return requiredXP;
+    }
+
+    public void RequestLevelUp()
+    {
+        HeroManager.Instance.LevelUpHero(this);
     }
 }

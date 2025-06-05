@@ -30,6 +30,8 @@ public class Actor : MonoBehaviour
 
     List<SpriteRenderer> m_SpriteRenderers;
 
+    [SerializeField] public int xpValue = 100;
+
     public Actor()
     {
         

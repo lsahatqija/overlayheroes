@@ -87,7 +87,8 @@ public class EnemyManager : MonoBehaviour
 
     public void RemoveEnemyFromParty(object parameter)
     {
-        Enemy _enemy = parameter as Enemy;
+        DamageInfo damageInfo = parameter as DamageInfo;
+        Enemy _enemy = damageInfo.Target as Enemy;
         if (m_Enemies.Contains(_enemy))
         {
             m_Enemies.Remove(_enemy);

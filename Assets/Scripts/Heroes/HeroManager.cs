@@ -22,6 +22,8 @@ public class HeroManager : MonoBehaviour
 
     private bool m_AbilityTokenAvailable;
 
+    int experiencePoints = 0;
+
     private void Start()
     {
         m_Party = new List<Hero>();
@@ -35,6 +37,7 @@ public class HeroManager : MonoBehaviour
         EventBus.Subscribe(GameEvent.HeroDied, RemoveHeroFromParty);
 
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
+        EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
 
         StartCoroutine(ResetAbilityToken());
     }
@@ -60,7 +63,8 @@ public class HeroManager : MonoBehaviour
 
     public void RemoveHeroFromParty(object parameter)
     {
-        Hero _hero = parameter as Hero;
+        DamageInfo damageInfo = parameter as DamageInfo;
+        Hero _hero = damageInfo.Target as Hero;
         if (m_Party.Contains(_hero)) 
         {
             m_Party.Remove(_hero);
@@ -144,5 +148,30 @@ public class HeroManager : MonoBehaviour
         m_AbilityTokenAvailable = false;
         yield return new WaitForSeconds(.5f);
         m_AbilityTokenAvailable = true;
+    }
+
+    public void GainXP(object parameter)
+    {
+        DamageInfo damageInfo = parameter as DamageInfo;
+
+        if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
+            return;
+        experiencePoints += damageInfo.Target.xpValue;
+    }
+
+    public void LevelUpHero(Hero hero)
+    {
+        if (!m_Party.Contains(hero))
+            return;
+        
+        int reqXp = hero.GetRequiredXP();
+        if (reqXp > experiencePoints)
+        {
+            Debug.LogWarning($"Not enough XP to level up {hero.name}. Required: {reqXp}, Available: {experiencePoints}");
+            return;
+        }
+        experiencePoints -= reqXp;
+        hero.LevelUp();
+        EventBus.Publish(GameEvent.HeroLeveledUp, hero);
     }
 }

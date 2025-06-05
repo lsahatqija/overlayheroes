@@ -46,7 +46,7 @@ public class Enemy : Actor
     {
         base.Die(parameter);
 
-        EventBus.Publish(GameEvent.EnemyDefeated, this);
+        EventBus.Publish(GameEvent.EnemyDefeated, parameter);
     }
 
     public int GetPreferredPosition()
