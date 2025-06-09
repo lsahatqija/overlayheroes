@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 
 public class HeroManager : MonoBehaviour
 {
@@ -24,6 +25,8 @@ public class HeroManager : MonoBehaviour
 
     int experiencePoints = 0;
 
+    [SerializeField] TextMeshProUGUI m_xpText;
+
     private void Start()
     {
         m_Party = new List<Hero>();
@@ -40,6 +43,8 @@ public class HeroManager : MonoBehaviour
         EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
 
         StartCoroutine(ResetAbilityToken());
+
+        SetXpText();
     }
 
     public void AddHeroToParty(object parameter)
@@ -112,6 +117,11 @@ public class HeroManager : MonoBehaviour
             StartCoroutine(MoveHeroToPosition(m_Party[i], m_heroSlots[i].position));
             m_Party[i].currentPosition = i;
         }
+
+        foreach (Hero hero in m_Party)
+        {
+            hero.ToggleLevelUpButton(experiencePoints);
+        }
     }
 
     IEnumerator MoveHeroToPosition(Hero H, Vector3 pos)
@@ -157,6 +167,21 @@ public class HeroManager : MonoBehaviour
         if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
             return;
         experiencePoints += damageInfo.Target.xpValue;
+        SetXpText();
+        foreach (Hero hero in m_Party)
+        {
+            hero.ToggleLevelUpButton(experiencePoints);
+        }        
+    }
+
+    public void ReduceXP(int amount)
+    {
+        experiencePoints -= amount;
+
+        foreach (Hero hero in m_Party)
+        {
+            hero.ToggleLevelUpButton(experiencePoints);
+        }
     }
 
     public void LevelUpHero(Hero hero)
@@ -170,8 +195,24 @@ public class HeroManager : MonoBehaviour
             Debug.LogWarning($"Not enough XP to level up {hero.name}. Required: {reqXp}, Available: {experiencePoints}");
             return;
         }
-        experiencePoints -= reqXp;
         hero.LevelUp();
+        ReduceXP(reqXp);
         EventBus.Publish(GameEvent.HeroLeveledUp, hero);
+        SetXpText();
+    }
+
+    public void SetXpText()
+    {
+        if (m_xpText == null)
+        {
+            Debug.LogWarning("XP Text is not assigned in HeroManager.");
+            return;
+        }
+        m_xpText.SetText($"XP " + experiencePoints);
+    }
+
+    public int GetXpAvailable()
+    {
+        return experiencePoints;
     }
 }

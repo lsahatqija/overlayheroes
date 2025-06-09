@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System;
 using UnityEditor;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using TMPro;
 
 public class Hero : Actor
 {
@@ -16,6 +18,9 @@ public class Hero : Actor
     float XPGrowthFactor = 1.35f;
 
     public int currentPosition;
+
+    Button levelUpButton;
+    [SerializeField] TextMeshProUGUI levelText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,6 +53,8 @@ public class Hero : Actor
         // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
         EventBus.Subscribe(GameEvent.HeroHealed, Heal);
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
+
+        levelUpButton = GetComponentInChildren<Button>();
     }
 
     #region Leveling
@@ -241,6 +248,9 @@ public class Hero : Actor
 
         m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
         m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
+
+        if (levelText != null)
+            levelText.SetText($"Lv{currentLevel}");
     }
 
     public override void Die(object parameter)
@@ -270,5 +280,19 @@ public class Hero : Actor
     public void RequestLevelUp()
     {
         HeroManager.Instance.LevelUpHero(this);
+    }
+
+    public void ToggleLevelUpButton(float xpAvailable)
+    {
+        if (xpAvailable >= requiredXP)
+        {
+            //levelUpButton.gameObject.SetActive(true);
+            levelUpButton.interactable = true;
+        }
+        else
+        {
+            //levelUpButton.gameObject.SetActive(false);
+            levelUpButton.interactable = false;
+        }
     }
 }
