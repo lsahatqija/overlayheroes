@@ -15,7 +15,7 @@ public class Hero : Actor
     [Min(0)] int currentXP;
     int requiredXP;
     int BaseXP = 100;
-    float XPGrowthFactor = 1.35f;
+    float XPGrowthFactor = 1.15f;
 
     public int currentPosition;
 
@@ -284,6 +284,9 @@ public class Hero : Actor
 
     public void ToggleLevelUpButton(float xpAvailable)
     {
+        if (levelUpButton == null)
+            return;
+
         if (xpAvailable >= requiredXP)
         {
             //levelUpButton.gameObject.SetActive(true);

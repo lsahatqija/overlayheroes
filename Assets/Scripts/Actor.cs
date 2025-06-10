@@ -336,7 +336,7 @@ public class Actor : MonoBehaviour
         foreach (var spriteRenderer in m_SpriteRenderers)
         {
             spriteRenderer.color = new Color(1, 1, 1, .2f);
-            Debug.Log("Making sprite transparent");
+            Logging.Instance.Log("Making sprite transparent");
         }
     }
 

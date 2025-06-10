@@ -267,7 +267,7 @@ MonoBehaviour:
   m_IsAlive: 0
   m_HealthBar: {fileID: 2958141769060063212}
   m_StaminaBar: {fileID: 5819682405111493661}
-  xpValue: 250
+  xpValue: 750
   m_enemyData: {fileID: 11400000, guid: 5dc418c444d9a544494a5006dcacad1b, type: 2}
 --- !u!114 &782140848439949211
 MonoBehaviour:

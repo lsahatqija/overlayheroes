@@ -12,7 +12,7 @@ public class HeroBuffHandler : MonoBehaviour
         BuffInfo buff = parameter as BuffInfo;
         if (buff != null && buff.Target == this.gameObject)
         {
-            Debug.Log($"{buff.Target.name} received {buff.BuffType} buff from {buff.Caster.name} for {buff.Duration} seconds");
+            Logging.Instance.Log($"{buff.Target.name} received {buff.BuffType} buff from {buff.Caster.name} for {buff.Duration} seconds");
 
             // Apply buff logic here (increase stats, visual effects, etc.)
         }

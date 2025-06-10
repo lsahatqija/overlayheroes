@@ -1,0 +1,89 @@
+using NUnit.Framework;
+using UnityEngine;
+using System.Collections.Generic;
+
+public class LevelManager : MonoBehaviour
+{
+    #region Singleton
+    public static LevelManager Instance;
+
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
+    #endregion
+
+    [SerializeField] List<ZoneSO> zones;
+    int currentZone = 0;
+    int currentLevelInZone = 0;
+    int maxWavesInLevel = 3;
+    int curWaveInLevel = 0;
+    bool inBossWave;
+
+    private void Start()
+    {
+        InitializeLevelManager();
+    }
+
+    public void InitializeLevelManager()
+    {
+        EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
+    }
+
+    public void InitializeLevel(object parameter)
+    {
+        // TODO load saved zone and level progress
+
+        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
+
+        EnemyManager.Instance.InitializeLevel(enemyWave);
+        maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
+        curWaveInLevel = 0;
+        inBossWave = false;
+    }
+
+    public void ProgressLevel()
+    {
+        curWaveInLevel++;
+        if (curWaveInLevel >= maxWavesInLevel)
+        {
+            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!");
+            if (!inBossWave)
+            {
+                inBossWave = true;
+                CommenceBoss();
+                return;
+            }
+            currentLevelInZone++;
+            curWaveInLevel = 0;
+            maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
+            if (currentLevelInZone >= zones[currentZone].levels.Count)
+            {
+                currentZone++;
+                currentLevelInZone = 0;
+                inBossWave = false;
+                if (currentZone >= zones.Count)
+                {
+                    // TODO handle end of game
+                    Logging.Instance.Log("All zones completed!");
+                    return;
+                }
+            }
+        }
+
+        // we pick a random wave from the list, excluding the first wave
+        // this lets us use a small number of defined waves for longer levels
+        int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
+        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
+        EnemyManager.Instance.InitializeLevel(enemyWave);
+    }
+
+    void CommenceBoss()
+    {
+        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
+        EnemyManager.Instance.InitializeLevel(enemyWave);
+    }
+}

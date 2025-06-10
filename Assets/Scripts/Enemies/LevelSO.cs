@@ -6,4 +6,6 @@ using UnityEngine;
 public class LevelSO : ScriptableObject
 {
     public List<EnemyWave> Waves;
+    public int preBossWaveCount;
+    public EnemyWave bossWave;
 }

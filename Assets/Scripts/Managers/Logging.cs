@@ -15,12 +15,24 @@ public class Logging : MonoBehaviour
     #endregion
 
     [SerializeField] private bool _isLoggingEnabled = true;
+    [SerializeField] private LoggingLevel _loggingLevel = LoggingLevel.Medium;
 
-    public void Log(string message)
+    public void Log(string message, LoggingLevel messageLevel = LoggingLevel.Medium)
     {
         if (!_isLoggingEnabled)
             return;
 
+        if (messageLevel > _loggingLevel)
+            return;
+
         Debug.Log(message);
     }
+}
+
+public enum LoggingLevel
+{
+    None,
+    Minimal,
+    Medium,
+    Verbose
 }

@@ -33,30 +33,20 @@ public class EnemyManager : MonoBehaviour
     public void InitializeEnemyManager()
     {
         m_Enemies = new List<Enemy>();
-        EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
+        //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
         EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
         EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
     }
 
-    public void InitializeLevel(object parameter)
+    public void InitializeLevel(EnemyWave wave)
     {
-        // TODO
-        ProgressLevel();
-        // this is a placeholder obviously
-        Debug.Log("Starting level 1");
+        StartCoroutine(LevelProgressCountdown(wave));
     }
 
-    public void ProgressLevel()
-    {
-        // TODO: Replace with progress through levels and waves
-        Debug.Log("Progressing level");
-        StartCoroutine(LevelProgressCountdown());
-    }
-
-    IEnumerator LevelProgressCountdown()
+    IEnumerator LevelProgressCountdown(EnemyWave wave)
     {
         yield return new WaitForSeconds(5f);
-        SpawnWave(m_Levels[0].Waves[0]);
+        SpawnWave(wave);
     }
 
     public void SpawnWave(EnemyWave wave)
@@ -97,7 +87,7 @@ public class EnemyManager : MonoBehaviour
         //OrderEnemies();
         if (m_Enemies.Count == 0)
         {
-            ProgressLevel();
+            LevelManager.Instance.ProgressLevel();
         }
     }
 
