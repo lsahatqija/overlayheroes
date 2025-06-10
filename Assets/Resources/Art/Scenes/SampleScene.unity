@@ -2856,6 +2856,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _isLoggingEnabled: 1
+  _loggingLevel: 2
 --- !u!4 &1601144182
 Transform:
   m_ObjectHideFlags: 0

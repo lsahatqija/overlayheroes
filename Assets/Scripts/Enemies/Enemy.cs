@@ -8,6 +8,7 @@ using UnityEngine.EventSystems;
 public class Enemy : Actor
 {
     [SerializeField] EnemyData m_enemyData;
+    int m_enemyLevel;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,6 +33,9 @@ public class Enemy : Actor
         //EventBus.Subscribe(GameEvent.EnemyDamaged, TakeDamage);
         EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
         EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
+
+        m_enemyLevel = LevelManager.Instance.GetTotalCurrentLevel();
+        Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Info);
     }
 
     public override void Deinitialize(object parameter)

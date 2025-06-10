@@ -50,7 +50,7 @@ public class LevelManager : MonoBehaviour
         curWaveInLevel++;
         if (curWaveInLevel >= maxWavesInLevel)
         {
-            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!");
+            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             if (!inBossWave)
             {
                 inBossWave = true;
@@ -85,5 +85,24 @@ public class LevelManager : MonoBehaviour
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
         EnemyManager.Instance.InitializeLevel(enemyWave);
+    }
+
+    public int GetTotalCurrentLevel()
+    {
+        int totalLevel = 1;
+
+        for (int i = 0; i < zones.Count; i++)
+        {
+            if (i < currentZone)
+            {
+                totalLevel += zones[i].levels.Count;
+            }
+            else if (i == currentZone)
+            {
+                totalLevel += currentLevelInZone;
+            }
+        }
+
+        return totalLevel;
     }
 }

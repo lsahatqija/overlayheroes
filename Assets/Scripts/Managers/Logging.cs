@@ -15,9 +15,9 @@ public class Logging : MonoBehaviour
     #endregion
 
     [SerializeField] private bool _isLoggingEnabled = true;
-    [SerializeField] private LoggingLevel _loggingLevel = LoggingLevel.Medium;
+    [SerializeField] private LoggingLevel _loggingLevel = LoggingLevel.Info;
 
-    public void Log(string message, LoggingLevel messageLevel = LoggingLevel.Medium)
+    public void Log(string message, LoggingLevel messageLevel = LoggingLevel.Verbose)
     {
         if (!_isLoggingEnabled)
             return;
@@ -25,14 +25,37 @@ public class Logging : MonoBehaviour
         if (messageLevel > _loggingLevel)
             return;
 
-        Debug.Log(message);
+#if UNITY_EDITOR
+        string colorHex = ColorUtility.ToHtmlStringRGBA(EditorMessageColor(messageLevel));
+        Debug.Log($"<color=#{colorHex}>{message}</color>");
+#endif
+    }
+
+    Color EditorMessageColor(LoggingLevel level)
+    {
+        Color color = Color.white;
+
+        switch (level)
+        {
+            case LoggingLevel.Error:
+                color = Color.red;
+                break;
+            case LoggingLevel.Info:
+                color = Color.yellow;
+                break;
+            case LoggingLevel.Verbose:
+                color = Color.white;
+                break;
+        }
+
+        return color;
     }
 }
 
 public enum LoggingLevel
 {
     None,
-    Minimal,
-    Medium,
+    Error,
+    Info,
     Verbose
 }
