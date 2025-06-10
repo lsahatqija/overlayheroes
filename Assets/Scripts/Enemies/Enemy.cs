@@ -37,7 +37,7 @@ public class Enemy : Actor
         m_enemyLevel = LevelManager.Instance.GetTotalCurrentLevel();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Info);
 
-        xpValue = (int)(xpValue + Mathf.Pow((m_enemyLevel - 1), xpMultiplier));
+        xpValue = (int)(xpValue + Mathf.Pow((m_enemyLevel), xpMultiplier));
     }
 
     public override void Deinitialize(object parameter)

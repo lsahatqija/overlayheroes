@@ -50,13 +50,13 @@ public class LevelManager : MonoBehaviour
         curWaveInLevel++;
         if (curWaveInLevel >= maxWavesInLevel)
         {
-            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             if (!inBossWave)
             {
                 inBossWave = true;
                 CommenceBoss();
                 return;
             }
+            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             currentLevelInZone++;
             curWaveInLevel = 0;
             maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;

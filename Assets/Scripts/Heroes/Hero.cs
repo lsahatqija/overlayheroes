@@ -212,7 +212,7 @@ public class Hero : Actor
 
     public void UpdateStats()
     {
-        requiredXP = (int)(BaseXP + Mathf.Pow(currentLevel, XPGrowthFactor));
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
         // Max health only governed by Vitality
         m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth + 10 * heroAttributes.Vitality;
