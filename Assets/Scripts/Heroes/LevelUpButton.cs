@@ -1,4 +1,6 @@
+using System;
 using TMPro;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -12,6 +14,23 @@ public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         levelCost.SetText("");
         hero = GetComponentInParent<Hero>();
+
+        TryGetComponent(out Button button);
+        if (button != null)
+        {
+            button.onClick.AddListener(OnButtonClicked);
+        }
+        else
+        {
+            Logging.Instance.Log("Button component not found on the parent GameObject.", LoggingLevel.Info);
+        }
+    }
+
+    private void OnButtonClicked()
+    {
+        if (hero == null)
+            return;
+        hero.RequestLevelUp();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
