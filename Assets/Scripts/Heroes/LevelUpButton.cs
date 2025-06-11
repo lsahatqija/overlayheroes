@@ -31,6 +31,7 @@ public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (hero == null)
             return;
         hero.RequestLevelUp();
+        UpdateCostText();
     }
 
     public void OnPointerEnter(PointerEventData eventData)

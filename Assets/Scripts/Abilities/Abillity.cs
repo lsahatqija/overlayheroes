@@ -95,12 +95,19 @@ public abstract class Ability : ScriptableObject
 
     public virtual void ApplyParticleEffect(List<Actor> targets = null)
     {
-        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}");
+        if (targets == null || targets.Count == 0)
+        {
+            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
+            return;
+        }
+        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
         if (effectPrefab == null)
             return;
 
         foreach (Actor T in targets)
         {
+            if (T == null)
+                continue;
             GameObject effect = Instantiate(effectPrefab, T.transform.position, Quaternion.identity);
             Destroy(effect, 2f); // Destroy the effect after 2 seconds
         }
