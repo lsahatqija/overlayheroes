@@ -78,6 +78,15 @@ public class HeroManager : MonoBehaviour
         //OrderHeroes();
     }
 
+    public void DismissHeroFromParty(Hero hero)
+    {
+        if (m_Party.Contains(hero))
+        {
+            m_Party.Remove(hero);
+            Destroy(hero.gameObject);
+        }
+    }
+
     public List<Hero> GetHeroParty()
     {
         return m_Party;

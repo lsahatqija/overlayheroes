@@ -31,7 +31,7 @@ public class Actor : MonoBehaviour
     List<SpriteRenderer> m_SpriteRenderers;
 
     [SerializeField] public int xpValue = 100;
-    protected float xpMultiplier = 1.5f;
+    protected float xpMultiplier = 1.75f;
 
     public Actor()
     {
