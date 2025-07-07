@@ -28,10 +28,14 @@ public class Actor : MonoBehaviour
     private bool m_Resting;
     private float m_RestStaminaBonus = 5f;
 
+    SpriteRenderer m_actorSprite;
     List<SpriteRenderer> m_SpriteRenderers;
 
     [SerializeField] public int xpValue = 100;
     protected float xpMultiplier = 1.75f;
+
+    [SerializeField] ActorSprites m_actorSprites;
+    Coroutine actorSpriteResetCoroutine;
 
     public Actor()
     {
@@ -83,6 +87,22 @@ public class Actor : MonoBehaviour
             {
                 m_SpriteRenderers.Add(sprites[i]);
             }
+        }
+
+        if (animator != null)
+        {
+            m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (m_actorSprite != null)
+        {
+            if (m_actorSprites.idle == null)
+            {
+                m_actorSprites.idle = m_actorSprite.sprite;
+                //Logging.Instance.Log("Idle sprite is not set for actor. Defaulting to original.", LoggingLevel.Info);
+            }
+
+            SetActorSprite(ActorSpriteState.Idle);
         }
     }
 
@@ -139,6 +159,7 @@ public class Actor : MonoBehaviour
                 ability.Use(m_CurrentActorStats);
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}");
                 ProcessStamina(ability.staminaCost);
+                SetActorSprite(ActorSpriteState.Attack);
                 break;
             }
         }
@@ -148,6 +169,7 @@ public class Actor : MonoBehaviour
     {
         m_Busy = true;
         yield return new WaitForSeconds(cooldown);
+        SetActorSprite(ActorSpriteState.Idle);
         m_Busy = false;
     }
 
@@ -270,6 +292,8 @@ public class Actor : MonoBehaviour
         Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
 
         m_IsAlive = false;
+
+        SetActorSprite(ActorSpriteState.Death);
     }
 
     public void TriggerAbilityAnimation(string triggerName, Ability ability)
@@ -349,6 +373,53 @@ public class Actor : MonoBehaviour
         }
     }
 
+    public void SetActorSprite(ActorSpriteState state)
+    {
+        if (m_actorSprite == null)
+        {
+            m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
+        }
+
+        switch (state)
+        {
+            case ActorSpriteState.Idle: // idle
+                m_actorSprite.sprite = m_actorSprites.idle;
+                break;
+            case ActorSpriteState.Attack: // attack
+                if (m_actorSprites.attack != null)
+                    m_actorSprite.sprite = m_actorSprites.attack;
+                break;
+            case ActorSpriteState.Death: // death
+                if (m_actorSprites.death != null)
+                    m_actorSprite.sprite = m_actorSprites.death;
+                break;
+            case ActorSpriteState.LevelUp: // level up
+                if (m_actorSprites.levelup != null)
+                    m_actorSprite.sprite = m_actorSprites.levelup;
+                break;
+            default:
+                m_actorSprite.sprite = m_actorSprites.idle;
+                Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Verbose);
+                break;
+        }
+
+        if (actorSpriteResetCoroutine != null)
+        {
+            StopCoroutine(actorSpriteResetCoroutine);
+            actorSpriteResetCoroutine = null;
+        }
+        //if (state == ActorSpriteState.Attack)
+        //    actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1f));
+        if (state == ActorSpriteState.LevelUp)
+            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(3f));
+    }
+
+    IEnumerator ResetActorSpriteToIdle(float time)
+    {
+        yield return new WaitForSeconds(time); // wait for 1 second before resetting to idle
+
+        SetActorSprite(ActorSpriteState.Idle);
+    }
 }
 
 [Serializable]
@@ -405,4 +476,22 @@ public enum AttributeList
     Willpower,
     Constitution,
     Luck
+}
+
+
+[Serializable]
+public struct ActorSprites
+{
+    public Sprite idle;
+    public Sprite death;
+    public Sprite attack;
+    public Sprite levelup;
+}
+
+public enum ActorSpriteState
+{
+    Idle,
+    Attack,
+    Death,
+    LevelUp
 }

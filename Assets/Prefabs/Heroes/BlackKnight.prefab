@@ -159,6 +159,11 @@ MonoBehaviour:
   m_HealthBar: {fileID: 8135164894769798056}
   m_StaminaBar: {fileID: 5359247662339776663}
   xpValue: 100
+  m_actorSprites:
+    idle: {fileID: 21300000, guid: e9748d24f6716d34abc9a7086e1c597d, type: 3}
+    death: {fileID: -8631858943262867415, guid: 6a79e45b230b8c24db0511e09f5ff19e, type: 3}
+    attack: {fileID: 7442079067065649627, guid: 4978548cf2090884ea0fc26dfb37b906, type: 3}
+    levelup: {fileID: -2989024318119754585, guid: 648788f85e5f5124d9ace82ba6796048, type: 3}
   m_heroData: {fileID: 11400000, guid: 9d487610cb49e6c4885d9e14cc331cfb, type: 2}
   currentPosition: 0
   levelText: {fileID: 6818992415632151109}
@@ -422,6 +427,10 @@ PrefabInstance:
     - target: {fileID: 5095130148006486681, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6086091653323404885, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6307023836801138977, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
       propertyPath: m_AnchorMax.x

@@ -80,6 +80,7 @@ public class Hero : Actor
     [ContextMenu("Level Up")]
     public void LevelUp()
     {
+        SetActorSprite(ActorSpriteState.LevelUp);
         currentLevel++;
         // increase primary every 1st and 2nd level
         if (currentLevel % 5 == 1 || currentLevel % 5 == 2)
