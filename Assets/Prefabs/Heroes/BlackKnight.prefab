@@ -143,16 +143,16 @@ MonoBehaviour:
     s_MaximumStamina: 0
     s_StaminaRegeneration: 0
     s_BuffDuration: 0
-    s_PhysicalDamageResistance: 0
-    s_MagicDamageResistance: 0
-    s_HolyDamageResistance: 0
-    s_ResistanceCurse: 0
-    s_ResistanceFreeze: 0
-    s_ResistancePoison: 0
-    s_ResistanceBurn: 0
-    s_ResistanceShock: 0
-    s_ResistanceBleed: 0
-    s_ItemDropChance: 0
+    s_PhysicalDamageResistance: 0.1
+    s_MagicDamageResistance: 0.1
+    s_HolyDamageResistance: 0.1
+    s_ResistanceCurse: 0.1
+    s_ResistanceFreeze: 0.1
+    s_ResistancePoison: 0.1
+    s_ResistanceBurn: 0.1
+    s_ResistanceShock: 0.1
+    s_ResistanceBleed: 0.1
+    s_ItemDropChance: 0.1
   PreventOneShot: 0
   m_Targetable: 0
   m_IsAlive: 0
@@ -160,10 +160,12 @@ MonoBehaviour:
   m_StaminaBar: {fileID: 5359247662339776663}
   xpValue: 100
   m_actorSprites:
-    idle: {fileID: 21300000, guid: e9748d24f6716d34abc9a7086e1c597d, type: 3}
-    death: {fileID: -8631858943262867415, guid: 6a79e45b230b8c24db0511e09f5ff19e, type: 3}
-    attack: {fileID: 7442079067065649627, guid: 4978548cf2090884ea0fc26dfb37b906, type: 3}
-    levelup: {fileID: -2989024318119754585, guid: 648788f85e5f5124d9ace82ba6796048, type: 3}
+    idle: {fileID: 21300000, guid: 437415e3d1fa592449e872126ba0bd9b, type: 3}
+    death: {fileID: 21300000, guid: 45d15bf2c17269a4cbd87ab295d9368b, type: 3}
+    abilityOne: {fileID: 21300000, guid: 87473144930563b46b4874fafb81e9e1, type: 3}
+    abilityTwo: {fileID: 21300000, guid: 3cd46de36c82ab54e952d7d0eaabca00, type: 3}
+    abilityThree: {fileID: 0}
+    levelup: {fileID: 21300000, guid: 2146d8459de7f2e40b8c761e2003ec06, type: 3}
   m_heroData: {fileID: 11400000, guid: 9d487610cb49e6c4885d9e14cc331cfb, type: 2}
   currentPosition: 0
   levelText: {fileID: 6818992415632151109}
@@ -263,7 +265,7 @@ Transform:
   m_GameObject: {fileID: 4419786423277181088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.06, y: 1.901, z: 0}
+  m_LocalPosition: {x: 0.06, y: 3.03, z: 0}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -313,7 +315,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: e9748d24f6716d34abc9a7086e1c597d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 437415e3d1fa592449e872126ba0bd9b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

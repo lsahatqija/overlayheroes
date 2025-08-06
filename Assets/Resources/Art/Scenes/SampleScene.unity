@@ -2990,7 +2990,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHeroesInParty: 4
   currentLevel: 1
-  ActorSize: 0.8
+  ActorSize: 0.7
 --- !u!4 &1823053891
 Transform:
   m_ObjectHideFlags: 0

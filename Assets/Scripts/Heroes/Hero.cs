@@ -216,23 +216,23 @@ public class Hero : Actor
         requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
         // Max health only governed by Vitality
-        m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth + 10 * heroAttributes.Vitality;
-        m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration + .1f * heroAttributes.Vitality + 0.1f * heroAttributes.Willpower + 0.1f * heroAttributes.Constitution;
+        m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth + 2.25f * heroAttributes.Vitality;
+        m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration + .01f * heroAttributes.Vitality + 0.01f * heroAttributes.Willpower + 0.01f * heroAttributes.Constitution;
 
-        m_CurrentActorStats.s_AttackDamage = m_BaseActorStats.s_AttackDamage + .1f * heroAttributes.Strength;
+        m_CurrentActorStats.s_AttackDamage = m_BaseActorStats.s_AttackDamage + .01f * heroAttributes.Strength;
         m_CurrentActorStats.s_ArmorPenetration = m_BaseActorStats.s_ArmorPenetration + .01f * heroAttributes.Strength + .01f * heroAttributes.Intelligence;
         m_CurrentActorStats.s_AttackSpeed = m_BaseActorStats.s_AttackSpeed + .01f * heroAttributes.Dexterity;
         m_CurrentActorStats.s_CriticalChance = m_BaseActorStats.s_CriticalChance + .01f * heroAttributes.Dexterity + .01f * heroAttributes.Intelligence + .02f * heroAttributes.Luck;
         m_CurrentActorStats.s_CriticalDamageMultiplier = m_BaseActorStats.s_CriticalDamageMultiplier + .01f * heroAttributes.Strength + .01f * heroAttributes.Faith + .02f * heroAttributes.Willpower;
         
-        m_CurrentActorStats.s_MagicEfficiency = m_BaseActorStats.s_MagicEfficiency + .1f * heroAttributes.Intelligence + .1f * heroAttributes.Faith;
+        m_CurrentActorStats.s_MagicEfficiency = m_BaseActorStats.s_MagicEfficiency + .01f * heroAttributes.Intelligence + .01f * heroAttributes.Faith;
 
         m_CurrentActorStats.s_DodgeChance = Mathf.Clamp(m_BaseActorStats.s_DodgeChance + .01f * heroAttributes.Dexterity + .02f * heroAttributes.Luck, 0f, .8f);    // dodge chance capped at 80%
                 
-        m_CurrentActorStats.s_HealingEfficiency = m_BaseActorStats.s_HealingEfficiency + .1f * heroAttributes.Faith + .1f * heroAttributes.Constitution;
-        m_CurrentActorStats.s_MaximumStamina = m_BaseActorStats.s_MaximumStamina + 10f * heroAttributes.Endurance;
+        m_CurrentActorStats.s_HealingEfficiency = m_BaseActorStats.s_HealingEfficiency + .01f * heroAttributes.Faith + .01f * heroAttributes.Constitution;
+        m_CurrentActorStats.s_MaximumStamina = m_BaseActorStats.s_MaximumStamina + 2.25f * heroAttributes.Endurance;
         m_CurrentActorStats.s_StaminaRegeneration = m_BaseActorStats.s_StaminaRegeneration + .25f * heroAttributes.Endurance + 0.25f * heroAttributes.Constitution;
-        m_CurrentActorStats.s_BuffDuration = m_BaseActorStats.s_BuffDuration + 2.5f * heroAttributes.Willpower;
+        m_CurrentActorStats.s_BuffDuration = m_BaseActorStats.s_BuffDuration + .25f * heroAttributes.Willpower;
 
         m_CurrentActorStats.s_PhysicalDamageResistance = m_BaseActorStats.s_PhysicalDamageResistance + .1f * heroAttributes.Constitution;     // divide incoming physical damage by this
         m_CurrentActorStats.s_MagicDamageResistance = m_BaseActorStats.s_MagicDamageResistance + .1f * heroAttributes.Intelligence;        // divide incoming magical damage by this

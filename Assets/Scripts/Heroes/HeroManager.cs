@@ -73,7 +73,7 @@ public class HeroManager : MonoBehaviour
         if (m_Party.Contains(_hero)) 
         {
             m_Party.Remove(_hero);
-            Destroy(_hero.gameObject);
+            Destroy(_hero.gameObject, 5f);
         }
         //OrderHeroes();
     }

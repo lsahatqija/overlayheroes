@@ -168,8 +168,9 @@ public class Actor : MonoBehaviour
     IEnumerator BusyCooldown(float cooldown = 1f)
     {
         m_Busy = true;
-        yield return new WaitForSeconds(cooldown);
+        yield return new WaitForSeconds(cooldown * .5f);
         SetActorSprite(ActorSpriteState.Idle);
+        yield return new WaitForSeconds(cooldown * .5f);
         m_Busy = false;
     }
 
@@ -309,7 +310,7 @@ public class Actor : MonoBehaviour
         animator.Play(animationName);
 
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float abilityActivationTime = stateInfo.length * 0.5f; // Activate at 50% of the animation
+        float abilityActivationTime = stateInfo.length * 0.15f; // Activate at 15% of the animation
         yield return new WaitForSeconds(abilityActivationTime);
 
         ability.ApplyEffect();
@@ -386,8 +387,8 @@ public class Actor : MonoBehaviour
                 m_actorSprite.sprite = m_actorSprites.idle;
                 break;
             case ActorSpriteState.Attack: // attack
-                if (m_actorSprites.attack != null)
-                    m_actorSprite.sprite = m_actorSprites.attack;
+                if (m_actorSprites.abilityOne != null)
+                    m_actorSprite.sprite = m_actorSprites.abilityOne;
                 break;
             case ActorSpriteState.Death: // death
                 if (m_actorSprites.death != null)
@@ -411,7 +412,7 @@ public class Actor : MonoBehaviour
         //if (state == ActorSpriteState.Attack)
         //    actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1f));
         if (state == ActorSpriteState.LevelUp)
-            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(3f));
+            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1.5f));
     }
 
     IEnumerator ResetActorSpriteToIdle(float time)
@@ -484,7 +485,9 @@ public struct ActorSprites
 {
     public Sprite idle;
     public Sprite death;
-    public Sprite attack;
+    public Sprite abilityOne;
+    public Sprite abilityTwo;
+    public Sprite abilityThree;
     public Sprite levelup;
 }
 
