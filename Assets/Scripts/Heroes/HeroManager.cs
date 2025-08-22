@@ -70,12 +70,19 @@ public class HeroManager : MonoBehaviour
     {
         DamageInfo damageInfo = parameter as DamageInfo;
         Hero _hero = damageInfo.Target as Hero;
-        if (m_Party.Contains(_hero)) 
+        
+        StartCoroutine(RemoveHeroFromParty(_hero));
+    }
+
+    public IEnumerator RemoveHeroFromParty(Hero _hero)
+    {
+        yield return new WaitForSeconds(5f);
+
+        if (m_Party.Contains(_hero))
         {
             m_Party.Remove(_hero);
-            Destroy(_hero.gameObject, 5f);
+            Destroy(_hero.gameObject);
         }
-        //OrderHeroes();
     }
 
     public void DismissHeroFromParty(Hero hero)

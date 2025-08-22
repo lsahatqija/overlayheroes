@@ -268,6 +268,13 @@ MonoBehaviour:
   m_HealthBar: {fileID: 2958141769060063212}
   m_StaminaBar: {fileID: 5819682405111493661}
   xpValue: 1000
+  m_actorSprites:
+    idle: {fileID: 21300000, guid: fbc8c13399346314c9e4e62d75459f2f, type: 3}
+    death: {fileID: 21300000, guid: 2bdf95f7fbcf06b4fb2bc5cf66d8be1f, type: 3}
+    abilityOne: {fileID: 21300000, guid: 7ddfbae2bced4d1439b93e9b03701b34, type: 3}
+    abilityTwo: {fileID: 0}
+    abilityThree: {fileID: 0}
+    levelup: {fileID: 0}
   m_enemyData: {fileID: 11400000, guid: 86d31ed2ce35f69479737bd6684fe0f5, type: 2}
 --- !u!114 &782140848439949211
 MonoBehaviour:
@@ -365,8 +372,8 @@ Transform:
   m_GameObject: {fileID: 1982492988181156854}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.012, y: 2.47, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: -0.012, y: 3.43, z: 0}
+  m_LocalScale: {x: 0.45000002, y: 0.45000002, z: 0.45000002}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2372571496328674126}
@@ -415,12 +422,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6703006129110156946, guid: cc7f483c21846fa4cb52d61eac2ea4e3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fbc8c13399346314c9e4e62d75459f2f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 7.15, y: 9.83}
+  m_Size: {x: 15.359999, y: 15.359999}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
