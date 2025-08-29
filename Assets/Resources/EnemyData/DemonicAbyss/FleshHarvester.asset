@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: FleshHarvester
   m_EditorClassIdentifier: 
-  EnemyClass: 
-  EnemyType: 0
+  EnemyClass: Flesh Harvester
+  EnemyType: 2
   abilities: []
   positionPreference: 1

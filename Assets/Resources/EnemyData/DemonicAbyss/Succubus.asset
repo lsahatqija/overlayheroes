@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Succubus
   m_EditorClassIdentifier: 
   EnemyClass: Succubus
-  EnemyType: 0
+  EnemyType: 1
   abilities: []
   positionPreference: 2

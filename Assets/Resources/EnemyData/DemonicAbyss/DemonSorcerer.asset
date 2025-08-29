@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: DemonSorcerer
   m_EditorClassIdentifier: 
   EnemyClass: Sorcerer
-  EnemyType: 0
+  EnemyType: 1
   abilities: []
   positionPreference: 3

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Possessor
   m_EditorClassIdentifier: 
   EnemyClass: Possessor
-  EnemyType: 0
+  EnemyType: 2
   abilities: []
   positionPreference: 2
