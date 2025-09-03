@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Sorcerer
   EnemyType: 1
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: d649d7827c3c4314bb9678584be61d2a, type: 2}
   positionPreference: 3

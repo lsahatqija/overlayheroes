@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Wizard
   EnemyType: 2
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: c9f983fc1f56d924586a3acf2553e76c, type: 2}
+  - {fileID: 11400000, guid: d649d7827c3c4314bb9678584be61d2a, type: 2}
   positionPreference: 4
