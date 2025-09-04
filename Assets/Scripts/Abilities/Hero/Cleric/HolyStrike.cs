@@ -10,7 +10,7 @@ public class HolyStrike : Ability
     {
         Actor target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
 
-        if (target == null)
+        if (target == null || !target.m_IsAlive)
             return;
 
         float dmgAmount = BaseDamageAmount;;

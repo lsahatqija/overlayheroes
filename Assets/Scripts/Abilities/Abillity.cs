@@ -93,7 +93,7 @@ public abstract class Ability : ScriptableObject
     public abstract bool CheckCondition();
     public abstract void ApplyEffect();
 
-    public virtual void ApplyParticleEffect(List<Actor> targets = null)
+    public virtual void ApplyParticleEffect(List<Actor> targets = null, float yOffset = 1f)
     {
         if (targets == null || targets.Count == 0)
         {
@@ -108,7 +108,7 @@ public abstract class Ability : ScriptableObject
         {
             if (T == null)
                 continue;
-            GameObject effect = Instantiate(effectPrefab, T.transform.position + Vector3.up, Quaternion.identity);
+            GameObject effect = Instantiate(effectPrefab, T.transform.position + Vector3.up * yOffset, Quaternion.identity);
             Destroy(effect, 2f); // Destroy the effect after 2 seconds
         }
     }

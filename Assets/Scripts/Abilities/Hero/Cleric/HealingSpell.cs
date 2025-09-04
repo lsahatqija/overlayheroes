@@ -13,6 +13,7 @@ public class HealingSpell : Ability
 
         foreach (Hero hero in HeroManager.Instance.GetHeroParty())
         {
+            if (!hero.m_IsAlive) continue;
             // get lowest health hero
             if (hero.HealthPercentage() < target.HealthPercentage() && hero != owner)
                 target = hero;
@@ -32,7 +33,7 @@ public class HealingSpell : Ability
         actors.Add(target);
         if (target != owner)
             actors.Add(owner);
-        ApplyParticleEffect(actors);
+        ApplyParticleEffect(actors, 0f);
     }
 
     public override bool CheckCondition()
