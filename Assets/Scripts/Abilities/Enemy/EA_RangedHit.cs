@@ -1,28 +1,23 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "Enemy Arrow", menuName = "Ability/Enemy/Enemy Arrow")]
-public class EnemyArrow : Ability
+[CreateAssetMenu(fileName = "Ranged Hit", menuName = "Ability/Enemy/Ranged Hit")]
+public class EA_RangedHit : Ability
 {
     public float BaseDamage = 10f;
 
     public override void ApplyEffect()
     {
-        int r = Random.Range(0, HeroManager.Instance.GetHeroParty().Count);
-        Actor target = HeroManager.Instance.GetHeroParty()[r];
-
-        // find nearest enemy
         if (HeroManager.Instance.GetHeroParty().Count == 0)
             return;
 
-        foreach(Hero H in HeroManager.Instance.GetHeroParty())
-        {
-            if (H.HealthPercentage() < target.HealthPercentage())
-                target = H;
-        }
+        // find random target
+        int r = Random.Range(0, HeroManager.Instance.GetHeroParty().Count);
+        Actor target = HeroManager.Instance.GetHeroParty()[r];
 
         if (target != null)
         {
+            Logging.Instance.Log($"Enemy {owner.name} uses Ranged Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;

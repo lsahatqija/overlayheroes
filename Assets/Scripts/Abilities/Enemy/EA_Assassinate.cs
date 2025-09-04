@@ -1,18 +1,30 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "EnemyCleave", menuName = "Ability/Enemy/Enemy Cleave")]
-public class EnemyCleave : Ability
+[CreateAssetMenu(fileName = "Assassinate", menuName = "Ability/Enemy/Assassinate")]
+public class EA_Assassinate : Ability
 {
     public float BaseDamage = 10f;
+
     public override void ApplyEffect()
     {
         // find nearest enemy
         if (HeroManager.Instance.GetHeroParty().Count == 0)
             return;
 
-        foreach (Actor target in HeroManager.Instance.GetHeroParty())
+        int r = Random.Range(0, HeroManager.Instance.GetHeroParty().Count);
+        Actor target = HeroManager.Instance.GetHeroParty()[r];
+
+        // target the hero with the lowest health percentage
+        foreach (Hero H in HeroManager.Instance.GetHeroParty())
         {
+            if (H.HealthPercentage() < target.HealthPercentage())
+                target = H;
+        }
+
+        if (target != null)
+        {
+            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
