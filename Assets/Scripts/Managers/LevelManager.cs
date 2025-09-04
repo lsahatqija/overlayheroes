@@ -43,6 +43,8 @@ public class LevelManager : MonoBehaviour
         maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         curWaveInLevel = 0;
         inBossWave = false;
+
+        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => ProgressLevel());
     }
 
     public void ProgressLevel()

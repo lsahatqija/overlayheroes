@@ -50,9 +50,10 @@ public class Enemy : Actor
 
     public override void Die(object parameter)
     {
-        base.Die(parameter);
-
+        if (!m_IsAlive) return;
         EventBus.Publish(GameEvent.EnemyDefeated, parameter);
+
+        base.Die(parameter);
     }
 
     public int GetPreferredPosition()

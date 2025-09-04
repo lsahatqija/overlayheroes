@@ -57,11 +57,13 @@ public enum GameEvent
     HeroDamaged,
     HeroHealed,
     HeroDied,
+    HeroPartyWiped,
 
     EnemySpawned,
     EnemyHealed,
     EnemyDamaged,
     EnemyDefeated,
+    EnemyPartyWiped,
 
     DamageEvent,
 

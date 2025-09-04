@@ -81,16 +81,6 @@ public class EnemyManager : MonoBehaviour
         Enemy _enemy = damageInfo.Target as Enemy;
 
         StartCoroutine(RemoveEnemyFromParty(_enemy));
-        //if (m_Enemies.Contains(_enemy))
-        //{
-        //    m_Enemies.Remove(_enemy);
-        //    Destroy(_enemy.gameObject);
-        //}
-        ////OrderEnemies();
-        //if (m_Enemies.Count == 0)
-        //{
-        //    LevelManager.Instance.ProgressLevel();
-        //}
     }
 
     public IEnumerator RemoveEnemyFromParty(Enemy enemy)
@@ -105,7 +95,8 @@ public class EnemyManager : MonoBehaviour
 
         if (m_Enemies.Count == 0)
         {
-            LevelManager.Instance.ProgressLevel();
+            //LevelManager.Instance.ProgressLevel();
+            EventBus.Publish(GameEvent.EnemyPartyWiped, this);
         }
     }
 

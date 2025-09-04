@@ -288,7 +288,9 @@ public class Actor : MonoBehaviour
 
     public virtual void Die(object parameter)
     {
-        // TODO
+        if (!m_IsAlive)
+            return;
+
         DamageInfo damage = parameter as DamageInfo;
         Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
 
@@ -379,6 +381,13 @@ public class Actor : MonoBehaviour
         if (m_actorSprite == null)
         {
             m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (!m_IsAlive)
+        {
+            if (m_actorSprites.death != null)
+                m_actorSprite.sprite = m_actorSprites.death;
+            return;
         }
 
         switch (state)
