@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Cleric-Healing Spell
   m_EditorClassIdentifier: 
   abilityName: Healing Spell
-  cooldown: 3
+  cooldown: 5
   animationName: Attack
   staminaCost: 20
   damageType: 2
+  statusEffectType: 0
   scalingAttribute: 5
   scalingFactor: 0.1
-  effectPrefab: {fileID: 2024851325633165371, guid: a61018e1f4d5cea4eb6403f2c7e3d6f7, type: 3}
-  BaseHealAmount: 2
+  effectPrefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
+  isUseable: 0
+  BaseHealAmount: 2.5

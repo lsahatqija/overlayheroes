@@ -15,6 +15,8 @@ MonoBehaviour:
   EnemyClass: Wizard
   EnemyType: 2
   abilities:
-  - {fileID: 11400000, guid: c9f983fc1f56d924586a3acf2553e76c, type: 2}
-  - {fileID: 11400000, guid: d649d7827c3c4314bb9678584be61d2a, type: 2}
+  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
+  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
+  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
+  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
   positionPreference: 4

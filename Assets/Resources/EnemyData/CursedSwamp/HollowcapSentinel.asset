@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Hollowcap Sentinel
   EnemyType: 1
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
+  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
   positionPreference: 1

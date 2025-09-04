@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c51f4ccb3249b4a9747df44503f639, type: 3}
+  m_Name: Assassinate
+  m_EditorClassIdentifier: 
+  abilityName: Assassinate
+  cooldown: 15
+  animationName: Attack
+  staminaCost: 35
+  damageType: 0
+  statusEffectType: 0
+  scalingAttribute: 0
+  scalingFactor: 0.1
+  effectPrefab: {fileID: 8525990746615576120, guid: b85d21f3b8fed714bacf0c4fd50fa512, type: 3}
+  isUseable: 0
+  BaseDamage: 10

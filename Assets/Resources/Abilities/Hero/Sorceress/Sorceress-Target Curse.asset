@@ -20,7 +20,8 @@ MonoBehaviour:
   statusEffectType: 4
   scalingAttribute: 4
   scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 6167149232108212709, guid: 4c6ad8144a06cf142b542e578b0d7674, type: 3}
+  isUseable: 0
   BaseDamage: 1
   statusEffectDuration: 10
   statusEffectTick: 1

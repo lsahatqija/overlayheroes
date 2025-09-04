@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Fungal Fey
   EnemyType: 0
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
   positionPreference: 2

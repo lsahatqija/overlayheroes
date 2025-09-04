@@ -15,5 +15,5 @@ MonoBehaviour:
   EnemyClass: Jailer
   EnemyType: 0
   abilities:
-  - {fileID: 11400000, guid: d4daaaff72c26a444aeebd6820f27d0c, type: 2}
+  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
   positionPreference: 1

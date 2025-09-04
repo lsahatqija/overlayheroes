@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Swamp Witch
   EnemyType: 1
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
+  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
   positionPreference: 3

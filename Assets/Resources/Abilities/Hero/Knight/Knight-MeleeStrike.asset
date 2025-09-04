@@ -17,7 +17,9 @@ MonoBehaviour:
   animationName: Attack
   staminaCost: 20
   damageType: 0
+  statusEffectType: 0
   scalingAttribute: 2
   scalingFactor: 0.1
-  effectPrefab: {fileID: 7073750409046302560, guid: 149c3ccef68c7d34d9bb42df424a0a34, type: 3}
+  effectPrefab: {fileID: 7901957642597279164, guid: 898a32187e82a6c4385fe4b0504b3df8, type: 3}
+  isUseable: 0
   BaseDamage: 5

@@ -15,5 +15,6 @@ MonoBehaviour:
   EnemyClass: Acolyte
   EnemyType: 0
   abilities:
-  - {fileID: 11400000, guid: c9f983fc1f56d924586a3acf2553e76c, type: 2}
+  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
+  - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
   positionPreference: 3
