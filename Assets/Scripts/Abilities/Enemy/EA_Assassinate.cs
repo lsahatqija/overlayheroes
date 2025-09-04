@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Assassinate", menuName = "Ability/Enemy/Assassinate")]
 public class EA_Assassinate : Ability
@@ -32,6 +33,9 @@ public class EA_Assassinate : Ability
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
         }
+        List<Actor> targets = new List<Actor>();
+        targets.Add(target);
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

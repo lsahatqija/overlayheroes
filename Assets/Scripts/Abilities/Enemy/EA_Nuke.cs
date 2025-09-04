@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Nuke", menuName = "Ability/Enemy/Nuke")]
 
@@ -26,6 +27,7 @@ public class EA_Nuke : Ability
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
         }
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

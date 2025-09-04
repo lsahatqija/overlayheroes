@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Melee Cleave", menuName = "Ability/Enemy/Melee Cleave")]
 public class EA_MeleeCleave : Ability
@@ -29,6 +30,7 @@ public class EA_MeleeCleave : Ability
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, ownerStats.s_ArmorPenetration, damageType);
             EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
         }
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()
