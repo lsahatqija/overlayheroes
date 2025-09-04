@@ -108,7 +108,7 @@ public abstract class Ability : ScriptableObject
         {
             if (T == null)
                 continue;
-            GameObject effect = Instantiate(effectPrefab, T.transform.position, Quaternion.identity);
+            GameObject effect = Instantiate(effectPrefab, T.transform.position + Vector3.up, Quaternion.identity);
             Destroy(effect, 2f); // Destroy the effect after 2 seconds
         }
     }
