@@ -34,7 +34,6 @@ public class EnemyArrow : Ability
 
     public override bool CheckCondition()
     {
-
         if (EnemyManager.Instance.GetEnemyList().Count > 0)
             return true;
 
