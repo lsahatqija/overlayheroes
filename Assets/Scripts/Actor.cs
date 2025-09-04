@@ -504,6 +504,8 @@ public enum ActorSpriteState
 {
     Idle,
     Attack,
+    Ability,
+    Ultimate,
     Death,
     LevelUp
 }
