@@ -1,43 +1,44 @@
-using NUnit.Framework;
-using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class HeroRecruiter : MonoBehaviour
 {
-    #region Singleton
-    public static HeroRecruiter Instance;
+    [SerializeField] private GameObject heroPrefab;
+    Hero hero;
 
-    private void Awake()
+    [SerializeField] private TextMeshProUGUI m_HeroName;
+    [SerializeField] Image heroPortrait;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
-    [SerializeField] List<GameObject> m_heroPrefabs;
-
-    bool m_menuOpen = false;
-
-    Animator m_animator;
-
-    private void Start()
-    {
-        TryGetComponent(out m_animator);
+        heroPrefab.TryGetComponent(out hero);
+        Initialize();
     }
 
-    public void RecruiteHero(int index)
+    public void AssignHeroPrefab(GameObject prefab)
     {
-        if (index < 0 || index >= m_heroPrefabs.Count)
+        heroPrefab = prefab;
+        heroPrefab.TryGetComponent(out hero);
+        Initialize();
+    }
+
+    void Initialize()
+    {
+        if (hero == null)
             return;
-        //GameObject _hero = Instantiate(m_heroPrefabs[index]);
-        EventBus.Publish(GameEvent.HeroRecruited, m_heroPrefabs[index]);
+
+        m_HeroName.SetText(hero.GetHeroData().HeroClass);
+        heroPortrait.sprite = hero.GetHeroData().heroPortrait;
     }
 
-    public void ToggleMenu()
-    {
-        m_menuOpen = !m_menuOpen;
-        m_animator.SetBool("Open", m_menuOpen);
+    public void AttemptRecruit()
+    {          
+        if (heroPrefab == null)
+            return;
+        Logging.Instance.Log($"Attempting to recruit {hero.GetHeroData().HeroClass}");
+        HeroRecruiterMenu.Instance.RecruitHero(heroPrefab);
     }
 }

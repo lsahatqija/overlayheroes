@@ -14,6 +14,8 @@ public class HeroData : ScriptableObject
 
     [Tooltip("The hero's position preference in the team. 1 is the most forward position, 16 is the most back position.")]
     [Range(1, 16)] public int positionPreference;
+
+    public Sprite heroPortrait;
 }
 
 public enum HeroType

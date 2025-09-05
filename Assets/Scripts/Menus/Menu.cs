@@ -1,0 +1,21 @@
+using UnityEngine;
+using NUnit.Framework;
+using System.Collections.Generic;
+
+public class Menu : MonoBehaviour
+{
+    protected bool m_menuOpen = false;
+
+    protected Animator m_animator;
+
+    private void Start()
+    {
+        TryGetComponent(out m_animator);
+    }
+
+    public void ToggleMenu()
+    {
+        m_menuOpen = !m_menuOpen;
+        m_animator.SetBool("Open", m_menuOpen);
+    }
+}

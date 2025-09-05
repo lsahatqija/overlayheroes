@@ -360,9 +360,9 @@ MonoBehaviour:
   m_actorSprites:
     idle: {fileID: 21300000, guid: 55e44f9ec709c9b4ca0b0ecb0eb8716e, type: 3}
     death: {fileID: 21300000, guid: 764a87b77c4b8bf4a900da8840811d77, type: 3}
-    abilityOne: {fileID: 21300000, guid: 3c32650f935648140b4f6d785056a2dd, type: 3}
-    abilityTwo: {fileID: 0}
-    abilityThree: {fileID: 0}
+    attack: {fileID: 21300000, guid: 3c32650f935648140b4f6d785056a2dd, type: 3}
+    ability: {fileID: 0}
+    ultimate: {fileID: 0}
     levelup: {fileID: 0}
   m_enemyData: {fileID: 11400000, guid: 24fc8e32d092740409e1ee0a9e86247f, type: 2}
 --- !u!114 &1084309490704328933

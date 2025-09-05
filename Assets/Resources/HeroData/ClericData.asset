@@ -31,3 +31,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 40c3dcd5504e99a42a5feeee389d4be5, type: 2}
   - {fileID: 11400000, guid: ba2be0757f4b1fb4b9196816c6409044, type: 2}
   positionPreference: 16
+  heroPortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}

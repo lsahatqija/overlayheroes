@@ -299,4 +299,9 @@ public class Hero : Actor
             levelUpButton.interactable = false;
         }
     }
+
+    public HeroData GetHeroData()
+    {
+        return m_heroData;
+    }
 }

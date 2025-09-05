@@ -48,8 +48,9 @@ public class LevelManager : MonoBehaviour
     }
 
     public void ProgressLevel()
-    {
+    {        
         curWaveInLevel++;
+
         if (curWaveInLevel >= maxWavesInLevel)
         {
             if (!inBossWave)
@@ -58,6 +59,9 @@ public class LevelManager : MonoBehaviour
                 CommenceBoss();
                 return;
             }
+            else
+                inBossWave = false;
+            
             Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             currentLevelInZone++;
             curWaveInLevel = 0;
@@ -75,7 +79,7 @@ public class LevelManager : MonoBehaviour
                 }
             }
         }
-
+       
         // we pick a random wave from the list, excluding the first wave
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);

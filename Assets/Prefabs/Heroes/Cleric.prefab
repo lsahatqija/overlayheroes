@@ -162,9 +162,9 @@ MonoBehaviour:
   m_actorSprites:
     idle: {fileID: 21300000, guid: bd02de4c677e75a41baaa36412187749, type: 3}
     death: {fileID: 21300000, guid: 84e7be9d7e4c7924a9cdee4ec697c044, type: 3}
-    abilityOne: {fileID: 21300000, guid: 932ae4de188ace640a8c4a253bcd7bab, type: 3}
-    abilityTwo: {fileID: 21300000, guid: 184af468b97a4c644850f1660e4fd27b, type: 3}
-    abilityThree: {fileID: 0}
+    attack: {fileID: 21300000, guid: 932ae4de188ace640a8c4a253bcd7bab, type: 3}
+    ability: {fileID: 0}
+    ultimate: {fileID: 0}
     levelup: {fileID: 21300000, guid: 685d17583efcb5d4c9f5574f1ef0a196, type: 3}
   m_heroData: {fileID: 11400000, guid: b82650c0c046af94f8eecff2b2b72419, type: 2}
   currentPosition: 0

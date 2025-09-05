@@ -44,7 +44,7 @@ public class Actor : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (!m_IsAlive)
+        if (!m_IsAlive || m_Busy)
         {
             return;
         }
@@ -385,8 +385,8 @@ public class Actor : MonoBehaviour
 
         if (!m_IsAlive)
         {
-            if (m_actorSprites.death != null)
-                m_actorSprite.sprite = m_actorSprites.death;
+            //if (m_actorSprites.death != null)
+                //m_actorSprite.sprite = m_actorSprites.death;
             return;
         }
 
@@ -396,8 +396,8 @@ public class Actor : MonoBehaviour
                 m_actorSprite.sprite = m_actorSprites.idle;
                 break;
             case ActorSpriteState.Attack: // attack
-                if (m_actorSprites.abilityOne != null)
-                    m_actorSprite.sprite = m_actorSprites.abilityOne;
+                if (m_actorSprites.attack != null)
+                    m_actorSprite.sprite = m_actorSprites.attack;
                 break;
             case ActorSpriteState.Death: // death
                 if (m_actorSprites.death != null)
@@ -406,6 +406,7 @@ public class Actor : MonoBehaviour
             case ActorSpriteState.LevelUp: // level up
                 if (m_actorSprites.levelup != null)
                     m_actorSprite.sprite = m_actorSprites.levelup;
+                StartCoroutine(BusyCooldown(1.5f));
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;
@@ -494,9 +495,9 @@ public struct ActorSprites
 {
     public Sprite idle;
     public Sprite death;
-    public Sprite abilityOne;
-    public Sprite abilityTwo;
-    public Sprite abilityThree;
+    public Sprite attack;
+    public Sprite ability;
+    public Sprite ultimate;
     public Sprite levelup;
 }
 
