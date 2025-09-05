@@ -1080,8 +1080,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280995298
-  m_fontColor: {r: 0.8867924, g: 0.8053732, b: 0.16313636, a: 1}
+    rgba: 4287220452
+  m_fontColor: {r: 0.89411765, g: 0.7921569, b: 0.5372549, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

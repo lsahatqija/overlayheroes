@@ -251,7 +251,7 @@ public class Hero : Actor
         m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
 
         if (levelText != null)
-            levelText.SetText($"Lv{currentLevel}");
+            levelText.SetText($"Lv {currentLevel}");
     }
 
     public override void Die(object parameter)
