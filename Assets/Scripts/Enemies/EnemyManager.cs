@@ -55,6 +55,8 @@ public class EnemyManager : MonoBehaviour
         {
             AddEnemyToParty(enemy.gameObject);
         }
+
+        EventBus.Publish(GameEvent.EnemyPartySpawned, m_Enemies);
     }
 
     public void AddEnemyToParty(object parameter)
@@ -150,4 +152,6 @@ public class EnemyManager : MonoBehaviour
             _enemy.TakeDamage(damageInfo);
         }
     }
+
+
 }

@@ -64,6 +64,7 @@ public enum GameEvent
     EnemyDamaged,
     EnemyDefeated,
     EnemyPartyWiped,
+    EnemyPartySpawned,
 
     DamageEvent,
 

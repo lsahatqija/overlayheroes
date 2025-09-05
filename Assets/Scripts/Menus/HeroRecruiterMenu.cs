@@ -19,6 +19,27 @@ public class HeroRecruiterMenu : Menu
 
     [SerializeField] List<GameObject> m_heroPrefabs;
 
+    [SerializeField] GameObject heroRecruiterPrefab;
+    [SerializeField] Transform heroRecruiterHolder;
+
+    protected override void Start()
+    {
+        base.Start();
+
+        PopulateHeroList();
+    }
+
+    private void PopulateHeroList()
+    {
+        foreach (GameObject pf in m_heroPrefabs)
+        {
+            GameObject hrgo = Instantiate(heroRecruiterPrefab, heroRecruiterHolder);
+            hrgo.TryGetComponent(out HeroRecruiter hr);
+            if (hr != null)
+                hr.AssignHeroPrefab(pf);
+        }
+    }
+
     public void RecruiteHero(int index)
     {
         if (index < 0 || index >= m_heroPrefabs.Count)

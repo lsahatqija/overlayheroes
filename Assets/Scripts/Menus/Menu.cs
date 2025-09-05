@@ -8,7 +8,7 @@ public class Menu : MonoBehaviour
 
     protected Animator m_animator;
 
-    private void Start()
+    protected virtual void Start()
     {
         TryGetComponent(out m_animator);
     }

@@ -75,7 +75,13 @@ public class LevelManager : MonoBehaviour
                 {
                     // TODO handle end of game
                     Logging.Instance.Log("All zones completed!");
-                    return;
+                    
+                    //repeat 
+                    currentLevelInZone = 0;
+                    currentZone = 0;
+                    curWaveInLevel = 0;
+
+                    //return;
                 }
             }
         }
@@ -110,5 +116,35 @@ public class LevelManager : MonoBehaviour
         }
 
         return totalLevel;
+    }
+
+    public ZoneSO GetCurrentZone()
+    {
+        return zones[currentZone];
+    }
+
+    public LevelSO GetCurrentLevel()
+    {
+        return zones[currentZone].levels[currentLevelInZone];
+    }
+
+    public Vector2 GetLevelProgression()
+    {
+        return new Vector2(curWaveInLevel, maxWavesInLevel);
+    }
+
+    public Vector2 GetZoneProgression()
+    {
+        return new Vector2(currentLevelInZone + 1, zones[currentZone].levels.Count);
+    }
+
+    public Vector2 GetGameProgression()
+    {
+        return new Vector2(currentZone, zones.Count);
+    }
+
+    public bool IsInBossWave()
+    {
+        return inBossWave;
     }
 }

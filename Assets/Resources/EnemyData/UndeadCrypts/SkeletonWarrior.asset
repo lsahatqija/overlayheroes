@@ -17,3 +17,4 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 568aa7de009aee84f93e0e5fde9a5433, type: 2}
   positionPreference: 1
+  EnemyPortrait: {fileID: 21300000, guid: 6bcc131e97d3e8f429d33e00a47c24b8, type: 3}

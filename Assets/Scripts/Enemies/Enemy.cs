@@ -60,4 +60,9 @@ public class Enemy : Actor
     {
         return m_enemyData.positionPreference;
     }
+
+    public EnemyData GetEnemyData()
+    {
+        return m_enemyData;
+    }
 }

@@ -10,6 +10,8 @@ public class EnemyData : ScriptableObject
 
     [Tooltip("The enemy's position preference in the team. 1 is the most forward position, 5 is the most back position.")]
     [Range(1, 5)] public int positionPreference;
+
+    public Sprite EnemyPortrait;
 }
 
 public enum EnemyType

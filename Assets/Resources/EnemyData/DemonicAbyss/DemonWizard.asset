@@ -20,3 +20,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
   - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
   positionPreference: 4
+  EnemyPortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
