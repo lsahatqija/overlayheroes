@@ -48,6 +48,8 @@ public class TarotMenu : Menu
         base.ToggleMenu();
 
         cardListButton.SetActive(m_menuOpen);
+        if (!m_menuOpen)
+            cardListContent.SetActive(false);
     }
 
     public void ToggleCardList()
