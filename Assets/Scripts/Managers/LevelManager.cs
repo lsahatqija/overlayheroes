@@ -68,21 +68,9 @@ public class LevelManager : MonoBehaviour
             maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
             if (currentLevelInZone >= zones[currentZone].levels.Count)
             {
-                currentZone++;
-                currentLevelInZone = 0;
-                inBossWave = false;
-                if (currentZone >= zones.Count)
-                {
-                    // TODO handle end of game
-                    Logging.Instance.Log("All zones completed!");
-                    
-                    //repeat 
-                    currentLevelInZone = 0;
-                    currentZone = 0;
-                    curWaveInLevel = 0;
-
-                    //return;
-                }
+                Logging.Instance.Log($"{zones[currentZone].ZoneName} Zone completed", LoggingLevel.Info);
+                ProgressZone();
+                return;   
             }
         }
        
@@ -90,6 +78,27 @@ public class LevelManager : MonoBehaviour
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
+        EnemyManager.Instance.InitializeLevel(enemyWave);
+    }
+
+    void ProgressZone()
+    {
+        currentZone++;
+        currentLevelInZone = 0;
+        inBossWave = false;
+
+        if (currentZone >= zones.Count)
+        {
+            // TODO handle end of game
+            Logging.Instance.Log("All zones completed!");
+
+            //repeat 
+            currentLevelInZone = 0;
+            currentZone = 0;
+            curWaveInLevel = 0;
+        }
+
+        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
         EnemyManager.Instance.InitializeLevel(enemyWave);
     }
 

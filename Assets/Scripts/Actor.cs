@@ -73,11 +73,10 @@ public class Actor : MonoBehaviour
 
     public virtual void InitializeActor()
     {
+        m_IsAlive = true;
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
         InitializeStats();
-
-        StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f) ));
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -104,6 +103,8 @@ public class Actor : MonoBehaviour
 
             SetActorSprite(ActorSpriteState.Idle);
         }
+
+        StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
     }
 
     protected void InitializeAbilities()
@@ -385,8 +386,8 @@ public class Actor : MonoBehaviour
 
         if (!m_IsAlive)
         {
-            //if (m_actorSprites.death != null)
-                //m_actorSprite.sprite = m_actorSprites.death;
+            if (m_actorSprites.death != null)
+                m_actorSprite.sprite = m_actorSprites.death;
             return;
         }
 
@@ -422,7 +423,7 @@ public class Actor : MonoBehaviour
         //if (state == ActorSpriteState.Attack)
         //    actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1f));
         if (state == ActorSpriteState.LevelUp)
-            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1.5f));
+            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(2.5f));
     }
 
     IEnumerator ResetActorSpriteToIdle(float time)

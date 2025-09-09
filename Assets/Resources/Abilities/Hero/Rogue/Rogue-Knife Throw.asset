@@ -22,4 +22,4 @@ MonoBehaviour:
   scalingFactor: 0.1
   effectPrefab: {fileID: 8658603761447935921, guid: 7ca6d9121bfbc6c4f8ed01385bdbb1e9, type: 3}
   isUseable: 0
-  BaseDamage: 5
+  BaseDamage: 7.5

@@ -19,7 +19,7 @@ MonoBehaviour:
   damageType: 8
   statusEffectType: 0
   scalingAttribute: 3
-  scalingFactor: 0.1
+  scalingFactor: 0.25
   effectPrefab: {fileID: 6729948598702482665, guid: 7093a571714081b4c966eba7f3bc80d5, type: 3}
   isUseable: 0
-  BaseDamage: 10
+  BaseDamage: 5
