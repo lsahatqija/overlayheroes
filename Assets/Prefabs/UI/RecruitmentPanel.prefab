@@ -109,7 +109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.00014553427}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &7867882254841357997
@@ -294,8 +294,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Click to recruit
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b359b4c0f838645b64b079eec22b11, type: 2}
-  m_sharedMaterial: {fileID: -9150585417668831543, guid: 62b359b4c0f838645b64b079eec22b11, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
+  m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -325,7 +325,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 8
+  m_fontStyle: 33
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -397,10 +397,10 @@ RectTransform:
   - {fileID: 8352864533750654794}
   m_Father: {fileID: 3666611156146312968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -89.88889}
-  m_SizeDelta: {x: 0, y: 66.66667}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &8795255796852315160
 CanvasRenderer:
@@ -556,8 +556,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Heroes
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b359b4c0f838645b64b079eec22b11, type: 2}
-  m_sharedMaterial: {fileID: -9150585417668831543, guid: 62b359b4c0f838645b64b079eec22b11, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
+  m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -587,7 +587,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -846,7 +846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
