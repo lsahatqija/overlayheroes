@@ -13,7 +13,7 @@ public class Menu : MonoBehaviour
         TryGetComponent(out m_animator);
     }
 
-    public void ToggleMenu()
+    public virtual void ToggleMenu()
     {
         m_menuOpen = !m_menuOpen;
         m_animator.SetBool("Open", m_menuOpen);

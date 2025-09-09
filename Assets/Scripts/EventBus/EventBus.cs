@@ -76,5 +76,9 @@ public enum GameEvent
     // Game
     GameStarted,
     GameOver,
+
+    // Tarot
+    TarotCardEquipped,
+    TarotCardUnequipped,
 }
 

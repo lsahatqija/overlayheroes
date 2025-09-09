@@ -51,6 +51,6 @@ public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (hero == null)
             return;
 
-        levelCost.SetText(hero.GetRequiredXP().ToString());
+        levelCost.SetText($"-{hero.GetRequiredXP().ToString()}xp");
     }
 }
