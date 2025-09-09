@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class EnemyMenu : Menu
@@ -12,18 +13,37 @@ public class EnemyMenu : Menu
     [SerializeField] TextMeshProUGUI zoneNameText;
     [SerializeField] TextMeshProUGUI levelNameText;
 
+    [SerializeField] Slider levelProgressSlider;
+    [SerializeField] Slider zoneProgressSlider;
+
     protected override void Start()
     {
         base.Start();
+        
+        InitializeMenu();
+    }
+
+    void InitializeMenu()
+    {
         EventBus.Subscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
+        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
+        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
+        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
+        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
 
         zoneNameText.SetText("");
         levelNameText.SetText("");
+        UpdateLevelProgress();
+        UpdateZoneProgress();
     }
 
     private void OnDestroy()
     {
         EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
+        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
+        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
     }
 
     private void OnEnemySpawned(object param)
@@ -56,5 +76,15 @@ public class EnemyMenu : Menu
     {
         zoneNameText.SetText(zoneName);
         levelNameText.SetText(levelName);
+    }
+
+    private void UpdateLevelProgress()
+    {
+        levelProgressSlider.value = LevelManager.Instance.GetLevelProgression().x / LevelManager.Instance.GetLevelProgression().y;
+    }
+
+    private void UpdateZoneProgress()
+    {
+        zoneProgressSlider.value = LevelManager.Instance.GetZoneProgression().x / LevelManager.Instance.GetZoneProgression().y;
     }
 }

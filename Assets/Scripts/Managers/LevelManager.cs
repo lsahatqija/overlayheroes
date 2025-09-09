@@ -135,7 +135,7 @@ public class LevelManager : MonoBehaviour
 
     public Vector2 GetZoneProgression()
     {
-        return new Vector2(currentLevelInZone + 1, zones[currentZone].levels.Count);
+        return new Vector2(currentLevelInZone, zones[currentZone].levels.Count);
     }
 
     public Vector2 GetGameProgression()
