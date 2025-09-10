@@ -12,10 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: Level0
   m_EditorClassIdentifier: 
+  LevelName: Test level 0
   Waves:
   - IsBossWave: 0
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
-    - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
+  preBossWaveCount: 2
+  bossWave:
+    IsBossWave: 1
+    m_Enemies:
     - {fileID: 1464232234106250975, guid: f284887b82ab66545868f4c5d7df013a, type: 3}
-    - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}

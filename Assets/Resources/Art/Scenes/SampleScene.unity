@@ -466,15 +466,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damageNumberPrefab: {fileID: 2306078033407342900, guid: c08b781c191540e4a86d1656f28cf4f7, type: 3}
   _physicalDamageColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
-  _magicDamageColor: {r: 0.34509805, g: 0.5449351, b: 0.6509804, a: 1}
-  _healColor: {r: 0.8584906, g: 0.7833052, b: 0.2956123, a: 1}
+  _magicDamageColor: {r: 0.31359026, g: 0.5764269, b: 0.8207547, a: 1}
+  _healColor: {r: 0.9622642, g: 0.8886003, b: 0.40396938, a: 1}
   _missColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  _freezeDamageColor: {r: 0.504717, g: 1, b: 1, a: 1}
-  _burnDamageColor: {r: 1, g: 0.3823665, b: 0, a: 1}
+  _freezeDamageColor: {r: 0.6194375, g: 0.9056604, b: 0.9056604, a: 1}
+  _burnDamageColor: {r: 0.990566, g: 0.63798106, b: 0.22895159, a: 1}
   _poisonDamageColor: {r: 0.35989642, g: 0.7169812, b: 0, a: 1}
-  _shockDamageColor: {r: 0.98289496, g: 1, b: 0.5707547, a: 1}
-  _curseDamageColor: {r: 0.5, g: 0, b: 0.5, a: 1}
-  _bleedDamageColor: {r: 0.6698113, g: 0, b: 0, a: 1}
+  _shockDamageColor: {r: 0.9884023, g: 1, b: 0.6839622, a: 1}
+  _curseDamageColor: {r: 0.8773585, g: 0.29383236, b: 0.8773585, a: 1}
+  _bleedDamageColor: {r: 0.9339623, g: 0.2863564, b: 0.2863564, a: 1}
   timeOnScreen: 2
   numberSpeed: 0.45
   heightOffset: 4
@@ -2608,7 +2608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Delay: 5
-  OnlyDeactivate: 0
+  OnlyDeactivate: 1
 --- !u!1001 &1752312945173436563
 PrefabInstance:
   m_ObjectHideFlags: 0

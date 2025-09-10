@@ -64,14 +64,14 @@ public class LevelManager : MonoBehaviour
             
             Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             currentLevelInZone++;
-            curWaveInLevel = 0;
-            maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
             if (currentLevelInZone >= zones[currentZone].levels.Count)
             {
                 Logging.Instance.Log($"{zones[currentZone].ZoneName} Zone completed", LoggingLevel.Info);
                 ProgressZone();
-                return;   
+                return;
             }
+            curWaveInLevel = 0;
+            maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         }
        
         // we pick a random wave from the list, excluding the first wave
@@ -83,8 +83,9 @@ public class LevelManager : MonoBehaviour
 
     void ProgressZone()
     {
-        currentZone++;
+        curWaveInLevel = 0;
         currentLevelInZone = 0;
+        currentZone++;
         inBossWave = false;
 
         if (currentZone >= zones.Count)
@@ -93,9 +94,7 @@ public class LevelManager : MonoBehaviour
             Logging.Instance.Log("All zones completed!");
 
             //repeat 
-            currentLevelInZone = 0;
             currentZone = 0;
-            curWaveInLevel = 0;
         }
 
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
