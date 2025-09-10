@@ -80,5 +80,8 @@ public enum GameEvent
     // Tarot
     TarotCardEquipped,
     TarotCardUnequipped,
+
+    // Settings
+    ToggleGameVisibility,
 }
 

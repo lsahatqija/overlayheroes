@@ -72,10 +72,6 @@ public class TarotMenu : Menu
                 break;
             }
         }
-
-        //TarotCardListItem card = (TarotCardListItem)parameter;
-
-        //m_CardSlots[freeCardIndex].EquipCard(card.cardSprite);
     }
 
     public void UnequipCard(int index)

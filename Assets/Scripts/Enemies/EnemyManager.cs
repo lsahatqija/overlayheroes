@@ -19,6 +19,7 @@ public class EnemyManager : MonoBehaviour
     #endregion
 
     List<Enemy> m_Enemies;
+    Transform m_EnemyContainer;
     [SerializeField] List<Transform> enemySpawnSlots;
 
     [SerializeField] List<LevelSO> m_Levels;
@@ -36,6 +37,8 @@ public class EnemyManager : MonoBehaviour
         //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
         EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
         EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
+
+        m_EnemyContainer = enemySpawnSlots[0].parent;
     }
 
     public void InitializeLevel(EnemyWave wave)
@@ -66,7 +69,7 @@ public class EnemyManager : MonoBehaviour
         if (m_Enemies == null)
             m_Enemies = new List<Enemy>();
 
-        GameObject _enemyGameObject = Instantiate(parameter as GameObject);
+        GameObject _enemyGameObject = Instantiate(parameter as GameObject, m_EnemyContainer);
         _enemyGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
         _enemyGameObject.TryGetComponent(out Enemy _enemy);
 

@@ -19,6 +19,7 @@ public class HeroManager : MonoBehaviour
     #endregion
 
     List<Hero> m_Party;
+    Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
     private bool m_AbilityTokenAvailable;
@@ -45,6 +46,8 @@ public class HeroManager : MonoBehaviour
         StartCoroutine(ResetAbilityToken());
 
         SetXpText();
+
+        m_HeroContainer = m_heroSlots[0].parent;
     }
 
     public void AddHeroToParty(object parameter)
@@ -54,7 +57,7 @@ public class HeroManager : MonoBehaviour
         if (m_Party == null)
             m_Party = new List<Hero>();
 
-        GameObject _heroGameObject = Instantiate(parameter as GameObject);
+        GameObject _heroGameObject = Instantiate(parameter as GameObject, m_HeroContainer);
         _heroGameObject.transform.position = m_heroSlots[m_Party.Count].position;
         _heroGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
         _heroGameObject.TryGetComponent(out Hero _hero);
