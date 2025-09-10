@@ -2350,10 +2350,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -2683,7 +2683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3926856441274546658, guid: dfac1219aa3960e439a121f69f23e8f0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6434886225140099690, guid: dfac1219aa3960e439a121f69f23e8f0, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2779,7 +2779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8671756723981415524, guid: dfac1219aa3960e439a121f69f23e8f0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3219,59 +3219,119 @@ PrefabInstance:
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[0]'
       value: 
-      objectReference: {fileID: 21300000, guid: 6c8f689c58218c44eb55ea5106b01426, type: 3}
+      objectReference: {fileID: 21300000, guid: 655bc39e73a05d54080f1f747b6db0ae, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[1]'
       value: 
-      objectReference: {fileID: 21300000, guid: 670841fd516402a4ea06d316cf904a3f, type: 3}
+      objectReference: {fileID: 21300000, guid: 34cd8aad1c71b7b4dac5a3dba103c779, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[2]'
       value: 
-      objectReference: {fileID: 21300000, guid: 63b9e2b76e2e9b741b0aaf58cc9608df, type: 3}
+      objectReference: {fileID: 21300000, guid: 848834e75b09039459ea79a5c5cb5365, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[3]'
       value: 
-      objectReference: {fileID: 21300000, guid: 43c0fd21571f53b40a4bdf4d68d18596, type: 3}
+      objectReference: {fileID: 21300000, guid: c717e965de2364f4983a74443e62e6bc, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[4]'
       value: 
-      objectReference: {fileID: 21300000, guid: ead729ed8be8cc84eb5a07cd1fd8a0c3, type: 3}
+      objectReference: {fileID: 21300000, guid: 44876a36a33bfbe48a51c76c1481faa1, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[5]'
       value: 
-      objectReference: {fileID: 21300000, guid: cf80fab32cb4a9b4f967884744e6d160, type: 3}
+      objectReference: {fileID: 21300000, guid: 1b6e03fefb471ba42a40b41712e96fab, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[6]'
       value: 
-      objectReference: {fileID: 21300000, guid: 00d7e479234de1342b0753d6b29de2bd, type: 3}
+      objectReference: {fileID: 21300000, guid: b048a583608af0547a25690d42b6a3a4, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[7]'
       value: 
-      objectReference: {fileID: 21300000, guid: 0dd9e7881fe00ef499adab07c7fa3ff9, type: 3}
+      objectReference: {fileID: 21300000, guid: 84fdd16d87ad41742a9cf43926995a18, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[8]'
       value: 
-      objectReference: {fileID: 21300000, guid: 6979246299f31444c921dbb4263cda8b, type: 3}
+      objectReference: {fileID: 21300000, guid: b6fac5eb85e3a51489b7001a9724a29a, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[9]'
       value: 
-      objectReference: {fileID: 21300000, guid: c8ba7e6a9ba922e4f80cc49f3fcc1f5a, type: 3}
+      objectReference: {fileID: 21300000, guid: ebaeed4dec510d24f8ef829906991688, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[10]'
       value: 
-      objectReference: {fileID: 21300000, guid: 437922a3646cb3340b13298a36a39cf6, type: 3}
+      objectReference: {fileID: 21300000, guid: 11916de81e6ec1f4c92d15b4a09da696, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[11]'
       value: 
-      objectReference: {fileID: 21300000, guid: 2b1a76c3a02ffd04bab65f395d455fa3, type: 3}
+      objectReference: {fileID: 21300000, guid: e9186383ad8a50746918fe080ef85596, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[12]'
       value: 
-      objectReference: {fileID: 21300000, guid: 1e46b0ac2949f5f4aaf79f3c311710a6, type: 3}
+      objectReference: {fileID: 21300000, guid: d9bef69f142a9a74f88597a1a2d987fb, type: 3}
     - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: 'cardSprites.Array.data[13]'
       value: 
+      objectReference: {fileID: 21300000, guid: 85de619813830e5499f4ac466cf220bf, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[14]'
+      value: 
       objectReference: {fileID: 21300000, guid: df1492a0ce0978d4386edecafa1009f8, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[15]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 655bc39e73a05d54080f1f747b6db0ae, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[16]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 34cd8aad1c71b7b4dac5a3dba103c779, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[17]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 848834e75b09039459ea79a5c5cb5365, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[18]'
+      value: 
+      objectReference: {fileID: 21300000, guid: c717e965de2364f4983a74443e62e6bc, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[19]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 44876a36a33bfbe48a51c76c1481faa1, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[20]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 1b6e03fefb471ba42a40b41712e96fab, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[21]'
+      value: 
+      objectReference: {fileID: 21300000, guid: b048a583608af0547a25690d42b6a3a4, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[22]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 84fdd16d87ad41742a9cf43926995a18, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[23]'
+      value: 
+      objectReference: {fileID: 21300000, guid: b6fac5eb85e3a51489b7001a9724a29a, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[24]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ebaeed4dec510d24f8ef829906991688, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[25]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 11916de81e6ec1f4c92d15b4a09da696, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[26]'
+      value: 
+      objectReference: {fileID: 21300000, guid: e9186383ad8a50746918fe080ef85596, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[27]'
+      value: 
+      objectReference: {fileID: 21300000, guid: d9bef69f142a9a74f88597a1a2d987fb, type: 3}
+    - target: {fileID: 6515428057228114550, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
+      propertyPath: 'cardSprites.Array.data[28]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 85de619813830e5499f4ac466cf220bf, type: 3}
     - target: {fileID: 6815236284515484389, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

@@ -176,7 +176,7 @@ RectTransform:
   m_GameObject: {fileID: 4582190878044195597}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.75, y: 0.625, z: 1.25}
+  m_LocalScale: {x: 1.4, y: 0.625, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3645597801076020567}
@@ -340,7 +340,7 @@ RectTransform:
   m_GameObject: {fileID: 5988534395654667948}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.75, y: 0.625, z: 1.25}
+  m_LocalScale: {x: 1.4, y: 0.625, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6163066855179072107}

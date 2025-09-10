@@ -44,6 +44,7 @@ public class Actor : MonoBehaviour
 
     protected virtual void Update()
     {
+        UpdateHealthBar();
         if (!m_IsAlive || m_Busy)
         {
             return;
@@ -55,7 +56,7 @@ public class Actor : MonoBehaviour
 
         // regenerate health over time
         m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_HealingEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
-        UpdateHealthBar();
+        
         // regenerate stamina over time
         float staminaRegen = m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime;
         if (m_Resting)
