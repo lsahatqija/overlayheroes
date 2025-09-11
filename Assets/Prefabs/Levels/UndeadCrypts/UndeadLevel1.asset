@@ -61,3 +61,6 @@ MonoBehaviour:
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: f284887b82ab66545868f4c5d7df013a, type: 3}
     - {fileID: 1464232234106250975, guid: f284887b82ab66545868f4c5d7df013a, type: 3}
+  DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
+  DialogueBeforeBoss: Die worm!
+  DialogueAfterBoss: Noooooo!

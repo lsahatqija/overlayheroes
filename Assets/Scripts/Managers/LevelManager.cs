@@ -60,7 +60,10 @@ public class LevelManager : MonoBehaviour
                 return;
             }
             else
+            {
                 inBossWave = false;
+                EventBus.Publish(GameEvent.BossDefeated, zones[currentZone].levels[currentLevelInZone]);
+            }
             
             Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
             currentLevelInZone++;
@@ -105,6 +108,7 @@ public class LevelManager : MonoBehaviour
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
         EnemyManager.Instance.InitializeLevel(enemyWave);
+        EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
     }
 
     public int GetTotalCurrentLevel()

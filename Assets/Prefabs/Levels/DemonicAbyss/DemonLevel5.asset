@@ -50,3 +50,6 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 8535e97d1cbdfac418c1c546c767c1af, type: 3}
+  DialoguePortrait: {fileID: 21300000, guid: 3026bf4c89d1ac24784e7e865b9be7de, type: 3}
+  DialogueBeforeBoss: Who dares rise against my kingdom?
+  DialogueAfterBoss: Intriguing... I shall watch your journey with interest

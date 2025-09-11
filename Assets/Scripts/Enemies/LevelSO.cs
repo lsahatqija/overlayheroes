@@ -9,4 +9,8 @@ public class LevelSO : ScriptableObject
     public List<EnemyWave> Waves;
     public int preBossWaveCount;
     public EnemyWave bossWave;
+
+    public Sprite DialoguePortrait;
+    public string DialogueBeforeBoss;
+    public string DialogueAfterBoss;
 }

@@ -47,3 +47,6 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 8535e97d1cbdfac418c1c546c767c1af, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
+  DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
+  DialogueBeforeBoss: You cannot even fathom the vastness of despair awaiting you
+  DialogueAfterBoss: My studies!

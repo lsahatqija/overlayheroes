@@ -50,3 +50,6 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
+  DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
+  DialogueBeforeBoss: '*Shluuurp* What have we here?'
+  DialogueAfterBoss: '*cough* Mwahahahaha *cough*'
