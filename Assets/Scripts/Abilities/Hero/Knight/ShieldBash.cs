@@ -14,7 +14,8 @@ public class ShieldBash : Ability
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
         targets.Add(EnemyManager.Instance.GetEnemyList()[0]);
-        targets.Add(EnemyManager.Instance.GetEnemyList()[1]);
+        if (EnemyManager.Instance.GetEnemyList().Count > 1)
+            targets.Add(EnemyManager.Instance.GetEnemyList()[1]);
 
         foreach (Actor enemy in targets)
         {
