@@ -1,21 +1,46 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class TarotCardListItem : MonoBehaviour
+public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] Image cardImage;
-    public Sprite cardSprite { get; private set; }
+    //public Sprite cardSprite { get; private set; }
+    public TarotCard tarotCard;
 
-    public void AssignCard(Sprite sprite)
+    TarotMenu tarotMenu;
+
+    public void InjectMenu(TarotMenu menu)
     {
-        cardSprite = sprite;
-        cardImage.sprite = sprite;
+        tarotMenu = menu;
+    }
+
+    public void AssignCard(TarotCard assignedCard)
+    {
+        tarotCard = assignedCard;
+        cardImage.sprite = tarotCard.cardSprite;
+        cardImage.color = Color.grey;
     }
 
     public void AttemptEquip()
     {
         EventBus.Publish(GameEvent.TarotCardEquipped, this);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        cardImage.color = Color.white;
+        if (tarotMenu)
+            tarotMenu.ShowItemName(tarotCard.cardName);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        cardImage.color = Color.grey;
+        if (tarotMenu)
+            tarotMenu.ShowItemName("");
     }
 }

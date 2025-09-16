@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
+  m_Name: TSO-11-Justice
+  m_EditorClassIdentifier: 
+  cardName: Justice
+  cardDescription: 
+  cardSprite: {fileID: -8695581092971109847, guid: 6c01d8dafeec4c5499ec1decc365eb50, type: 3}

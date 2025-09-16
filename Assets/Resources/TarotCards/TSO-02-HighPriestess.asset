@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
+  m_Name: TSO-02-HighPriestess
+  m_EditorClassIdentifier: 
+  cardName: High Priestess
+  cardDescription: 
+  cardSprite: {fileID: 7575841557186766988, guid: 69036a4e27b42ba40a31c188a4478556, type: 3}

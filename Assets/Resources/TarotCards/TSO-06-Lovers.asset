@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
+  m_Name: TSO-06-Lovers
+  m_EditorClassIdentifier: 
+  cardName: The Lovers
+  cardDescription: 
+  cardSprite: {fileID: -5322862406870005903, guid: eaefe98e7adaf3c4ebd327941d89063c, type: 3}

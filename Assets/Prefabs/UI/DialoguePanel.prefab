@@ -497,13 +497,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec quam nisl,
-    commodo ac nisi accumsan, condimentum vestibulum diam. Nulla iaculis dui a fermentum
-    consectetur. Donec eu est in elit semper finibus nec nec ipsum. Duis id euismod
-    neque. Sed convallis ultrices posuere. Nulla suscipit blandit condimentum. Suspendisse
-    potenti. Nulla gravida a justo eu pretium. Donec imperdiet velit ut ex accumsan,
-    in accumsan tellus hendrerit. Morbi lectus elit, cursus iaculis lacus at, posuere
-    volutpat ante.
+  m_text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -530,12 +524,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
+  m_fontSize: 18
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 15
-  m_fontSizeMax: 30
+  m_fontSizeMax: 18
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -568,7 +562,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -173.09668, y: -37.092163, z: -172.27222, w: -37.916443}
+  m_margin: {x: -168.15125, y: -29.673584, z: -164.0293, w: -27.200989}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
