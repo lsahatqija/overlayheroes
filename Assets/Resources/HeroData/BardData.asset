@@ -16,15 +16,15 @@ MonoBehaviour:
   HeroName: Caldrin Solveil
   HeroTitle: Kirathean Dawnsinger
   heroAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
+    Vitality: 3
+    Strength: 1
+    Dexterity: 10
+    Intelligence: 5
+    Faith: 3
+    Endurance: 5
+    Willpower: 5
+    Constitution: 3
+    Luck: 7
   PrimaryAttribute: 9
   SecondaryAttribute: 3
   TertiaryAttribute: 4

@@ -22,8 +22,8 @@ MonoBehaviour:
     Intelligence: 1
     Faith: 1
     Endurance: 5
-    Willpower: 5
-    Constitution: 7
+    Willpower: 7
+    Constitution: 5
     Luck: 5
   PrimaryAttribute: 2
   SecondaryAttribute: 7

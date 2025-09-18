@@ -16,15 +16,15 @@ MonoBehaviour:
   HeroName: Mavros Thren
   HeroTitle: Scythebound of Varoshen
   heroAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
+    Vitality: 5
+    Strength: 3
+    Dexterity: 3
+    Intelligence: 8
+    Faith: 8
+    Endurance: 3
+    Willpower: 6
+    Constitution: 3
+    Luck: 3
   PrimaryAttribute: 4
   SecondaryAttribute: 5
   TertiaryAttribute: 7

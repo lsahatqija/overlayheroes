@@ -16,15 +16,15 @@ MonoBehaviour:
   HeroName: Nythera Virelle
   HeroTitle: Sylvethine Guardian
   heroAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
+    Vitality: 3
+    Strength: 3
+    Dexterity: 10
+    Intelligence: 3
+    Faith: 7
+    Endurance: 7
+    Willpower: 3
+    Constitution: 3
+    Luck: 3
   PrimaryAttribute: 3
   SecondaryAttribute: 6
   TertiaryAttribute: 5
