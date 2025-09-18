@@ -2791,6 +2791,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4449636689735914433, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_HorizontalFit
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4478463929294092829, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2930,6 +2934,18 @@ PrefabInstance:
     - target: {fileID: 6209391582038881087, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7867882254841357997, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_Spacing
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7867882254841357997, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_Padding.m_Top
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7867882254841357997, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_Padding.m_Bottom
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

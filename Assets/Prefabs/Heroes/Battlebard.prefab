@@ -111,8 +111,8 @@ MonoBehaviour:
     s_AttackDamage: 1
     s_ArmorPenetration: 0
     s_AttackSpeed: 1
-    s_CriticalChance: 0.01
-    s_CriticalDamageMultiplier: 1
+    s_CriticalChance: 0.025
+    s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0
     s_MagicEfficiency: 1
     s_HealingEfficiency: 1

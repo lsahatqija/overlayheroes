@@ -115,7 +115,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1
     s_DodgeChance: 0
     s_MagicEfficiency: 1
-    s_HealingEfficiency: 1
+    s_HealingEfficiency: 1.25
     s_MaximumStamina: 100
     s_StaminaRegeneration: 1
     s_BuffDuration: 60

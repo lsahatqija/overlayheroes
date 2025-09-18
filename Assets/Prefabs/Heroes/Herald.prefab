@@ -106,15 +106,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 96483686568330654}
   m_BaseActorStats:
-    s_MaximumHealth: 50
-    s_HealthRegeneration: 1
-    s_AttackDamage: 1
+    s_MaximumHealth: 75
+    s_HealthRegeneration: 0.25
+    s_AttackDamage: 1.25
     s_ArmorPenetration: 0
     s_AttackSpeed: 1
-    s_CriticalChance: 0.01
-    s_CriticalDamageMultiplier: 1
+    s_CriticalChance: 0.015
+    s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0
-    s_MagicEfficiency: 1
+    s_MagicEfficiency: 1.25
     s_HealingEfficiency: 1
     s_MaximumStamina: 100
     s_StaminaRegeneration: 1

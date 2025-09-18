@@ -51,7 +51,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 8399854824814511222}
   m_BaseActorStats:
-    s_MaximumHealth: 100
+    s_MaximumHealth: 75
     s_HealthRegeneration: 0
     s_AttackDamage: 1
     s_ArmorPenetration: 0
