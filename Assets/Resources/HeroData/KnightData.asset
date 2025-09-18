@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: KnightData
   m_EditorClassIdentifier: 
   HeroClass: Knight
+  HeroName: Auren of Ezgroth
+  HeroTitle: Knight of the Dawn
   heroAttributes:
     Vitality: 7
     Strength: 10

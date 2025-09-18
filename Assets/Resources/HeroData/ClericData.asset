@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: ClericData
   m_EditorClassIdentifier: 
   HeroClass: Cleric
+  HeroName: Seratha of Valmira
+  HeroTitle: The Mother's Shield
   heroAttributes:
     Vitality: 3
     Strength: 1

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: SorceressData
   m_EditorClassIdentifier: 
   HeroClass: Sorceress
+  HeroName: Vaelira
+  HeroTitle: Moonlight Sorceress
   heroAttributes:
     Vitality: 3
     Strength: 1

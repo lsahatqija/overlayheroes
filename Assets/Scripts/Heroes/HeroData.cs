@@ -5,6 +5,8 @@ using UnityEngine;
 public class HeroData : ScriptableObject
 {
     public string HeroClass;
+    public string HeroName;
+    public string HeroTitle;
     public AttributesTable heroAttributes;
     public AttributeList PrimaryAttribute;
     public AttributeList SecondaryAttribute;

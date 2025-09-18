@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: RogueData
   m_EditorClassIdentifier: 
   HeroClass: Rogue
+  HeroName: Velkann Hollowstep
+  HeroTitle: The Black Vial
   heroAttributes:
     Vitality: 5
     Strength: 1

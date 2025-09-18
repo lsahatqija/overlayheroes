@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
+  m_Name: RangerData
+  m_EditorClassIdentifier: 
+  HeroClass: Ranger
+  HeroName: Nythera Virelle
+  HeroTitle: Sylvethine Guardian
+  heroAttributes:
+    Vitality: 0
+    Strength: 0
+    Dexterity: 0
+    Intelligence: 0
+    Faith: 0
+    Endurance: 0
+    Willpower: 0
+    Constitution: 0
+    Luck: 0
+  PrimaryAttribute: 3
+  SecondaryAttribute: 6
+  TertiaryAttribute: 5
+  HeroType: 2
+  abilities:
+  - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
+  - {fileID: 11400000, guid: 53ac51a2ab8f6704188e56f909917f55, type: 2}
+  positionPreference: 10
+  heroPortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}

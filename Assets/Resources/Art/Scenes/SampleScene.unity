@@ -2803,6 +2803,38 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_heroPrefabs.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 6f63e26c93cabcf42b31721b28157e6a, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: bbedae9ae6953dc40b7e2826ff80effc, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 3acbc50d329db6042a12459a93f6893e, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[4]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 7063afd5c78496341a2083335a3c9a71, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 7b40df74b0ed52e479d815a720374c91, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[6]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 21e119dd6c6e4714f9d08f75b2c852ec, type: 3}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: 'm_heroPrefabs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 3629090027718803186, guid: 43003e1780f1a6e499dddbaf262f19e6, type: 3}
     - target: {fileID: 5615560691621004253, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0

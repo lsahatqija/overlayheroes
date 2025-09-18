@@ -154,7 +154,7 @@ public class Actor : MonoBehaviour
 
         foreach (var ability in m_Abilities)
         {
-            if (ability.CanUse())
+            if (ability != null && ability.CanUse())
             {
                 StartCoroutine(BusyCooldown(1f * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
                 StartCoroutine(AbilityCooldown(ability, ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
