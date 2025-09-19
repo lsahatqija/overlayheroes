@@ -45,5 +45,5 @@ MonoBehaviour:
     m_Enemies:
     - {fileID: 14898160758735826, guid: 2f423fde91865ea469c5c1e97241e110, type: 3}
   DialoguePortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}
-  DialogueBeforeBoss: The drowned's sacred rest shall not be disturbed by you!
-  DialogueAfterBoss: ... leave ... us ... be ... heroes ...
+  DialogueBeforeBoss: "Breathe deep \u2014 the sickness blossoms."
+  DialogueAfterBoss: "Wilted\u2026 like the rest\u2026"

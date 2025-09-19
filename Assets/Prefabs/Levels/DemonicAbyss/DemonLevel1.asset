@@ -53,5 +53,5 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
   DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
-  DialogueBeforeBoss: Come closer, foodling!
-  DialogueAfterBoss: My little pretties!
+  DialogueBeforeBoss: Foodlings, my brood feasts on your screams!
+  DialogueAfterBoss: "Children\u2026 scatter\u2026"

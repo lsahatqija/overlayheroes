@@ -40,7 +40,7 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
-  preBossWaveCount: 0
+  preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
     m_Enemies:
@@ -48,5 +48,5 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
   DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
-  DialogueBeforeBoss: You cannot even fathom the vastness of despair awaiting you
-  DialogueAfterBoss: My studies!
+  DialogueBeforeBoss: Behold the abyssal flame!
+  DialogueAfterBoss: "Snuffed\u2026 by mortal hands\u2026"

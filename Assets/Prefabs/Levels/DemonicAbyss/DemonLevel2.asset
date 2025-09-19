@@ -55,5 +55,5 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 043dcb8dba0a0c04d95a09835b603be1, type: 3}
   DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
-  DialogueBeforeBoss: .................................................
-  DialogueAfterBoss: '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
+  DialogueBeforeBoss: Your flesh is mine to wear.
+  DialogueAfterBoss: "The shell\u2026 shatters\u2026"

@@ -42,7 +42,7 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
-  preBossWaveCount: 0
+  preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
     m_Enemies:
@@ -51,5 +51,6 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
   DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
-  DialogueBeforeBoss: '*Shluuurp* What have we here?'
-  DialogueAfterBoss: '*cough* Mwahahahaha *cough*'
+  DialogueBeforeBoss: "Heeheehee\u2014skin! I smell your skin! It will look perfect
+    on me!"
+  DialogueAfterBoss: "Split me, carve me, hahahaha\u2014ohhh\u2026 empty\u2026"
