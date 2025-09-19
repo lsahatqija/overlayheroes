@@ -42,6 +42,7 @@ public class HeroManager : MonoBehaviour
 
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
         EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
+        EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
 
         StartCoroutine(ResetAbilityToken());
 
@@ -191,6 +192,19 @@ public class HeroManager : MonoBehaviour
         {
             hero.ToggleLevelUpButton(experiencePoints);
         }        
+    }
+
+    public void SetKillQuip(object parameter)
+    {
+        if (Random.Range(0f, 1f) > .2f)
+            return;
+
+        DamageInfo damageInfo = parameter as DamageInfo;
+        damageInfo.Attacker.TryGetComponent(out Hero hero);
+        if (hero != null && m_Party.Contains(hero))
+        {
+            hero.SetQuipText(hero.GetHeroData().killQuip);
+        }
     }
 
     public void ReduceXP(int amount)

@@ -69,7 +69,7 @@ GameObject:
   - component: {fileID: 3608088578982702583}
   - component: {fileID: 5611133152013518006}
   m_Layer: 0
-  m_Name: BlackKnight
+  m_Name: Knight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169,6 +169,7 @@ MonoBehaviour:
   m_heroData: {fileID: 11400000, guid: 9d487610cb49e6c4885d9e14cc331cfb, type: 2}
   currentPosition: 0
   levelText: {fileID: 6818992415632151109}
+  quipText: {fileID: 8524756407413907388}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,5 +494,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8524756407413907388 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7114220913101459553, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+  m_PrefabInstance: {fileID: 1510059318680309725}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

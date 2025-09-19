@@ -18,6 +18,11 @@ public class HeroData : ScriptableObject
     [Range(1, 16)] public int positionPreference;
 
     public Sprite heroPortrait;
+
+    public List<string> spawnQuip;
+    public List<string> levelupQuip;
+    public List<string> killQuip;
+    public List<string> deathQuip;
 }
 
 public enum HeroType

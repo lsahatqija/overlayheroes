@@ -21,6 +21,8 @@ public class Hero : Actor
 
     Button levelUpButton;
     [SerializeField] TextMeshProUGUI levelText;
+    [SerializeField] TextMeshProUGUI quipText;
+    Coroutine quipCoroutine;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -55,6 +57,8 @@ public class Hero : Actor
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
 
         levelUpButton = GetComponentInChildren<Button>();
+
+        SetQuipText(m_heroData.spawnQuip);
     }
 
     #region Leveling
@@ -208,6 +212,9 @@ public class Hero : Actor
         }
 
         UpdateStats();
+
+        EventBus.Publish(GameEvent.HeroLeveledUp, this);
+        SetQuipText(m_heroData.levelupQuip);
     }
     #endregion
 
@@ -259,6 +266,8 @@ public class Hero : Actor
         base.Die(parameter);
 
         EventBus.Publish(GameEvent.HeroDied, parameter);
+
+        SetQuipText(m_heroData.deathQuip);
     }
 
     public override void Deinitialize(object parameter)
@@ -303,5 +312,24 @@ public class Hero : Actor
     public HeroData GetHeroData()
     {
         return m_heroData;
+    }
+
+    public void SetQuipText(List<string> quipSet)
+    {
+        if (quipText == null || quipSet.Count == 0)
+            return;
+        
+        int randomIndex = UnityEngine.Random.Range(0, quipSet.Count);
+
+        if (quipCoroutine != null)
+            StopCoroutine(quipCoroutine);
+        quipCoroutine = StartCoroutine(QuipRoutine(quipSet[randomIndex]));
+    }
+
+    IEnumerator QuipRoutine(string txt)
+    {
+        quipText.SetText(txt);
+        yield return new WaitForSeconds(3f);
+        quipText.SetText("");
     }
 }

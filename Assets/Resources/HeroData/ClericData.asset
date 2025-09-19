@@ -34,3 +34,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba2be0757f4b1fb4b9196816c6409044, type: 2}
   positionPreference: 16
   heroPortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+  spawnQuip:
+  - "The Mother\u2019s light guides me"
+  levelupQuip:
+  - Faith made flesh, stronger still
+  - Her light grows within me
+  - The Mother blesses my path
+  - Strength to heal, strength to smite
+  killQuip:
+  - Mercy denied
+  - The Mother judges you
+  - Purged by grace
+  - Her will is done
+  - Light silences you
+  deathQuip:
+  - "Her embrace\u2026 takes me home"

@@ -35,3 +35,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0ba145e68bb0c34090b49d7392476db, type: 2}
   positionPreference: 9
   heroPortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+  spawnQuip:
+  - The stars answer my call
+  levelupQuip:
+  - The constellations bow to me!
+  - The stars whisper secrets anew
+  - Power blooms like a nova
+  - My arcane reach extends farther
+  killQuip:
+  - Starlight sears you to nothing
+  - Collapsed into dus
+  - Celestial judgment falls
+  - Erased by eternity
+  - Your spark has dimmed
+  deathQuip:
+  - "The void\u2026 devours me\u2026"

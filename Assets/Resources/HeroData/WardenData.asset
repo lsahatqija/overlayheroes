@@ -34,3 +34,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5f348724b20c9ef408e9ca90ce4d1d31, type: 2}
   positionPreference: 2
   heroPortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+  spawnQuip:
+  - The mines forged me for this
+  levelupQuip:
+  - The stone itself stands taller!
+  - Harder, heavier, unyielding
+  - The chasm forged me anew
+  - Every strike carves deeper
+  killQuip:
+  - Crushed like brittle rock
+  - Split by the pick
+  - Ground into rubble
+  - Broken under stone
+  - You collapse like the mines
+  deathQuip:
+  - "Chasm\u2026 takes me back\u2026"

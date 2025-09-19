@@ -34,3 +34,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 005271a0d0b9ee940a16b922a3c5197e, type: 2}
   positionPreference: 13
   heroPortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+  spawnQuip:
+  - Every verse begins with a fight
+  levelupQuip:
+  - The chorus rises with me!
+  - A sharper tune for sharper strings
+  - Every verse grows stronger
+  - The crowd roars louder in my mind
+  killQuip:
+  - Another note struck true
+  - Your dirge is written
+  - The last stanza of your song
+  - Encore denied
+  - Silenced, perfectly on beat
+  deathQuip:
+  - "A song\u2026 unfinished\u2026"
