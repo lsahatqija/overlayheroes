@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: RogueData
   m_EditorClassIdentifier: 
-  HeroClass: Rogue
+  HeroClass: 6
   HeroName: Velkann Hollowstep
   HeroTitle: The Black Vial
   heroAttributes:

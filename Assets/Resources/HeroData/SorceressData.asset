@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d82ee867655dc43abc0009b15fc04e, type: 3}
   m_Name: SorceressData
   m_EditorClassIdentifier: 
-  HeroClass: Sorceress
+  HeroClass: 7
   HeroName: Vaelira
   HeroTitle: Moonlight Sorceress
   heroAttributes:

@@ -2783,6 +2783,22 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3795858595104937422, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3795858595104937422, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3795858595104937422, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3795858595104937422, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3861977325069569764, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2933,6 +2949,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6209391582038881087, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7319031906382659257, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7319031906382659257, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7319031906382659257, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7319031906382659257, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7867882254841357997, guid: adb019a4619c91e4b822beb64be63626, type: 3}

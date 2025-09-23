@@ -130,7 +130,7 @@ MonoBehaviour:
     m_Top: 15
     m_Bottom: 15
   m_ChildAlignment: 1
-  m_Spacing: 0
+  m_Spacing: 5
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -484,7 +484,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 3861977325069569764}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.29642856
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
