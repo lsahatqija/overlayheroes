@@ -58,6 +58,21 @@ MonoBehaviour:
     - {fileID: 1464232234106250975, guid: ae6b1dd435ebfba478a48b9414c7dec0, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
-  DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
-  DialogueBeforeBoss: The dead rise at my command!
-  DialogueAfterBoss: "The grave\u2026 hungers still\u2026"
+  BossIntro:
+    TalkerName: Necromancer
+    DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
+    DialogueText: The dead rise at my command!
+  HeroIntroReply:
+  - TalkerName: Herald
+    DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+    DialogueText: You profane what should be preserved
+  - TalkerName: Sorceress
+    DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
+    DialogueText: The arcane bends to me, not you
+  - TalkerName: Knight
+    DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+    DialogueText: "Then I\u2019ll cut your puppets down first"
+  BossOutro:
+    TalkerName: Necromancer
+    DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
+    DialogueText: "The grave\u2026 hungers still\u2026"

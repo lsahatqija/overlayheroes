@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Hanged Man
   cardDescription: 
-  cardSprite: {fileID: -589138414128428831, guid: f6f26b27e44cd524f966cfce423d1abf, type: 3}
+  cardSprite: {fileID: 21300000, guid: 8bc9fb6a70d0a0941bfc9a553739a966, type: 3}

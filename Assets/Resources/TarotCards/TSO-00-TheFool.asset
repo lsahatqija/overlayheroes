@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Fool
   cardDescription: The Fool
-  cardSprite: {fileID: -5741976399405036175, guid: 24b3592116069d745a45aed8488fe009, type: 3}
+  cardSprite: {fileID: 21300000, guid: 3cc49754eda5a864aafd1c70b97cc463, type: 3}

@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: High Priestess
   cardDescription: 
-  cardSprite: {fileID: 7575841557186766988, guid: 69036a4e27b42ba40a31c188a4478556, type: 3}
+  cardSprite: {fileID: 21300000, guid: b90bb2227fc8ae84a94545846acaf988, type: 3}

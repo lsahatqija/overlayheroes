@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Lovers
   cardDescription: 
-  cardSprite: {fileID: -5322862406870005903, guid: eaefe98e7adaf3c4ebd327941d89063c, type: 3}
+  cardSprite: {fileID: 21300000, guid: 2a8ad314647be6044b4566e1797bc460, type: 3}

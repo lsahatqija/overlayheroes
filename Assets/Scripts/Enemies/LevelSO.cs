@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,7 +11,15 @@ public class LevelSO : ScriptableObject
     public int preBossWaveCount;
     public EnemyWave bossWave;
 
+    public Dialogue BossIntro;
+    public List<Dialogue> HeroIntroReply;
+    public Dialogue BossOutro;
+}
+
+[Serializable]
+public class Dialogue
+{
+    public string TalkerName;
     public Sprite DialoguePortrait;
-    public string DialogueBeforeBoss;
-    public string DialogueAfterBoss;
+    public string DialogueText;
 }

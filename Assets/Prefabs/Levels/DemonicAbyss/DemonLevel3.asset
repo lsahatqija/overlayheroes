@@ -47,6 +47,21 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 8535e97d1cbdfac418c1c546c767c1af, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
-  DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
-  DialogueBeforeBoss: Behold the abyssal flame!
-  DialogueAfterBoss: "Snuffed\u2026 by mortal hands\u2026"
+  BossIntro:
+    TalkerName: Demon Wizard
+    DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
+    DialogueText: Behold the abyssal flame!
+  HeroIntroReply:
+  - TalkerName: Sorceress
+    DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
+    DialogueText: Your fire pales beside starlight
+  - TalkerName: Knight
+    DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+    DialogueText: "Flame or steel, I\u2019ll cut through both"
+  - TalkerName: Battlebard
+    DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+    DialogueText: "I\u2019ll drown your fire in thunderous applause"
+  BossOutro:
+    TalkerName: Demon Wizard
+    DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
+    DialogueText: "Snuffed\u2026 by mortal hands\u2026"

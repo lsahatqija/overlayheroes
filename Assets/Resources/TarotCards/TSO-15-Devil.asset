@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Devil
   cardDescription: 
-  cardSprite: {fileID: 2284020716159200599, guid: 937c417face770f42b1801e15cdf7319, type: 3}
+  cardSprite: {fileID: 21300000, guid: e27cc7b72731ad1408d1c589dc5a3447, type: 3}

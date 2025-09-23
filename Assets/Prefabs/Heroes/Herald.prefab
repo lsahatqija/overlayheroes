@@ -165,7 +165,7 @@ MonoBehaviour:
     attack: {fileID: 21300000, guid: 7d54b820e5b61a64d99afb283aea8f1e, type: 3}
     ability: {fileID: 0}
     ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: 70bad2afa837c9b4f920bab342449d89, type: 3}
+    levelup: {fileID: 21300000, guid: 9449f55b6a0e62f4589a7c90728c7b77, type: 3}
   m_heroData: {fileID: 11400000, guid: 07800276021ce5d4eadfe70641520c19, type: 2}
   currentPosition: 0
   levelText: {fileID: 6437867075463744691}

@@ -34,7 +34,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
   - {fileID: 11400000, guid: b0ba145e68bb0c34090b49d7392476db, type: 2}
   positionPreference: 9
-  heroPortrait: {fileID: 6980500432076685771, guid: 013081a81ea829047989af0844338749, type: 3}
+  heroPortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
   spawnQuip:
   - The stars answer my call
   levelupQuip:

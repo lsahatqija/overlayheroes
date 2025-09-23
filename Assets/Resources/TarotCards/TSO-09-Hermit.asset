@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Hermit
   cardDescription: 
-  cardSprite: {fileID: -909191955775415264, guid: 7cdd179a3ae7a3e4db9574d499e1707c, type: 3}
+  cardSprite: {fileID: 21300000, guid: 292c750fb149fb64584da68891f410e2, type: 3}

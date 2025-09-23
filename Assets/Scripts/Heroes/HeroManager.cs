@@ -248,4 +248,14 @@ public class HeroManager : MonoBehaviour
     {
         return experiencePoints;
     }
+
+    public bool IsHeroInParty(string talkerName)
+    {
+        foreach (Hero hero in m_Party)
+        {
+            if (hero.GetHeroData().HeroName == talkerName)
+                return true;
+        }
+        return false;
+    }
 }

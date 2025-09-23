@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Justice
   cardDescription: 
-  cardSprite: {fileID: -8695581092971109847, guid: 6c01d8dafeec4c5499ec1decc365eb50, type: 3}
+  cardSprite: {fileID: 21300000, guid: 04ff5ef36ebff1746a6452d3c508f194, type: 3}

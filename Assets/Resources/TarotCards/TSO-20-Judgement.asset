@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Judgement
   cardDescription: 
-  cardSprite: {fileID: 3076762053041863276, guid: 2208dd5badc96d448bcc4850305fa02a, type: 3}
+  cardSprite: {fileID: 21300000, guid: a8208c6f14fea8545b3681313fab2ee6, type: 3}

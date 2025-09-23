@@ -52,6 +52,21 @@ MonoBehaviour:
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
-  DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
-  DialogueBeforeBoss: Foodlings, my brood feasts on your screams!
-  DialogueAfterBoss: "Children\u2026 scatter\u2026"
+  BossIntro:
+    TalkerName: Matron
+    DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
+    DialogueText: My brood feasts on your screams!
+  HeroIntroReply:
+  - TalkerName: Ranger
+    DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+    DialogueText: Your spawn will burn with you
+  - TalkerName: Warden
+    DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+    DialogueText: No brood outlasts the hammer of stone
+  - TalkerName: Cleric
+    DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+    DialogueText: The Mother shelters us from your brood
+  BossOutro:
+    TalkerName: Matron
+    DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
+    DialogueText: "Children\u2026 scatter\u2026"

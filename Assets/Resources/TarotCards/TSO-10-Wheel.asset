@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Wheel
   cardDescription: 
-  cardSprite: {fileID: -5623537418330403185, guid: cb2cf83e1c45c5243aa101be032ba37c, type: 3}
+  cardSprite: {fileID: 21300000, guid: 06b834c1a4ec8ab4fa5b429a8cba5a6a, type: 3}

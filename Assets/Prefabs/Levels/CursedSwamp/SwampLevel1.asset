@@ -43,6 +43,21 @@ MonoBehaviour:
     IsBossWave: 1
     m_Enemies:
     - {fileID: 14898160758735826, guid: b9d40d59e02126946a1b5355339e0846, type: 3}
-  DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
-  DialogueBeforeBoss: "Croak, cough, choke \u2014 join my mire!"
-  DialogueAfterBoss: "The swamp\u2026 swallows me\u2026"
+  BossIntro:
+    TalkerName: Pestilent Croaker
+    DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
+    DialogueText: "Croak, cough, choke \u2014 join my mire!"
+  HeroIntroReply:
+  - TalkerName: Ranger
+    DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+    DialogueText: "The swamp won\u2019t claim me"
+  - TalkerName: Cleric
+    DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+    DialogueText: Your sickness ends with you
+  - TalkerName: Rogue
+    DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+    DialogueText: "Keep croaking\u2014your throat\u2019s my next target"
+  BossOutro:
+    TalkerName: Pestilent Croaker
+    DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
+    DialogueText: "The swamp\u2026 swallows me\u2026"

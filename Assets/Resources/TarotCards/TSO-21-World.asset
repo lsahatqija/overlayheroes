@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The World
   cardDescription: 
-  cardSprite: {fileID: -4402556098863298214, guid: 098be638ed53f2344aa806acfb52311a, type: 3}
+  cardSprite: {fileID: 21300000, guid: 611dbdc3509cffd47a26b3df7c638fd8, type: 3}

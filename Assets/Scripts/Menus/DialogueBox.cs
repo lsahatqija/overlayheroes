@@ -50,10 +50,37 @@ public class DialogueBox : MonoBehaviour
     {
         LevelSO level = paramater as LevelSO;
 
-        if (level.DialoguePortrait == null || string.IsNullOrEmpty(level.DialogueBeforeBoss))
+        if (level.BossIntro == null)
             return;
 
-        dialogueQueue.Add(new DialogueData(level.DialogueBeforeBoss, level.DialoguePortrait));        
+        dialogueQueue.Add(new DialogueData(level.BossIntro.DialogueText, level.BossIntro.DialoguePortrait));        
+        if (currentDialogueCoroutine == null)
+        {
+            currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
+        }
+
+        ShowHeroReply(level.HeroIntroReply);
+    }
+
+    void ShowHeroReply(object parameter)
+    {
+        List<Dialogue> replies = parameter as List<Dialogue>;
+
+        if (replies == null || replies.Count == 0) return;
+
+        // only pick from replies from heroes in the party
+        List<Dialogue> validReplies = new List<Dialogue>();
+        foreach (Dialogue reply in replies)
+        {
+            if (HeroManager.Instance.IsHeroInParty(reply.TalkerName))
+            {
+                validReplies.Add(reply);
+            }
+        }
+
+        if (validReplies.Count == 0) return;
+        Dialogue selectedReply = validReplies[Random.Range(0, validReplies.Count)];
+        dialogueQueue.Add(new DialogueData(selectedReply.DialogueText, selectedReply.DialoguePortrait));
         if (currentDialogueCoroutine == null)
         {
             currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
@@ -64,10 +91,9 @@ public class DialogueBox : MonoBehaviour
     {
         LevelSO level = paramater as LevelSO;
 
-        if (level.DialoguePortrait == null || string.IsNullOrEmpty(level.DialogueAfterBoss))
-            return;
+        if (level.BossOutro == null) return;
 
-        dialogueQueue.Add(new DialogueData(level.DialogueAfterBoss, level.DialoguePortrait));
+        dialogueQueue.Add(new DialogueData(level.BossOutro.DialogueText, level.BossOutro.DialoguePortrait));
         if (currentDialogueCoroutine == null)
         {
             currentDialogueCoroutine = StartCoroutine(DisplayDialogue());

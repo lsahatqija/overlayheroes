@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: The Hierophant
   cardDescription: 
-  cardSprite: {fileID: 5505934656910661942, guid: 5d323b7da5402d046990b24cbe15542b, type: 3}
+  cardSprite: {fileID: 21300000, guid: 60386cebbf30a8e4891593cc7020d52c, type: 3}
