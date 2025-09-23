@@ -30,7 +30,7 @@ public class HeroRecruiter : MonoBehaviour
         if (hero == null)
             return;
 
-        m_HeroName.SetText(hero.GetHeroData().HeroClass);
+        m_HeroName.SetText(hero.GetHeroData().HeroClass.ToString());
         heroPortrait.sprite = hero.GetHeroData().heroPortrait;
     }
 

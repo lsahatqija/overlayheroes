@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Hero Data", order = 0)]
 public class HeroData : ScriptableObject
 {
-    public string HeroClass;
+    public HeroClass HeroClass;
     public string HeroName;
     public string HeroTitle;
     public AttributesTable heroAttributes;
@@ -31,4 +31,17 @@ public enum HeroType
     Fighter,
     Mage,
     Support
+}
+
+public enum  HeroClass
+{
+    None,
+    Battlebard,
+    Cleric,
+    Herald,
+    Knight,
+    Ranger,
+    Rogue,
+    Sorceress,
+    Warden
 }

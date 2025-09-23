@@ -20,7 +20,9 @@ public class DialogueBox : MonoBehaviour
     #endregion
 
     [SerializeField] GameObject dialogueBox;
-    [SerializeField] Image dialoguePortrait;
+    [SerializeField] Image rightDialoguePortrait;
+    [SerializeField] Image leftDialoguePortrait;
+    [SerializeField] TextMeshProUGUI talkerName;
     [SerializeField] TextMeshProUGUI dialogueText;
 
     List<DialogueData> dialogueQueue = new List<DialogueData>();
@@ -53,7 +55,7 @@ public class DialogueBox : MonoBehaviour
         if (level.BossIntro == null)
             return;
 
-        dialogueQueue.Add(new DialogueData(level.BossIntro.DialogueText, level.BossIntro.DialoguePortrait));        
+        dialogueQueue.Add(new DialogueData(level.BossIntro.TalkerName, level.BossIntro.DialogueText, level.BossIntro.DialoguePortrait, true));        
         if (currentDialogueCoroutine == null)
         {
             currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
@@ -72,15 +74,17 @@ public class DialogueBox : MonoBehaviour
         List<Dialogue> validReplies = new List<Dialogue>();
         foreach (Dialogue reply in replies)
         {
-            if (HeroManager.Instance.IsHeroInParty(reply.TalkerName))
+            System.Enum.TryParse(reply.TalkerName, out HeroClass heroClass);
+            if (HeroManager.Instance.IsHeroInParty(heroClass))
             {
+                reply.TalkerName = HeroManager.Instance.GetHeroByClass(heroClass).GetHeroData().HeroName;
                 validReplies.Add(reply);
             }
         }
 
         if (validReplies.Count == 0) return;
         Dialogue selectedReply = validReplies[Random.Range(0, validReplies.Count)];
-        dialogueQueue.Add(new DialogueData(selectedReply.DialogueText, selectedReply.DialoguePortrait));
+        dialogueQueue.Add(new DialogueData(selectedReply.TalkerName, selectedReply.DialogueText, selectedReply.DialoguePortrait, false));
         if (currentDialogueCoroutine == null)
         {
             currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
@@ -93,7 +97,7 @@ public class DialogueBox : MonoBehaviour
 
         if (level.BossOutro == null) return;
 
-        dialogueQueue.Add(new DialogueData(level.BossOutro.DialogueText, level.BossOutro.DialoguePortrait));
+        dialogueQueue.Add(new DialogueData(level.BossIntro.TalkerName, level.BossOutro.DialogueText, level.BossOutro.DialoguePortrait, true));
         if (currentDialogueCoroutine == null)
         {
             currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
@@ -109,8 +113,19 @@ public class DialogueBox : MonoBehaviour
         }
 
         dialogueBox.SetActive(true);
-        dialoguePortrait.sprite = dialogueQueue[0].portrait;
-        dialogueText.text = dialogueQueue[0].text;
+        if (dialogueQueue[0].isRight)
+        {
+            rightDialoguePortrait.transform.parent.gameObject.SetActive(true);
+            leftDialoguePortrait.transform.parent.gameObject.SetActive(false);
+        }
+        else
+        {
+            rightDialoguePortrait.transform.parent.gameObject.SetActive(false);
+            leftDialoguePortrait.transform.parent.gameObject.SetActive(true);
+        }
+        rightDialoguePortrait.sprite = leftDialoguePortrait.sprite = dialogueQueue[0].portrait;
+        dialogueText.SetText(dialogueQueue[0].text);
+        talkerName.SetText(dialogueQueue[0].talkerName);
 
         // allow skip later
         yield return new WaitForSeconds(5f);
@@ -127,11 +142,15 @@ public class DialogueBox : MonoBehaviour
 
 struct DialogueData
 {
+    public string talkerName;
     public string text;
     public Sprite portrait;
-    public DialogueData(string text, Sprite portrait)
+    public bool isRight;
+    public DialogueData(string talker, string text, Sprite portrait, bool isRight)
     {
+        this.talkerName = talker;
         this.text = text;
         this.portrait = portrait;
+        this.isRight = isRight;
     }
 }
