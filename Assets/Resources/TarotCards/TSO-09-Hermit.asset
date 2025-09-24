@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-09-Hermit
   m_EditorClassIdentifier: 
   cardName: The Hermit
-  cardDescription: 
+  cardSubtitle: Solitary Insight
+  cardDescription: The hero with the lowest current health gains bonus Willpower
+  cardFlavorText: In the caves of Gurashta, hermits carved runes by fading torchlight.
+    Some returned decades later with eyes hollowed by visions, whispering truths
+    no council would hear. Others never emerged, their bones left among the echoes,
+    their wisdom buried in stone
   cardSprite: {fileID: 21300000, guid: 292c750fb149fb64584da68891f410e2, type: 3}

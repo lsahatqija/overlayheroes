@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-17-Star
   m_EditorClassIdentifier: 
   cardName: The Star
-  cardDescription: 
+  cardSubtitle: Beacon of Kirathea
+  cardDescription: Heroes gain bonus healing received
+  cardFlavorText: "On Kirathea\u2019s cliffs, singers raise their voices to the night,
+    guiding ships and spirits alike. Their chorus is said to draw down the stars
+    themselves, weaving starlight into song. Mariners swear it was this light that
+    spared them when all other beacons failed."
   cardSprite: {fileID: 21300000, guid: 4d01443130e00874a9da17da4b2a37e8, type: 3}

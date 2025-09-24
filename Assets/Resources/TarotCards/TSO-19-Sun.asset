@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-19-Sun
   m_EditorClassIdentifier: 
   cardName: The Sun
-  cardDescription: 
+  cardSubtitle: Radiant Dawn
+  cardDescription: Heroes heal a portion of their health at the start of each wave
+  cardFlavorText: "In Verthandi\u2019s highlands, the Cult of the Sun waits each
+    dawn with chants of fire. Their hymns recall the first sunrise after Thergjak\u2019s
+    fall, when light broke the empire\u2019s chains. To walk in the Sun\u2019s gaze
+    is to be renewed, as shadows are burned away"
   cardSprite: {fileID: 21300000, guid: 8775b4ef527051a45b8478d589f95dd0, type: 3}

@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-15-Devil
   m_EditorClassIdentifier: 
   cardName: The Devil
-  cardDescription: 
+  cardSubtitle: Chains of Vice
+  cardDescription: Enemies take more damage the longer they remain alive
+  cardFlavorText: "The Overlord is no mere fiend, but Arbarea\u2019s most faithful
+    jailer. He binds with desire, not iron, coaxing mortals to forge their own chains.
+    His dominion is built not on conquest but surrender, each life a link, each soul
+    a shackle."
   cardSprite: {fileID: 21300000, guid: e27cc7b72731ad1408d1c589dc5a3447, type: 3}

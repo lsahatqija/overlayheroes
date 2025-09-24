@@ -13,5 +13,11 @@ MonoBehaviour:
   m_Name: TSO-14-Temperance
   m_EditorClassIdentifier: 
   cardName: Temperance
-  cardDescription: 
+  cardSubtitle: Measured Flow
+  cardDescription: "Heroes\u2019 damage and healing scale steadily over time during
+    a wave"
+  cardFlavorText: "The alchemists of Fjarnok deal in draughts that mend and mixtures
+    that maim, each vial balanced on the razor\u2019s edge of life and death. Their
+    art is not swiftness but precision, for a single drop too many can turn elixir
+    to venom. In their hands, time itself is distilled."
   cardSprite: {fileID: 21300000, guid: 1451f62397e209c4789e211056d6447b, type: 3}

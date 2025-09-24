@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardImage: {fileID: 6209004390300740204}
+  tarotCard: {fileID: 0}
 --- !u!114 &7318391865444245773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,7 +289,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1265136447361094851, guid: 6c8f689c58218c44eb55ea5106b01426, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 70790c5a3b30944419549b0d7f0a19cf, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

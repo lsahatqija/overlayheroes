@@ -13,5 +13,11 @@ MonoBehaviour:
   m_Name: TSO-00-TheFool
   m_EditorClassIdentifier: 
   cardName: The Fool
-  cardDescription: The Fool
+  cardSubtitle: "Wanderer\u2019s Step"
+  cardDescription: Heroes gain a small boost to Dodge chance at the start of each
+    wave.
+  cardFlavorText: "Countless nameless wanderers walked Arbarea\u2019s forgotten roads,
+    their fates unrecorded. Bards whisper of one such fool who stepped from cliff
+    to cloud, never falling, never returning. His tale endures not as warning, but
+    as promise \u2014 that chance itself favors the reckless."
   cardSprite: {fileID: 21300000, guid: 3cc49754eda5a864aafd1c70b97cc463, type: 3}

@@ -13,5 +13,11 @@ MonoBehaviour:
   m_Name: TSO-11-Justice
   m_EditorClassIdentifier: 
   cardName: Justice
-  cardDescription: 
+  cardSubtitle: Shield of Equity
+  cardDescription: When enemies land critical hits, their damage is reduced for the
+    rest of the wave.
+  cardFlavorText: "Borenalta\u2019s shields stand heavy, Beranthis\u2019 blades strike
+    true. Justice is their shared legacy \u2014 not of mercy, but of burden. The
+    Stonewardens say each judgment must weigh like granite, crushing the proud until
+    only truth remains."
   cardSprite: {fileID: 21300000, guid: 04ff5ef36ebff1746a6452d3c508f194, type: 3}

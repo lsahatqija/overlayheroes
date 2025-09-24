@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-12-HangedMan
   m_EditorClassIdentifier: 
   cardName: The Hanged Man
-  cardDescription: 
+  cardSubtitle: Sacrificial Burden
+  cardDescription: When a hero dies, enemies take a burst of damage.
+  cardFlavorText: "Mjegullin\xEB remembers its traitors upon the gallows. When the
+    city fell to shadow, the condemned hung as carrion, swaying above the broken
+    streets. Yet the people whispered that their spirits lashed out at conquerors,
+    that each hanging cursed those who placed the noose."
   cardSprite: {fileID: 21300000, guid: 8bc9fb6a70d0a0941bfc9a553739a966, type: 3}

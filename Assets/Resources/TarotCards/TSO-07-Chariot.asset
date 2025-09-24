@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-07-Chariot
   m_EditorClassIdentifier: 
   cardName: The Chariot
-  cardDescription: 
+  cardSubtitle: Unstoppable Advance
+  cardDescription: Heroes gain increased Attack Speed every 10 seconds
+  cardFlavorText: The Firehawk Riders of Trelseth descend from the slopes of Nokon
+    with wings of flame. Their mounts, bred in ash and storm, strike terror as they
+    sweep across the plains. To charge in their wake is to ride with fire itself,
+    relentless, unbound, and ever-swifter
   cardSprite: {fileID: 21300000, guid: 444121d2d9c15774199f3a77a80d63b7, type: 3}

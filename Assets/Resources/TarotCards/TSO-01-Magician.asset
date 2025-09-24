@@ -13,5 +13,13 @@ MonoBehaviour:
   m_Name: TSO-01-Magician
   m_EditorClassIdentifier: 
   cardName: The Magician
-  cardDescription: 
+  cardSubtitle: Arcane Conduit
+  cardDescription: 'Hero attacks have a chance to apply a random status effect.
+
+    Increased
+    Magic Efficiency and Magic Resistance.'
+  cardFlavorText: "In Veleshkrai, the elder sorcerers of the Cult of the Moon claimed
+    the stars could be bound into flesh. They spoke of channels carved in the soul,
+    conduits through which celestial fire might pour. Few lived long with such gifts
+    \u2014 but their legends still burn in the skies."
   cardSprite: {fileID: 21300000, guid: 00d9fa995300fb845af4761538b65f7d, type: 3}

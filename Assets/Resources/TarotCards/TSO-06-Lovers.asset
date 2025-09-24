@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-06-Lovers
   m_EditorClassIdentifier: 
   cardName: The Lovers
-  cardDescription: 
+  cardSubtitle: Bond of Blades
+  cardDescription: Heroes deal bonus damage when standing next to another hero.
+  cardFlavorText: "Arbarea remembers unions forged in love, oath, and war. The War
+    Clans of Zogodra carved their vows into each other\u2019s skin, their blood mingling
+    before the charge. In every age, such bonds cut deeper than steel, for no blade
+    strikes truer than one wielded for another."
   cardSprite: {fileID: 21300000, guid: 2a8ad314647be6044b4566e1797bc460, type: 3}

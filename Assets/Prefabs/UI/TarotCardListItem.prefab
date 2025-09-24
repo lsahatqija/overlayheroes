@@ -242,6 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardImage: {fileID: 1587393119050093932}
+  tarotCard: {fileID: 0}
 --- !u!114 &2719465649440005645
 MonoBehaviour:
   m_ObjectHideFlags: 0

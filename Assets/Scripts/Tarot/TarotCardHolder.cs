@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     // TODO
     // This class will manage the equipping and uneqipping of tarot cards on the tarot menu
@@ -12,6 +12,7 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // Later, we will activate the card's effects through SOs and the EventBus system
 
     [SerializeField] Image cardImage;
+    Sprite defaultImage;
     public bool isEmpty { get { return tarotCard == null; } }
 
     public TarotCard tarotCard;
@@ -22,9 +23,10 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cardImage.sprite = null;
-        cardImage.enabled = false;
+        //cardImage.sprite = null;
+        //cardImage.enabled = false;
         defaultScale = transform.localScale.x;
+        defaultImage = cardImage.sprite;
     }
 
     public void EquipCard(TarotCard equippedCard)
@@ -39,8 +41,10 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void UnequipCard()
     {
-        cardImage.sprite = null;
-        cardImage.enabled = false;
+        if (tarotCard == null)
+            return;
+        cardImage.sprite = defaultImage;
+        //cardImage.enabled = false;
 
         // TODO : Deactivate card effects here
         tarotCard.RemoveEffect(gameObject);
@@ -56,5 +60,16 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public void OnPointerExit(PointerEventData eventData)
     {
         transform.localScale = Vector3.one * defaultScale;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (tarotCard == null)
+            return;
+        Logging.Instance.Log($"Clicked on {tarotCard.cardName} with button {eventData.button}");
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            EventBus.Publish(GameEvent.TarotCardInspect, tarotCard);
+        }
     }
 }

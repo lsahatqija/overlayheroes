@@ -13,5 +13,11 @@ MonoBehaviour:
   m_Name: TSO-20-Judgement
   m_EditorClassIdentifier: 
   cardName: Judgement
-  cardDescription: 
+  cardSubtitle: Echoes of the Fallen
+  cardDescription: When enemies die, heroes gain stacking damage for the rest of
+    the wave
+  cardFlavorText: In the black groves of Krendaj, the Tribunal gathers. They call
+    upon spirits to weigh the deeds of mortals, and each condemned foe adds its cry
+    to the chorus. Warriors who march beneath their gaze strike as if a thousand
+    unseen voices carried their blades.
   cardSprite: {fileID: 21300000, guid: a8208c6f14fea8545b3681313fab2ee6, type: 3}

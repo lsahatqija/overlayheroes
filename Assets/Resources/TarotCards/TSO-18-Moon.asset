@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-18-Moon
   m_EditorClassIdentifier: 
   cardName: The Moon
-  cardDescription: 
+  cardSubtitle: Illusory Haze
+  cardDescription: Enemies have a chance to miss their attacks.
+  cardFlavorText: "On the waters of Liqevan\xEB drifts the Veil, a mist that bends
+    sight and thought alike. Fishermen swear they have chased phantom lanterns into
+    the depths, never to return. The sorcerers of Veleshkrai call it a mirror of
+    the soul \u2014 where truth dissolves, and dream devours."
   cardSprite: {fileID: 21300000, guid: 0123d1eab781019419793ac5566ec0bb, type: 3}

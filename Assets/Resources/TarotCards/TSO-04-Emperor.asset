@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-04-Emperor
   m_EditorClassIdentifier: 
   cardName: The Emperor
-  cardDescription: 
+  cardSubtitle: Iron Authority
+  cardDescription: All heroes gain bonus Constitution.
+  cardFlavorText: Once he ruled Thergjak with scepter and sword. Now the Revenant
+    King strides in rusted armor, his crown fused to bone. He remembers every oath
+    sworn beneath his throne, and in death he enforces them still, raising legions
+    from dust to answer his call.
   cardSprite: {fileID: 21300000, guid: 58036792303117d44a73c7444fdb282f, type: 3}

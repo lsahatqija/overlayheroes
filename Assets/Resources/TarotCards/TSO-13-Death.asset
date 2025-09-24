@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-13-Death
   m_EditorClassIdentifier: 
   cardName: Death
-  cardDescription: 
+  cardSubtitle: Inevitable End
+  cardDescription: Enemies killed explode in a small AoE, damaging nearby foes.
+  cardFlavorText: "Varosh\xEBn is no city of the living, but of memory. The Heralds
+    carry souls to its necropolis, each death a torch to light the way. They say
+    the fallen do not rest quietly \u2014 their passing tears the veil, drawing others
+    down into the same dark silence."
   cardSprite: {fileID: 21300000, guid: 315aa2ec44b055a41a407a28d29007a8, type: 3}

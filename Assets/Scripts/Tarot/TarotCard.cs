@@ -4,7 +4,9 @@ using UnityEngine;
 public class TarotCard : ScriptableObject
 {
     public string cardName;
-    public string cardDescription;
+    public string cardSubtitle;
+    [TextArea] public string cardDescription;
+    [TextArea] public string cardFlavorText;
     public Sprite cardSprite;
 
     public virtual void ApplyEffect(GameObject target)

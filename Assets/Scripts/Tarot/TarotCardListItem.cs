@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [SerializeField] Image cardImage;
     //public Sprite cardSprite { get; private set; }
@@ -43,4 +43,16 @@ public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (tarotMenu)
             tarotMenu.ShowItemName("");
     }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (tarotCard == null)
+            return;
+        Logging.Instance.Log($"Clicked on {tarotCard.cardName} with button {eventData.button}");
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            EventBus.Publish(GameEvent.TarotCardInspect, tarotCard);
+        }
+    }
+
 }

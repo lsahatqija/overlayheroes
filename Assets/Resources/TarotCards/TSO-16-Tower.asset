@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: TSO-16-Tower
   m_EditorClassIdentifier: 
   cardName: The Tower
-  cardDescription: 
+  cardSubtitle: Sudden Collapse
+  cardDescription: Enemies below 50% health take increased damage.
+  cardFlavorText: "When Arbavale tore itself from the empire, the Tower fell. White
+    stone crashed into the sea, banners burned in the harbor, and imperial generals
+    drowned in their own hubris. Every collapse since has borne the same lesson \u2014
+    no wall stands forever"
   cardSprite: {fileID: 21300000, guid: 091f68967646883468b18be7ad29bb3c, type: 3}
