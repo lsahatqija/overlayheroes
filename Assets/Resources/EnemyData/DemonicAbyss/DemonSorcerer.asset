@@ -14,8 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: Sorcerer
   EnemyType: 1
+  baseStats:
+    s_MaximumHealth: 150
+    s_HealthRegeneration: 0
+    s_AttackDamage: 1
+    s_AttackSpeed: 1
+    s_CriticalChance: 0.2
+    s_CriticalDamageMultiplier: 2
+    s_DodgeChance: 0.15
+    s_MagicEfficiency: 1
+    s_HealingEfficiency: 1
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 10
+    s_BuffDuration: 60
+    s_PhysicalDamageResistance: 1
+    s_ArcaneDamageResistance: 0.1
+    s_HolyDamageResistance: 0.75
+    s_ResistanceCurse: 1.5
+    s_ResistanceFreeze: 1
+    s_ResistancePoison: 1
+    s_ResistanceBleed: 1
+    s_ItemDropChance: 1
+  enemyAttributes:
+    Vitality: 0
+    Strength: 0
+    Dexterity: 0
+    Intelligence: 0
+    Faith: 0
+    Endurance: 0
+    Willpower: 0
+    Constitution: 0
+    Luck: 0
   abilities:
   - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
   - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
+  experienceReward: 150
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: d196c3afaf33ef0459267c3604252465, type: 3}

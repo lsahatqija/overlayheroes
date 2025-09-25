@@ -54,7 +54,6 @@ MonoBehaviour:
     s_MaximumHealth: 75
     s_HealthRegeneration: 0.25
     s_AttackDamage: 1
-    s_ArmorPenetration: 0
     s_AttackSpeed: 1
     s_CriticalChance: 0.025
     s_CriticalDamageMultiplier: 2
@@ -65,20 +64,17 @@ MonoBehaviour:
     s_StaminaRegeneration: 1
     s_BuffDuration: 60
     s_PhysicalDamageResistance: 1
-    s_MagicDamageResistance: 1
+    s_ArcaneDamageResistance: 0.1
     s_HolyDamageResistance: 1
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
     s_ResistancePoison: 1
-    s_ResistanceBurn: 1
-    s_ResistanceShock: 1
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   m_CurrentActorStats:
     s_MaximumHealth: 0
     s_HealthRegeneration: 0
     s_AttackDamage: 0
-    s_ArmorPenetration: 0
     s_AttackSpeed: 0
     s_CriticalChance: 0
     s_CriticalDamageMultiplier: 0
@@ -89,13 +85,11 @@ MonoBehaviour:
     s_StaminaRegeneration: 0
     s_BuffDuration: 0
     s_PhysicalDamageResistance: 0
-    s_MagicDamageResistance: 0
+    s_ArcaneDamageResistance: 0
     s_HolyDamageResistance: 0
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBurn: 0
-    s_ResistanceShock: 0
     s_ResistanceBleed: 0
     s_ItemDropChance: 0
   PreventOneShot: 0

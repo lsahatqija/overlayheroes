@@ -16,8 +16,9 @@ MonoBehaviour:
   cooldown: 15
   animationName: Attack
   staminaCost: 35
-  damageType: 7
-  statusEffectType: 4
+  damageType: 5
+  statusEffectType: 3
+  statusEffectBuildup: 50
   scalingAttribute: 4
   scalingFactor: 0.15
   effectPrefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}

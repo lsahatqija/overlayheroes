@@ -4,16 +4,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [SerializeField] private GameObject heroPrefab;
     Hero hero;
 
     [SerializeField] private TextMeshProUGUI m_HeroName;
     [SerializeField] Image heroPortrait;
-
-    float defaultScale;
-    float increasedScaleRate = 1.075f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -55,5 +52,17 @@ public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
 //heroPortrait.transform.parent.localScale = Vector3.one * defaultScale;
         m_HeroName.color = Color.white;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (hero == null)
+            return;
+
+        Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            EventBus.Publish(GameEvent.HeroInspect, hero);
+        }
     }
 }

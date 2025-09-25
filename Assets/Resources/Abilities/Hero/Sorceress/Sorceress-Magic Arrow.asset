@@ -18,6 +18,7 @@ MonoBehaviour:
   staminaCost: 25
   damageType: 1
   statusEffectType: 0
+  statusEffectBuildup: 0
   scalingAttribute: 4
   scalingFactor: 0.1
   effectPrefab: {fileID: 8945275103013059745, guid: 75305d7c58ad1494cb2db86e614cccd0, type: 3}

@@ -15,16 +15,37 @@ MonoBehaviour:
   HeroClass: 8
   HeroName: Darnuk Gravetide
   HeroTitle: Thurrik Rift Guard
+  baseStats:
+    s_MaximumHealth: 100
+    s_HealthRegeneration: 0
+    s_AttackDamage: 1.25
+    s_AttackSpeed: 0.75
+    s_CriticalChance: 0.05
+    s_CriticalDamageMultiplier: 1.25
+    s_DodgeChance: 0.05
+    s_MagicEfficiency: 1
+    s_HealingEfficiency: 1
+    s_MaximumStamina: 125
+    s_StaminaRegeneration: 1
+    s_BuffDuration: 60
+    s_PhysicalDamageResistance: 20
+    s_ArcaneDamageResistance: 1
+    s_HolyDamageResistance: 1
+    s_ResistanceCurse: 1
+    s_ResistanceFreeze: 10
+    s_ResistancePoison: 10
+    s_ResistanceBleed: 1
+    s_ItemDropChance: 1
   heroAttributes:
-    Vitality: 5
-    Strength: 10
+    Vitality: 1
+    Strength: 5
     Dexterity: 1
     Intelligence: 1
     Faith: 1
-    Endurance: 7
-    Willpower: 5
-    Constitution: 7
-    Luck: 5
+    Endurance: 2
+    Willpower: 1
+    Constitution: 3
+    Luck: 1
   PrimaryAttribute: 2
   SecondaryAttribute: 8
   TertiaryAttribute: 6
@@ -34,6 +55,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5f348724b20c9ef408e9ca90ce4d1d31, type: 2}
   positionPreference: 2
   heroPortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+  heroCard: {fileID: 21300000, guid: 6cfceb3df4e728d428be935e74c1a425, type: 3}
   spawnQuip:
   - The mines forged me for this
   levelupQuip:

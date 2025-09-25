@@ -15,7 +15,8 @@ public class Actor : MonoBehaviour
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
     public ActorStats m_CurrentActorStats;
-    protected AttributesTable heroAttributes;
+    protected Attributes m_BaseAttributes;
+    protected Attributes m_CurrentAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
     [HideInInspector] public bool m_Targetable;
@@ -77,7 +78,7 @@ public class Actor : MonoBehaviour
         m_IsAlive = true;
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
-        InitializeStats();
+        //InitializeStats();
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -125,7 +126,6 @@ public class Actor : MonoBehaviour
         m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration;
         m_CurrentActorStats.s_StaminaRegeneration = m_BaseActorStats.s_StaminaRegeneration;
         m_CurrentActorStats.s_AttackDamage = m_BaseActorStats.s_AttackDamage;
-        m_CurrentActorStats.s_ArmorPenetration = m_BaseActorStats.s_ArmorPenetration;
         m_CurrentActorStats.s_AttackSpeed = m_BaseActorStats.s_AttackSpeed;
         m_CurrentActorStats.s_CriticalChance = m_BaseActorStats.s_CriticalChance;
         m_CurrentActorStats.s_CriticalDamageMultiplier = m_BaseActorStats.s_CriticalDamageMultiplier;
@@ -133,13 +133,11 @@ public class Actor : MonoBehaviour
         m_CurrentActorStats.s_MagicEfficiency = m_BaseActorStats.s_MagicEfficiency;
         m_CurrentActorStats.s_HealingEfficiency = m_BaseActorStats.s_HealingEfficiency;
         m_CurrentActorStats.s_PhysicalDamageResistance = m_BaseActorStats.s_PhysicalDamageResistance;
-        m_CurrentActorStats.s_MagicDamageResistance = m_BaseActorStats.s_MagicDamageResistance;
+        m_CurrentActorStats.s_ArcaneDamageResistance = m_BaseActorStats.s_ArcaneDamageResistance;
         m_CurrentActorStats.s_HolyDamageResistance = m_BaseActorStats.s_HolyDamageResistance;
         m_CurrentActorStats.s_ResistanceCurse = m_BaseActorStats.s_ResistanceCurse;
         m_CurrentActorStats.s_ResistanceFreeze = m_BaseActorStats.s_ResistanceFreeze;
         m_CurrentActorStats.s_ResistancePoison = m_BaseActorStats.s_ResistancePoison;
-        m_CurrentActorStats.s_ResistanceBurn = m_BaseActorStats.s_ResistanceBurn;
-        m_CurrentActorStats.s_ResistanceShock = m_BaseActorStats.s_ResistanceShock;
         m_CurrentActorStats.s_ResistanceBleed = m_BaseActorStats.s_ResistanceBleed;
         m_CurrentActorStats.s_ItemDropChance = m_BaseActorStats.s_ItemDropChance;
 
@@ -208,23 +206,17 @@ public class Actor : MonoBehaviour
                     case DamageType.Physical:
                         finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_PhysicalDamageResistance, 1f, finalDamage);
                         break;
-                    case DamageType.Magic:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_MagicDamageResistance, 1f, finalDamage);
+                    case DamageType.Arcane:
+                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ArcaneDamageResistance, 1f, finalDamage);
                         break;
                     case DamageType.Holy:
                         finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_HolyDamageResistance, 1f, finalDamage);
-                        break;
-                    case DamageType.Burn:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBurn, 1f, finalDamage);
                         break;
                     case DamageType.Poison:
                         finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistancePoison, 1f, finalDamage);
                         break;
                     case DamageType.Freeze:
                         finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceFreeze, 1f, finalDamage);
-                        break;
-                    case DamageType.Shock:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceShock, 1f, finalDamage);
                         break;
                     case DamageType.Curse:
                         finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceCurse, 1f, finalDamage);
@@ -335,9 +327,9 @@ public class Actor : MonoBehaviour
         return m_CurrentActorStats;
     }
 
-    public AttributesTable GetAttributes()
+    public Attributes GetAttributes()
     {
-        return heroAttributes;
+        return m_CurrentAttributes;
     }
 
     public virtual void Deinitialize(object parameter)
@@ -401,6 +393,14 @@ public class Actor : MonoBehaviour
                 if (m_actorSprites.attack != null)
                     m_actorSprite.sprite = m_actorSprites.attack;
                 break;
+            case ActorSpriteState.Ability: // ability
+                if (m_actorSprites.ability != null)
+                m_actorSprite.sprite = m_actorSprites.ability;
+                break;
+            case ActorSpriteState.Ultimate: // ultimate
+                if (m_actorSprites.ultimate != null)
+                    m_actorSprite.sprite = m_actorSprites.ultimate;
+                break;
             case ActorSpriteState.Death: // death
                 if (m_actorSprites.death != null)
                     m_actorSprite.sprite = m_actorSprites.death;
@@ -408,7 +408,7 @@ public class Actor : MonoBehaviour
             case ActorSpriteState.LevelUp: // level up
                 if (m_actorSprites.levelup != null)
                     m_actorSprite.sprite = m_actorSprites.levelup;
-                StartCoroutine(BusyCooldown(1.5f));
+                StartCoroutine(BusyCooldown(2.5f));
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;
@@ -421,10 +421,9 @@ public class Actor : MonoBehaviour
             StopCoroutine(actorSpriteResetCoroutine);
             actorSpriteResetCoroutine = null;
         }
-        //if (state == ActorSpriteState.Attack)
-        //    actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(1f));
+        
         if (state == ActorSpriteState.LevelUp)
-            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(2.5f));
+            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(4f));
     }
 
     IEnumerator ResetActorSpriteToIdle(float time)
@@ -435,61 +434,9 @@ public class Actor : MonoBehaviour
     }
 }
 
-[Serializable]
-public struct ActorStats
-{
-    public float s_MaximumHealth;
-    public float s_HealthRegeneration;
-    public float s_AttackDamage;
-    public float s_ArmorPenetration;
-    public float s_AttackSpeed;
-    public float s_CriticalChance;
-    public float s_CriticalDamageMultiplier;
-    public float s_DodgeChance;
-    public float s_MagicEfficiency;
-    public float s_HealingEfficiency;
-    public float s_MaximumStamina;
-    public float s_StaminaRegeneration;
-    public float s_BuffDuration;
-    [Range(.1f, 100f)] public float s_PhysicalDamageResistance;
-    [Range(.1f, 100f)] public float s_MagicDamageResistance;
-    [Range(.1f, 100f)] public float s_HolyDamageResistance;
-    [Range(.1f, 100f)] public float s_ResistanceCurse;
-    [Range(.1f, 100f)] public float s_ResistanceFreeze;
-    [Range(.1f, 100f)] public float s_ResistancePoison;
-    [Range(.1f, 100f)] public float s_ResistanceBurn;
-    [Range(.1f, 100f)] public float s_ResistanceShock;
-    [Range(.1f, 100f)] public float s_ResistanceBleed;
-    [Range(.1f, 100f)] public float s_ItemDropChance;
-}
 
-[Serializable]
-public struct AttributesTable
-{
-    [Range(1, 100)] public int Vitality;
-    [Range(1, 100)] public int Strength;
-    [Range(1, 100)] public int Dexterity;
-    [Range(1, 100)] public int Intelligence;
-    [Range(1, 100)] public int Faith;
-    [Range(1, 100)] public int Endurance;
-    [Range(1, 100)] public int Willpower;
-    [Range(1, 100)] public int Constitution;
-    [Range(1, 100)] public int Luck;
-}
 
-public enum AttributeList
-{
-    None,
-    Vitality,
-    Strength,
-    Dexterity,
-    Intelligence,
-    Faith,
-    Endurance,
-    Willpower,
-    Constitution,
-    Luck
-}
+
 
 
 [Serializable]

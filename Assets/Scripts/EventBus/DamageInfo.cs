@@ -7,18 +7,16 @@ public class DamageInfo
     public float DamageAmount;
     public float CritChance;
     public float CritMultiplier;
-    public float ArmorPenetration;
     public DamageType DamageType; // Physical, Fire, Poison, etc.
     public bool CanBeDodged;
 
-    public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, float armorPen, DamageType damageType, bool canBeDodged = true)
+    public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, DamageType damageType, bool canBeDodged = true)
     {
         Attacker = attacker;
         Target = target;
         DamageAmount = damage;
         CritChance = critChance;
         CritMultiplier = critMult;
-        ArmorPenetration = armorPen;
         DamageType = damageType;
         CanBeDodged = canBeDodged;
     }
@@ -27,12 +25,10 @@ public class DamageInfo
 public enum DamageType
 {
     Physical,
-    Magic,
+    Arcane,
     Holy,
-    Burn,
     Poison,
     Freeze,
-    Shock,
     Curse,
     Bleed
 }

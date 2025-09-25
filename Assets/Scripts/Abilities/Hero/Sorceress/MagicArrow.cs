@@ -21,7 +21,7 @@ public class MagicArrow : Ability
 
         damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
-        DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
+        DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier,  damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
         List<Actor> actors = new List<Actor>();
@@ -33,7 +33,7 @@ public class MagicArrow : Ability
         Enemy target2 = EnemyManager.Instance.GetEnemyAtPosition(targetIndex + 1) as Enemy;
         if (target2 != null)
         {
-            DamageInfo damageInfo2 = new DamageInfo(owner, target2, damage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
+            DamageInfo damageInfo2 = new DamageInfo(owner, target2, damage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo2);
             actors.Add(target2);
         }

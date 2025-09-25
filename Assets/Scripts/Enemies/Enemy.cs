@@ -20,6 +20,10 @@ public class Enemy : Actor
     {
         base.InitializeActor();
 
+        m_BaseAttributes = m_enemyData.enemyAttributes;
+        m_BaseActorStats = m_enemyData.baseStats;
+
+        InitializeStats();
         m_Abilities = m_enemyData.abilities;
         InitializeAbilities();
 
@@ -30,14 +34,22 @@ public class Enemy : Actor
 
         m_IsAlive = true;
 
-        //EventBus.Subscribe(GameEvent.EnemyDamaged, TakeDamage);
         EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
         EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
 
         m_enemyLevel = LevelManager.Instance.GetTotalCurrentLevel();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
 
-        xpValue = (int)(xpValue + Mathf.Pow((m_enemyLevel), xpMultiplier));
+        m_enemyLevel = LevelManager.Instance.GetTotalCurrentLevel();
+        xpValue = (int)(m_enemyData.experienceReward + Mathf.Pow((m_enemyLevel), xpMultiplier));
+        m_enemyLevel = 1; // For testing purposes only, remove later
+        UpdateStats(m_enemyLevel);
+    }
+
+    private void UpdateStats(int level)
+    {
+        LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
+        LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
     }
 
     public override void Deinitialize(object parameter)

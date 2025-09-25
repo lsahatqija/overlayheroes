@@ -28,7 +28,7 @@ public class MagicBlast : Ability
 
         foreach (Actor enemy in targets)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
 

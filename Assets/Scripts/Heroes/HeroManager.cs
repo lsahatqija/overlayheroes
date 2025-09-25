@@ -137,11 +137,6 @@ public class HeroManager : MonoBehaviour
             StartCoroutine(MoveHeroToPosition(m_Party[i], m_heroSlots[i].position));
             m_Party[i].currentPosition = i;
         }
-
-        foreach (Hero hero in m_Party)
-        {
-            hero.ToggleLevelUpButton(experiencePoints);
-        }
     }
 
     IEnumerator MoveHeroToPosition(Hero H, Vector3 pos)
@@ -152,6 +147,11 @@ public class HeroManager : MonoBehaviour
             yield return null;
         }
         H.transform.position = pos;
+
+        foreach (Hero hero in m_Party)
+        {
+            hero.ToggleLevelUpButton(experiencePoints);
+        }
     }
 
     public void HeroDamageReceived(object parameter)
@@ -222,7 +222,7 @@ public class HeroManager : MonoBehaviour
         if (!m_Party.Contains(hero))
             return;
         
-        int reqXp = hero.GetRequiredXP();
+        int reqXp = hero.requiredXP;
         if (reqXp > experiencePoints)
         {
             Debug.LogWarning($"Not enough XP to level up {hero.name}. Required: {reqXp}, Available: {experiencePoints}");

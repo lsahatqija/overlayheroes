@@ -15,7 +15,7 @@ public class HolyStrike : Ability
 
         float dmgAmount = BaseDamageAmount;;
         dmgAmount *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-        DamageInfo dmgInfo = new DamageInfo(owner, target, dmgAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, currentStats.s_ArmorPenetration, damageType);
+        DamageInfo dmgInfo = new DamageInfo(owner, target, dmgAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, dmgInfo);
 
         target.ProcessStamina(BaseStaminaAmount * currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue));

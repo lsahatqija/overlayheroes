@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [SerializeField] TextMeshProUGUI levelCost;   
     Hero hero;
@@ -51,6 +51,18 @@ public class LevelUpButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (hero == null)
             return;
 
-        levelCost.SetText($"-{hero.GetRequiredXP().ToString()}xp");
+        levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (hero == null)
+            return;
+
+        Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            EventBus.Publish(GameEvent.HeroInspect, hero);
+        }
     }
 }

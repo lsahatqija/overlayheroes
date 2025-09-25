@@ -15,16 +15,37 @@ MonoBehaviour:
   HeroClass: 5
   HeroName: Nythera Virelle
   HeroTitle: Sylvethine Guardian
+  baseStats:
+    s_MaximumHealth: 75
+    s_HealthRegeneration: 0.25
+    s_AttackDamage: 1
+    s_AttackSpeed: 1
+    s_CriticalChance: 0.05
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0.05
+    s_MagicEfficiency: 1
+    s_HealingEfficiency: 1
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 2
+    s_BuffDuration: 60
+    s_PhysicalDamageResistance: 1
+    s_ArcaneDamageResistance: 1
+    s_HolyDamageResistance: 1
+    s_ResistanceCurse: 1
+    s_ResistanceFreeze: 1
+    s_ResistancePoison: 20
+    s_ResistanceBleed: 1
+    s_ItemDropChance: 1
   heroAttributes:
-    Vitality: 3
-    Strength: 3
-    Dexterity: 10
-    Intelligence: 3
-    Faith: 7
-    Endurance: 7
-    Willpower: 3
-    Constitution: 3
-    Luck: 3
+    Vitality: 1
+    Strength: 1
+    Dexterity: 5
+    Intelligence: 1
+    Faith: 2
+    Endurance: 3
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
   PrimaryAttribute: 3
   SecondaryAttribute: 6
   TertiaryAttribute: 5
@@ -32,8 +53,9 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
   - {fileID: 11400000, guid: 53ac51a2ab8f6704188e56f909917f55, type: 2}
-  positionPreference: 10
+  positionPreference: 9
   heroPortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+  heroCard: {fileID: 21300000, guid: a9886bf1871c7ad489003a3b8fa3a1bd, type: 3}
   spawnQuip:
   - The forest watches through me
   levelupQuip:

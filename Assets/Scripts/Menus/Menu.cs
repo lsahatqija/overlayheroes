@@ -1,12 +1,15 @@
 using UnityEngine;
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 
 public class Menu : MonoBehaviour
 {
     protected bool m_menuOpen = false;
 
     protected Animator m_animator;
+
+    [SerializeField]
 
     protected virtual void Start()
     {

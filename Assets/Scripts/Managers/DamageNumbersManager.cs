@@ -23,9 +23,7 @@ public class DamageNumbersManager : MonoBehaviour
     [SerializeField] Color _healColor;
     [SerializeField] Color _missColor = Color.gray;
     [SerializeField] Color _freezeDamageColor = Color.cyan;
-    [SerializeField] Color _burnDamageColor = Color.red;
     [SerializeField] Color _poisonDamageColor = new Color(0.5f, 1f, 0f); // Light green
-    [SerializeField] Color _shockDamageColor = new Color(0.5f, 0.5f, 1f); // Light blue
     [SerializeField] Color _curseDamageColor = new Color(0.5f, 0f, 0.5f); // Purple
     [SerializeField] Color _bleedDamageColor = new Color(1f, 0f, 0f); // Red
 
@@ -44,7 +42,6 @@ public class DamageNumbersManager : MonoBehaviour
         //EventBus.Subscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
         //EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
-
         EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
     }
 
@@ -88,20 +85,14 @@ public class DamageNumbersManager : MonoBehaviour
             case DamageType.Physical:
                 numberColor = _physicalDamageColor;
                 break;
-            case DamageType.Magic:
+            case DamageType.Arcane:
                 numberColor = _magicDamageColor;
-                break;
-            case DamageType.Burn:
-                numberColor = _burnDamageColor;
                 break;
             case DamageType.Poison:
                 numberColor = _poisonDamageColor;
                 break;
             case DamageType.Freeze:
                 numberColor = _freezeDamageColor;
-                break;
-            case DamageType.Shock:
-                numberColor = _shockDamageColor;
                 break;
             case DamageType.Curse:
                 numberColor = _curseDamageColor;

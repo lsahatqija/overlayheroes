@@ -7,7 +7,8 @@ public class HeroData : ScriptableObject
     public HeroClass HeroClass;
     public string HeroName;
     public string HeroTitle;
-    public AttributesTable heroAttributes;
+    public ActorStats baseStats;
+    public Attributes heroAttributes;
     public AttributeList PrimaryAttribute;
     public AttributeList SecondaryAttribute;
     public AttributeList TertiaryAttribute;
@@ -18,6 +19,7 @@ public class HeroData : ScriptableObject
     [Range(1, 16)] public int positionPreference;
 
     public Sprite heroPortrait;
+    public Sprite heroCard;
 
     public List<string> spawnQuip;
     public List<string> levelupQuip;

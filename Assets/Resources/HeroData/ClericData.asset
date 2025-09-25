@@ -15,16 +15,37 @@ MonoBehaviour:
   HeroClass: 2
   HeroName: Seratha of Valmira
   HeroTitle: The Mother's Shield
+  baseStats:
+    s_MaximumHealth: 50
+    s_HealthRegeneration: 1
+    s_AttackDamage: 1
+    s_AttackSpeed: 1
+    s_CriticalChance: 0.05
+    s_CriticalDamageMultiplier: 1.25
+    s_DodgeChance: 0.05
+    s_MagicEfficiency: 1
+    s_HealingEfficiency: 1.5
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 1
+    s_BuffDuration: 60
+    s_PhysicalDamageResistance: 1
+    s_ArcaneDamageResistance: 1
+    s_HolyDamageResistance: 10
+    s_ResistanceCurse: 20
+    s_ResistanceFreeze: 1
+    s_ResistancePoison: 1
+    s_ResistanceBleed: 1
+    s_ItemDropChance: 1
   heroAttributes:
-    Vitality: 3
+    Vitality: 1
     Strength: 1
-    Dexterity: 5
-    Intelligence: 5
-    Faith: 10
-    Endurance: 3
-    Willpower: 5
-    Constitution: 5
-    Luck: 5
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 5
+    Endurance: 1
+    Willpower: 3
+    Constitution: 2
+    Luck: 1
   PrimaryAttribute: 5
   SecondaryAttribute: 7
   TertiaryAttribute: 8
@@ -34,6 +55,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba2be0757f4b1fb4b9196816c6409044, type: 2}
   positionPreference: 16
   heroPortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+  heroCard: {fileID: 21300000, guid: bd02de4c677e75a41baaa36412187749, type: 3}
   spawnQuip:
   - "The Mother\u2019s light guides me"
   levelupQuip:
