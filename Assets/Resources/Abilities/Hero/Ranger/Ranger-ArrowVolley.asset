@@ -19,11 +19,11 @@ MonoBehaviour:
   damageType: 3
   BaseDamage: 10
   statusEffectType: 1
-  statusEffectBuildup: 25
+  statusEffectBuildup: 15
   statusEffectDuration: 20
   statusEffectTick: 0.5
   scalingAttribute: 6
   scalingFactor: 0.2
-  effectPrefab: {fileID: 707655487863354897, guid: f26d820b42112e1489e8c1011f14c266, type: 3}
+  effectPrefab: {fileID: 4365864182934703594, guid: ffbec1b4818bc1e4aa50356fe5c5ef02, type: 3}
   isUseable: 0
   icon: {fileID: 0}

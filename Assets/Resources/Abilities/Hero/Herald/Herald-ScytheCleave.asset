@@ -19,7 +19,7 @@ MonoBehaviour:
   damageType: 0
   BaseDamage: 10
   statusEffectType: 4
-  statusEffectBuildup: 15
+  statusEffectBuildup: 8
   statusEffectDuration: 10
   statusEffectTick: 0.5
   scalingAttribute: 3
