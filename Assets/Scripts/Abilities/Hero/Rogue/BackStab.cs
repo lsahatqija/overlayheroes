@@ -5,7 +5,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Back Stab", menuName = "Ability/Rogue/Back Stab")]
 public class BackStab : Ability
 {
-    public float BaseDamage = 10f;
     Actor target = null;
 
     public override void ApplyEffect()

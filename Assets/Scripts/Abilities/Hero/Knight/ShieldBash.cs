@@ -5,7 +5,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Shield Bash", menuName = "Ability/Knight/Shield Bash")]
 public class ShieldBash : Ability
 {
-    public float BaseDamage = 10f;
     public float BaseStaminaAmount = 25f;
 
     public override void ApplyEffect()

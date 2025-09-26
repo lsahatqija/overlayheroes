@@ -4,7 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
-    public float BaseDamage = 10f;
     public float statusEffectDuration = 10;
     public float statusEffectTick = .5f;
 

@@ -4,8 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Knife Throw", menuName = "Ability/Rogue/Knife Throw")]
 public class KnifeThrow : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         Actor target = null;

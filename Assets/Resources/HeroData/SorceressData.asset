@@ -27,7 +27,7 @@ MonoBehaviour:
     s_HealingEfficiency: 1.25
     s_MaximumStamina: 100
     s_StaminaRegeneration: 1
-    s_BuffDuration: 75
+    s_BuffDuration: 1.25
     s_PhysicalDamageResistance: 1
     s_ArcaneDamageResistance: 25
     s_HolyDamageResistance: 1

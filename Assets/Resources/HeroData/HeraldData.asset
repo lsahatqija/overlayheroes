@@ -27,14 +27,14 @@ MonoBehaviour:
     s_HealingEfficiency: 1
     s_MaximumStamina: 100
     s_StaminaRegeneration: 1
-    s_BuffDuration: 60
-    s_PhysicalDamageResistance: 1
+    s_BuffDuration: 1
+    s_PhysicalDamageResistance: 0
     s_ArcaneDamageResistance: 20
     s_HolyDamageResistance: 10
     s_ResistanceCurse: 20
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 0
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 1

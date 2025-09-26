@@ -5,8 +5,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Melee Cleave", menuName = "Ability/Enemy/Melee Cleave")]
 public class EA_MeleeCleave : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         // find nearest enemy

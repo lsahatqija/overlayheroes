@@ -14,6 +14,7 @@ public abstract class Ability : ScriptableObject
     public float staminaCost;
 
     public DamageType damageType;
+    public float BaseDamage = 10f;
     public StatusEffectType statusEffectType; // Type of status effect to apply
     public float statusEffectBuildup; // Amount of status effect buildup to apply
     public AttributeList scalingAttribute;
@@ -25,6 +26,8 @@ public abstract class Ability : ScriptableObject
     public GameObject effectPrefab; // Prefab to instantiate for visual effects
 
     public bool isUseable;
+
+    public Sprite icon; // Icon for UI representation
 
     public void Initialize(Actor hero)
     {

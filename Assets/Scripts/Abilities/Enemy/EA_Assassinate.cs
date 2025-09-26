@@ -5,8 +5,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Assassinate", menuName = "Ability/Enemy/Assassinate")]
 public class EA_Assassinate : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         // find nearest enemy

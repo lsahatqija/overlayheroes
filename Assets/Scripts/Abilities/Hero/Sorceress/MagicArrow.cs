@@ -6,7 +6,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Magic Arrow", menuName = "Ability/Sorceress/Magic Arrow")]
 public class MagicArrow : Ability
 {
-    public float BaseDamage = 10f;
     int targetIndex = -1;
 
     public override void ApplyEffect()

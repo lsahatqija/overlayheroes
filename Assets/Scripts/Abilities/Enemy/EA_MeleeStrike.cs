@@ -4,8 +4,6 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Enemy/Melee Strike")]
 public class EA_MeleeStrike : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         Actor target = null;

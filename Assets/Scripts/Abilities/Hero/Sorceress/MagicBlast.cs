@@ -5,8 +5,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Magic Blast", menuName = "Ability/Sorceress/Magic Blast")]
 public class MagicBlast : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         float damage = BaseDamage;

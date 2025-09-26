@@ -160,7 +160,16 @@ public class HeroDetailMenu : Menu
             return;
         }
 
-
+        foreach (Ability A in abilities)
+        {
+            GameObject abilityObj = Instantiate(abilityPrefab, abilitiesContainer);
+            HeroDetailAbility abilityUI = abilityObj.GetComponent<HeroDetailAbility>();
+            if (abilityUI != null)
+            {
+                abilityUI.SetAbility(A);
+            }
+            m_abilityObjects.Add(abilityObj);
+        }
     }
 
     void OpenHeroLeveledUp(object parameter)

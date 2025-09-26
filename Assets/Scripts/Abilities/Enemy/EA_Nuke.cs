@@ -6,8 +6,6 @@ using static UnityEngine.GraphicsBuffer;
 
 public class EA_Nuke : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         if (HeroManager.Instance.GetHeroParty().Count == 0)
