@@ -204,25 +204,25 @@ public class Actor : MonoBehaviour
                 switch (damage.DamageType)
                 {
                     case DamageType.Physical:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_PhysicalDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_PhysicalDamageResistance, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Arcane:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ArcaneDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_ArcaneDamageResistance, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Holy:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_HolyDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_HolyDamageResistance, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Poison:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistancePoison, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_ResistancePoison, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Freeze:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceFreeze, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_ResistanceFreeze, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Curse:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceCurse, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_ResistanceCurse, 1f), 1f, finalDamage);
                         break;
                     case DamageType.Bleed:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBleed, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage / Mathf.Max(m_CurrentActorStats.s_ResistanceBleed, 1f), 1f, finalDamage);
                         break;
                 }       // apply resistances
 

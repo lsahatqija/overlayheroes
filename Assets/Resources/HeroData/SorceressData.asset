@@ -17,7 +17,7 @@ MonoBehaviour:
   HeroTitle: Moonlight Sorceress
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 0
+    s_HealthRegeneration: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.05

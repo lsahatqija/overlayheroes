@@ -125,16 +125,16 @@ public class HeroDetailMenu : Menu
     void SetHeroStats(ActorStats heroStats)
     {
         if (s_MaximumHealth != null) s_MaximumHealth.text = $"Health: {heroStats.s_MaximumHealth}";
-        if (s_HealthRegeneration != null) s_HealthRegeneration.text = $"HP regen: {heroStats.s_HealthRegeneration}";
+        if (s_HealthRegeneration != null) s_HealthRegeneration.text = $"HP regen: {heroStats.s_HealthRegeneration}/s";
         if (s_MaximumStamina != null) s_MaximumStamina.text = $"Stamina: {heroStats.s_MaximumStamina}";
-        if (s_StaminaRegeneration != null) s_StaminaRegeneration.text = $"SP regen: {heroStats.s_StaminaRegeneration}";
-        if (s_AttackDamage != null) s_AttackDamage.text = $"Damage: {heroStats.s_AttackDamage}%";
-        if (s_AttackSpeed != null) s_AttackSpeed.text = $"Speed: {heroStats.s_AttackSpeed}%";
-        if (s_CriticalChance != null) s_CriticalChance.text = $"Crit Chance: {heroStats.s_CriticalChance}%";
-        if (s_CriticalDamageMultiplier != null) s_CriticalDamageMultiplier.text = $"Crit Damage: {heroStats.s_CriticalDamageMultiplier}%";
-        if (s_DodgeChance != null) s_DodgeChance.text = $"Dodge: {heroStats.s_DodgeChance}%";
-        if (s_MagicEfficiency != null) s_MagicEfficiency.text = $"Arcane Dmg: {heroStats.s_MagicEfficiency}%";
-        if (s_HealingEfficiency != null) s_HealingEfficiency.text = $"Holy Eff.: {heroStats.s_HealingEfficiency}%";
+        if (s_StaminaRegeneration != null) s_StaminaRegeneration.text = $"SP regen: {heroStats.s_StaminaRegeneration}/s";
+        if (s_AttackDamage != null) s_AttackDamage.text = $"Damage: {heroStats.s_AttackDamage * 100f}%";
+        if (s_AttackSpeed != null) s_AttackSpeed.text = $"Speed: {heroStats.s_AttackSpeed * 100f}%";
+        if (s_CriticalChance != null) s_CriticalChance.text = $"Crit Chance: {heroStats.s_CriticalChance * 100f}%";
+        if (s_CriticalDamageMultiplier != null) s_CriticalDamageMultiplier.text = $"Crit Damage: {heroStats.s_CriticalDamageMultiplier * 100f}%";
+        if (s_DodgeChance != null) s_DodgeChance.text = $"Dodge: {heroStats.s_DodgeChance * 100f}%";
+        if (s_MagicEfficiency != null) s_MagicEfficiency.text = $"Arcane Dmg: {heroStats.s_MagicEfficiency * 100f}%";
+        if (s_HealingEfficiency != null) s_HealingEfficiency.text = $"Healing Rcvd: {heroStats.s_HealingEfficiency * 100f}%";
         if (s_BuffDuration != null) s_BuffDuration.text = $"BUFF: {heroStats.s_BuffDuration}s";
         if (s_PhysicalDamageResistance != null) s_PhysicalDamageResistance.text = $"Physical DEF: {heroStats.s_PhysicalDamageResistance}%";
         if (s_ArcaneDamageResistance != null) s_ArcaneDamageResistance.text = $"Arcane DEF: {heroStats.s_ArcaneDamageResistance}%";
@@ -143,7 +143,7 @@ public class HeroDetailMenu : Menu
         if (s_ResistanceFreeze != null) s_ResistanceFreeze.text = $"Freeze Resist: {heroStats.s_ResistanceFreeze}%";
         if (s_ResistancePoison != null) s_ResistancePoison.text = $"Poison Resist: {heroStats.s_ResistancePoison}%";
         if (s_ResistanceBleed != null) s_ResistanceBleed.text = $"Bleed Resist: {heroStats.s_ResistanceBleed}%";
-        if (s_ItemDropChance != null) s_ItemDropChance.text = $"Discovery: {heroStats.s_ItemDropChance}%";
+        if (s_ItemDropChance != null) s_ItemDropChance.text = $"Discovery: {heroStats.s_ItemDropChance * 100f}%";
     }
 
     void SetAbilities(List<Ability> abilities)

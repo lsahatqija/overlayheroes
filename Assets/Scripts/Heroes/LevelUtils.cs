@@ -20,34 +20,34 @@ public class LevelUtils
         };
 
         curStats.s_MaximumHealth = baseStats.s_MaximumHealth + 2.5f * heroAttributes.Vitality + 1.5f * level;
-        curStats.s_HealthRegeneration = baseStats.s_HealthRegeneration + .01f * heroAttributes.Vitality + 0.01f * heroAttributes.Willpower;
+        curStats.s_HealthRegeneration = baseStats.s_HealthRegeneration + .1f * heroAttributes.Vitality + 0.1f * heroAttributes.Willpower;
 
-        curStats.s_AttackDamage = baseStats.s_AttackDamage + .01f * heroAttributes.Strength + .01f * level;
-        curStats.s_AttackSpeed = baseStats.s_AttackSpeed + .01f * heroAttributes.Dexterity;
+        curStats.s_AttackDamage = baseStats.s_AttackDamage + .1f * heroAttributes.Strength + .01f * level;
+        curStats.s_AttackSpeed = baseStats.s_AttackSpeed + .1f * heroAttributes.Dexterity;
         curStats.s_CriticalChance = baseStats.s_CriticalChance + .01f * heroAttributes.Intelligence + .02f * heroAttributes.Luck;
-        curStats.s_CriticalDamageMultiplier = baseStats.s_CriticalDamageMultiplier + .01f * heroAttributes.Faith;
+        curStats.s_CriticalDamageMultiplier = baseStats.s_CriticalDamageMultiplier + .1f * heroAttributes.Faith;
 
-        curStats.s_MagicEfficiency = baseStats.s_MagicEfficiency + .01f * heroAttributes.Intelligence;
+        curStats.s_MagicEfficiency = baseStats.s_MagicEfficiency + .1f * heroAttributes.Intelligence;
 
         curStats.s_DodgeChance = Mathf.Clamp(baseStats.s_DodgeChance + .01f * heroAttributes.Dexterity + .02f * heroAttributes.Luck, 0f, .8f);    // dodge chance capped at 80%
 
-        curStats.s_HealingEfficiency = baseStats.s_HealingEfficiency + .01f * heroAttributes.Faith;
+        curStats.s_HealingEfficiency = baseStats.s_HealingEfficiency + .1f * heroAttributes.Faith;
 
         curStats.s_MaximumStamina = baseStats.s_MaximumStamina + 1.5f * heroAttributes.Endurance;
-        curStats.s_StaminaRegeneration = baseStats.s_StaminaRegeneration + .01f * heroAttributes.Endurance + 0.01f * heroAttributes.Constitution;
+        curStats.s_StaminaRegeneration = baseStats.s_StaminaRegeneration + .1f * heroAttributes.Endurance + 0.1f * heroAttributes.Constitution;
 
-        curStats.s_BuffDuration = baseStats.s_BuffDuration + .5f * heroAttributes.Willpower;
+        curStats.s_BuffDuration = baseStats.s_BuffDuration + .05f * heroAttributes.Willpower;
 
-        curStats.s_PhysicalDamageResistance = baseStats.s_PhysicalDamageResistance + 1f * heroAttributes.Willpower + .1f * heroAttributes.Strength;     // divide incoming physical damage by this
-        curStats.s_ArcaneDamageResistance = baseStats.s_ArcaneDamageResistance + 1f * heroAttributes.Willpower + .1f * heroAttributes.Intelligence;        // divide incoming magical damage by this
-        curStats.s_HolyDamageResistance = baseStats.s_HolyDamageResistance + 1f * heroAttributes.Willpower + .1f * heroAttributes.Faith;         // divide incoming holy damage by this
+        curStats.s_PhysicalDamageResistance = baseStats.s_PhysicalDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Strength;     // divide incoming physical damage by this
+        curStats.s_ArcaneDamageResistance = baseStats.s_ArcaneDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Intelligence;        // divide incoming magical damage by this
+        curStats.s_HolyDamageResistance = baseStats.s_HolyDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Faith;         // divide incoming holy damage by this
 
         curStats.s_ResistanceCurse = baseStats.s_ResistanceCurse + 0.5f * heroAttributes.Intelligence + 1.5f * heroAttributes.Constitution;
         curStats.s_ResistanceBleed = baseStats.s_ResistanceBleed + 0.5f * heroAttributes.Faith + 1.5f * heroAttributes.Constitution;
         curStats.s_ResistancePoison = baseStats.s_ResistancePoison + 0.5f * heroAttributes.Strength + 1.5f * heroAttributes.Constitution;
         curStats.s_ResistanceFreeze = baseStats.s_ResistanceFreeze + 0.5f * heroAttributes.Dexterity + 1.5f * heroAttributes.Constitution;
 
-        curStats.s_ItemDropChance = baseStats.s_ItemDropChance + .01f * heroAttributes.Luck;
+        curStats.s_ItemDropChance = baseStats.s_ItemDropChance + .25f * heroAttributes.Luck;
 
         return curStats;
     }

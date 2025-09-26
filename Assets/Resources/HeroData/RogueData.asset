@@ -17,10 +17,10 @@ MonoBehaviour:
   HeroTitle: The Black Vial
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 0
+    s_HealthRegeneration: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
-    s_CriticalChance: 0.05
+    s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.1
     s_MagicEfficiency: 1

@@ -19,7 +19,7 @@ public class TargetCurse : Ability
         damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
         float buildup = statusEffectBuildup;
-        statusEffectBuildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+        buildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
         StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage, 
             statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);

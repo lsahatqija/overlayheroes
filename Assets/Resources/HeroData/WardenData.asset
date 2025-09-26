@@ -17,7 +17,7 @@ MonoBehaviour:
   HeroTitle: Thurrik Rift Guard
   baseStats:
     s_MaximumHealth: 100
-    s_HealthRegeneration: 0
+    s_HealthRegeneration: 1
     s_AttackDamage: 1.25
     s_AttackSpeed: 0.75
     s_CriticalChance: 0.05
@@ -34,7 +34,7 @@ MonoBehaviour:
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 10
     s_ResistancePoison: 10
-    s_ResistanceBleed: 1
+    s_ResistanceBleed: 10
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 1

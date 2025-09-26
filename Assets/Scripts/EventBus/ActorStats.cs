@@ -16,12 +16,12 @@ public class ActorStats
     public float s_MaximumStamina;
     public float s_StaminaRegeneration;
     public float s_BuffDuration;
-    [Range(.1f, 100f)] public float s_PhysicalDamageResistance;
-    [Range(.1f, 100f)] public float s_ArcaneDamageResistance;
-    [Range(.1f, 100f)] public float s_HolyDamageResistance;
-    [Range(.1f, 100f)] public float s_ResistanceCurse;
-    [Range(.1f, 100f)] public float s_ResistanceFreeze;
-    [Range(.1f, 100f)] public float s_ResistancePoison;
-    [Range(.1f, 100f)] public float s_ResistanceBleed;
-    [Range(.1f, 100f)] public float s_ItemDropChance;
+    [Range(0f, 100f)] public float s_PhysicalDamageResistance;
+    [Range(0f, 100f)] public float s_ArcaneDamageResistance;
+    [Range(0f, 100f)] public float s_HolyDamageResistance;
+    [Range(0f, 100f)] public float s_ResistanceCurse;
+    [Range(0f, 100f)] public float s_ResistanceFreeze;
+    [Range(0f, 100f)] public float s_ResistancePoison;
+    [Range(0f, 100f)] public float s_ResistanceBleed;
+    [Range(0f, 100f)] public float s_ItemDropChance;
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
   HeroTitle: Knight of the Dawn
   baseStats:
     s_MaximumHealth: 100
-    s_HealthRegeneration: 0
+    s_HealthRegeneration: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.05
@@ -30,7 +30,7 @@ MonoBehaviour:
     s_BuffDuration: 60
     s_PhysicalDamageResistance: 20
     s_ArcaneDamageResistance: 1
-    s_HolyDamageResistance: 1
+    s_HolyDamageResistance: 10
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
     s_ResistancePoison: 1
