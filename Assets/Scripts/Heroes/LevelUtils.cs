@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LevelUtils
+public static class LevelUtils
 {
     public static ActorStats LevelActorStats(ActorStats baseStats, Attributes heroAttributes, int level)
     {
@@ -154,8 +154,11 @@ public class LevelUtils
         curAtts.Constitution = baseAttributes.Constitution + level / 10;
         curAtts.Luck = baseAttributes.Luck + level / 10;
 
+        Logging.Instance.Log($"Final attributes at level {level}: VIT {curAtts.Vitality}, STR {curAtts.Strength}, DEX {curAtts.Dexterity}, INT {curAtts.Intelligence}, FAI {curAtts.Faith}, END {curAtts.Endurance}, WIL {curAtts.Willpower}, CON {curAtts.Constitution}, LCK {curAtts.Luck}", LoggingLevel.Verbose);
+
         return curAtts;
     }
+
 
     public static Attributes LevelAttributesGeneric(Attributes baseAttributes, int level)
     {

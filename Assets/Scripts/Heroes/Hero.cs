@@ -79,7 +79,8 @@ public class Hero : Actor
     {
         requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
-        m_CurrentAttributes = LevelUtils.LevelAttributes(m_heroData.heroAttributes, currentLevel, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
+        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}", LoggingLevel.Info);
+        m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel);
 
         if (levelText != null)

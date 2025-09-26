@@ -16,7 +16,7 @@ public class Actor : MonoBehaviour
     [SerializeField] protected ActorStats m_BaseActorStats;
     public ActorStats m_CurrentActorStats;
     protected Attributes m_BaseAttributes;
-    protected Attributes m_CurrentAttributes;
+    public Attributes m_CurrentAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
     [HideInInspector] public bool m_Targetable;
@@ -433,10 +433,6 @@ public class Actor : MonoBehaviour
         SetActorSprite(ActorSpriteState.Idle);
     }
 }
-
-
-
-
 
 
 [Serializable]

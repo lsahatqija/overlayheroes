@@ -230,7 +230,7 @@ public class HeroManager : MonoBehaviour
         }
         hero.LevelUp();
         ReduceXP(reqXp);
-        EventBus.Publish(GameEvent.HeroLeveledUp, hero);
+        //EventBus.Publish(GameEvent.HeroLeveledUp, hero);
         SetXpText();
     }
 

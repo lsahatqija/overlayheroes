@@ -60,6 +60,8 @@ public class HeroDetailMenu : Menu
     List<GameObject> m_abilityObjects = new List<GameObject>();
     #endregion
 
+    Hero displayedHero;
+
     protected override void Start()
     {
         base.Start();
@@ -77,7 +79,10 @@ public class HeroDetailMenu : Menu
 
         SetHeroInfo(hero);
         if (!m_menuOpen)
+        {
             ToggleMenu();
+            EventBus.Subscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        }
     }
 
     public void SetHeroInfo(Hero hero)
@@ -88,6 +93,7 @@ public class HeroDetailMenu : Menu
             return;
         }
 
+        displayedHero = hero;
         if (heroClass != null) heroClass.text = hero.GetHeroData().HeroClass.ToString();
         if (heroName != null) heroName.text = hero.GetHeroData().HeroName;
         if (heroTitle != null) heroTitle.text = hero.GetHeroData().HeroTitle;
@@ -157,6 +163,25 @@ public class HeroDetailMenu : Menu
 
     }
 
+    void OpenHeroLeveledUp(object parameter)
+    {
+        Hero hero = parameter as Hero;
+        if (hero == null)
+        {
+            Logging.Instance.Log("Hero data is null, cannot update hero info.", LoggingLevel.Error);
+            return;
+        }
+
+        if (hero != displayedHero)
+        {
+            Logging.Instance.Log("Leveled up hero is not the currently displayed hero, no update needed.");
+            return;
+        }
+
+        SetHeroAttributes(hero.GetAttributes());
+        SetHeroStats(hero.GetCurrentStats());
+    }
+
     void TogglePanels(bool show)
     {
         foreach (var panel in m_panels)
@@ -164,4 +189,15 @@ public class HeroDetailMenu : Menu
             panel.SetActive(show);
         }
     }
+
+    public override void ToggleMenu()
+    {
+        base.ToggleMenu();
+        if (!m_menuOpen)
+        {
+            TogglePanels(false);
+            EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        }
+    }
 }
+

@@ -28,7 +28,7 @@ MonoBehaviour:
     s_StaminaRegeneration: 10
     s_BuffDuration: 60
     s_PhysicalDamageResistance: 1
-    s_ArcaneDamageResistance: 0
+    s_ArcaneDamageResistance: 1
     s_HolyDamageResistance: 1
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1

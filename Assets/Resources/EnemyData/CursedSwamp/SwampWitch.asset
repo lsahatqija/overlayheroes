@@ -15,7 +15,7 @@ MonoBehaviour:
   EnemyClass: Swamp Witch
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 200
+    s_MaximumHealth: 150
     s_HealthRegeneration: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
@@ -27,12 +27,12 @@ MonoBehaviour:
     s_MaximumStamina: 100
     s_StaminaRegeneration: 10
     s_BuffDuration: 60
-    s_PhysicalDamageResistance: 38
-    s_ArcaneDamageResistance: 0
-    s_HolyDamageResistance: 1
-    s_ResistanceCurse: 1
+    s_PhysicalDamageResistance: 1
+    s_ArcaneDamageResistance: 20
+    s_HolyDamageResistance: 20
+    s_ResistanceCurse: 20
     s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
+    s_ResistancePoison: 20
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   enemyAttributes:
