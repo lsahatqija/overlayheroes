@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cdea274f3e11b74cb9542c0e2d2ffb6, type: 3}
   m_Name: Cleric-Holy Strike
   m_EditorClassIdentifier: 
-  abilityName: Holy Strike
+  abilityName: Righteous Strike
   cooldown: 5
   animationName: Attack
   staminaCost: 20
   damageType: 2
-  statusEffectType: 0
+  BaseDamage: 10
+  statusEffectType: 2
+  statusEffectBuildup: 10
   scalingAttribute: 7
   scalingFactor: 0.35
   effectPrefab: {fileID: 2174375014773410936, guid: b5e978ab7b74ee141a19744f4d9b860a, type: 3}
   isUseable: 0
-  BaseDamageAmount: 5
+  icon: {fileID: 0}
   BaseStaminaAmount: 25

@@ -4,9 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
-    public float statusEffectDuration = 10;
-    public float statusEffectTick = .5f;
-
     public override void ApplyEffect()
     {
         int enemyCount = EnemyManager.Instance.GetEnemyList().Count;
@@ -18,7 +15,7 @@ public class TargetCurse : Ability
         damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
         float buildup = statusEffectBuildup;
-        buildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+        buildup *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
 
         StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage, 
             statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);

@@ -21,6 +21,13 @@ public class BackStab : Ability
         DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
+        float buildup = statusEffectBuildup;
+        buildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage,
+            statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+        EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
         ApplyParticleEffect(actors);

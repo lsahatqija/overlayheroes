@@ -58,6 +58,9 @@ public class StatusEffectHandler : MonoBehaviour
         if (effect.Target != self)
             return;
 
+        if (effect.EffectType == StatusEffectType.None)
+            return;
+
         Logging.Instance.Log($"Applying Status Effect Meter of type {effect.EffectType.ToString()} and intensity {effect.Buildup} to {gameObject.name}.");
 
         switch (effect.EffectType)

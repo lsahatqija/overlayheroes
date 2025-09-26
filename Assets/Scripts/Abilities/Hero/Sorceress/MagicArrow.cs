@@ -18,7 +18,7 @@ public class MagicArrow : Ability
         if (target.HealthPercentage() < .25f)
             damage *= 2f;
 
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+        damage *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
 
         DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier,  damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);

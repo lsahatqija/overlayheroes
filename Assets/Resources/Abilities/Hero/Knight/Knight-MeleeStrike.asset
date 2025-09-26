@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 340f6a154d157ad468943753bcba9bd2, type: 3}
   m_Name: Knight-MeleeStrike
   m_EditorClassIdentifier: 
-  abilityName: Melee Strike
+  abilityName: Sword Strike
   cooldown: 5
   animationName: Attack
   staminaCost: 20
   damageType: 0
+  BaseDamage: 8
   statusEffectType: 0
+  statusEffectBuildup: 0
   scalingAttribute: 2
   scalingFactor: 0.25
   effectPrefab: {fileID: 7901957642597279164, guid: 898a32187e82a6c4385fe4b0504b3df8, type: 3}
   isUseable: 0
-  BaseDamage: 7.5
+  icon: {fileID: 0}

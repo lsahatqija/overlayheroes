@@ -15,8 +15,12 @@ public abstract class Ability : ScriptableObject
 
     public DamageType damageType;
     public float BaseDamage = 10f;
+
     public StatusEffectType statusEffectType; // Type of status effect to apply
     public float statusEffectBuildup; // Amount of status effect buildup to apply
+    public float statusEffectDuration = 10;
+    public float statusEffectTick = .5f;
+
     public AttributeList scalingAttribute;
     protected int scalingValue = 1;
     public float scalingFactor = .1f;

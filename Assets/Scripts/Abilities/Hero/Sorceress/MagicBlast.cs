@@ -22,7 +22,7 @@ public class MagicBlast : Ability
             targets.Add(EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count)));
             damage *= 2f;
         }
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+        damage *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
 
         foreach (Actor enemy in targets)
         {
