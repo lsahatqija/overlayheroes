@@ -1,11 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class LevelUtils
+public class LevelUtils
 {
-    public static ActorStats LevelActorStats(ActorStats baseStats, Attributes heroAttributes, int level)
+    public static ActorStats LevelActorStats(ActorStats baseStats, Attributes curAttributes, int level)
     {
         ActorStats curStats = new ActorStats();
+        Attributes heroAttributes = new Attributes()
+        {
+            Vitality = curAttributes.Vitality - 1,
+            Strength = curAttributes.Strength - 1,
+            Dexterity = curAttributes.Dexterity - 1,
+            Intelligence = curAttributes.Intelligence - 1,
+            Faith = curAttributes.Faith - 1,
+            Endurance = curAttributes.Endurance - 1,
+            Willpower = curAttributes.Willpower - 1,
+            Constitution = curAttributes.Constitution - 1,
+            Luck = curAttributes.Luck - 1
+        };
 
         curStats.s_MaximumHealth = baseStats.s_MaximumHealth + 2.5f * heroAttributes.Vitality + 1.5f * level;
         curStats.s_HealthRegeneration = baseStats.s_HealthRegeneration + .01f * heroAttributes.Vitality + 0.01f * heroAttributes.Willpower;
@@ -42,37 +54,48 @@ public static class LevelUtils
 
     public static Attributes LevelAttributes(Attributes baseAttributes, int level, AttributeList primary, AttributeList secondary, AttributeList tertiary)
     {
-        Attributes curAtts = new Attributes();
+        Attributes curAtts = new Attributes()
+        {
+            Vitality = baseAttributes.Vitality,
+            Strength = baseAttributes.Strength,
+            Dexterity = baseAttributes.Dexterity,
+            Intelligence = baseAttributes.Intelligence,
+            Faith = baseAttributes.Faith,
+            Endurance = baseAttributes.Endurance,
+            Willpower = baseAttributes.Willpower,
+            Constitution = baseAttributes.Constitution,
+            Luck = baseAttributes.Luck
+        };
 
         // increase primary every level
         switch (primary)
         {
             case AttributeList.Vitality:
-                curAtts.Vitality = baseAttributes.Vitality + level;
+                curAtts.Vitality += level;
                 break;
             case AttributeList.Strength:
-                curAtts.Strength = baseAttributes.Strength + level;
+                curAtts.Strength += level;
                 break;
             case AttributeList.Dexterity:
-                curAtts.Dexterity = baseAttributes.Dexterity + level;
+                curAtts.Dexterity += level;
                 break;
             case AttributeList.Intelligence:
-                curAtts.Intelligence = baseAttributes.Intelligence + level;
+                curAtts.Intelligence += level;
                 break;
             case AttributeList.Faith:
-                curAtts.Faith = baseAttributes.Faith + level;
+                curAtts.Faith += level;
                 break;
             case AttributeList.Endurance:
-                curAtts.Endurance = baseAttributes.Endurance + level;
+                curAtts.Endurance += level;
                 break;
             case AttributeList.Willpower:
-                curAtts.Willpower = baseAttributes.Willpower + level;
+                curAtts.Willpower += level;
                 break;
             case AttributeList.Constitution:
-                curAtts.Constitution = baseAttributes.Constitution + level;
+                curAtts.Constitution += level;
                 break;
             case AttributeList.Luck:
-                curAtts.Luck = baseAttributes.Luck + level;
+                curAtts.Luck += level;
                 break;
         }
 
@@ -81,31 +104,31 @@ public static class LevelUtils
         switch (secondary)
         {
             case AttributeList.Vitality:
-                curAtts.Vitality = baseAttributes.Vitality + secondaryIncreases;
+                curAtts.Vitality += secondaryIncreases;
                 break;
             case AttributeList.Strength:
-                curAtts.Strength = baseAttributes.Strength + secondaryIncreases;
+                curAtts.Strength += secondaryIncreases;
                 break;
             case AttributeList.Dexterity:
-                curAtts.Dexterity = baseAttributes.Dexterity + secondaryIncreases;
+                curAtts.Dexterity += secondaryIncreases;
                 break;
             case AttributeList.Intelligence:
-                curAtts.Intelligence = baseAttributes.Intelligence + secondaryIncreases;
+                curAtts.Intelligence += secondaryIncreases;
                 break;
             case AttributeList.Faith:
-                curAtts.Faith = baseAttributes.Faith + secondaryIncreases;
+                curAtts.Faith += secondaryIncreases;
                 break;
             case AttributeList.Endurance:
-                curAtts.Endurance = baseAttributes.Endurance + secondaryIncreases;
+                curAtts.Endurance += secondaryIncreases;
                 break;
             case AttributeList.Willpower:
-                curAtts.Willpower = baseAttributes.Willpower + secondaryIncreases;
+                curAtts.Willpower += secondaryIncreases;
                 break;
             case AttributeList.Constitution:
-                curAtts.Constitution = baseAttributes.Constitution + secondaryIncreases;
+                curAtts.Constitution += secondaryIncreases;
                 break;
             case AttributeList.Luck:
-                curAtts.Luck = baseAttributes.Luck + secondaryIncreases;
+                curAtts.Luck += secondaryIncreases;
                 break;
         }
 
@@ -115,50 +138,49 @@ public static class LevelUtils
         switch (tertiary)
         {
             case AttributeList.Vitality:
-                curAtts.Vitality = baseAttributes.Vitality + tertiaryIncreases;
+                curAtts.Vitality += tertiaryIncreases;
                 break;
             case AttributeList.Strength:
-                curAtts.Strength = baseAttributes.Strength + tertiaryIncreases;
+                curAtts.Strength += tertiaryIncreases;
                 break;
             case AttributeList.Dexterity:
-                curAtts.Dexterity = baseAttributes.Dexterity + tertiaryIncreases;
+                curAtts.Dexterity += tertiaryIncreases;
                 break;
             case AttributeList.Intelligence:
-                curAtts.Intelligence = baseAttributes.Intelligence + tertiaryIncreases;
+                curAtts.Intelligence += tertiaryIncreases;
                 break;
             case AttributeList.Faith:
-                curAtts.Faith = baseAttributes.Faith + tertiaryIncreases;
+                curAtts.Faith += tertiaryIncreases;
                 break;
             case AttributeList.Endurance:
-                curAtts.Endurance = baseAttributes.Endurance + tertiaryIncreases;
+                curAtts.Endurance += tertiaryIncreases;
                 break;
             case AttributeList.Willpower:
-                curAtts.Willpower = baseAttributes.Willpower + tertiaryIncreases;
+                curAtts.Willpower += tertiaryIncreases;
                 break;
             case AttributeList.Constitution:
-                curAtts.Constitution = baseAttributes.Constitution + tertiaryIncreases;
+                curAtts.Constitution += tertiaryIncreases;
                 break;
             case AttributeList.Luck:
-                curAtts.Luck = baseAttributes.Luck + tertiaryIncreases;
+                curAtts.Luck += tertiaryIncreases;
                 break;
         }
 
         // every 10 levels increase all attributes by 1
-        curAtts.Vitality = baseAttributes.Vitality + level / 10;
-        curAtts.Strength = baseAttributes.Strength + level / 10;
-        curAtts.Dexterity = baseAttributes.Dexterity + level / 10;
-        curAtts.Intelligence = baseAttributes.Intelligence + level / 10;
-        curAtts.Faith = baseAttributes.Faith + level / 10;
-        curAtts.Endurance = baseAttributes.Endurance + level / 10;
-        curAtts.Willpower = baseAttributes.Willpower + level / 10;
-        curAtts.Constitution = baseAttributes.Constitution + level / 10;
-        curAtts.Luck = baseAttributes.Luck + level / 10;
+        curAtts.Vitality += level / 10;
+        curAtts.Strength += level / 10;
+        curAtts.Dexterity += level / 10;
+        curAtts.Intelligence += level / 10;
+        curAtts.Faith += level / 10;
+        curAtts.Endurance += level / 10;
+        curAtts.Willpower += level / 10;
+        curAtts.Constitution += level / 10;
+        curAtts.Luck += level / 10;
 
         Logging.Instance.Log($"Final attributes at level {level}: VIT {curAtts.Vitality}, STR {curAtts.Strength}, DEX {curAtts.Dexterity}, INT {curAtts.Intelligence}, FAI {curAtts.Faith}, END {curAtts.Endurance}, WIL {curAtts.Willpower}, CON {curAtts.Constitution}, LCK {curAtts.Luck}", LoggingLevel.Verbose);
 
         return curAtts;
     }
-
 
     public static Attributes LevelAttributesGeneric(Attributes baseAttributes, int level)
     {
@@ -166,15 +188,15 @@ public static class LevelUtils
 
         // every 5 levels increase all attributes by 1
         int cutoff = 5;
-        curAtts.Vitality = baseAttributes.Vitality + level / cutoff;
-        curAtts.Strength = baseAttributes.Strength + level / cutoff;
-        curAtts.Dexterity = baseAttributes.Dexterity + level / cutoff;
-        curAtts.Intelligence = baseAttributes.Intelligence + level / cutoff;
-        curAtts.Faith = baseAttributes.Faith + level / cutoff;
-        curAtts.Endurance = baseAttributes.Endurance + level / cutoff;
-        curAtts.Willpower = baseAttributes.Willpower + level / cutoff;
-        curAtts.Constitution = baseAttributes.Constitution + level / cutoff;
-        curAtts.Luck = baseAttributes.Luck + level / cutoff;
+        curAtts.Vitality += level / cutoff;
+        curAtts.Strength += level / cutoff;
+        curAtts.Dexterity += level / cutoff;
+        curAtts.Intelligence += level / cutoff;
+        curAtts.Faith += level / cutoff;
+        curAtts.Endurance += level / cutoff;
+        curAtts.Willpower += level / cutoff;
+        curAtts.Constitution += level / cutoff;
+        curAtts.Luck += level / cutoff;
 
         return curAtts;
     }
