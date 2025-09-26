@@ -24,6 +24,6 @@ MonoBehaviour:
   statusEffectTick: 0.5
   scalingAttribute: 3
   scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 3440437423129685215, guid: f73ef999ae2ab8a4aaaa6008b3173df4, type: 3}
   isUseable: 0
   icon: {fileID: 0}

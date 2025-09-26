@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b02812c1c2b5eb4bbccec9927f943f6, type: 3}
   m_Name: Herald-ScytheCleave
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Scythe Cleave
+  cooldown: 8
   animationName: Attack
-  staminaCost: 0
+  staminaCost: 10
   damageType: 0
   BaseDamage: 10
-  statusEffectType: 0
-  statusEffectBuildup: 0
+  statusEffectType: 4
+  statusEffectBuildup: 15
   statusEffectDuration: 10
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 3
+  scalingFactor: 0.125
+  effectPrefab: {fileID: 6670931810461596011, guid: ff12eb31b0bc02440b2d60366a8a384d, type: 3}
   isUseable: 0
   icon: {fileID: 0}

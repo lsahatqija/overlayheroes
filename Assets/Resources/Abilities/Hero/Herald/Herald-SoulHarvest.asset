@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45120c72d5ba5064b8248534f47ef308, type: 3}
   m_Name: Herald-SoulHarvest
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Soul Harvest
+  cooldown: 20
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
+  staminaCost: 35
+  damageType: 1
   BaseDamage: 10
-  statusEffectType: 0
-  statusEffectBuildup: 0
+  statusEffectType: 3
+  statusEffectBuildup: 25
   statusEffectDuration: 10
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 7
+  scalingFactor: 0.2
+  effectPrefab: {fileID: 5824670795371433373, guid: 160a23095029d734bb3eeae2743b456f, type: 3}
   isUseable: 0
   icon: {fileID: 0}

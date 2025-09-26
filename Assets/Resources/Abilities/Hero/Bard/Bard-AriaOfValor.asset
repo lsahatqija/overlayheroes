@@ -12,19 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aec9631caa8dd4846b41361eba1ce97e, type: 3}
   m_Name: Bard-AriaOfValor
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Aria of Valor
+  cooldown: 15
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
-  BaseDamage: 10
+  staminaCost: 15
+  damageType: 2
+  BaseDamage: 0
   statusEffectType: 0
   statusEffectBuildup: 0
   statusEffectDuration: 10
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 9
+  scalingFactor: 0.25
+  effectPrefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
   isUseable: 0
   icon: {fileID: 0}
-  BaseHealAmount: 10
+  BaseHealAmount: 5.5

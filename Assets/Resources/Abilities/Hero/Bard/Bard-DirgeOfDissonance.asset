@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5d7b8f1aac74ab479827047bcb8380d, type: 3}
   m_Name: Bard-DirgeOfDissonance
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Dissonance
+  cooldown: 15
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
-  BaseDamage: 10
+  staminaCost: 15
+  damageType: 2
+  BaseDamage: 7.5
   statusEffectType: 0
   statusEffectBuildup: 0
   statusEffectDuration: 10
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 9
+  scalingFactor: 0.2
+  effectPrefab: {fileID: 316058135033991530, guid: 40a4f83415f30d14496ed106a10de339, type: 3}
   isUseable: 0
   icon: {fileID: 0}

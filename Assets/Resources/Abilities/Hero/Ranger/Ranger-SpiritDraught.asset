@@ -12,19 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 289f0ddf7e32f784598ebff627525161, type: 3}
   m_Name: Ranger-SpiritDraught
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Spirit Draught
+  cooldown: 20
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
-  BaseDamage: 10
+  staminaCost: 25
+  damageType: 2
+  BaseDamage: 0
   statusEffectType: 0
   statusEffectBuildup: 0
   statusEffectDuration: 10
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 5
+  scalingFactor: 0.15
+  effectPrefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
   isUseable: 0
   icon: {fileID: 0}
   BaseHealAmount: 10

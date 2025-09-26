@@ -51,8 +51,9 @@ MonoBehaviour:
   TertiaryAttribute: 9
   HeroType: 3
   abilities:
-  - {fileID: 11400000, guid: 40c3dcd5504e99a42a5feeee389d4be5, type: 2}
-  - {fileID: 11400000, guid: 005271a0d0b9ee940a16b922a3c5197e, type: 2}
+  - {fileID: 11400000, guid: 490fb7dc4a1fda243ac8a1e667d79d79, type: 2}
+  - {fileID: 11400000, guid: 2199e48fb51cf4344879aef2fba9afb8, type: 2}
+  - {fileID: 11400000, guid: 4693ab810fd68fd43bea0ea2938204ff, type: 2}
   positionPreference: 13
   heroPortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
   heroCard: {fileID: 21300000, guid: 64e5c3ada435f904799c8f8dd502e8aa, type: 3}

@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b82c1b1231fc4194ba756c26b3c36665, type: 3}
   m_Name: Ranger-ArrowVolley
   m_EditorClassIdentifier: 
-  abilityName: 
-  cooldown: 0
+  abilityName: Arrow Volley
+  cooldown: 12
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
+  staminaCost: 15
+  damageType: 3
   BaseDamage: 10
-  statusEffectType: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
+  statusEffectType: 1
+  statusEffectBuildup: 25
+  statusEffectDuration: 20
   statusEffectTick: 0.5
-  scalingAttribute: 0
-  scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
+  scalingAttribute: 6
+  scalingFactor: 0.2
+  effectPrefab: {fileID: 707655487863354897, guid: f26d820b42112e1489e8c1011f14c266, type: 3}
   isUseable: 0
   icon: {fileID: 0}
