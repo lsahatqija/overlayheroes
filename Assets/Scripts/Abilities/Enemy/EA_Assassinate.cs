@@ -3,6 +3,7 @@ using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Assassinate", menuName = "Ability/Enemy/Assassinate")]
+[Tooltip("Assassinate the enemy with the lowest health percentage.")]
 public class EA_Assassinate : Ability
 {
     public override void ApplyEffect()

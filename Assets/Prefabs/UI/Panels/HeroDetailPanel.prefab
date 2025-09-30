@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Wil: 69'
+  m_text: Arcande Def
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -609,7 +609,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'VIT: 69'
+  m_text: Miracle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -745,7 +745,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Fai: 69'
+  m_text: Arcane
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -881,7 +881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Discovery
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -1017,7 +1017,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Str: 69'
+  m_text: Hp Regen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -1153,7 +1153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Int: 69'
+  m_text: Crit %
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -1500,7 +1500,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Miracle Def
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -1605,7 +1605,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.75}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: -31}
+  m_AnchoredPosition: {x: 0, y: -47}
   m_SizeDelta: {x: -20, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5694621651452129066
@@ -1711,7 +1711,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Int: 69'
+  m_text: Crit X
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -2058,7 +2058,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Bleed Resist
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -2277,7 +2277,7 @@ GameObject:
   - component: {fileID: 9198693424191502072}
   - component: {fileID: 8886478020029409462}
   m_Layer: 5
-  m_Name: Buff
+  m_Name: Alchemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2330,7 +2330,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'End: 69'
+  m_text: Alchemy
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -2512,7 +2512,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.475}
   m_AnchorMax: {x: 1, y: 0.475}
-  m_AnchoredPosition: {x: 0, y: -10}
+  m_AnchoredPosition: {x: 0, y: -15.5}
   m_SizeDelta: {x: -20, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1199511838948299737
@@ -2961,7 +2961,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Wil: 69'
+  m_text: Physical Def
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -3233,7 +3233,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Freeze Resist
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -3335,10 +3335,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6840497054828018519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.03, y: 0.8}
-  m_AnchorMax: {x: 0.97, y: 0.8}
-  m_AnchoredPosition: {x: 0, y: -18.8}
-  m_SizeDelta: {x: 0, y: 75}
+  m_AnchorMin: {x: 0.03, y: 0.75}
+  m_AnchorMax: {x: 0.97, y: 0.75}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6339854626942949781
 MonoBehaviour:
@@ -3431,7 +3431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'VIT: 69'
+  m_text: Stamina
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -3839,7 +3839,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'End: 69'
+  m_text: Sp Regen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -3949,8 +3949,9 @@ RectTransform:
   - {fileID: 4845383132939417505}
   - {fileID: 4715312530066738625}
   - {fileID: 5807936261526311456}
-  - {fileID: 5869375926073646122}
+  - {fileID: 6715853072624175153}
   - {fileID: 7229681454429770765}
+  - {fileID: 5869375926073646122}
   - {fileID: 7163404955324525785}
   - {fileID: 7540308727446209951}
   - {fileID: 2913505626479377661}
@@ -3958,7 +3959,6 @@ RectTransform:
   - {fileID: 5132257804642456989}
   - {fileID: 1185201967191595786}
   - {fileID: 4211292168966543575}
-  - {fileID: 6715853072624175153}
   m_Father: {fileID: 6840497054828018519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4165,10 +4165,10 @@ RectTransform:
   - {fileID: 6634778801901883057}
   m_Father: {fileID: 6840497054828018519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.6}
-  m_AnchorMax: {x: 1, y: 6}
-  m_AnchoredPosition: {x: 0, y: -1226.8}
-  m_SizeDelta: {x: 0, y: -2317}
+  m_AnchorMin: {x: 0, y: 0.54}
+  m_AnchorMax: {x: 1, y: 0.54}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 113}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7423746140021798720
 GameObject:
@@ -4371,7 +4371,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Poison Resist
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -4628,7 +4628,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Str: 69'
+  m_text: Max HP
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -4764,7 +4764,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Fai: 69'
+  m_text: Dodge
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -4900,7 +4900,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Dex: 69'
+  m_text: Speed
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -5036,7 +5036,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Con: 69'
+  m_text: Curse Resist
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
@@ -5172,7 +5172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Dex: 69'
+  m_text: Damage
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}
   m_sharedMaterial: {fileID: 8875150661406607028, guid: 5044a48caeb6c2b44a94b0014243ab15, type: 2}

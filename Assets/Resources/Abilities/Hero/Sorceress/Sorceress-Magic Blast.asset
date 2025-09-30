@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Sorceress-Magic Blast
   m_EditorClassIdentifier: 
   abilityName: Starfall
-  cooldown: 6
+  cooldown: 8
   animationName: Attack
-  staminaCost: 15
+  staminaCost: 13
   damageType: 1
-  BaseDamage: 8
+  BaseDamage: 5
   statusEffectType: 0
+  statusEffectDamage: 0
   statusEffectBuildup: 0
+  statusEffectDuration: 10
+  statusEffectTick: 0.5
   scalingAttribute: 4
   scalingFactor: 0.18
   effectPrefab: {fileID: 5824670795371433373, guid: f6fd568b816c64943a44efc3add3a881, type: 3}

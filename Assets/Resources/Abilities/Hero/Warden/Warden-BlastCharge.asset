@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Warden-BlastCharge
   m_EditorClassIdentifier: 
   abilityName: Blast Charge
-  cooldown: 22
+  cooldown: 14
   animationName: Attack
   staminaCost: 15
   damageType: 0
-  BaseDamage: 7.5
+  BaseDamage: 4
   statusEffectType: 4
-  statusEffectBuildup: 5
+  statusEffectDamage: 1
+  statusEffectBuildup: 25
   statusEffectDuration: 10
-  statusEffectTick: 0.5
+  statusEffectTick: 1
   scalingAttribute: 8
   scalingFactor: 0.3
   effectPrefab: {fileID: 3286184312766171272, guid: ad535ba57db640e48a6dc1c468875df7, type: 3}

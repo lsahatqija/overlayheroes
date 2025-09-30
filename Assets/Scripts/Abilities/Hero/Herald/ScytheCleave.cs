@@ -6,9 +6,6 @@ public class ScytheCleave : Ability
 {
     public override void ApplyEffect()
     {
-        float damage = BaseDamage;
-        float buildup = statusEffectBuildup;
-        buildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
         // target two closest enemies
         List<Actor> targets = new List<Actor>();
         targets.Add(EnemyManager.Instance.GetEnemyList()[0]);
@@ -17,11 +14,11 @@ public class ScytheCleave : Ability
 
         foreach (Actor enemy in targets)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, damage,
-                statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, scaledStatusDamage,
+                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
             EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
         }
         ApplyParticleEffect(targets);

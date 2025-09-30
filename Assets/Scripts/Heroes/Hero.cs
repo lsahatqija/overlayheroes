@@ -83,6 +83,9 @@ public class Hero : Actor
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel - 1);
 
+        m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
+
         if (levelText != null)
             levelText.SetText($"Lv {currentLevel}");
     }

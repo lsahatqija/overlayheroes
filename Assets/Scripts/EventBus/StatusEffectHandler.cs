@@ -66,22 +66,22 @@ public class StatusEffectHandler : MonoBehaviour
         switch (effect.EffectType)
         {
             case StatusEffectType.Poison:
-                m_PoisonMeter += effect.Buildup;
+                m_PoisonMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistancePoison) * .01f;
                 if (m_PoisonMeter >= 100f)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Freeze:
-                m_FreezeMeter += effect.Buildup;
+                m_FreezeMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceFreeze) * .01f;
                 if (m_FreezeMeter >= 100f)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Curse:
-                m_CurseMeter += effect.Buildup; 
+                m_CurseMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceCurse) * .01f;
                 if (m_CurseMeter >= 100f)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Bleed:
-                m_BleedMeter += effect.Buildup;
+                m_BleedMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceBleed) * .01f;
                 if (m_BleedMeter >= 100f)
                     ApplyEffect(effect);
                 break;
@@ -98,10 +98,12 @@ public class StatusEffectHandler : MonoBehaviour
         {
             Logging.Instance.Log($"{gameObject.name} is affected by {effect.EffectType} for {effect.Duration} seconds.");
 
-            if (activeEffects.ContainsKey(effect.EffectType))
+            // Current implementation allows multiple effects of the same type to stack in duration and magnitude.
+            // Uncomment the following lines to prevent stacking and replace existing effects instead.
+            /*if (activeEffects.ContainsKey(effect.EffectType))
             {
                 StopCoroutine(activeEffects[effect.EffectType]); // Replace existing effect
-            }
+            }*/
 
             Coroutine effectRoutine = StartCoroutine(HandleEffect(effect));
             activeEffects[effect.EffectType] = effectRoutine;
@@ -184,7 +186,7 @@ public class StatusEffectHandler : MonoBehaviour
     private void ApplyPoison(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} becomes poisoned!");
-        self.m_CurrentActorStats.s_AttackDamage *= 0.9f; // Reduce damage output by 10%
+        self.m_CurrentActorStats.s_AttackDamage *= 0.75f; // Reduce damage output by 25%
         self.m_CurrentActorStats.s_StaminaRegeneration *= 0.5f; // Reduce stamina regeneration by 50%
     }
     private void PoisonTick(StatusEffectInfo effect)
@@ -195,7 +197,7 @@ public class StatusEffectHandler : MonoBehaviour
     private void EndPoison(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"Poison effect on {effect.Target.name} has ended");
-        self.m_CurrentActorStats.s_AttackDamage /= 0.9f; // Reset damage output
+        self.m_CurrentActorStats.s_AttackDamage /= 0.75f; // Reset damage output
         self.m_CurrentActorStats.s_StaminaRegeneration /= 0.5f; // Reset stamina regeneration
     }
 
@@ -204,7 +206,7 @@ public class StatusEffectHandler : MonoBehaviour
         Logging.Instance.Log($"{effect.Target.name} is Frozen!");
         self.m_CurrentActorStats.s_AttackSpeed *= 0.1f; // Reduce attack speed by 50%
         self.m_CurrentActorStats.s_DodgeChance *= 0.1f; // Reduce dodge chance by 50%
-        self.m_CurrentActorStats.s_PhysicalDamageResistance *= .5f; // Reduce physical damage resistance by 50%
+        self.m_CurrentActorStats.s_PhysicalResistance *= .5f; // Reduce physical damage resistance by 50%
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
     }
     private void FreezeTick(StatusEffectInfo effect)
@@ -216,14 +218,15 @@ public class StatusEffectHandler : MonoBehaviour
         Logging.Instance.Log($"{effect.Target.name} is Frozen!");
         self.m_CurrentActorStats.s_AttackSpeed /= 0.1f; // Restore attack speed
         self.m_CurrentActorStats.s_DodgeChance /= 0.1f; // Restore dodge chance
-        self.m_CurrentActorStats.s_PhysicalDamageResistance /= .5f; // Restore physical damage resistance
+        self.m_CurrentActorStats.s_PhysicalResistance /= .5f; // Restore physical damage resistance
     }
 
     private void ApplyCurse(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Cursed");
-        self.m_CurrentActorStats.s_ArcaneDamageResistance *= 0.5f; // Reduce magic damage resistance by 50%
-        self.m_CurrentActorStats.s_HolyDamageResistance *= 0.5f; // Reduce holy damage resistance by 50%
+        self.m_CurrentActorStats.s_ArcaneResistance *= 0.5f; // Reduce magic damage resistance by 50%
+        self.m_CurrentActorStats.s_MiracleResistance *= 0.5f; // Reduce holy damage resistance by 50%
+        self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
     }
     private void CurseTick(StatusEffectInfo effect)
     {
@@ -232,24 +235,26 @@ public class StatusEffectHandler : MonoBehaviour
     private void EndCurse(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is no longer Cursed");
-        self.m_CurrentActorStats.s_ArcaneDamageResistance /= 0.5f; // Reduce magic damage resistance by 50%
-        self.m_CurrentActorStats.s_HolyDamageResistance /= 0.5f; // Reduce holy damage resistance by 50%
+        self.m_CurrentActorStats.s_ArcaneResistance /= 0.5f; // Reduce magic damage resistance by 50%
+        self.m_CurrentActorStats.s_MiracleResistance /= 0.5f; // Reduce holy damage resistance by 50%
+        self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
     }
 
     private void ApplyBleed(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Bleeding");
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * .1f, 1f, 1f, DamageType.Bleed, false));
-        self.m_CurrentActorStats.s_HealingEfficiency *= 0.5f; // Reduce healing efficiency by 50%
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false));
+        self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
         self.m_CurrentActorStats.s_HealthRegeneration *= 0.5f; // Reduce health regeneration by 50%
     }
     private void BleedTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * effect.Magnitude, 1f, 1f, DamageType.Bleed, false));
+        // damage is percentage based, so Magnitude is a percentage of max health per tick
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false));
     }
     private void EndBleed(StatusEffectInfo effect)
     {
-        self.m_CurrentActorStats.s_HealingEfficiency /= 0.5f; // Restore healing efficiency
+        self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
         self.m_CurrentActorStats.s_HealthRegeneration /= 0.5f; // Restore health regeneration
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Melee Cleave", menuName = "Ability/Enemy/Melee Cleave")]
+[Tooltip("Deal damage to two closest heroes.")]
 public class EA_MeleeCleave : Ability
 {
     public override void ApplyEffect()

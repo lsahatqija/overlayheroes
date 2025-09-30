@@ -7,11 +7,6 @@ public class BlastCharge : Ability
 {
     public override void ApplyEffect()
     {
-        float damage = BaseDamage;
-        float buildup = statusEffectBuildup;
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-        buildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
 
@@ -28,11 +23,11 @@ public class BlastCharge : Ability
 
         foreach (Actor enemy in targets)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, damage,
-                statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, scaledStatusDamage,
+                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
             EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
         }
 

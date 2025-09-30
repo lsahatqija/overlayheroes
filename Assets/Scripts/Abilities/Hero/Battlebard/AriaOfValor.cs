@@ -11,7 +11,7 @@ public class AriaOfValor : Ability
         List<Actor> actors = new List<Actor>();
 
         float healAmount = BaseHealAmount;
-        healAmount *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
+        healAmount *= currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue);
 
         foreach (Hero hero in HeroManager.Instance.GetHeroParty())
         {

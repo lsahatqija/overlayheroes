@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Ranged Hit", menuName = "Ability/Enemy/Ranged Hit")]
+[Tooltip("Deal damage to random hero.")]
 public class EA_RangedHit : Ability
 {
     public override void ApplyEffect()

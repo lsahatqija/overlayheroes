@@ -15,13 +15,14 @@ MonoBehaviour:
   abilityName: Soul Harvest
   cooldown: 20
   animationName: Attack
-  staminaCost: 35
+  staminaCost: 18
   damageType: 1
-  BaseDamage: 10
+  BaseDamage: 4
   statusEffectType: 3
-  statusEffectBuildup: 25
+  statusEffectDamage: 5
+  statusEffectBuildup: 50
   statusEffectDuration: 10
-  statusEffectTick: 0.5
+  statusEffectTick: 1
   scalingAttribute: 7
   scalingFactor: 0.2
   effectPrefab: {fileID: 5824670795371433373, guid: 160a23095029d734bb3eeae2743b456f, type: 3}

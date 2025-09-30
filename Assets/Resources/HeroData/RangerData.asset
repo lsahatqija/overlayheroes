@@ -18,19 +18,19 @@ MonoBehaviour:
   baseStats:
     s_MaximumHealth: 75
     s_HealthRegeneration: 1
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 2
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.05
-    s_MagicEfficiency: 1
-    s_HealingEfficiency: 1
-    s_MaximumStamina: 100
-    s_StaminaRegeneration: 2
-    s_BuffDuration: 1
-    s_PhysicalDamageResistance: 0
-    s_ArcaneDamageResistance: 0
-    s_HolyDamageResistance: 0
+    s_ArcaneEfficiency: 1
+    s_MiracleEfficiency: 1
+    s_AlchemyEfficiency: 1.05
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 10
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 20

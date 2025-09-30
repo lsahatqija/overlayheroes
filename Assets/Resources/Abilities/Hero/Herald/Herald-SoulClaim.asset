@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Herald-SoulClaim
   m_EditorClassIdentifier: 
   abilityName: Soul Claim
-  cooldown: 12
+  cooldown: 6
   animationName: Attack
-  staminaCost: 17
+  staminaCost: 8
   damageType: 2
-  BaseDamage: 10
+  BaseDamage: 3
   statusEffectType: 3
-  statusEffectBuildup: 5
+  statusEffectDamage: 5
+  statusEffectBuildup: 35
   statusEffectDuration: 10
-  statusEffectTick: 0.5
+  statusEffectTick: 1
   scalingAttribute: 5
   scalingFactor: 0.1
   effectPrefab: {fileID: 9050995286565830071, guid: f29d4f12249def6429501eb46cb01c07, type: 3}

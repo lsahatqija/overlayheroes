@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Knight-MeleeStrike
   m_EditorClassIdentifier: 
   abilityName: Sword Strike
-  cooldown: 5
+  cooldown: 6
   animationName: Attack
-  staminaCost: 20
+  staminaCost: 10
   damageType: 0
-  BaseDamage: 8
+  BaseDamage: 4
   statusEffectType: 0
+  statusEffectDamage: 0
   statusEffectBuildup: 0
+  statusEffectDuration: 10
+  statusEffectTick: 0.5
   scalingAttribute: 2
   scalingFactor: 0.25
   effectPrefab: {fileID: 7901957642597279164, guid: 898a32187e82a6c4385fe4b0504b3df8, type: 3}

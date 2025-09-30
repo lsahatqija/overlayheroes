@@ -17,8 +17,9 @@ MonoBehaviour:
   animationName: Attack
   staminaCost: 15
   damageType: 2
-  BaseDamage: 7.5
+  BaseDamage: 4.5
   statusEffectType: 0
+  statusEffectDamage: 0
   statusEffectBuildup: 0
   statusEffectDuration: 10
   statusEffectTick: 0.5

@@ -7,23 +7,20 @@ public class SoulClaim : Ability
     public override void ApplyEffect()
     {
         Actor target = null;
-        float damage = BaseDamage;
-        float buildup = statusEffectBuildup;
-        buildup *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
         // target one random enemy
         target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
 
         if (target != null)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage,
-                statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
             EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
 
-            // also heal owner for half the amount
-            HealInfo selfHealInfo = new HealInfo(owner, owner, damage * .5f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
+            // also heal owner for quarter the amount
+            HealInfo selfHealInfo = new HealInfo(owner, owner, scaledDamage * .25f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
             EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
         }
 

@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Bullseye", menuName = "Ability/Enemy/Bullseye")]
+[Tooltip("Deal damage to furthest hero.")]
 public class EA_Bullseye : Ability
 {
     public override void ApplyEffect()

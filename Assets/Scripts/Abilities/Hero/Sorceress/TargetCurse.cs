@@ -11,14 +11,8 @@ public class TargetCurse : Ability
         if (target == null)
             return;
 
-        float damage = BaseDamage;
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
-        float buildup = statusEffectBuildup;
-        buildup *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
-
-        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage, 
-            statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledDamage, 
+            statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
         EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
 
         List<Actor> actors = new List<Actor>();

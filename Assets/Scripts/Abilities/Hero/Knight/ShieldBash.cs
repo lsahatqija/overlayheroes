@@ -9,7 +9,6 @@ public class ShieldBash : Ability
 
     public override void ApplyEffect()
     {
-        float damage = BaseDamage;
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
         targets.Add(EnemyManager.Instance.GetEnemyList()[0]);
@@ -18,7 +17,7 @@ public class ShieldBash : Ability
 
         foreach (Actor enemy in targets)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
             enemy.ProcessStamina(BaseStaminaAmount * currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue));
         }

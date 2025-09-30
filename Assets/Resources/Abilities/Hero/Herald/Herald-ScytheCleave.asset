@@ -15,13 +15,14 @@ MonoBehaviour:
   abilityName: Scythe Cleave
   cooldown: 8
   animationName: Attack
-  staminaCost: 10
+  staminaCost: 12
   damageType: 0
-  BaseDamage: 10
+  BaseDamage: 3
   statusEffectType: 4
-  statusEffectBuildup: 8
+  statusEffectDamage: 3
+  statusEffectBuildup: 22.5
   statusEffectDuration: 10
-  statusEffectTick: 0.5
+  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.125
   effectPrefab: {fileID: 6670931810461596011, guid: ff12eb31b0bc02440b2d60366a8a384d, type: 3}

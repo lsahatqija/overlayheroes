@@ -15,10 +15,7 @@ public class PickSwing : Ability
 
         if (target != null)
         {
-            float damage = BaseDamage;
-            damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
             List<Actor> actors = new List<Actor>();

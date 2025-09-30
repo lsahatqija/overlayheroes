@@ -7,25 +7,21 @@ public class SoulHarvest : Ability
     public override void ApplyEffect()
     {
         List<Actor> actors = new List<Actor>();
-        float damage = BaseDamage;
-        float buildup = statusEffectBuildup;
-        buildup *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
         // target all enemies
         foreach (Enemy enemy in EnemyManager.Instance.GetEnemyList())
             actors.Add(enemy);
 
         foreach (Actor target in actors)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage,
-                statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
             EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
         }
 
         // also buff an ally
-
         ApplyParticleEffect(actors);
     }
 

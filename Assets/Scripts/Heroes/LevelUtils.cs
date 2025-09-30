@@ -27,20 +27,20 @@ public class LevelUtils
         curStats.s_CriticalChance = baseStats.s_CriticalChance + .01f * heroAttributes.Intelligence + .02f * heroAttributes.Luck;
         curStats.s_CriticalDamageMultiplier = baseStats.s_CriticalDamageMultiplier + .1f * heroAttributes.Faith;
 
-        curStats.s_MagicEfficiency = baseStats.s_MagicEfficiency + .1f * heroAttributes.Intelligence;
+        curStats.s_ArcaneEfficiency = baseStats.s_ArcaneEfficiency + .1f * heroAttributes.Intelligence;
 
         curStats.s_DodgeChance = Mathf.Clamp(baseStats.s_DodgeChance + .01f * heroAttributes.Dexterity + .02f * heroAttributes.Luck, 0f, .8f);    // dodge chance capped at 80%
 
-        curStats.s_HealingEfficiency = baseStats.s_HealingEfficiency + .1f * heroAttributes.Faith;
+        curStats.s_MiracleEfficiency = baseStats.s_MiracleEfficiency + .1f * heroAttributes.Faith;
 
         curStats.s_MaximumStamina = baseStats.s_MaximumStamina + 1.5f * heroAttributes.Endurance;
         curStats.s_StaminaRegeneration = baseStats.s_StaminaRegeneration + .1f * heroAttributes.Endurance + 0.1f * heroAttributes.Constitution;
 
-        curStats.s_BuffDuration = baseStats.s_BuffDuration + .05f * heroAttributes.Willpower;
+        curStats.s_AlchemyEfficiency = baseStats.s_AlchemyEfficiency + .05f * heroAttributes.Willpower;
 
-        curStats.s_PhysicalDamageResistance = baseStats.s_PhysicalDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Strength;     // divide incoming physical damage by this
-        curStats.s_ArcaneDamageResistance = baseStats.s_ArcaneDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Intelligence;        // divide incoming magical damage by this
-        curStats.s_HolyDamageResistance = baseStats.s_HolyDamageResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Faith;         // divide incoming holy damage by this
+        curStats.s_PhysicalResistance = baseStats.s_PhysicalResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Strength;     // divide incoming physical damage by this
+        curStats.s_ArcaneResistance = baseStats.s_ArcaneResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Intelligence;        // divide incoming magical damage by this
+        curStats.s_MiracleResistance = baseStats.s_MiracleResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Faith;         // divide incoming holy damage by this
 
         curStats.s_ResistanceCurse = baseStats.s_ResistanceCurse + 0.5f * heroAttributes.Intelligence + 1.5f * heroAttributes.Constitution;
         curStats.s_ResistanceBleed = baseStats.s_ResistanceBleed + 0.5f * heroAttributes.Faith + 1.5f * heroAttributes.Constitution;
