@@ -184,7 +184,18 @@ public class LevelUtils
 
     public static Attributes LevelAttributesGeneric(Attributes baseAttributes, int level)
     {
-        Attributes curAtts = new Attributes();
+        Attributes curAtts = new Attributes()
+        {
+            Vitality = baseAttributes.Vitality,
+            Strength = baseAttributes.Strength,
+            Dexterity = baseAttributes.Dexterity,
+            Intelligence = baseAttributes.Intelligence,
+            Faith = baseAttributes.Faith,
+            Endurance = baseAttributes.Endurance,
+            Willpower = baseAttributes.Willpower,
+            Constitution = baseAttributes.Constitution,
+            Luck = baseAttributes.Luck
+        };
 
         // every 5 levels increase all attributes by 1
         int cutoff = 5;

@@ -100,10 +100,10 @@ public class StatusEffectHandler : MonoBehaviour
 
             // Current implementation allows multiple effects of the same type to stack in duration and magnitude.
             // Uncomment the following lines to prevent stacking and replace existing effects instead.
-            /*if (activeEffects.ContainsKey(effect.EffectType))
+            if (activeEffects.ContainsKey(effect.EffectType))
             {
                 StopCoroutine(activeEffects[effect.EffectType]); // Replace existing effect
-            }*/
+            }
 
             Coroutine effectRoutine = StartCoroutine(HandleEffect(effect));
             activeEffects[effect.EffectType] = effectRoutine;
@@ -146,6 +146,7 @@ public class StatusEffectHandler : MonoBehaviour
                 break;
         }
     }
+
     private void ProcessEffectTick(StatusEffectInfo effect)
     {
         switch (effect.EffectType)
@@ -188,6 +189,7 @@ public class StatusEffectHandler : MonoBehaviour
         Logging.Instance.Log($"{effect.Target.name} becomes poisoned!");
         self.m_CurrentActorStats.s_AttackDamage *= 0.75f; // Reduce damage output by 25%
         self.m_CurrentActorStats.s_StaminaRegeneration *= 0.5f; // Reduce stamina regeneration by 50%
+        m_PoisonMeter = 0f; // Reset poison meter
     }
     private void PoisonTick(StatusEffectInfo effect)
     {
@@ -208,6 +210,7 @@ public class StatusEffectHandler : MonoBehaviour
         self.m_CurrentActorStats.s_DodgeChance *= 0.1f; // Reduce dodge chance by 50%
         self.m_CurrentActorStats.s_PhysicalResistance *= .5f; // Reduce physical damage resistance by 50%
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
+        m_FreezeMeter = 0f; // Reset freeze meter
     }
     private void FreezeTick(StatusEffectInfo effect)
     {
@@ -227,6 +230,7 @@ public class StatusEffectHandler : MonoBehaviour
         self.m_CurrentActorStats.s_ArcaneResistance *= 0.5f; // Reduce magic damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleResistance *= 0.5f; // Reduce holy damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
+        m_CurseMeter = 0f; // Reset curse meter
     }
     private void CurseTick(StatusEffectInfo effect)
     {
@@ -246,6 +250,7 @@ public class StatusEffectHandler : MonoBehaviour
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false));
         self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
         self.m_CurrentActorStats.s_HealthRegeneration *= 0.5f; // Reduce health regeneration by 50%
+        m_BleedMeter = 0f; // Reset bleed meter
     }
     private void BleedTick(StatusEffectInfo effect)
     {
