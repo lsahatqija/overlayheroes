@@ -4,10 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
-    public float BaseDamage = 10f;
-    public float statusEffectDuration = 10;
-    public float statusEffectTick = .5f;
-
     public override void ApplyEffect()
     {
         int enemyCount = EnemyManager.Instance.GetEnemyList().Count;
@@ -15,14 +11,8 @@ public class TargetCurse : Ability
         if (target == null)
             return;
 
-        float damage = BaseDamage;
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
-        float buildup = statusEffectBuildup;
-        statusEffectBuildup *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
-        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, damage, 
-            statusEffectDuration * currentStats.s_BuffDuration, statusEffectTick / currentStats.s_AttackSpeed, buildup);
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledDamage, 
+            statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
         EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
 
         List<Actor> actors = new List<Actor>();

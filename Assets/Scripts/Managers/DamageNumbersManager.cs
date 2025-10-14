@@ -43,6 +43,7 @@ public class DamageNumbersManager : MonoBehaviour
         //EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
         EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
+        EventBus.Subscribe(GameEvent.StatusEffectApplied, ShowStatusEffect);
     }
 
     void ShowDamageNumber(object parameter)
@@ -154,11 +155,68 @@ public class DamageNumbersManager : MonoBehaviour
         return number.ToString("F0");
     }
 
+    void ShowStatusEffect(object parameter)
+    {
+        StatusEffectInfo statusEffectInfo = parameter as StatusEffectInfo;
+        if (statusEffectInfo == null)
+            return;
+        StartCoroutine(StatusFXAndFade(new StatusTextInfo { effectType = statusEffectInfo.EffectType}, statusEffectInfo.Target.transform.position));
+    }
+
+    IEnumerator StatusFXAndFade(StatusTextInfo statusTextInfo, Vector3 position)
+    {
+        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * heightOffset * GameManager.Instance.ActorSize, Quaternion.identity);
+        _statusText.TryGetComponent(out TextMeshPro textMesh);
+        if (textMesh == null)
+        {
+            Logging.Instance.Log("TextMeshPro component not found on the damage number prefab.");
+            yield break;
+        }
+
+        string effectText = "";
+        Color effectColor = Color.white;
+        switch (statusTextInfo.effectType)
+        {
+            case StatusEffectType.Poison:
+                effectText = "Poisoned";
+                effectColor = _poisonDamageColor;
+                break;
+            case StatusEffectType.Freeze:
+                effectText = "Frozen";
+                effectColor = _freezeDamageColor;
+                break;
+            case StatusEffectType.Curse:
+                effectText = "Cursed";
+                effectColor = _curseDamageColor;
+                break;
+            case StatusEffectType.Bleed:
+                effectText = "Bleeding";
+                effectColor = _bleedDamageColor;
+                break;
+        }
+        textMesh.SetText(effectText);
+        textMesh.color = effectColor;
+        float elapsedTime = 0f;
+        while (elapsedTime < timeOnScreen)
+        {
+            elapsedTime += Time.deltaTime;
+            _statusText.transform.position += new Vector3(0, 1) * numberSpeed * Time.deltaTime;
+            yield return null;
+        }
+        while (textMesh.color.a > 0)
+        {
+            textMesh.color -= new Color(0, 0, 0, 1) * Time.deltaTime * 3f;
+            yield return null;
+        }
+        Destroy(_statusText);
+    }
+
     private void OnDestroy()
     {
         EventBus.Unsubscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
         EventBus.Unsubscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Unsubscribe(GameEvent.HeroHealed, ShowHealingNumber);
+        EventBus.Unsubscribe(GameEvent.DamageEvent, ShowDamageNumber);
     }
 }
 
@@ -168,4 +226,9 @@ class NumberInfo
     public bool Crit;
     public bool Miss;
     public DamageType numberType;
+}
+
+class StatusTextInfo
+{
+    public StatusEffectType effectType;
 }

@@ -17,24 +17,24 @@ MonoBehaviour:
   baseStats:
     s_MaximumHealth: 650
     s_HealthRegeneration: 0
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 10
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
-    s_MagicEfficiency: 1
-    s_HealingEfficiency: 1
-    s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_BuffDuration: 60
-    s_PhysicalDamageResistance: 1
-    s_ArcaneDamageResistance: 0.1
-    s_HolyDamageResistance: 1
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ArcaneEfficiency: 0
+    s_MiracleEfficiency: 0
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 0
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 0
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 0
     Strength: 0

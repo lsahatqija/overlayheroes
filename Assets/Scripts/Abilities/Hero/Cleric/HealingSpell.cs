@@ -20,7 +20,7 @@ public class HealingSpell : Ability
         }
         
         float healAmount = BaseHealAmount;
-        healAmount *= currentStats.s_MagicEfficiency * (1f + scalingFactor * scalingValue);
+        healAmount *= currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue);
 
         HealInfo healInfo = new HealInfo(owner, target, healAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
         EventBus.Publish(GameEvent.HeroHealed, healInfo);

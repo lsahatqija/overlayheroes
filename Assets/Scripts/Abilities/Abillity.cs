@@ -14,10 +14,20 @@ public abstract class Ability : ScriptableObject
     public float staminaCost;
 
     public DamageType damageType;
+    public float BaseDamage = 10f;
+    protected float scaledDamage;
+
     public StatusEffectType statusEffectType; // Type of status effect to apply
+    public float statusEffectDamage; // Damage per tick of the status effect
     public float statusEffectBuildup; // Amount of status effect buildup to apply
+    public float statusEffectDuration = 10;
+    public float statusEffectTick = .5f;
+    protected float scaledBuildup;
+    protected float scaledStatusDamage;
+    protected float scalingFactorStatus = 0f;
+
     public AttributeList scalingAttribute;
-    protected int scalingValue = 1;
+    protected int scalingValue = 1; // Value of the attribute used for scaling
     public float scalingFactor = .1f;
 
     protected ActorStats currentStats;
@@ -25,6 +35,8 @@ public abstract class Ability : ScriptableObject
     public GameObject effectPrefab; // Prefab to instantiate for visual effects
 
     public bool isUseable;
+
+    public Sprite icon; // Icon for UI representation
 
     public void Initialize(Actor hero)
     {
@@ -44,6 +56,7 @@ public abstract class Ability : ScriptableObject
         {
             currentStats = stats;
             SetScalingValue();
+            ProcessScalings();
             lastUsedTime = Time.time;
             owner.TriggerAbilityAnimation(animationName, this);
             //ApplyEffect();
@@ -111,5 +124,12 @@ public abstract class Ability : ScriptableObject
             GameObject effect = Instantiate(effectPrefab, T.transform.position + Vector3.up * yOffset, Quaternion.identity);
             Destroy(effect, 2f); // Destroy the effect after 2 seconds
         }
+    }
+
+    public void ProcessScalings()
+    {
+        scaledDamage = BaseDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactor);
+        scaledBuildup = statusEffectBuildup * currentStats.s_AlchemyEfficiency;
+        scaledStatusDamage = statusEffectDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactorStatus);
     }
 }

@@ -5,12 +5,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Magic Blast", menuName = "Ability/Sorceress/Magic Blast")]
 public class MagicBlast : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
-        float damage = BaseDamage;
-
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
 
@@ -22,13 +18,12 @@ public class MagicBlast : Ability
         else
         {
             targets.Add(EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count)));
-            damage *= 2f;
+            scaledDamage *= 2f;
         }
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
 
         foreach (Actor enemy in targets)
         {
-            DamageInfo damageInfo = new DamageInfo(owner, enemy, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
         }
 

@@ -2,10 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Enemy/Melee Strike")]
+[Tooltip("Deal damage to closest hero.")]
 public class EA_MeleeStrike : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         Actor target = null;

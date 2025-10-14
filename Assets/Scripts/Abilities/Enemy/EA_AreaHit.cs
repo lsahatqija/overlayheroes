@@ -2,11 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Area Hit", menuName = "Ability/Enemy/Area Hit")]
-
+[Tooltip("Hits 2 adjacent random targets in the hero party")]
 public class EA_AreaHit : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         if (HeroManager.Instance.GetHeroParty().Count == 0)

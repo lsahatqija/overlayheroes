@@ -17,24 +17,24 @@ MonoBehaviour:
   HeroTitle: Sylvethine Guardian
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 0.25
-    s_AttackDamage: 1
-    s_AttackSpeed: 1
-    s_CriticalChance: 0.05
-    s_CriticalDamageMultiplier: 1.5
-    s_DodgeChance: 0.05
-    s_MagicEfficiency: 1
-    s_HealingEfficiency: 1
+    s_HealthRegeneration: 1
     s_MaximumStamina: 100
     s_StaminaRegeneration: 2
-    s_BuffDuration: 60
-    s_PhysicalDamageResistance: 1
-    s_ArcaneDamageResistance: 1
-    s_HolyDamageResistance: 1
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
+    s_AttackDamage: 1
+    s_AttackSpeed: 1
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0.05
+    s_ArcaneEfficiency: 1
+    s_MiracleEfficiency: 1
+    s_AlchemyEfficiency: 1.05
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 10
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
     s_ResistancePoison: 20
-    s_ResistanceBleed: 1
+    s_ResistanceBleed: 0
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 1
@@ -51,11 +51,12 @@ MonoBehaviour:
   TertiaryAttribute: 5
   HeroType: 2
   abilities:
-  - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
-  - {fileID: 11400000, guid: 53ac51a2ab8f6704188e56f909917f55, type: 2}
+  - {fileID: 11400000, guid: 30c4805ed96301a44a75d32fdc7fe6a9, type: 2}
+  - {fileID: 11400000, guid: 51f4fc3786af1d74bbbdd4deb9b9364d, type: 2}
+  - {fileID: 11400000, guid: 6a7bf65da765a6d45be6b5b53f698f0e, type: 2}
   positionPreference: 9
   heroPortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-  heroCard: {fileID: 21300000, guid: a9886bf1871c7ad489003a3b8fa3a1bd, type: 3}
+  heroCard: {fileID: 21300000, guid: 7b0b1cc6378b7e94ebe1c36536e15f2d, type: 3}
   spawnQuip:
   - The forest watches through me
   levelupQuip:

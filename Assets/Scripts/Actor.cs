@@ -16,7 +16,7 @@ public class Actor : MonoBehaviour
     [SerializeField] protected ActorStats m_BaseActorStats;
     public ActorStats m_CurrentActorStats;
     protected Attributes m_BaseAttributes;
-    protected Attributes m_CurrentAttributes;
+    public Attributes m_CurrentAttributes;
     public bool PreventOneShot = false;
     protected bool m_Busy;
     [HideInInspector] public bool m_Targetable;
@@ -56,7 +56,7 @@ public class Actor : MonoBehaviour
             CastAbility();
 
         // regenerate health over time
-        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_HealingEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
+        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_MiracleEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
         
         // regenerate stamina over time
         float staminaRegen = m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime;
@@ -130,11 +130,11 @@ public class Actor : MonoBehaviour
         m_CurrentActorStats.s_CriticalChance = m_BaseActorStats.s_CriticalChance;
         m_CurrentActorStats.s_CriticalDamageMultiplier = m_BaseActorStats.s_CriticalDamageMultiplier;
         m_CurrentActorStats.s_DodgeChance = m_BaseActorStats.s_DodgeChance;
-        m_CurrentActorStats.s_MagicEfficiency = m_BaseActorStats.s_MagicEfficiency;
-        m_CurrentActorStats.s_HealingEfficiency = m_BaseActorStats.s_HealingEfficiency;
-        m_CurrentActorStats.s_PhysicalDamageResistance = m_BaseActorStats.s_PhysicalDamageResistance;
-        m_CurrentActorStats.s_ArcaneDamageResistance = m_BaseActorStats.s_ArcaneDamageResistance;
-        m_CurrentActorStats.s_HolyDamageResistance = m_BaseActorStats.s_HolyDamageResistance;
+        m_CurrentActorStats.s_ArcaneEfficiency = m_BaseActorStats.s_ArcaneEfficiency;
+        m_CurrentActorStats.s_MiracleEfficiency = m_BaseActorStats.s_MiracleEfficiency;
+        m_CurrentActorStats.s_PhysicalResistance = m_BaseActorStats.s_PhysicalResistance;
+        m_CurrentActorStats.s_ArcaneResistance = m_BaseActorStats.s_ArcaneResistance;
+        m_CurrentActorStats.s_MiracleResistance = m_BaseActorStats.s_MiracleResistance;
         m_CurrentActorStats.s_ResistanceCurse = m_BaseActorStats.s_ResistanceCurse;
         m_CurrentActorStats.s_ResistanceFreeze = m_BaseActorStats.s_ResistanceFreeze;
         m_CurrentActorStats.s_ResistancePoison = m_BaseActorStats.s_ResistancePoison;
@@ -204,29 +204,30 @@ public class Actor : MonoBehaviour
                 switch (damage.DamageType)
                 {
                     case DamageType.Physical:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_PhysicalDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_PhysicalResistance) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Arcane:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ArcaneDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ArcaneResistance) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Holy:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_HolyDamageResistance, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_MiracleResistance) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Poison:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistancePoison, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistancePoison) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Freeze:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceFreeze, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceFreeze) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Curse:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceCurse, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceCurse) * .01f, 0f, finalDamage);
                         break;
                     case DamageType.Bleed:
-                        finalDamage = Mathf.Clamp(finalDamage / m_CurrentActorStats.s_ResistanceBleed, 1f, finalDamage);
+                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceBleed) * .01f, 0f, finalDamage);
                         break;
                 }       // apply resistances
 
-                if (PreventOneShot && finalDamage >= m_CurrentHealth && m_CurrentHealth > m_CurrentActorStats.s_MaximumHealth * .95f)
+                // prevent one shots if enabled and above 90% health
+                if (PreventOneShot && finalDamage >= m_CurrentHealth && m_CurrentHealth > m_CurrentActorStats.s_MaximumHealth * .9f)
                 {
                     finalDamage = m_CurrentHealth - 1;
                 }
@@ -246,11 +247,6 @@ public class Actor : MonoBehaviour
         }
     }
 
-    public void Heal(float amount)
-    {
-        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + amount * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
-    }
-
     public void Heal(object parameter)
     {
         HealInfo healInfo = parameter as HealInfo;
@@ -262,9 +258,7 @@ public class Actor : MonoBehaviour
 
             bool IsCrit = UnityEngine.Random.value < healInfo.CritChance;
             float finalHeal = IsCrit ? healInfo.HealAmount * healInfo.CritMultiplier : healInfo.HealAmount;
-            //Debug.Log($"{healInfo.Target.name} was healed for {finalHeal} by {healInfo.Healer.name}");
-            // Apply heal logic here (increase health, trigger animations, etc.)
-            m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + finalHeal * m_CurrentActorStats.s_HealingEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
+            m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + finalHeal * m_CurrentActorStats.s_MiracleEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
         }
     }
 
@@ -433,10 +427,6 @@ public class Actor : MonoBehaviour
         SetActorSprite(ActorSpriteState.Idle);
     }
 }
-
-
-
-
 
 
 [Serializable]

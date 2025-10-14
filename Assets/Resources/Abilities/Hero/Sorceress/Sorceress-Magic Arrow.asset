@@ -12,15 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c74fa1f50e6e1c14898f67c3c7527760, type: 3}
   m_Name: Sorceress-Magic Arrow
   m_EditorClassIdentifier: 
-  abilityName: Magic Arrow
-  cooldown: 10
+  abilityName: Arcane Arrow
+  cooldown: 6
   animationName: Attack
-  staminaCost: 25
+  staminaCost: 8
   damageType: 1
+  BaseDamage: 3
   statusEffectType: 0
+  statusEffectDamage: 0
   statusEffectBuildup: 0
+  statusEffectDuration: 10
+  statusEffectTick: 1
   scalingAttribute: 4
-  scalingFactor: 0.1
+  scalingFactor: 0.25
   effectPrefab: {fileID: 8945275103013059745, guid: 75305d7c58ad1494cb2db86e614cccd0, type: 3}
   isUseable: 0
-  BaseDamage: 12.5
+  icon: {fileID: 0}

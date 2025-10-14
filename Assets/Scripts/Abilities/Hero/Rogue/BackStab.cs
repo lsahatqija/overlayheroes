@@ -5,7 +5,6 @@ using static UnityEngine.GraphicsBuffer;
 [CreateAssetMenu(fileName = "Back Stab", menuName = "Ability/Rogue/Back Stab")]
 public class BackStab : Ability
 {
-    public float BaseDamage = 10f;
     Actor target = null;
 
     public override void ApplyEffect()
@@ -13,14 +12,15 @@ public class BackStab : Ability
         if (target == null)
             return;
         
-        float damage = BaseDamage;
         if (target.HealthPercentage() < .25f)
-            damage *= 3f;
+            scaledDamage *= 3f;
 
-        damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
-
-        DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
         EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+            statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+        EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);

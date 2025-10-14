@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efed735670909fa4588b2191dcf621dd, type: 3}
   m_Name: Sorceress-Target Curse
   m_EditorClassIdentifier: 
-  abilityName: Curse
-  cooldown: 15
+  abilityName: Lunar Curse
+  cooldown: 20
   animationName: Attack
-  staminaCost: 35
-  damageType: 5
+  staminaCost: 18
+  damageType: 1
+  BaseDamage: 2
   statusEffectType: 3
-  statusEffectBuildup: 50
-  scalingAttribute: 4
-  scalingFactor: 0.15
+  statusEffectDamage: 6
+  statusEffectBuildup: 30
+  statusEffectDuration: 30
+  statusEffectTick: 1
+  scalingAttribute: 7
+  scalingFactor: 0.25
   effectPrefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}
   isUseable: 0
-  BaseDamage: 5
-  statusEffectDuration: 15
-  statusEffectTick: 1
+  icon: {fileID: 0}

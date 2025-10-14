@@ -17,9 +17,14 @@ MonoBehaviour:
   animationName: Attack
   staminaCost: 35
   damageType: 0
-  statusEffectType: 0
+  BaseDamage: 3
+  statusEffectType: 4
+  statusEffectDamage: 0.5
+  statusEffectBuildup: 15
+  statusEffectDuration: 10
+  statusEffectTick: 0.5
   scalingAttribute: 0
   scalingFactor: 0.1
   effectPrefab: {fileID: 8525990746615576120, guid: b85d21f3b8fed714bacf0c4fd50fa512, type: 3}
   isUseable: 0
-  BaseDamage: 10
+  icon: {fileID: 0}

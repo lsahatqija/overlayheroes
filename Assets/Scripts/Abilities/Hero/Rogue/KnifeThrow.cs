@@ -4,8 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Knife Throw", menuName = "Ability/Rogue/Knife Throw")]
 public class KnifeThrow : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         Actor target = null;
@@ -18,19 +16,19 @@ public class KnifeThrow : Ability
 
         if (target != null)
         {
-            float damage = BaseDamage;
-            //ActorStats ownerStats = owner.GetCurrentStats();
-            damage *= currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
 
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo); 
-            
+            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+
             List<Actor> actors = new List<Actor>();
             actors.Add(target);
             ApplyParticleEffect(actors);
         }
         else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike");
+            Logging.Instance.Log($"No valid target found by {owner.name} for Knife Throw");
     }
 
     public override bool CheckCondition()

@@ -22,6 +22,7 @@ public class LevelManager : MonoBehaviour
     int maxWavesInLevel = 3;
     int curWaveInLevel = 0;
     bool inBossWave;
+    int totalLevelsCompleted = 0;
 
     private void Start()
     {
@@ -31,6 +32,7 @@ public class LevelManager : MonoBehaviour
     public void InitializeLevelManager()
     {
         EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
+        totalLevelsCompleted = 0;
     }
 
     public void InitializeLevel(object parameter)
@@ -50,6 +52,7 @@ public class LevelManager : MonoBehaviour
     public void ProgressLevel()
     {        
         curWaveInLevel++;
+        totalLevelsCompleted++;
 
         if (curWaveInLevel >= maxWavesInLevel)
         {
@@ -113,21 +116,7 @@ public class LevelManager : MonoBehaviour
 
     public int GetTotalCurrentLevel()
     {
-        int totalLevel = 1;
-
-        for (int i = 0; i < zones.Count; i++)
-        {
-            if (i < currentZone)
-            {
-                totalLevel += zones[i].levels.Count;
-            }
-            else if (i == currentZone)
-            {
-                totalLevel += currentLevelInZone;
-            }
-        }
-
-        return totalLevel;
+        return totalLevelsCompleted;
     }
 
     public ZoneSO GetCurrentZone()

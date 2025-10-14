@@ -12,14 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed09d9a7feb8954187a868179cdd8e5, type: 3}
   m_Name: Cleric-Healing Spell
   m_EditorClassIdentifier: 
-  abilityName: Healing Spell
-  cooldown: 5
+  abilityName: Sacred Mending
+  cooldown: 6
   animationName: Attack
-  staminaCost: 20
+  staminaCost: 15
   damageType: 2
+  BaseDamage: 0
   statusEffectType: 0
+  statusEffectDamage: 0
+  statusEffectBuildup: 0
+  statusEffectDuration: 10
+  statusEffectTick: 0.5
   scalingAttribute: 5
-  scalingFactor: 0.2
+  scalingFactor: 0.25
   effectPrefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
   isUseable: 0
-  BaseHealAmount: 10
+  icon: {fileID: 0}
+  BaseHealAmount: 8

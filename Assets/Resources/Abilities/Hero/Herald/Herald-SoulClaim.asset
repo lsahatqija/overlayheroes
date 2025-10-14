@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ce9f89020452db45bc0d8ba7564ddf0, type: 3}
+  m_Name: Herald-SoulClaim
+  m_EditorClassIdentifier: 
+  abilityName: Soul Claim
+  cooldown: 6
+  animationName: Attack
+  staminaCost: 8
+  damageType: 2
+  BaseDamage: 3
+  statusEffectType: 3
+  statusEffectDamage: 5
+  statusEffectBuildup: 35
+  statusEffectDuration: 10
+  statusEffectTick: 1
+  scalingAttribute: 5
+  scalingFactor: 0.1
+  effectPrefab: {fileID: 9050995286565830071, guid: f29d4f12249def6429501eb46cb01c07, type: 3}
+  isUseable: 0
+  icon: {fileID: 0}

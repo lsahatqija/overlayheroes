@@ -17,24 +17,24 @@ MonoBehaviour:
   HeroTitle: Kirathean Dawnsinger
   baseStats:
     s_MaximumHealth: 50
-    s_HealthRegeneration: 1
+    s_HealthRegeneration: 2
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.05
     s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0.05
-    s_MagicEfficiency: 1
-    s_HealingEfficiency: 1.25
-    s_MaximumStamina: 100
-    s_StaminaRegeneration: 1
-    s_BuffDuration: 90
-    s_PhysicalDamageResistance: 1
-    s_ArcaneDamageResistance: 1
-    s_HolyDamageResistance: 1
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
+    s_ArcaneEfficiency: 1
+    s_MiracleEfficiency: 1.05
+    s_AlchemyEfficiency: 1
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 10
+    s_MiracleResistance: 10
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 10
+    s_ResistanceBleed: 0
     s_ItemDropChance: 5
   heroAttributes:
     Vitality: 1
@@ -51,11 +51,12 @@ MonoBehaviour:
   TertiaryAttribute: 9
   HeroType: 3
   abilities:
-  - {fileID: 11400000, guid: 40c3dcd5504e99a42a5feeee389d4be5, type: 2}
-  - {fileID: 11400000, guid: 005271a0d0b9ee940a16b922a3c5197e, type: 2}
+  - {fileID: 11400000, guid: 490fb7dc4a1fda243ac8a1e667d79d79, type: 2}
+  - {fileID: 11400000, guid: 2199e48fb51cf4344879aef2fba9afb8, type: 2}
+  - {fileID: 11400000, guid: 4693ab810fd68fd43bea0ea2938204ff, type: 2}
   positionPreference: 13
   heroPortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-  heroCard: {fileID: 21300000, guid: 58e7979897b5f0543a8f9586bec9817b, type: 3}
+  heroCard: {fileID: 21300000, guid: 64e5c3ada435f904799c8f8dd502e8aa, type: 3}
   spawnQuip:
   - Every verse begins with a fight
   levelupQuip:

@@ -3,11 +3,9 @@ using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Nuke", menuName = "Ability/Enemy/Nuke")]
-
+[Tooltip("Deal damage to all heroes.")]
 public class EA_Nuke : Ability
 {
-    public float BaseDamage = 10f;
-
     public override void ApplyEffect()
     {
         if (HeroManager.Instance.GetHeroParty().Count == 0)

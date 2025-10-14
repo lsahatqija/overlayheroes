@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 966c2ada0ef97684693bd9ce01124430, type: 3}
+  m_Name: Ranger-Heartpiercer
+  m_EditorClassIdentifier: 
+  abilityName: Heartpierce
+  cooldown: 6
+  animationName: Attack
+  staminaCost: 8
+  damageType: 0
+  BaseDamage: 4
+  statusEffectType: 4
+  statusEffectDamage: 2
+  statusEffectBuildup: 20
+  statusEffectDuration: 15
+  statusEffectTick: 1
+  scalingAttribute: 3
+  scalingFactor: 0.1
+  effectPrefab: {fileID: 3440437423129685215, guid: f73ef999ae2ab8a4aaaa6008b3173df4, type: 3}
+  isUseable: 0
+  icon: {fileID: 0}

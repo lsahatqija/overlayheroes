@@ -60,6 +60,8 @@ public class HeroDetailMenu : Menu
     List<GameObject> m_abilityObjects = new List<GameObject>();
     #endregion
 
+    Hero displayedHero;
+
     protected override void Start()
     {
         base.Start();
@@ -77,7 +79,10 @@ public class HeroDetailMenu : Menu
 
         SetHeroInfo(hero);
         if (!m_menuOpen)
+        {
             ToggleMenu();
+            EventBus.Subscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        }
     }
 
     public void SetHeroInfo(Hero hero)
@@ -88,6 +93,7 @@ public class HeroDetailMenu : Menu
             return;
         }
 
+        displayedHero = hero;
         if (heroClass != null) heroClass.text = hero.GetHeroData().HeroClass.ToString();
         if (heroName != null) heroName.text = hero.GetHeroData().HeroName;
         if (heroTitle != null) heroTitle.text = hero.GetHeroData().HeroTitle;
@@ -118,26 +124,26 @@ public class HeroDetailMenu : Menu
 
     void SetHeroStats(ActorStats heroStats)
     {
-        if (s_MaximumHealth != null) s_MaximumHealth.text = $"Max HP: {heroStats.s_MaximumHealth}";
-        if (s_HealthRegeneration != null) s_HealthRegeneration.text = $"HP/s: {heroStats.s_HealthRegeneration}";
-        if (s_AttackDamage != null) s_AttackDamage.text = $"DMG: {heroStats.s_AttackDamage}%";
-        if (s_AttackSpeed != null) s_AttackSpeed.text = $"SPD: {heroStats.s_AttackSpeed}%";
-        if (s_CriticalChance != null) s_CriticalChance.text = $"CRIT: {heroStats.s_CriticalChance}%";
-        if (s_CriticalDamageMultiplier != null) s_CriticalDamageMultiplier.text = $"CRIT DMG: {heroStats.s_CriticalDamageMultiplier}%";
-        if (s_DodgeChance != null) s_DodgeChance.text = $"DODGE: {heroStats.s_DodgeChance}%";
-        if (s_MagicEfficiency != null) s_MagicEfficiency.text = $"MAGIC: {heroStats.s_MagicEfficiency}%";
-        if (s_HealingEfficiency != null) s_HealingEfficiency.text = $"HEAL: {heroStats.s_HealingEfficiency}%";
-        if (s_MaximumStamina != null) s_MaximumStamina.text = $"Max SP: {heroStats.s_MaximumStamina}";
-        if (s_StaminaRegeneration != null) s_StaminaRegeneration.text = $"SP/s: {heroStats.s_StaminaRegeneration}";
-        if (s_BuffDuration != null) s_BuffDuration.text = $"BUFF: {heroStats.s_BuffDuration}s";
-        if (s_PhysicalDamageResistance != null) s_PhysicalDamageResistance.text = $"PHYS DEF: {heroStats.s_PhysicalDamageResistance}%";
-        if (s_ArcaneDamageResistance != null) s_ArcaneDamageResistance.text = $"ARC DEF: {heroStats.s_ArcaneDamageResistance}%";
-        if (s_HolyDamageResistance != null) s_HolyDamageResistance.text = $"HLY DEF: {heroStats.s_HolyDamageResistance}%";
+        if (s_MaximumHealth != null) s_MaximumHealth.text = $"Health: {heroStats.s_MaximumHealth}";
+        if (s_HealthRegeneration != null) s_HealthRegeneration.text = $"HP regen: {heroStats.s_HealthRegeneration}/s";
+        if (s_MaximumStamina != null) s_MaximumStamina.text = $"Stamina: {heroStats.s_MaximumStamina}";
+        if (s_StaminaRegeneration != null) s_StaminaRegeneration.text = $"SP regen: {heroStats.s_StaminaRegeneration}/s";
+        if (s_AttackDamage != null) s_AttackDamage.text = $"Damage: {heroStats.s_AttackDamage * 100f}%";
+        if (s_AttackSpeed != null) s_AttackSpeed.text = $"Speed: {heroStats.s_AttackSpeed * 100f}%";
+        if (s_CriticalChance != null) s_CriticalChance.text = $"Crit %: {heroStats.s_CriticalChance * 100f}%";
+        if (s_CriticalDamageMultiplier != null) s_CriticalDamageMultiplier.text = $"Crit X: {heroStats.s_CriticalDamageMultiplier * 100f}%";
+        if (s_DodgeChance != null) s_DodgeChance.text = $"Dodge: {heroStats.s_DodgeChance * 100f}%";
+        if (s_MagicEfficiency != null) s_MagicEfficiency.text = $"Arcane: {heroStats.s_ArcaneEfficiency * 100f}%";
+        if (s_HealingEfficiency != null) s_HealingEfficiency.text = $"Miracles: {heroStats.s_MiracleEfficiency * 100f}%";
+        if (s_BuffDuration != null) s_BuffDuration.text = $"Alchemy: {heroStats.s_AlchemyEfficiency * 100f}%";
+        if (s_PhysicalDamageResistance != null) s_PhysicalDamageResistance.text = $"Physical DEF: {heroStats.s_PhysicalResistance}%";
+        if (s_ArcaneDamageResistance != null) s_ArcaneDamageResistance.text = $"Arcane DEF: {heroStats.s_ArcaneResistance}%";
+        if (s_HolyDamageResistance != null) s_HolyDamageResistance.text = $"Miracle DEF: {heroStats.s_MiracleResistance}%";
         if (s_ResistanceCurse != null) s_ResistanceCurse.text = $"Curse Resist: {heroStats.s_ResistanceCurse}%";
         if (s_ResistanceFreeze != null) s_ResistanceFreeze.text = $"Freeze Resist: {heroStats.s_ResistanceFreeze}%";
         if (s_ResistancePoison != null) s_ResistancePoison.text = $"Poison Resist: {heroStats.s_ResistancePoison}%";
         if (s_ResistanceBleed != null) s_ResistanceBleed.text = $"Bleed Resist: {heroStats.s_ResistanceBleed}%";
-        if (s_ItemDropChance != null) s_ItemDropChance.text = $"Discovery: {heroStats.s_ItemDropChance}%";
+        if (s_ItemDropChance != null) s_ItemDropChance.text = $"Discovery: {heroStats.s_ItemDropChance * 100f}%";
     }
 
     void SetAbilities(List<Ability> abilities)
@@ -154,7 +160,35 @@ public class HeroDetailMenu : Menu
             return;
         }
 
+        foreach (Ability A in abilities)
+        {
+            GameObject abilityObj = Instantiate(abilityPrefab, abilitiesContainer);
+            HeroDetailAbility abilityUI = abilityObj.GetComponent<HeroDetailAbility>();
+            if (abilityUI != null)
+            {
+                abilityUI.SetAbility(A);
+            }
+            m_abilityObjects.Add(abilityObj);
+        }
+    }
 
+    void OpenHeroLeveledUp(object parameter)
+    {
+        Hero hero = parameter as Hero;
+        if (hero == null)
+        {
+            Logging.Instance.Log("Hero data is null, cannot update hero info.", LoggingLevel.Error);
+            return;
+        }
+
+        if (hero != displayedHero)
+        {
+            Logging.Instance.Log("Leveled up hero is not the currently displayed hero, no update needed.");
+            return;
+        }
+
+        SetHeroAttributes(hero.GetAttributes());
+        SetHeroStats(hero.GetCurrentStats());
     }
 
     void TogglePanels(bool show)
@@ -164,4 +198,15 @@ public class HeroDetailMenu : Menu
             panel.SetActive(show);
         }
     }
+
+    public override void ToggleMenu()
+    {
+        base.ToggleMenu();
+        if (!m_menuOpen)
+        {
+            TogglePanels(false);
+            EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        }
+    }
 }
+
