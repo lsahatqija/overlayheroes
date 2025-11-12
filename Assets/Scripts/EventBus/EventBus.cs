@@ -74,6 +74,7 @@ public enum GameEvent
     // Status Effects
     BuffApplied,
     StatusEffectApplied,
+    StatusEffectActivated,
     StatusEffectExpired,
 
     // Game

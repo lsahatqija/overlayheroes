@@ -43,7 +43,7 @@ public class DamageNumbersManager : MonoBehaviour
         //EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
         EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
-        EventBus.Subscribe(GameEvent.StatusEffectApplied, ShowStatusEffect);
+        EventBus.Subscribe(GameEvent.StatusEffectActivated, ShowStatusEffect);
     }
 
     void ShowDamageNumber(object parameter)
@@ -217,6 +217,7 @@ public class DamageNumbersManager : MonoBehaviour
         EventBus.Unsubscribe(GameEvent.HeroDamaged, ShowDamageNumber);
         EventBus.Unsubscribe(GameEvent.HeroHealed, ShowHealingNumber);
         EventBus.Unsubscribe(GameEvent.DamageEvent, ShowDamageNumber);
+        EventBus.Unsubscribe(GameEvent.StatusEffectActivated, ShowStatusEffect);
     }
 }
 

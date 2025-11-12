@@ -105,6 +105,7 @@ public class StatusEffectHandler : MonoBehaviour
                 StopCoroutine(activeEffects[effect.EffectType]); // Replace existing effect
             }
 
+            EventBus.Publish(GameEvent.StatusEffectActivated, effect);
             Coroutine effectRoutine = StartCoroutine(HandleEffect(effect));
             activeEffects[effect.EffectType] = effectRoutine;
         }
