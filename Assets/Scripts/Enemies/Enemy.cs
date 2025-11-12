@@ -47,8 +47,8 @@ public class Enemy : Actor
 
     private void UpdateStats(int level)
     {
-        LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
-        LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
+        m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
+        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
     }
 
     public override void Deinitialize(object parameter)

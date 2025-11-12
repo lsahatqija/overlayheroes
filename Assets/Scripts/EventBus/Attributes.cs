@@ -4,15 +4,15 @@ using UnityEngine;
 [Serializable]
 public class Attributes
 {
-    [Range(1, 1000)] public int Vitality;
-    [Range(1, 1000)] public int Strength;
-    [Range(1, 1000)] public int Dexterity;
-    [Range(1, 1000)] public int Intelligence;
-    [Range(1, 1000)] public int Faith;
-    [Range(1, 1000)] public int Endurance;
-    [Range(1, 1000)] public int Willpower;
-    [Range(1, 1000)] public int Constitution;
-    [Range(1, 1000)] public int Luck;
+    [Range(1, 1000)] public int Vitality = 1;
+    [Range(1, 1000)] public int Strength = 1;
+    [Range(1, 1000)] public int Dexterity = 1;
+    [Range(1, 1000)] public int Intelligence = 1;
+    [Range(1, 1000)] public int Faith = 1;
+    [Range(1, 1000)] public int Endurance = 1;
+    [Range(1, 1000)] public int Willpower = 1;
+    [Range(1, 1000)] public int Constitution = 1;
+    [Range(1, 1000)] public int Luck = 1;
 }
 
 public enum AttributeList

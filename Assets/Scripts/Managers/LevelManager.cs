@@ -148,4 +148,14 @@ public class LevelManager : MonoBehaviour
     {
         return inBossWave;
     }
+
+    public void ResetZoneProgression()
+    {
+        curWaveInLevel = 0;
+        currentLevelInZone = 0;
+        // CurrentZone remains unchanged
+
+        // Initialize level again with a null object parameter. 
+        InitializeLevel(null);
+    }
 }

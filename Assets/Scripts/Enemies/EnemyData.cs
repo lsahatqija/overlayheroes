@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,7 +6,7 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public string EnemyClass;
-    public EnemyType EnemyType;
+    public EnemyRank EnemyType;
     public ActorStats baseStats;
     public Attributes enemyAttributes;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector
@@ -15,12 +16,32 @@ public class EnemyData : ScriptableObject
     [Range(1, 5)] public int positionPreference;
 
     public Sprite EnemyPortrait;
+
+
+    public List<EnemyTags> enemyTags; // e.g., Undead, Demon, Beast, etc.
 }
 
-public enum EnemyType
+public enum EnemyRank
 {
     Minion,
     Major,
     Elite,
     Boss
+}
+
+[Serializable]
+public enum EnemyTags
+{
+    Undead,
+    Ghost,
+    Beast,
+    Humanoid,
+    Knight,
+    Plant,
+    Construct,
+    Dragon,
+    Demon,
+    Angel,
+    Horror,
+    Psychic
 }
