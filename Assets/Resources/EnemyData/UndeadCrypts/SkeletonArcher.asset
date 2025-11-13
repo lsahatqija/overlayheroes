@@ -36,15 +36,15 @@ MonoBehaviour:
     s_ResistanceBleed: 0
     s_ItemDropChance: 0
   enemyAttributes:
-    Vitality: 0
-    Strength: 0
-    Dexterity: 0
-    Intelligence: 0
-    Faith: 0
-    Endurance: 0
-    Willpower: 0
-    Constitution: 0
-    Luck: 0
+    Vitality: 1
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
   abilities:
   - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
   - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
@@ -52,3 +52,4 @@ MonoBehaviour:
   experienceReward: 125
   positionPreference: 4
   EnemyPortrait: {fileID: 21300000, guid: f1f112a977f41b84197ee553ba70f69a, type: 3}
+  enemyTags: 0000000003000000
