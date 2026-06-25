@@ -9,7 +9,7 @@ public class Menu : MonoBehaviour
 
     protected Animator m_animator;
 
-    [SerializeField]
+    //[SerializeField]
 
     protected virtual void Start()
     {
