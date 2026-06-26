@@ -9,15 +9,15 @@ public class EA_MeleeCleave : Ability
     public override void ApplyEffect()
     {
         // find nearest enemy
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
         List<Actor> targets = new List<Actor>();
 
         // target two closest heroes
-        targets.Add(HeroManager.Instance.GetHeroParty()[0]);
-        if (HeroManager.Instance.GetHeroParty().Count > 1)
-            targets.Add(HeroManager.Instance.GetHeroParty()[1]);
+        targets.Add(owner.m_HeroManager.GetHeroParty()[0]);
+        if (owner.m_HeroManager.GetHeroParty().Count > 1)
+            targets.Add(owner.m_HeroManager.GetHeroParty()[1]);
 
         foreach (Actor target in targets)
         {
@@ -34,7 +34,7 @@ public class EA_MeleeCleave : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

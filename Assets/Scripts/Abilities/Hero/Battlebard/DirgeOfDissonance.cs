@@ -8,7 +8,7 @@ public class DirgeOfDissonance : Ability
     {
         List<Actor> actors = new List<Actor>();
 
-        foreach (Enemy enemy in EnemyManager.Instance.GetEnemyList())
+        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
         {
             if (!enemy.m_IsAlive) continue;
             actors.Add(enemy);
@@ -29,7 +29,7 @@ public class DirgeOfDissonance : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 2)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 2)
             return true;
 
         return false;

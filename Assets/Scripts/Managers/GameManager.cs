@@ -1,24 +1,14 @@
 using UnityEngine;
+using Sisus.Init;
 
+[Service]
 public class GameManager : MonoBehaviour
 {
-    #region Singleton
-    public static GameManager Instance;
-
-    private void Awake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
     [SerializeField] public int maxHeroesInParty = 4;
 
     public int currentLevel = 1;
 
-    [SerializeField] public float ActorSize = 1f;
+    [SerializeField] public float ActorSize = .7f;
 
     private void Start()
     {

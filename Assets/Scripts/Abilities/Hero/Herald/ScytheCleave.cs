@@ -8,9 +8,9 @@ public class ScytheCleave : Ability
     {
         // target two closest enemies
         List<Actor> targets = new List<Actor>();
-        targets.Add(EnemyManager.Instance.GetEnemyList()[0]);
-        if (EnemyManager.Instance.GetEnemyList().Count > 1)
-            targets.Add(EnemyManager.Instance.GetEnemyList()[1]);
+        targets.Add(owner.m_EnemyManager.GetEnemyList()[0]);
+        if (owner.m_EnemyManager.GetEnemyList().Count > 1)
+            targets.Add(owner.m_EnemyManager.GetEnemyList()[1]);
 
         foreach (Actor enemy in targets)
         {
@@ -26,7 +26,7 @@ public class ScytheCleave : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 1)
             return true;
 
         return false;

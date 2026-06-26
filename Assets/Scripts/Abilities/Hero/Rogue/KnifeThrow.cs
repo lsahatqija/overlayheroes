@@ -9,10 +9,10 @@ public class KnifeThrow : Ability
         Actor target = null;
 
         // find furthest enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(EnemyManager.Instance.GetEnemyList().Count - 1);
+        target = owner.m_EnemyManager.GetEnemyAtPosition(owner.m_EnemyManager.GetEnemyList().Count - 1);
         // randomize the target half the time
         if (Random.Range(0f, 1f) < 0.5f)
-            target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
+            target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
 
         if (target != null)
         {
@@ -33,7 +33,7 @@ public class KnifeThrow : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count > 1)
             return true;
 
         return false;

@@ -8,7 +8,7 @@ public class SoulHarvest : Ability
     {
         List<Actor> actors = new List<Actor>();
         // target all enemies
-        foreach (Enemy enemy in EnemyManager.Instance.GetEnemyList())
+        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
             actors.Add(enemy);
 
         foreach (Actor target in actors)
@@ -27,7 +27,7 @@ public class SoulHarvest : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 2)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 2)
             return true;
 
         return false;

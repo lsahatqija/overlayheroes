@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3353b6906873f7b46a498f87b1796ccf, type: 3}
   m_Name: CursedSwamp
   m_EditorClassIdentifier: 
+  ZoneOrder: 2
   ZoneName: The Cursed Swamp
   levels:
   - {fileID: 11400000, guid: 2109facff4b557d408ab22de94c57a27, type: 2}

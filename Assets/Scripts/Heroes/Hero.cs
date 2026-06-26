@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
+using Sisus.Init;
 
 public class Hero : Actor
 {

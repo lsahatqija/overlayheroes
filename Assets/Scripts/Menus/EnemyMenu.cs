@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Sisus.Init;
 
 public class EnemyMenu : Menu
 {
@@ -57,7 +58,7 @@ public class EnemyMenu : Menu
         List<Enemy> enemies = param as List<Enemy>;
         PopulateEnemyCards(enemies);
 
-        SetLevelName(LevelManager.Instance.GetCurrentZone().ZoneName, LevelManager.Instance.GetCurrentLevel().LevelName);
+        SetLevelName(m_LevelManager.GetCurrentZone().ZoneName, m_LevelManager.GetCurrentLevel().LevelName);
     }
 
     private void PopulateEnemyCards(List<Enemy> enemies)
@@ -80,11 +81,11 @@ public class EnemyMenu : Menu
 
     private void UpdateLevelProgress()
     {
-        levelProgressSlider.value = LevelManager.Instance.GetLevelProgression().x / LevelManager.Instance.GetLevelProgression().y;
+        levelProgressSlider.value = m_LevelManager.GetLevelProgression().x / m_LevelManager.GetLevelProgression().y;
     }
 
     private void UpdateZoneProgress()
     {
-        zoneProgressSlider.value = LevelManager.Instance.GetZoneProgression().x / LevelManager.Instance.GetZoneProgression().y;
+        zoneProgressSlider.value = m_LevelManager.GetZoneProgression().x / m_LevelManager.GetZoneProgression().y;
     }
 }

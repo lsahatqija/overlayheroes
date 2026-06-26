@@ -1,5 +1,7 @@
 using UnityEngine;
+using Sisus.Init;
 
+[Service]
 public class Logging : MonoBehaviour
 {
     #region Singleton

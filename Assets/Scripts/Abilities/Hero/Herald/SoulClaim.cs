@@ -8,7 +8,7 @@ public class SoulClaim : Ability
     {
         Actor target = null;
         // target one random enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
+        target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
 
         if (target != null)
         {
@@ -33,7 +33,7 @@ public class SoulClaim : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 1)
             return true;
 
         return false;

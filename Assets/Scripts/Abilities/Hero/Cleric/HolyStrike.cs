@@ -7,7 +7,7 @@ public class HolyStrike : Ability
     public float BaseStaminaAmount = 25f;
     public override void ApplyEffect()
     {
-        Actor target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, EnemyManager.Instance.GetEnemyList().Count));
+        Actor target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
 
         if (target == null || !target.m_IsAlive)
             return;

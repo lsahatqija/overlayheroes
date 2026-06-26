@@ -3,13 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Sisus.Init;
 
-public class HeroManager : MonoBehaviour
+public class HeroManager : MonoBehaviour<GameManager>
 {
     #region Singleton
     public static HeroManager Instance;
 
-    private void Awake()
+    protected override void OnAwake()
     {
         if (Instance == null)
             Instance = this;
@@ -17,6 +18,8 @@ public class HeroManager : MonoBehaviour
             Destroy(gameObject);
     }
     #endregion
+
+    GameManager m_GameManager;
 
     List<Hero> m_Party;
     Transform m_HeroContainer;
@@ -27,6 +30,11 @@ public class HeroManager : MonoBehaviour
     int experiencePoints = 0;
 
     [SerializeField] TextMeshProUGUI m_xpText;
+
+    protected override void Init(GameManager gameManager)
+    {
+        this.m_GameManager = gameManager;
+    }
 
     private void Start()
     {
@@ -53,14 +61,14 @@ public class HeroManager : MonoBehaviour
 
     public void AddHeroToParty(object parameter)
     {
-        if (m_Party.Count >= GameManager.Instance.maxHeroesInParty)
+        if (m_Party.Count >= m_GameManager.maxHeroesInParty)
             return;
         if (m_Party == null)
             m_Party = new List<Hero>();
 
         GameObject _heroGameObject = Instantiate(parameter as GameObject, m_HeroContainer);
         _heroGameObject.transform.position = m_heroSlots[m_Party.Count].position;
-        _heroGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
+        _heroGameObject.transform.localScale = Vector3.one * m_GameManager.ActorSize;
         _heroGameObject.TryGetComponent(out Hero _hero);
 
         if (_hero == null)

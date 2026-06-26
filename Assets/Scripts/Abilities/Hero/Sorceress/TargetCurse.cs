@@ -6,8 +6,8 @@ public class TargetCurse : Ability
 {
     public override void ApplyEffect()
     {
-        int enemyCount = EnemyManager.Instance.GetEnemyList().Count;
-        Enemy target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, enemyCount)) as Enemy;
+        int enemyCount = owner.m_EnemyManager.GetEnemyList().Count;
+        Enemy target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, enemyCount)) as Enemy;
         if (target == null)
             return;
 
@@ -23,7 +23,7 @@ public class TargetCurse : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 1)
             return true;
 
         return false;

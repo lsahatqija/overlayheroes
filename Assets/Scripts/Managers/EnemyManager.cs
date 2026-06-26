@@ -3,13 +3,14 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
+using Sisus.Init;
 
-public class EnemyManager : MonoBehaviour
+public class EnemyManager : MonoBehaviour<GameManager>
 {
     #region Singleton
     public static EnemyManager Instance;
 
-    private void Awake()
+    protected override void OnAwake()
     {
         if (Instance == null)
             Instance = this;
@@ -23,6 +24,12 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] List<Transform> enemySpawnSlots;
 
     [SerializeField] List<LevelSO> m_Levels;
+
+    GameManager m_GameManager;
+    protected override void Init(GameManager gameManager)
+    {
+        this.m_GameManager = gameManager;
+    }
 
     private void Start()
     {
@@ -64,13 +71,13 @@ public class EnemyManager : MonoBehaviour
 
     public void AddEnemyToParty(object parameter)
     {
-        if (m_Enemies.Count >= GameManager.Instance.maxHeroesInParty)
+        if (m_Enemies.Count >= m_GameManager.maxHeroesInParty)
             return;
         if (m_Enemies == null)
             m_Enemies = new List<Enemy>();
 
         GameObject _enemyGameObject = Instantiate(parameter as GameObject, m_EnemyContainer);
-        _enemyGameObject.transform.localScale = Vector3.one * GameManager.Instance.ActorSize;
+        _enemyGameObject.transform.localScale = Vector3.one * m_GameManager.ActorSize;
         _enemyGameObject.TryGetComponent(out Enemy _enemy);
 
         if (_enemy == null)

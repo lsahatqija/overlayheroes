@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3353b6906873f7b46a498f87b1796ccf, type: 3}
   m_Name: DemonicAbyss
   m_EditorClassIdentifier: 
+  ZoneOrder: 1
   ZoneName: Demonic Abyss
   levels:
   - {fileID: 11400000, guid: fbf5227620fbd6c4989185d154f5eaa1, type: 2}

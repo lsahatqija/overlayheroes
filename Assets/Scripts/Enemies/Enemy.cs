@@ -37,7 +37,7 @@ public class Enemy : Actor
         EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
         EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
 
-        m_enemyLevel = LevelManager.Instance.GetTotalCurrentLevel();
+        m_enemyLevel = m_LevelManager.totalLevelsCompleted;
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
 
         xpValue = (int)(m_enemyData.experienceReward + Mathf.Pow((m_enemyLevel), xpMultiplier));

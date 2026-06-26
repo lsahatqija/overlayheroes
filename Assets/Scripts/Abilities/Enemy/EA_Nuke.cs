@@ -8,11 +8,11 @@ public class EA_Nuke : Ability
 {
     public override void ApplyEffect()
     {
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
         List<Actor> targets = new List<Actor>();
-        foreach (Actor H in HeroManager.Instance.GetHeroParty())
+        foreach (Actor H in owner.m_HeroManager.GetHeroParty())
             targets.Add(H);
 
         foreach (Actor target in targets)
@@ -30,7 +30,7 @@ public class EA_Nuke : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

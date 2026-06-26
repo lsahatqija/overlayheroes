@@ -9,9 +9,9 @@ public class ArrowVolley : Ability
 
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
-        targets.Add(EnemyManager.Instance.GetEnemyAtPosition(0));
-        if (EnemyManager.Instance.GetEnemyAtPosition(1) != null) targets.Add(EnemyManager.Instance.GetEnemyAtPosition(1));
-        if (EnemyManager.Instance.GetEnemyAtPosition(2) != null) targets.Add(EnemyManager.Instance.GetEnemyAtPosition(2));
+        targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(0));
+        if (owner.m_EnemyManager.GetEnemyAtPosition(1) != null) targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(1));
+        if (owner.m_EnemyManager.GetEnemyAtPosition(2) != null) targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(2));
 
         foreach (Actor enemy in targets)
         {
@@ -28,7 +28,7 @@ public class ArrowVolley : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count >= 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count >= 1)
             return true;
 
         return false;
