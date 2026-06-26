@@ -115,7 +115,7 @@ public class Hero : Actor
 
     public void RequestLevelUp()
     {
-        HeroManager.Instance.LevelUpHero(this);
+        m_HeroManager.LevelUpHero(this);
     }
 
     public void ToggleLevelUpButton(float xpAvailable)

@@ -7,18 +7,6 @@ using Sisus.Init;
 
 public class HeroManager : MonoBehaviour<GameManager>
 {
-    #region Singleton
-    public static HeroManager Instance;
-
-    protected override void OnAwake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
     GameManager m_GameManager;
 
     List<Hero> m_Party;

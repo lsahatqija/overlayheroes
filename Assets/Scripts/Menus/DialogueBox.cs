@@ -4,13 +4,14 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
+using Sisus.Init;
 
-public class DialogueBox : MonoBehaviour
+public class DialogueBox : MonoBehaviour<HeroManager>
 {
     #region Singleton
     public static DialogueBox Instance;
 
-    private void Awake()
+    protected override void OnAwake()
     {
         if (Instance == null)
             Instance = this;
@@ -18,6 +19,8 @@ public class DialogueBox : MonoBehaviour
             Destroy(gameObject);
     }
     #endregion
+
+    HeroManager m_heroManager;
 
     [SerializeField] GameObject dialogueBox;
     [SerializeField] Image rightDialoguePortrait;
@@ -27,6 +30,10 @@ public class DialogueBox : MonoBehaviour
 
     List<DialogueData> dialogueQueue = new List<DialogueData>();
     Coroutine currentDialogueCoroutine;
+    protected override void Init(HeroManager heroManager)
+    {
+        this.m_heroManager = heroManager;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -75,9 +82,9 @@ public class DialogueBox : MonoBehaviour
         foreach (Dialogue reply in replies)
         {
             System.Enum.TryParse(reply.TalkerName, out HeroClass heroClass);
-            if (HeroManager.Instance.IsHeroInParty(heroClass))
+            if (m_heroManager.IsHeroInParty(heroClass))
             {
-                reply.TalkerName = HeroManager.Instance.GetHeroByClass(heroClass).GetHeroData().HeroName;
+                reply.TalkerName = m_heroManager.GetHeroByClass(heroClass).GetHeroData().HeroName;
                 validReplies.Add(reply);
             }
         }
@@ -138,6 +145,7 @@ public class DialogueBox : MonoBehaviour
         else
             currentDialogueCoroutine = null;
     }
+
 }
 
 struct DialogueData

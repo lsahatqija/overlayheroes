@@ -17,6 +17,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
     }
     #endregion
 
+
     GameManager m_GameManager;
 
     [SerializeField] GameObject _damageNumberPrefab;
@@ -61,7 +62,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         if (damageObject == null)
             return;
 
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
     }
 
@@ -70,7 +71,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         HealInfo healInfo = parameter as HealInfo;
         if (healInfo == null)
             return;
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
     }
 
@@ -173,7 +174,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
 
     IEnumerator StatusFXAndFade(StatusTextInfo statusTextInfo, Vector3 position)
     {
-        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity);
+        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         _statusText.TryGetComponent(out TextMeshPro textMesh);
         if (textMesh == null)
         {
