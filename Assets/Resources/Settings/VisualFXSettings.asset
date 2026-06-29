@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01ba93a88d9e5314f9e53af6d175c7e4, type: 3}
+  m_Name: VisualFXSettings
+  m_EditorClassIdentifier: Assembly-CSharp::VisualFXSettingsSO
+  PhysicalDamageColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  MagicDamageColor: {r: 0.37, g: 0.68, b: 0.96, a: 1}
+  HealColor: {r: 1, g: 0.95, b: 0.6, a: 1}
+  MissColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  FreezeDamageColor: {r: 0.8, g: 0.98, b: 0.98, a: 1}
+  PoisonDamageColor: {r: 0.63, g: 0.887, b: 0.372, a: 1}
+  CurseDamageColor: {r: 0.877, g: 0.294, b: 0.877, a: 1}
+  BleedDamageColor: {r: 0.877, g: 0.161, b: 0.161, a: 1}
+  TimeOnScreen: 2.5
+  NumberSpeed: 0.45
+  HeightOffset: 4

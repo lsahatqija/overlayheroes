@@ -3,37 +3,14 @@ using TMPro;
 using UnityEngine;
 using Sisus.Init;
 
-public class DamageNumbersManager : MonoBehaviour<GameManager>
+[Service]
+public class DamageNumbersService : MonoBehaviour<GameManager>
 {
-    #region Singleton
-    public static DamageNumbersManager Instance;
-
-    protected override void OnAwake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
-
     GameManager m_GameManager;
 
-    [SerializeField] GameObject _damageNumberPrefab;
+    GameObject _damageNumberPrefab;
 
-    [SerializeField] Color _physicalDamageColor;
-    [SerializeField] Color _magicDamageColor;
-    [SerializeField] Color _healColor;
-    [SerializeField] Color _missColor = Color.gray;
-    [SerializeField] Color _freezeDamageColor = Color.cyan;
-    [SerializeField] Color _poisonDamageColor = new Color(0.5f, 1f, 0f); // Light green
-    [SerializeField] Color _curseDamageColor = new Color(0.5f, 0f, 0.5f); // Purple
-    [SerializeField] Color _bleedDamageColor = new Color(1f, 0f, 0f); // Red
-
-    [SerializeField] float timeOnScreen = 5f;
-    [SerializeField] float numberSpeed = .2f;
-    [SerializeField] float heightOffset = 1f;
+    VisualFXSettingsSO visualFXSettings;
 
     protected override void Init(GameManager gameManager)
     {
@@ -53,6 +30,15 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
         EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
         EventBus.Subscribe(GameEvent.StatusEffectActivated, ShowStatusEffect);
+
+        _damageNumberPrefab = Resources.Load<GameObject>("Prefabs/DamageNumber");
+        visualFXSettings = Resources.Load<VisualFXSettingsSO>("Settings/VisualFXSettings");
+        if (visualFXSettings == null)
+        {
+            Logging.Instance.Log("VisualFXSettingsSO not found in Resources/Settings/VisualFXSettings");
+            Debug.LogWarning("VisualFXSettingsSO not found in Resources/Settings/VisualFXSettings. Creating a new instance with default values.");
+            visualFXSettings = ScriptableObject.CreateInstance<VisualFXSettingsSO>();
+        }
     }
 
     void ShowDamageNumber(object parameter)
@@ -62,7 +48,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         if (damageObject == null)
             return;
 
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
     }
 
@@ -71,7 +57,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         HealInfo healInfo = parameter as HealInfo;
         if (healInfo == null)
             return;
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
     }
 
@@ -93,32 +79,32 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         switch (numberInfo.numberType)
         {
             case DamageType.Physical:
-                numberColor = _physicalDamageColor;
+                numberColor = visualFXSettings.PhysicalDamageColor;
                 break;
             case DamageType.Arcane:
-                numberColor = _magicDamageColor;
+                numberColor = visualFXSettings.MagicDamageColor;
                 break;
             case DamageType.Poison:
-                numberColor = _poisonDamageColor;
+                numberColor = visualFXSettings.PoisonDamageColor;
                 break;
             case DamageType.Freeze:
-                numberColor = _freezeDamageColor;
+                numberColor = visualFXSettings.FreezeDamageColor;
                 break;
             case DamageType.Curse:
-                numberColor = _curseDamageColor;
+                numberColor = visualFXSettings.CurseDamageColor;
                 break;
             case DamageType.Bleed:
-                numberColor = _bleedDamageColor;
+                numberColor = visualFXSettings.BleedDamageColor;
                 break;
             default:
-                numberColor = _healColor;
+                numberColor = visualFXSettings.HealColor;
                 break;
         }
 
         if (numberInfo.Miss)
         {
             textMesh.SetText("Dodge");
-            numberColor = _missColor;
+            numberColor = visualFXSettings.MissColor;
         }
         else if (numberInfo.Crit)
         {
@@ -128,10 +114,10 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         textMesh.color = numberColor;
 
         float elapsedTime = 0f;
-        while (elapsedTime < timeOnScreen)
+        while (elapsedTime < visualFXSettings.TimeOnScreen)
         {
             elapsedTime += Time.deltaTime;
-            _damageNumber.transform.position += new Vector3(0, 1) * numberSpeed * Time.deltaTime;
+            _damageNumber.transform.position += new Vector3(0, 1) * visualFXSettings.NumberSpeed * Time.deltaTime;
             yield return null;
         }
 
@@ -174,7 +160,7 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
 
     IEnumerator StatusFXAndFade(StatusTextInfo statusTextInfo, Vector3 position)
     {
-        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * heightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
         _statusText.TryGetComponent(out TextMeshPro textMesh);
         if (textMesh == null)
         {
@@ -188,28 +174,28 @@ public class DamageNumbersManager : MonoBehaviour<GameManager>
         {
             case StatusEffectType.Poison:
                 effectText = "Poisoned";
-                effectColor = _poisonDamageColor;
+                effectColor = visualFXSettings.PoisonDamageColor;
                 break;
             case StatusEffectType.Freeze:
                 effectText = "Frozen";
-                effectColor = _freezeDamageColor;
+                effectColor = visualFXSettings.FreezeDamageColor;
                 break;
             case StatusEffectType.Curse:
                 effectText = "Cursed";
-                effectColor = _curseDamageColor;
+                effectColor = visualFXSettings.CurseDamageColor;
                 break;
             case StatusEffectType.Bleed:
                 effectText = "Bleeding";
-                effectColor = _bleedDamageColor;
+                effectColor = visualFXSettings.BleedDamageColor;
                 break;
         }
         textMesh.SetText(effectText);
         textMesh.color = effectColor;
         float elapsedTime = 0f;
-        while (elapsedTime < timeOnScreen)
+        while (elapsedTime < visualFXSettings.TimeOnScreen)
         {
             elapsedTime += Time.deltaTime;
-            _statusText.transform.position += new Vector3(0, 1) * numberSpeed * Time.deltaTime;
+            _statusText.transform.position += new Vector3(0, 1) * visualFXSettings.NumberSpeed * Time.deltaTime;
             yield return null;
         }
         while (textMesh.color.a > 0)
