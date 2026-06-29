@@ -54,7 +54,10 @@ public class HeroManager : MonoBehaviour<GameManager>
     public void AddHeroToParty(object parameter)
     {
         if (m_Party.Count >= m_GameManager.maxHeroesInParty)
+        {
+            Logging.Instance.Log($"Cannot add more heroes to the party. Maximum limit of {m_GameManager.maxHeroesInParty} reached.", LoggingLevel.Warning);
             return;
+        }
         if (m_Party == null)
             m_Party = new List<Hero>();
 

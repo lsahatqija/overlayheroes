@@ -50,7 +50,7 @@ public class HeroRecruiterMenu : Menu
 
     public void RecruitHero(GameObject hero)
     {
-        Logging.Instance.Log($"Attempting to recruit");
+        Logging.Instance.Log($"Attempting to recruit ${hero.name}");
         //EventBus.Publish(GameEvent.HeroRecruited, hero);
         m_HeroManager.AddHeroToParty(hero);
     }

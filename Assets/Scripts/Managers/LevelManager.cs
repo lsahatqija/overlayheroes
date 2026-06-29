@@ -3,7 +3,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using Sisus.Init;
 
-[Service]
 public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager>
 {
     [SerializeField] List<ZoneSO> zones = new List<ZoneSO>();
@@ -62,7 +61,7 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
 
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
         maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         curWaveInLevel = 0;
         inBossWave = false;
@@ -105,7 +104,7 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
     }
 
     void ProgressZone()
@@ -125,13 +124,13 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         }
 
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
     }
 
     void CommenceBoss()
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
         EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
     }
 

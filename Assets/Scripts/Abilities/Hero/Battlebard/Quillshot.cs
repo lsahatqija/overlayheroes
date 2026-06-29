@@ -9,7 +9,7 @@ public class Quillshot : Ability
         Actor target = null;
 
         // target random enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
+        target = enemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
 
         if (target != null)
         {

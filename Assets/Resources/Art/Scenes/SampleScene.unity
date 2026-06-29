@@ -421,7 +421,7 @@ Transform:
   m_GameObject: {fileID: 419971112}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.6209157, y: -0.9630997, z: -0.011103062}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1092,13 +1092,14 @@ GameObject:
   m_Component:
   - component: {fileID: 982156034}
   - component: {fileID: 982156033}
+  - component: {fileID: 982156035}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &982156033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1130,6 +1131,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &982156035
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982156032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
+  service: {fileID: 982156033}
+  toClients: 4
+  definingType:
+    scriptAssetGuid: 27c431efdb2978f48a24ede3cc2885a4
+    TypeNameAndAssembly: LevelManager, Assembly-CSharp
 --- !u!1 &1069577334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1376,7 +1394,7 @@ Transform:
   m_GameObject: {fileID: 1420643300}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.1898527, y: -0.37371677, z: -0.039356027}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1530,7 +1548,7 @@ Transform:
   m_GameObject: {fileID: 1601144180}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.8458688, y: -0.020401716, z: -0.026551994}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

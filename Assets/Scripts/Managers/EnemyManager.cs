@@ -7,18 +7,6 @@ using Sisus.Init;
 
 public class EnemyManager : MonoBehaviour<GameManager>
 {
-    #region Singleton
-    public static EnemyManager Instance;
-
-    protected override void OnAwake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
     List<Enemy> m_Enemies;
     Transform m_EnemyContainer;
     [SerializeField] List<Transform> enemySpawnSlots;
@@ -42,7 +30,7 @@ public class EnemyManager : MonoBehaviour<GameManager>
     {
         m_Enemies = new List<Enemy>();
         //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
-        EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
+        //EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
         EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
 
         m_EnemyContainer = enemySpawnSlots[0].parent;
@@ -89,8 +77,7 @@ public class EnemyManager : MonoBehaviour<GameManager>
 
     public void RemoveEnemyFromParty(object parameter)
     {
-        DamageInfo damageInfo = parameter as DamageInfo;
-        Enemy _enemy = damageInfo.Target as Enemy;
+        Enemy _enemy = parameter as Enemy;
 
         StartCoroutine(RemoveEnemyFromParty(_enemy));
     }
@@ -116,6 +103,7 @@ public class EnemyManager : MonoBehaviour<GameManager>
     {
         return m_Enemies;
     }
+
     public Actor GetEnemyAtPosition(int index)
     {
         if (index < 0 || index >= m_Enemies.Count)
@@ -162,6 +150,4 @@ public class EnemyManager : MonoBehaviour<GameManager>
             _enemy.TakeDamage(damageInfo);
         }
     }
-
-
 }
