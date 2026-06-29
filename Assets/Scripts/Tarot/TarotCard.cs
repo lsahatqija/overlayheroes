@@ -1,8 +1,12 @@
 using UnityEngine;
+using Sisus.Init;
 
 [CreateAssetMenu(fileName = "New Tarot Card", menuName = "Tarot/Tarot Card")]
-public class TarotCard : ScriptableObject
+public class TarotCard : ScriptableObject<HeroManager, EnemyManager>
 {
+    protected HeroManager m_heroManager;
+    protected EnemyManager m_enemyManager;
+
     public string cardName;
     public string cardSubtitle;
     [TextArea] public string cardDescription;
@@ -19,5 +23,11 @@ public class TarotCard : ScriptableObject
     {
         Debug.Log($"Removing effect of {cardName} from {target.name}");
         // Implement specific removal logic in derived classes
+    }
+
+    protected override void Init(HeroManager heroManager, EnemyManager enemyManager)
+    {
+        m_heroManager = heroManager;
+        m_enemyManager = enemyManager;
     }
 }

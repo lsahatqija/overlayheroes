@@ -47,6 +47,7 @@ public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnter
     {          
         if (heroPrefab == null)
             return;
+
         Logging.Instance.Log($"Requesting to recruit {hero.GetHeroData().HeroClass}");
         heroRecruiterMenu.RecruitHero(heroPrefab);
     }

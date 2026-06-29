@@ -88,5 +88,8 @@ public enum GameEvent
 
     // Settings
     ToggleGameVisibility,
+    CharacterSizeChanged,
+    DialogueToggled,
+    QuipsToggled,
 }
 

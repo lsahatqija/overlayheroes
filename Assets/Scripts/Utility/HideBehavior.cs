@@ -8,6 +8,7 @@ public class HideBehavior : MonoBehaviour
     GameObject[] s_CanvasObejcts;
 
     GameObject[] s_CharacterContainers;
+    Camera mainCamera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,7 +19,7 @@ public class HideBehavior : MonoBehaviour
     private void Initialize()
     {
         s_CanvasObejcts = GameObject.FindGameObjectsWithTag("UICanvas");
-        s_CharacterContainers = GameObject.FindGameObjectsWithTag("CharacterHolder");
+        mainCamera = Camera.main;
     }
 
     // Update is called once per frame
@@ -26,6 +27,7 @@ public class HideBehavior : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F3))
         {
+            isHidden = !isHidden;
             ToggleMenus();
             ToggleCharacters();
         }
@@ -33,18 +35,18 @@ public class HideBehavior : MonoBehaviour
 
     void ToggleMenus()
     {
-        isHidden = !isHidden;
-
         foreach (GameObject c in s_CanvasObejcts)
             c.SetActive(!isHidden);     // true if not hidden
     }
 
     void ToggleCharacters()
     {
-        float loc = isHidden ? -10f : 0f;
+        /*float loc = isHidden ? -10f : 0f;
         foreach (GameObject c in s_CharacterContainers)
         {
             c.transform.position = Vector3.up * loc;
-        }
+        }*/
+
+        mainCamera.cullingMask = isHidden ? 0 : -1; // 0 = nothing, -1 = everything
     }
 }

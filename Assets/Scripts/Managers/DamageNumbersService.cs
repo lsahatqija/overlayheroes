@@ -4,17 +4,19 @@ using UnityEngine;
 using Sisus.Init;
 
 [Service]
-public class DamageNumbersService : MonoBehaviour<GameManager>
+public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 {
     GameManager m_GameManager;
+    GameSettings m_GameSettings;
 
     GameObject _damageNumberPrefab;
 
     VisualFXSettingsSO visualFXSettings;
 
-    protected override void Init(GameManager gameManager)
+    protected override void Init(GameManager gameManager, GameSettings gameSettings)
     {
         m_GameManager = gameManager;
+        m_GameSettings = gameSettings;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -48,7 +50,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager>
         if (damageObject == null)
             return;
 
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
     }
 
@@ -57,7 +59,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager>
         HealInfo healInfo = parameter as HealInfo;
         if (healInfo == null)
             return;
-        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
     }
 
@@ -160,7 +162,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager>
 
     IEnumerator StatusFXAndFade(StatusTextInfo statusTextInfo, Vector3 position)
     {
-        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * visualFXSettings.HeightOffset * m_GameManager.ActorSize, Quaternion.identity, transform);
+        GameObject _statusText = Instantiate(_damageNumberPrefab, position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
         _statusText.TryGetComponent(out TextMeshPro textMesh);
         if (textMesh == null)
         {

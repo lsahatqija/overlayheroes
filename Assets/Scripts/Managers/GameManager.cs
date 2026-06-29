@@ -8,8 +8,6 @@ public class GameManager : MonoBehaviour
 
     public int currentLevel = 1;
 
-    [SerializeField] public float ActorSize = .7f;
-
     private void Start()
     {
         InitializeGameManager();

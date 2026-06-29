@@ -5,9 +5,10 @@ using System.Linq;
 using TMPro;
 using Sisus.Init;
 
-public class HeroManager : MonoBehaviour<GameManager>
+public class HeroManager : MonoBehaviour<GameManager, GameSettings>
 {
     GameManager m_GameManager;
+    GameSettings m_GameSettings;
 
     List<Hero> m_Party;
     Transform m_HeroContainer;
@@ -19,9 +20,10 @@ public class HeroManager : MonoBehaviour<GameManager>
 
     [SerializeField] TextMeshProUGUI m_xpText;
 
-    protected override void Init(GameManager gameManager)
+    protected override void Init(GameManager gameManager, GameSettings gameSettings)
     {
         this.m_GameManager = gameManager;
+        this.m_GameSettings = gameSettings;
     }
 
     private void Start()
@@ -36,6 +38,7 @@ public class HeroManager : MonoBehaviour<GameManager>
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
         EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
         EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
+        EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeHeroes);
 
         StartCoroutine(ResetAbilityToken());
 
@@ -63,7 +66,7 @@ public class HeroManager : MonoBehaviour<GameManager>
 
         GameObject _heroGameObject = Instantiate(parameter as GameObject, m_HeroContainer);
         _heroGameObject.transform.position = m_heroSlots[m_Party.Count].position;
-        _heroGameObject.transform.localScale = Vector3.one * m_GameManager.ActorSize;
+        _heroGameObject.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
         _heroGameObject.TryGetComponent(out Hero _hero);
 
         if (_hero == null)
@@ -73,6 +76,14 @@ public class HeroManager : MonoBehaviour<GameManager>
         OrderHeroes();
 
         EventBus.Publish(GameEvent.HeroRecruited, _hero);
+    }
+
+    public void ResizeHeroes(object parameter)
+    {
+        foreach (Hero hero in m_Party)
+        {
+            hero.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
+        }
     }
 
     public void HeroDied(object parameter)

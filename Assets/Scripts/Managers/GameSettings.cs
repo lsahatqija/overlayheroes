@@ -1,20 +1,10 @@
+using Sisus.Init;
 using UnityEngine;
 
+[Service]
 public class GameSettings : MonoBehaviour
 {
-    #region Singleton
-    public static GameSettings Instance;
-
-    private void Awake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
-    public bool isInHiding = false;
+    public GameSettingsSO gameSettings { get; private set; }
 
     private void Start()
     {
@@ -23,16 +13,21 @@ public class GameSettings : MonoBehaviour
 
     private void Initialize()
     {
-        EventBus.Subscribe(GameEvent.ToggleGameVisibility, (obj) => ToggleCharacterVisibility());
+
+        gameSettings = Resources.Load<GameSettingsSO>("Settings/GameSettings");
+        if (gameSettings != null)
+        {
+            gameSettings = Instantiate(gameSettings);
+        }
     }
 
-    private void Deinitialize()
+    public void SetCharacterSize(float size)
     {
-
-    }
-
-    void ToggleCharacterVisibility()
-    {
-        isInHiding = !isInHiding;
+        if (gameSettings == null)
+            return;
+        
+        gameSettings.CharacterSize = Mathf.Clamp(size, Constants.CHARACTER_SIZE_MIN, Constants.CHARACTER_SIZE_MAX);
+        gameSettings.SaveSettings();
+        EventBus.Publish(GameEvent.CharacterSizeChanged, size);
     }
 }

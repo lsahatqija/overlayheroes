@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using Sisus.Init;
 
-public class EnemyManager : MonoBehaviour<GameManager>
+public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
 {
     List<Enemy> m_Enemies;
     Transform m_EnemyContainer;
@@ -14,9 +14,11 @@ public class EnemyManager : MonoBehaviour<GameManager>
     [SerializeField] List<LevelSO> m_Levels;
 
     GameManager m_GameManager;
-    protected override void Init(GameManager gameManager)
+    GameSettings m_GameSettings;
+    protected override void Init(GameManager gameManager, GameSettings gameSettings)
     {
         this.m_GameManager = gameManager;
+        this.m_GameSettings = gameSettings;
     }
 
     private void Start()
@@ -32,6 +34,7 @@ public class EnemyManager : MonoBehaviour<GameManager>
         //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
         //EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
         EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
+        EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeEnemies);
 
         m_EnemyContainer = enemySpawnSlots[0].parent;
     }
@@ -65,7 +68,7 @@ public class EnemyManager : MonoBehaviour<GameManager>
             m_Enemies = new List<Enemy>();
 
         GameObject _enemyGameObject = Instantiate(parameter as GameObject, m_EnemyContainer);
-        _enemyGameObject.transform.localScale = Vector3.one * m_GameManager.ActorSize;
+        _enemyGameObject.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
         _enemyGameObject.TryGetComponent(out Enemy _enemy);
 
         if (_enemy == null)
@@ -73,6 +76,14 @@ public class EnemyManager : MonoBehaviour<GameManager>
 
         m_Enemies.Add(_enemy);
         OrderEnemies();
+    }
+
+    public void ResizeEnemies(object parameter)
+    {
+        foreach (Enemy hero in m_Enemies)
+        {
+            hero.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
+        }
     }
 
     public void RemoveEnemyFromParty(object parameter)

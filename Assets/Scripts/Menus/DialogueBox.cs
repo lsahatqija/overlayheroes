@@ -8,18 +8,6 @@ using Sisus.Init;
 
 public class DialogueBox : MonoBehaviour<HeroManager>
 {
-    #region Singleton
-    public static DialogueBox Instance;
-
-    protected override void OnAwake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
     HeroManager m_heroManager;
 
     [SerializeField] GameObject dialogueBox;
