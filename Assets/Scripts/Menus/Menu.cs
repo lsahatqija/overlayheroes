@@ -15,8 +15,6 @@ public class Menu : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelM
 
     protected Animator m_animator;
 
-    //[SerializeField]
-
     protected virtual void Start()
     {
         TryGetComponent(out m_animator);

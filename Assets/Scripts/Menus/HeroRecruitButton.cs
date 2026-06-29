@@ -3,14 +3,22 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Sisus.Init;
 
-public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [SerializeField] private GameObject heroPrefab;
     Hero hero;
 
     [SerializeField] private TextMeshProUGUI m_HeroName;
     [SerializeField] Image heroPortrait;
+
+    HeroRecruiterMenu heroRecruiterMenu;
+
+    protected override void Init(HeroRecruiterMenu heroRecruiterMenu)
+    {
+        this.heroRecruiterMenu = heroRecruiterMenu;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,7 +48,7 @@ public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (heroPrefab == null)
             return;
         Logging.Instance.Log($"Attempting to recruit {hero.GetHeroData().HeroClass}");
-        HeroRecruiterMenu.Instance.RecruitHero(heroPrefab);
+        heroRecruiterMenu.RecruitHero(heroPrefab);
     }
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -65,4 +73,6 @@ public class HeroRecruiter : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             EventBus.Publish(GameEvent.HeroInspect, hero);
         }
     }
+
+    
 }

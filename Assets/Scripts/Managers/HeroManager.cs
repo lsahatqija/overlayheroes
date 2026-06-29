@@ -33,9 +33,6 @@ public class HeroManager : MonoBehaviour<GameManager>
 
     public void InitializeHeroManager()
     {
-        EventBus.Subscribe(GameEvent.HeroRecruited, AddHeroToParty);
-        EventBus.Subscribe(GameEvent.HeroDied, RemoveHeroFromParty);
-
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
         EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
         EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
@@ -45,6 +42,13 @@ public class HeroManager : MonoBehaviour<GameManager>
         SetXpText();
 
         m_HeroContainer = m_heroSlots[0].parent;
+    }
+
+    private void OnDestroy()
+    {
+        EventBus.Unsubscribe(GameEvent.HeroDamaged, HeroDamageReceived);
+        EventBus.Unsubscribe(GameEvent.EnemyDefeated, GainXP);
+        EventBus.Unsubscribe(GameEvent.EnemyDefeated, SetKillQuip);
     }
 
     public void AddHeroToParty(object parameter)
@@ -64,6 +68,18 @@ public class HeroManager : MonoBehaviour<GameManager>
 
         m_Party.Add(_hero);
         OrderHeroes();
+
+        EventBus.Publish(GameEvent.HeroRecruited, _hero);
+    }
+
+    public void HeroDied(object parameter)
+    {
+        Hero hero = parameter as Hero;
+        if (m_Party.Contains(hero))
+        {
+            m_Party.Remove(hero);
+            EventBus.Publish(GameEvent.HeroDied, hero);
+        }
     }
 
     public void RemoveHeroFromParty(object parameter)
@@ -172,7 +188,7 @@ public class HeroManager : MonoBehaviour<GameManager>
     IEnumerator ResetAbilityToken()
     {
         m_AbilityTokenAvailable = false;
-        yield return new WaitForSeconds(.5f);
+        yield return new WaitForSeconds(Constants.ABILITY_TOKEN_RESET_TIME);
         m_AbilityTokenAvailable = true;
     }
 
@@ -192,7 +208,7 @@ public class HeroManager : MonoBehaviour<GameManager>
 
     public void SetKillQuip(object parameter)
     {
-        if (Random.Range(0f, 1f) > .2f)
+        if (Random.Range(0f, 1f) > Constants.QUIP_CHANCE)
             return;
 
         DamageInfo damageInfo = parameter as DamageInfo;

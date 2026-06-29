@@ -4,9 +4,12 @@ using System.Collections.Generic;
 using Sisus.Init;
 
 [Service]
-public class LevelManager : MonoBehaviour
+public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager>
 {
     [SerializeField] List<ZoneSO> zones = new List<ZoneSO>();
+    private GameManager gameManager;
+    private EnemyManager enemyManager;
+    private HeroManager heroManager;
 
     public int currentZone { get; private set; }
     public int currentLevelInZone { get; private set; }
@@ -14,6 +17,14 @@ public class LevelManager : MonoBehaviour
     public int curWaveInLevel { get; private set; }
     public bool inBossWave { get; private set; }
     public int totalLevelsCompleted { get; private set; }
+
+
+    protected override void Init(GameManager gameManager, EnemyManager enemyManager, HeroManager heroManager)
+    {
+        this.gameManager = gameManager;
+        this.enemyManager = enemyManager;
+        this.heroManager = heroManager;
+    }
 
     private void Start()
     {

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
+using Unity.VisualScripting;
 
 public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelManager>
 {
@@ -415,7 +416,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;
-                Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Verbose);
+                Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Warning);
                 break;
         }
 

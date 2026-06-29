@@ -5,19 +5,7 @@ using UnityEngine;
 
 public class HeroRecruiterMenu : Menu
 {
-    #region Singleton
-    public static HeroRecruiterMenu Instance;
-
-    private void Awake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
-    }
-    #endregion
-
-    [SerializeField] List<GameObject> m_heroPrefabs;
+    List<GameObject> m_heroPrefabs;
 
     [SerializeField] GameObject heroRecruiterPrefab;
     [SerializeField] Transform heroRecruiterHolder;
@@ -26,7 +14,18 @@ public class HeroRecruiterMenu : Menu
     {
         base.Start();
 
+        InitializeRecruits();
         PopulateHeroList();
+    }
+
+    void InitializeRecruits()
+    {
+        GameObject[] recruits = Resources.LoadAll<GameObject>("Prefabs/Heroes/FinalHeroes");
+        m_heroPrefabs = new List<GameObject>();
+        foreach (GameObject recruit in recruits)
+        {
+            m_heroPrefabs.Add(recruit);
+        }
     }
 
     private void PopulateHeroList()
@@ -34,7 +33,7 @@ public class HeroRecruiterMenu : Menu
         foreach (GameObject pf in m_heroPrefabs)
         {
             GameObject hrgo = Instantiate(heroRecruiterPrefab, heroRecruiterHolder);
-            hrgo.TryGetComponent(out HeroRecruiter hr);
+            hrgo.TryGetComponent(out HeroRecruitButton hr);
             if (hr != null)
                 hr.AssignHeroPrefab(pf);
         }
@@ -44,13 +43,15 @@ public class HeroRecruiterMenu : Menu
     {
         if (index < 0 || index >= m_heroPrefabs.Count)
             return;
-        //GameObject _hero = Instantiate(m_heroPrefabs[index]);
-        EventBus.Publish(GameEvent.HeroRecruited, m_heroPrefabs[index]);
+        
+        //EventBus.Publish(GameEvent.HeroRecruited, m_heroPrefabs[index]);
+        m_HeroManager.AddHeroToParty(m_heroPrefabs[index]);
     }
 
     public void RecruitHero(GameObject hero)
     {
         Logging.Instance.Log($"Attempting to recruit");
-        EventBus.Publish(GameEvent.HeroRecruited, hero);
+        //EventBus.Publish(GameEvent.HeroRecruited, hero);
+        m_HeroManager.AddHeroToParty(hero);
     }
 }

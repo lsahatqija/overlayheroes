@@ -29,7 +29,7 @@ public class Enemy : Actor
 
         foreach (var ability in m_Abilities)
         {
-            ability.Initialize(this);
+            ability.Initialize(this, m_HeroManager, m_EnemyManager);
         }
 
         m_IsAlive = true;
@@ -38,7 +38,7 @@ public class Enemy : Actor
         EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
 
         m_enemyLevel = m_LevelManager.totalLevelsCompleted;
-        Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
+        Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}");
 
         xpValue = (int)(m_enemyData.experienceReward + Mathf.Pow((m_enemyLevel), xpMultiplier));
         //m_enemyLevel = 1; // For testing purposes only, remove later

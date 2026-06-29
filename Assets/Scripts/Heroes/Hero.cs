@@ -46,7 +46,7 @@ public class Hero : Actor
 
         foreach (var ability in m_Abilities)
         {
-            ability.Initialize(this);
+            ability.Initialize(this, m_HeroManager, m_EnemyManager);
         }
 
         PreventOneShot = true;
@@ -80,7 +80,7 @@ public class Hero : Actor
     {
         requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
-        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}", LoggingLevel.Verbose);
+        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}");
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel - 1);
 
@@ -97,6 +97,8 @@ public class Hero : Actor
         base.Die(parameter);
 
         EventBus.Publish(GameEvent.HeroDied, parameter);
+
+        m_HeroManager.HeroDied(this);
 
         SetQuipText(m_heroData.deathQuip);
     }

@@ -16,7 +16,7 @@ public class EA_RangedHit : Ability
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Ranged Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"Enemy {owner.name} uses Ranged Hit {abilityName} on {target.name}");
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
