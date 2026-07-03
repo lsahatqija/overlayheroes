@@ -10,7 +10,7 @@ public class MagicArrow : Ability
 
     public override void ApplyEffect()
     {
-        Enemy target = EnemyManager.Instance.GetEnemyAtPosition(targetIndex) as Enemy;
+        Enemy target = owner.m_EnemyManager.GetEnemyAtPosition(targetIndex) as Enemy;
         if (target == null)
             return;
 
@@ -24,9 +24,9 @@ public class MagicArrow : Ability
         actors.Add(target);
 
         // but also pierce the target and hit the enemy right behind them
-        if (targetIndex >= EnemyManager.Instance.GetEnemyList().Count)
+        if (targetIndex >= owner.m_EnemyManager.GetEnemyList().Count)
             return;
-        Enemy target2 = EnemyManager.Instance.GetEnemyAtPosition(targetIndex + 1) as Enemy;
+        Enemy target2 = owner.m_EnemyManager.GetEnemyAtPosition(targetIndex + 1) as Enemy;
         if (target2 != null)
         {
             DamageInfo damageInfo2 = new DamageInfo(owner, target2, scaledDamage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
@@ -39,12 +39,12 @@ public class MagicArrow : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count < 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count < 1)
             return false;
 
-        for (int i = 0; i < EnemyManager.Instance.GetEnemyList().Count - 1; i++)
+        for (int i = 0; i < owner.m_EnemyManager.GetEnemyList().Count - 1; i++)
         {
-            Enemy enemy = EnemyManager.Instance.GetEnemyAtPosition(i) as Enemy;
+            Enemy enemy = owner.m_EnemyManager.GetEnemyAtPosition(i) as Enemy;
             // get lowest health hero
             if (enemy.HealthPercentage() < .6f)
             {

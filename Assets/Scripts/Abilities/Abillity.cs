@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using UnityEngine.Rendering;
 
 public abstract class Ability : ScriptableObject
 {
@@ -11,6 +10,8 @@ public abstract class Ability : ScriptableObject
 
     protected float lastUsedTime;
     protected Actor owner;
+    protected HeroManager heroManager;
+    protected EnemyManager enemyManager;
     public float staminaCost;
 
     public DamageType damageType;
@@ -38,9 +39,11 @@ public abstract class Ability : ScriptableObject
 
     public Sprite icon; // Icon for UI representation
 
-    public void Initialize(Actor hero)
+    public void Initialize(Actor owner, HeroManager heroManager, EnemyManager enemyManager)
     {
-        owner = hero;
+        this.owner = owner;
+        this.heroManager = heroManager;
+        this.enemyManager = enemyManager;
         lastUsedTime = 0;
         isUseable = true;
     }
@@ -110,10 +113,10 @@ public abstract class Ability : ScriptableObject
     {
         if (targets == null || targets.Count == 0)
         {
-            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}");
             return;
         }
-        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
+        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}");
         if (effectPrefab == null)
             return;
 

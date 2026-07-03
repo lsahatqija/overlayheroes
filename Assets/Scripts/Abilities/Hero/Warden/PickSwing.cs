@@ -9,9 +9,9 @@ public class PickSwing : Ability
         Actor target = null;
 
         // find nearest enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(0);
-        if (EnemyManager.Instance.GetEnemyAtPosition(1) != null && Random.Range(0f, 1f) < .3f)
-            target = EnemyManager.Instance.GetEnemyAtPosition(1);
+        target = owner.m_EnemyManager.GetEnemyAtPosition(0);
+        if (owner.m_EnemyManager.GetEnemyAtPosition(1) != null && Random.Range(0f, 1f) < .3f)
+            target = owner.m_EnemyManager.GetEnemyAtPosition(1);
 
         if (target != null)
         {
@@ -28,7 +28,7 @@ public class PickSwing : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_EnemyManager.GetEnemyList().Count > 0)
             return true;
 
         return false;

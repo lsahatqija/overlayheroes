@@ -9,14 +9,14 @@ public class EA_Assassinate : Ability
     public override void ApplyEffect()
     {
         // find nearest enemy
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
-        int r = Random.Range(0, HeroManager.Instance.GetHeroParty().Count);
-        Actor target = HeroManager.Instance.GetHeroParty()[r];
+        int r = Random.Range(0, owner.m_HeroManager.GetHeroParty().Count);
+        Actor target = owner.m_HeroManager.GetHeroParty()[r];
 
         // target the hero with the lowest health percentage
-        foreach (Hero H in HeroManager.Instance.GetHeroParty())
+        foreach (Hero H in owner.m_HeroManager.GetHeroParty())
         {
             if (H.HealthPercentage() < target.HealthPercentage())
                 target = H;
@@ -24,7 +24,7 @@ public class EA_Assassinate : Ability
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}");
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
@@ -39,7 +39,7 @@ public class EA_Assassinate : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

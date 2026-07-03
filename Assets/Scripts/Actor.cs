@@ -6,10 +6,17 @@ using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Sisus.Init;
+using Unity.VisualScripting;
 
-
-public class Actor : MonoBehaviour
+public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelManager>
 {
+    public GameManager m_GameManager { get; private set; }
+    public HeroManager m_HeroManager { get; private set; }
+    public EnemyManager m_EnemyManager { get; private set; }
+    public LevelManager m_LevelManager { get; private set; }
+
+
     public float m_CurrentHealth { get; protected set; }
     public float m_CurrentStamina { get; protected set; }
     [SerializeField] protected Animator animator;
@@ -38,9 +45,12 @@ public class Actor : MonoBehaviour
     [SerializeField] ActorSprites m_actorSprites;
     Coroutine actorSpriteResetCoroutine;
 
-    public Actor()
+    protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager, LevelManager levelManager)
     {
-        
+        this.m_GameManager = gameManager;
+        this.m_HeroManager = heroManager;
+        this.m_EnemyManager = enemyManager;
+        this.m_LevelManager = levelManager;
     }
 
     protected virtual void Update()
@@ -406,7 +416,7 @@ public class Actor : MonoBehaviour
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;
-                Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Verbose);
+                Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Warning);
                 break;
         }
 

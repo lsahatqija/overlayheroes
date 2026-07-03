@@ -10,14 +10,14 @@ public class EA_MeleeStrike : Ability
         Actor target = null;
 
         // find nearest enemy
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
-        target = HeroManager.Instance.GetHeroParty()[0];
+        target = owner.m_HeroManager.GetHeroParty()[0];
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Melee Strike {abilityName} on {target.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"Enemy {owner.name} uses Melee Strike {abilityName} on {target.name}");
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
@@ -32,7 +32,7 @@ public class EA_MeleeStrike : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

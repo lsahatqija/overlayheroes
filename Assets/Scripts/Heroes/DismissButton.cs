@@ -1,12 +1,20 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Sisus.Init;
 
-public class DismissButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, IPointerExitHandler
 {
+    HeroManager m_heroManager;
+
     [SerializeField] TextMeshProUGUI dismissText;
     Hero hero;
     bool dismissalPrimed;
+
+    protected override void Init(HeroManager heroManager)
+    {
+        m_heroManager = heroManager;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +46,7 @@ public class DismissButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         if (hero != null)
         {
-            HeroManager.Instance.DismissHeroFromParty(hero);
+            m_heroManager.DismissHeroFromParty(hero);
         }
         else
         {

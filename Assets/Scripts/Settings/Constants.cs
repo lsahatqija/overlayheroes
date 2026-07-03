@@ -1,0 +1,19 @@
+public class Constants
+{
+    public const string HERO_TAG = "Hero";
+    public const string ENEMY_TAG = "Enemy";
+    public const string PLAYER_TAG = "Player";
+    public const string ENEMY_PARTY_TAG = "EnemyParty";
+    public const string HERO_PARTY_TAG = "HeroParty";
+    public const string HERO_LAYER = "Hero";
+    public const string ENEMY_LAYER = "Enemy";
+    public const string PLAYER_LAYER = "Player";
+
+    public const float QUIP_CHANCE = .2f; // 20% chance to say a quip on hit
+    
+    
+    public const float ABILITY_TOKEN_RESET_TIME = .5f; // Time in seconds to reset the ability token
+
+    public const float CHARACTER_SIZE_MIN = 0.1f;
+    public const float CHARACTER_SIZE_MAX = 2.0f;
+}

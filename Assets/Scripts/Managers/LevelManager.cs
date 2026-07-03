@@ -1,28 +1,29 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using Sisus.Init;
 
-public class LevelManager : MonoBehaviour
+public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager>
 {
-    #region Singleton
-    public static LevelManager Instance;
+    [SerializeField] List<ZoneSO> zones = new List<ZoneSO>();
+    private GameManager gameManager;
+    private EnemyManager enemyManager;
+    private HeroManager heroManager;
 
-    private void Awake()
+    public int currentZone { get; private set; }
+    public int currentLevelInZone { get; private set; }
+    public int maxWavesInLevel { get; private set; }
+    public int curWaveInLevel { get; private set; }
+    public bool inBossWave { get; private set; }
+    public int totalLevelsCompleted { get; private set; }
+
+
+    protected override void Init(GameManager gameManager, EnemyManager enemyManager, HeroManager heroManager)
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        this.gameManager = gameManager;
+        this.enemyManager = enemyManager;
+        this.heroManager = heroManager;
     }
-    #endregion
-
-    [SerializeField] List<ZoneSO> zones;
-    int currentZone = 0;
-    int currentLevelInZone = 0;
-    int maxWavesInLevel = 3;
-    int curWaveInLevel = 0;
-    bool inBossWave;
-    int totalLevelsCompleted = 0;
 
     private void Start()
     {
@@ -31,17 +32,36 @@ public class LevelManager : MonoBehaviour
 
     public void InitializeLevelManager()
     {
+        LoadLevelResources();
         EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
+
         totalLevelsCompleted = 0;
+        currentZone = 0;
+        currentLevelInZone = 0;
+        maxWavesInLevel = 3;
+        curWaveInLevel = 0;
+        inBossWave = false;
+    }
+
+    void LoadLevelResources()
+    {
+        ZoneSO[] loadedZones = Resources.LoadAll<ZoneSO>("Levels/Zones");
+        foreach (ZoneSO zone in loadedZones)
+        {
+            if (zone != null)
+            {
+                zones.Add(zone);
+            }
+        }
+
+        zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
     }
 
     public void InitializeLevel(object parameter)
     {
-        // TODO load saved zone and level progress
-
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
 
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
         maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         curWaveInLevel = 0;
         inBossWave = false;
@@ -84,7 +104,7 @@ public class LevelManager : MonoBehaviour
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
     }
 
     void ProgressZone()
@@ -104,19 +124,14 @@ public class LevelManager : MonoBehaviour
         }
 
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
     }
 
     void CommenceBoss()
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
-        EnemyManager.Instance.InitializeLevel(enemyWave);
+        enemyManager.InitializeLevel(enemyWave);
         EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
-    }
-
-    public int GetTotalCurrentLevel()
-    {
-        return totalLevelsCompleted;
     }
 
     public ZoneSO GetCurrentZone()
@@ -144,18 +159,4 @@ public class LevelManager : MonoBehaviour
         return new Vector2(currentZone, zones.Count);
     }
 
-    public bool IsInBossWave()
-    {
-        return inBossWave;
-    }
-
-    public void ResetZoneProgression()
-    {
-        curWaveInLevel = 0;
-        currentLevelInZone = 0;
-        // CurrentZone remains unchanged
-
-        // Initialize level again with a null object parameter. 
-        InitializeLevel(null);
-    }
 }

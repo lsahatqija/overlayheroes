@@ -10,15 +10,15 @@ public class BlastCharge : Ability
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
 
-        if (EnemyManager.Instance.GetEnemyList().Count == 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count == 1)
         {
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(0));
+            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(0));
         }
         else
         {
-            int firstTargetIndex = Random.Range(1, EnemyManager.Instance.GetEnemyList().Count);
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(firstTargetIndex));
-            targets.Add(EnemyManager.Instance.GetEnemyAtPosition(firstTargetIndex - 1));
+            int firstTargetIndex = Random.Range(1, owner.m_EnemyManager.GetEnemyList().Count);
+            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(firstTargetIndex));
+            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(firstTargetIndex - 1));
         }
 
         foreach (Actor enemy in targets)
@@ -36,7 +36,7 @@ public class BlastCharge : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_EnemyManager.GetEnemyList().Count > 0)
             return true;
 
         return false;

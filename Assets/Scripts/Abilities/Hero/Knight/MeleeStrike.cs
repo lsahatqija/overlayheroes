@@ -9,7 +9,7 @@ public class MeleeStrike : Ability
         Actor target = null;
 
         // find nearest enemy
-        target = EnemyManager.Instance.GetEnemyAtPosition(0);
+        target = owner.m_EnemyManager.GetEnemyAtPosition(0);
 
         if (target != null)
         {
@@ -26,7 +26,7 @@ public class MeleeStrike : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_EnemyManager.GetEnemyList().Count > 0)
             return true;
 
         return false;

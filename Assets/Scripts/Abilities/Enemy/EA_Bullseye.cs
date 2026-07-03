@@ -8,16 +8,16 @@ public class EA_Bullseye : Ability
 {
     public override void ApplyEffect()
     {
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
         // find random target
-        int r = HeroManager.Instance.GetHeroParty().Count;
-        Actor target = HeroManager.Instance.GetHeroParty()[r - 1];
+        int r = owner.m_HeroManager.GetHeroParty().Count;
+        Actor target = owner.m_HeroManager.GetHeroParty()[r - 1];
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}");
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
@@ -32,7 +32,7 @@ public class EA_Bullseye : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

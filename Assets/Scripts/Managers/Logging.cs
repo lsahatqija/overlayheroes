@@ -1,5 +1,7 @@
 using UnityEngine;
+using Sisus.Init;
 
+[Service]
 public class Logging : MonoBehaviour
 {
     #region Singleton
@@ -17,7 +19,7 @@ public class Logging : MonoBehaviour
     [SerializeField] private bool _isLoggingEnabled = true;
     [SerializeField] private LoggingLevel _loggingLevel = LoggingLevel.Info;
 
-    public void Log(string message, LoggingLevel messageLevel = LoggingLevel.Verbose)
+    public void Log(string message, LoggingLevel messageLevel = LoggingLevel.Info)
     {
         if (!_isLoggingEnabled)
             return;
@@ -40,10 +42,10 @@ public class Logging : MonoBehaviour
             case LoggingLevel.Error:
                 color = Color.red;
                 break;
-            case LoggingLevel.Info:
+            case LoggingLevel.Warning:
                 color = Color.yellow;
                 break;
-            case LoggingLevel.Verbose:
+            case LoggingLevel.Info:
                 color = Color.white;
                 break;
         }
@@ -56,6 +58,6 @@ public enum LoggingLevel
 {
     None,
     Error,
-    Info,
-    Verbose
+    Warning,
+    Info
 }

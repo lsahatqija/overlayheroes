@@ -7,20 +7,19 @@ public class EA_AreaHit : Ability
 {
     public override void ApplyEffect()
     {
-        if (HeroManager.Instance.GetHeroParty().Count == 0)
+        if (owner.m_HeroManager.GetHeroParty().Count == 0)
             return;
 
         // find random target
-        int r = Random.Range(0, HeroManager.Instance.GetHeroParty().Count - 1);
-
+        int r = Random.Range(0, owner.m_HeroManager.GetHeroParty().Count - 1);
         List<Actor> targets = new List<Actor>();
-        targets.Add(HeroManager.Instance.GetHeroParty()[r]);
-        if (HeroManager.Instance.GetHeroParty()[r + 1] != null)
-            targets.Add(HeroManager.Instance.GetHeroParty()[r + 1]);
+        targets.Add(owner.m_HeroManager.GetHeroParty()[r]);
+        if (owner.m_HeroManager.GetHeroParty()[r + 1] != null)
+            targets.Add(owner.m_HeroManager.GetHeroParty()[r + 1]);
 
         foreach (Actor target in targets)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Area Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
+            Logging.Instance.Log($"Enemy {owner.name} uses Area Hit {abilityName} on {target.name}");
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;
@@ -33,7 +32,7 @@ public class EA_AreaHit : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 0)
+        if (owner.m_HeroManager.GetHeroParty().Count > 0)
             return true;
 
         return false;

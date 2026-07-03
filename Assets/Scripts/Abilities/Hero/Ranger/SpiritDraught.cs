@@ -10,7 +10,7 @@ public class SpiritDraught : Ability
     {
         Actor target = owner;
 
-        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
+        foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
         {
             if (!hero.m_IsAlive) continue;
             // get lowest health hero including self
@@ -33,7 +33,7 @@ public class SpiritDraught : Ability
 
     public override bool CheckCondition()
     {
-        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
+        foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
         {
             if (hero.HealthPercentage() < .8f)
                 return true;

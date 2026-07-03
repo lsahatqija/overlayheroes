@@ -11,9 +11,9 @@ public class ShieldBash : Ability
     {
         // target two random enemies. if only 2 enemies, target 1 and double the damage
         List<Actor> targets = new List<Actor>();
-        targets.Add(EnemyManager.Instance.GetEnemyList()[0]);
-        if (EnemyManager.Instance.GetEnemyList().Count > 1)
-            targets.Add(EnemyManager.Instance.GetEnemyList()[1]);
+        targets.Add(owner.m_EnemyManager.GetEnemyList()[0]);
+        if (owner.m_EnemyManager.GetEnemyList().Count > 1)
+            targets.Add(owner.m_EnemyManager.GetEnemyList()[1]);
 
         foreach (Actor enemy in targets)
         {
@@ -26,7 +26,7 @@ public class ShieldBash : Ability
 
     public override bool CheckCondition()
     {
-        if (EnemyManager.Instance.GetEnemyList().Count > 1)
+        if (owner.m_EnemyManager.GetEnemyList().Count > 1)
             return true;
 
         return false;

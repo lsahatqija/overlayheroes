@@ -13,7 +13,7 @@ public class AriaOfValor : Ability
         float healAmount = BaseHealAmount;
         healAmount *= currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue);
 
-        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
+        foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
         {
             if (!hero.m_IsAlive) continue;
             actors.Add(hero);
@@ -30,7 +30,7 @@ public class AriaOfValor : Ability
 
     public override bool CheckCondition()
     {
-        foreach (Hero hero in HeroManager.Instance.GetHeroParty())
+        foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
         {
             if (hero.HealthPercentage() < .8f)
                 return true;

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 [CreateAssetMenu(fileName = "Back Stab", menuName = "Ability/Rogue/Back Stab")]
 public class BackStab : Ability
@@ -29,7 +28,7 @@ public class BackStab : Ability
 
     public override bool CheckCondition()
     {
-        foreach (Enemy enemy in EnemyManager.Instance.GetEnemyList())
+        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
         {
             // get lowest health hero
             if (enemy.HealthPercentage() < .5f)
