@@ -64,7 +64,7 @@ public class Enemy : Actor
         if (!m_IsAlive) return;
         EventBus.Publish(GameEvent.EnemyDefeated, parameter);
 
-        m_EnemyManager.RemoveEnemyFromParty(this);
+        m_EnemyManager.RemoveEnemyFromParty(this as object);
 
         base.Die(parameter);
     }
