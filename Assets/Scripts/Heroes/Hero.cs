@@ -96,7 +96,7 @@ public class Hero : Actor
     {
         base.Die(parameter);
 
-        EventBus.Publish(GameEvent.HeroDied, parameter);
+        //EventBus.Publish(GameEvent.HeroDied, parameter);
 
         m_HeroManager.HeroDied(this);
 

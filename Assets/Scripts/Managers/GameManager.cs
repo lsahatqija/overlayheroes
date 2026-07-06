@@ -142,7 +142,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             case GameState.Defeat:
                 return newState == GameState.Menu;
             case GameState.Victory:
-                return newState == GameState.Menu;
+                return newState == GameState.Menu || newState == GameState.Fight;
         }
 
         return false;

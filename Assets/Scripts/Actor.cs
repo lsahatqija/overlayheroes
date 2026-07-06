@@ -388,6 +388,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             return;
         }
 
+        Logging.Instance.Log($"Setting actor sprite to state: {state}", LoggingLevel.Verbose);
         switch (state)
         {
             case ActorSpriteState.Idle: // idle

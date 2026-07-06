@@ -89,12 +89,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public void HeroDied(object parameter)
     {
         Hero hero = parameter as Hero;
-        if (m_Party.Contains(hero))
-        {
-            //m_Party.Remove(hero);
-            RemoveHeroFromParty(hero);
-            EventBus.Publish(GameEvent.HeroDied, hero);
-        }
+
+        StartCoroutine(RemoveHeroFromParty(hero));
+        EventBus.Publish(GameEvent.HeroDied, hero);        
     }
 
     public void RemoveHeroFromParty(object parameter)
@@ -107,18 +104,23 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public IEnumerator RemoveHeroFromParty(Hero _hero)
     {
-        yield return new WaitForSeconds(5f);
-
         if (m_Party.Contains(_hero))
         {
+            if (m_Party.Count == 1)
+            {
+                EventBus.Publish(GameEvent.HeroPartyWiped, null);
+            }
+
+            yield return new WaitForSeconds(5f);
+
             m_Party.Remove(_hero);
             Destroy(_hero.gameObject);
         }
 
-        if (m_Party.Count == 0)
+        /*if (m_Party.Count == 0)
         {
             EventBus.Publish(GameEvent.HeroPartyWiped, null);
-        }
+        }*/
     }
 
     public void DismissHeroFromParty(Hero hero)
