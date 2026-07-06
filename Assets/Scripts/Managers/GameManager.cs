@@ -140,9 +140,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             case GameState.Fight:
                 return newState == GameState.Defeat || newState == GameState.Victory;
             case GameState.Defeat:
-                return newState == GameState.Menu;
+                return newState == GameState.Menu || newState == GameState.Resting;
             case GameState.Victory:
-                return newState == GameState.Menu || newState == GameState.Fight;
+                return newState == GameState.Menu || newState == GameState.Fight || newState == GameState.Resting;
         }
 
         return false;
@@ -152,10 +152,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
 public enum GameState
 {
-    Intro,  // when application starts, before input is allowed
-    Menu,   // application loaded, waiting for user input to start game
-    Fight,  // game is in progress, there are heroes and enemies on the field
-    Defeat, // all heroes are dead, game over
-    Victory, // all enemies are dead, level completed
-
+    Intro,      // when application starts, before input is allowed
+    Menu,       // application loaded, waiting for user input to start game
+    Fight,      // game is in progress, there are heroes and enemies on the field
+    Defeat,     // all heroes are dead, game over
+    Victory,    // all enemies are dead, level completed
+    Resting,    // between zones, heroes can rest and recover, and the player can itemize in a relaxed state
 }
