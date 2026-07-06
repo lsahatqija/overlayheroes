@@ -167,7 +167,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
                 StartCoroutine(BusyCooldown(1f * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
                 StartCoroutine(AbilityCooldown(ability, ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
                 ability.Use(m_CurrentActorStats);
-                Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}");
+                Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}", LoggingLevel.Verbose);
                 ProcessStamina(ability.staminaCost);
                 SetActorSprite(ActorSpriteState.Attack);
                 break;
@@ -290,7 +290,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             return;
 
         DamageInfo damage = parameter as DamageInfo;
-        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}");
+        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}", LoggingLevel.Verbose);
 
         m_IsAlive = false;
 
@@ -362,7 +362,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         foreach (var spriteRenderer in m_SpriteRenderers)
         {
             spriteRenderer.color = new Color(1, 1, 1, .2f);
-            Logging.Instance.Log("Making sprite transparent");
+            Logging.Instance.Log("Making sprite transparent", LoggingLevel.Verbose);
         }
     }
 
@@ -388,6 +388,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             return;
         }
 
+        Logging.Instance.Log($"Setting actor sprite to state: {state}", LoggingLevel.Verbose);
         switch (state)
         {
             case ActorSpriteState.Idle: // idle

@@ -80,7 +80,7 @@ public class Hero : Actor
     {
         requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
 
-        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}");
+        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}", LoggingLevel.Verbose);
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel - 1);
 
@@ -96,7 +96,7 @@ public class Hero : Actor
     {
         base.Die(parameter);
 
-        EventBus.Publish(GameEvent.HeroDied, parameter);
+        //EventBus.Publish(GameEvent.HeroDied, parameter);
 
         m_HeroManager.HeroDied(this);
 

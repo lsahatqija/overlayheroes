@@ -79,6 +79,8 @@ public enum GameEvent
 
     // Game
     GameStarted,
+    LevelCompleted,
+    ZoneCompleted,
     GameOver,
 
     // Tarot
@@ -91,5 +93,6 @@ public enum GameEvent
     CharacterSizeChanged,
     DialogueToggled,
     QuipsToggled,
+    GameStateChanged,
 }
 

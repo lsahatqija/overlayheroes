@@ -17,7 +17,7 @@ public class EA_MeleeStrike : Ability
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Melee Strike {abilityName} on {target.name}");
+            Logging.Instance.Log($"Enemy {owner.name} uses Melee Strike {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;

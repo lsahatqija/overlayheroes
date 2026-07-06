@@ -75,7 +75,7 @@ public class HeroDetailMenu : Menu
         TogglePanels(true);
         Hero hero = parameter as Hero;
 
-        Logging.Instance.Log($"Displaying {hero.GetHeroData().HeroClass.ToString()} data");
+        Logging.Instance.Log($"Displaying {hero.GetHeroData().HeroClass.ToString()} data", LoggingLevel.Verbose);
 
         SetHeroInfo(hero);
         if (!m_menuOpen)
@@ -183,7 +183,7 @@ public class HeroDetailMenu : Menu
 
         if (hero != displayedHero)
         {
-            Logging.Instance.Log("Leveled up hero is not the currently displayed hero, no update needed.");
+            Logging.Instance.Log("Leveled up hero is not the currently displayed hero, no update needed.", LoggingLevel.Verbose);
             return;
         }
 

@@ -343,7 +343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &395847206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -584,6 +584,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 524974471}
+  - component: {fileID: 524974473}
+  - component: {fileID: 524974472}
   m_Layer: 0
   m_Name: EnemySpawns
   m_TagString: CharacterHolder
@@ -610,6 +612,40 @@ Transform:
   - {fileID: 677744575}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &524974472
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524974470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
+  service: {fileID: 524974473}
+  toClients: 6
+  definingType:
+    scriptAssetGuid: 6940a0a75ebeb3545ab3f80dc07fab20
+    TypeNameAndAssembly: EnemySpawnPositionService, Assembly-CSharp
+--- !u!114 &524974473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524974470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6940a0a75ebeb3545ab3f80dc07fab20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPositionService
+  spawnSlots:
+  - {fileID: 730702352}
+  - {fileID: 1741123897}
+  - {fileID: 2078748042}
+  - {fileID: 677744575}
 --- !u!1 &566527512 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5725964194760919812, guid: adb019a4619c91e4b822beb64be63626, type: 3}
@@ -911,6 +947,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 789692608}
+  - component: {fileID: 789692610}
+  - component: {fileID: 789692609}
   m_Layer: 0
   m_Name: HeroSpawns
   m_TagString: CharacterHolder
@@ -937,6 +975,40 @@ Transform:
   - {fileID: 1834498994}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &789692609
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789692607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
+  service: {fileID: 789692610}
+  toClients: 6
+  definingType:
+    scriptAssetGuid: 0fa67057568ebfe408c476aab04d1596
+    TypeNameAndAssembly: HeroSpawnPositionService, Assembly-CSharp
+--- !u!114 &789692610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789692607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fa67057568ebfe408c476aab04d1596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroSpawnPositionService
+  spawnSlots:
+  - {fileID: 1445243419}
+  - {fileID: 1997641856}
+  - {fileID: 835373460}
+  - {fileID: 1834498994}
 --- !u!1 &835373459
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,7 +1149,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &982156033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1090,10 +1162,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27c431efdb2978f48a24ede3cc2885a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zones:
-  - {fileID: 11400000, guid: ca8462eacf998844a9cda51914ffc641, type: 2}
-  - {fileID: 11400000, guid: 36e91a3bdb4559d4296e757ef990a164, type: 2}
-  - {fileID: 11400000, guid: fee4a4b0449d8b749a1c73c8d05e19d2, type: 2}
 --- !u!4 &982156034
 Transform:
   m_ObjectHideFlags: 0
@@ -1354,7 +1422,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1420643301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1372,8 +1440,6 @@ MonoBehaviour:
   - {fileID: 1741123897}
   - {fileID: 2078748042}
   - {fileID: 677744575}
-  m_Levels:
-  - {fileID: 11400000, guid: f73d30d80dbbab649ad50237636249a2, type: 2}
 --- !u!4 &1420643302
 Transform:
   m_ObjectHideFlags: 0

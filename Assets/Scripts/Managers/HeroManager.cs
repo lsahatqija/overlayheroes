@@ -5,12 +5,14 @@ using System.Linq;
 using TMPro;
 using Sisus.Init;
 
-public class HeroManager : MonoBehaviour<GameManager, GameSettings>
+[Service]
+public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 {
-    GameManager m_GameManager;
     GameSettings m_GameSettings;
+    HeroSpawnPositionService m_SpawnPositionService;
 
-    List<Hero> m_Party;
+    public List<Hero> m_Party { get; private set; }
+    public int MaxPartySize { get; private set; }
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
@@ -20,21 +22,18 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
 
     [SerializeField] TextMeshProUGUI m_xpText;
 
-    protected override void Init(GameManager gameManager, GameSettings gameSettings)
+    protected override void Init(GameSettings gameSettings, HeroSpawnPositionService spawnPositionService)
     {
-        this.m_GameManager = gameManager;
         this.m_GameSettings = gameSettings;
+        this.m_SpawnPositionService = spawnPositionService;
     }
 
-    private void Start()
+    public void InitializeHeroManager(int partySize)
     {
+        MaxPartySize = partySize;
         m_Party = new List<Hero>();
-        // replace with a game manager that initializes all managers
-        InitializeHeroManager();
-    }
 
-    public void InitializeHeroManager()
-    {
+
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
         EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
         EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
@@ -44,6 +43,7 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
 
         SetXpText();
 
+        m_heroSlots = m_SpawnPositionService.spawnSlots;
         m_HeroContainer = m_heroSlots[0].parent;
     }
 
@@ -56,9 +56,9 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
 
     public void AddHeroToParty(object parameter)
     {
-        if (m_Party.Count >= m_GameManager.maxHeroesInParty)
+        if (m_Party.Count >= MaxPartySize)
         {
-            Logging.Instance.Log($"Cannot add more heroes to the party. Maximum limit of {m_GameManager.maxHeroesInParty} reached.", LoggingLevel.Warning);
+            Logging.Instance.Log($"Cannot add more heroes to the party. Maximum limit of {MaxPartySize} reached.", LoggingLevel.Warning);
             return;
         }
         if (m_Party == null)
@@ -89,11 +89,9 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
     public void HeroDied(object parameter)
     {
         Hero hero = parameter as Hero;
-        if (m_Party.Contains(hero))
-        {
-            m_Party.Remove(hero);
-            EventBus.Publish(GameEvent.HeroDied, hero);
-        }
+
+        StartCoroutine(RemoveHeroFromParty(hero));
+        EventBus.Publish(GameEvent.HeroDied, hero);        
     }
 
     public void RemoveHeroFromParty(object parameter)
@@ -106,13 +104,23 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
 
     public IEnumerator RemoveHeroFromParty(Hero _hero)
     {
-        yield return new WaitForSeconds(5f);
-
         if (m_Party.Contains(_hero))
         {
+            if (m_Party.Count == 1)
+            {
+                EventBus.Publish(GameEvent.HeroPartyWiped, null);
+            }
+
+            yield return new WaitForSeconds(5f);
+
             m_Party.Remove(_hero);
             Destroy(_hero.gameObject);
         }
+
+        /*if (m_Party.Count == 0)
+        {
+            EventBus.Publish(GameEvent.HeroPartyWiped, null);
+        }*/
     }
 
     public void DismissHeroFromParty(Hero hero)

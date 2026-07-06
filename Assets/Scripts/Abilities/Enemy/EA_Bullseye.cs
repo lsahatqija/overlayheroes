@@ -17,7 +17,7 @@ public class EA_Bullseye : Ability
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}");
+            Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;

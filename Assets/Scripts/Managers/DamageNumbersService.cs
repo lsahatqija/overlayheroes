@@ -71,7 +71,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         _damageNumber.TryGetComponent(out TextMeshPro textMesh);
         if (textMesh == null)
         {
-            Logging.Instance.Log("TextMeshPro component not found on the damage number prefab.");
+            Logging.Instance.Log("TextMeshPro component not found on the damage number prefab.", LoggingLevel.Warning);
             yield break;
         }
 

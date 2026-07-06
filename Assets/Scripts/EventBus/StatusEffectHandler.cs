@@ -61,7 +61,7 @@ public class StatusEffectHandler : MonoBehaviour
         if (effect.EffectType == StatusEffectType.None)
             return;
 
-        Logging.Instance.Log($"Applying Status Effect Meter of type {effect.EffectType.ToString()} and intensity {effect.Buildup} to {gameObject.name}.");
+        Logging.Instance.Log($"Applying Status Effect Meter of type {effect.EffectType.ToString()} and intensity {effect.Buildup} to {gameObject.name}.", LoggingLevel.Verbose);
 
         switch (effect.EffectType)
         {
@@ -96,7 +96,7 @@ public class StatusEffectHandler : MonoBehaviour
         StatusEffectInfo effect = parameter as StatusEffectInfo;
         if (effect != null && effect.Target == self)
         {
-            Logging.Instance.Log($"{gameObject.name} is affected by {effect.EffectType} for {effect.Duration} seconds.");
+            Logging.Instance.Log($"{gameObject.name} is affected by {effect.EffectType} for {effect.Duration} seconds.", LoggingLevel.Verbose);
 
             // Current implementation allows multiple effects of the same type to stack in duration and magnitude.
             // Uncomment the following lines to prevent stacking and replace existing effects instead.
@@ -124,7 +124,7 @@ public class StatusEffectHandler : MonoBehaviour
         }
 
         EndEffect(effect);
-        Logging.Instance.Log($"{gameObject.name} is no longer affected by {effect.EffectType}.");
+        Logging.Instance.Log($"{gameObject.name} is no longer affected by {effect.EffectType}.", LoggingLevel.Verbose);
         EventBus.Publish(GameEvent.StatusEffectExpired, effect);
         activeEffects.Remove(effect.EffectType);
     }
@@ -187,7 +187,7 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void ApplyPoison(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} becomes poisoned!");
+        Logging.Instance.Log($"{effect.Target.name} becomes poisoned!", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_AttackDamage *= 0.75f; // Reduce damage output by 25%
         self.m_CurrentActorStats.s_StaminaRegeneration *= 0.5f; // Reduce stamina regeneration by 50%
         m_PoisonMeter = 0f; // Reset poison meter
@@ -199,14 +199,14 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void EndPoison(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"Poison effect on {effect.Target.name} has ended");
+        Logging.Instance.Log($"Poison effect on {effect.Target.name} has ended", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_AttackDamage /= 0.75f; // Reset damage output
         self.m_CurrentActorStats.s_StaminaRegeneration /= 0.5f; // Reset stamina regeneration
     }
 
     private void ApplyFreeze(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} is Frozen!");
+        Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_AttackSpeed *= 0.1f; // Reduce attack speed by 50%
         self.m_CurrentActorStats.s_DodgeChance *= 0.1f; // Reduce dodge chance by 50%
         self.m_CurrentActorStats.s_PhysicalResistance *= .5f; // Reduce physical damage resistance by 50%
@@ -219,7 +219,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void EndFreeze(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} is Frozen!");
+        Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_AttackSpeed /= 0.1f; // Restore attack speed
         self.m_CurrentActorStats.s_DodgeChance /= 0.1f; // Restore dodge chance
         self.m_CurrentActorStats.s_PhysicalResistance /= .5f; // Restore physical damage resistance
@@ -227,7 +227,7 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void ApplyCurse(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} is Cursed");
+        Logging.Instance.Log($"{effect.Target.name} is Cursed", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_ArcaneResistance *= 0.5f; // Reduce magic damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleResistance *= 0.5f; // Reduce holy damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
@@ -239,7 +239,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void EndCurse(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} is no longer Cursed");
+        Logging.Instance.Log($"{effect.Target.name} is no longer Cursed", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_ArcaneResistance /= 0.5f; // Reduce magic damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleResistance /= 0.5f; // Reduce holy damage resistance by 50%
         self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
@@ -247,7 +247,7 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void ApplyBleed(StatusEffectInfo effect)
     {
-        Logging.Instance.Log($"{effect.Target.name} is Bleeding");
+        Logging.Instance.Log($"{effect.Target.name} is Bleeding", LoggingLevel.Verbose);
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false));
         self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
         self.m_CurrentActorStats.s_HealthRegeneration *= 0.5f; // Reduce health regeneration by 50%
@@ -260,6 +260,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void EndBleed(StatusEffectInfo effect)
     {
+        Logging.Instance.Log($"{effect.Target.name} is no longer Bleeding", LoggingLevel.Verbose);
         self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
         self.m_CurrentActorStats.s_HealthRegeneration /= 0.5f; // Restore health regeneration
     }

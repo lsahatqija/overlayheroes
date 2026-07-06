@@ -24,7 +24,7 @@ public class EA_Assassinate : Ability
 
         if (target != null)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}");
+            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;

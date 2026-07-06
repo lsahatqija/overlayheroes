@@ -28,7 +28,7 @@ public class Quillshot : Ability
             ApplyParticleEffect(actors);
         }
         else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Quillshot");
+            Logging.Instance.Log($"No valid target found by {owner.name} for Quillshot", LoggingLevel.Verbose);
     }
 
     public override bool CheckCondition()

@@ -30,7 +30,7 @@ public class TarotDetailMenu : Menu
     {
         TogglePanels(true);
         TarotCard card = parameter as TarotCard;
-        Logging.Instance.Log($"Inspecting card: {card.cardName}");
+        Logging.Instance.Log($"Inspecting card: {card.cardName}", LoggingLevel.Verbose);
 
         SetCardInfo(card);
         if (!m_menuOpen)
