@@ -25,7 +25,6 @@ public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
     {
         // replace with a game manager that initializes all managers
         InitializeEnemyManager();
-
     }
 
     public void InitializeEnemyManager()
@@ -62,7 +61,7 @@ public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
 
     public void AddEnemyToParty(object parameter)
     {
-        if (m_Enemies.Count >= m_GameManager.maxHeroesInParty)
+        if (m_Enemies.Count >= m_GameManager.maxEnemiesInParty)
             return;
         if (m_Enemies == null)
             m_Enemies = new List<Enemy>();

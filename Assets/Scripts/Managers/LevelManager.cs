@@ -33,7 +33,6 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
     public void InitializeLevelManager()
     {
         LoadLevelResources();
-        EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
 
         totalLevelsCompleted = 0;
         currentZone = 0;
@@ -41,6 +40,8 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         maxWavesInLevel = 3;
         curWaveInLevel = 0;
         inBossWave = false;
+
+        EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
     }
 
     void LoadLevelResources()
@@ -132,6 +133,15 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
         enemyManager.InitializeLevel(enemyWave);
         EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
+    }
+
+    public void ResetToCheckpoint()
+    {
+        curWaveInLevel = 0;
+        currentLevelInZone = 0;
+        inBossWave = false;
+
+
     }
 
     public ZoneSO GetCurrentZone()

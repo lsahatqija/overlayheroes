@@ -91,5 +91,6 @@ public enum GameEvent
     CharacterSizeChanged,
     DialogueToggled,
     QuipsToggled,
+    GameStateChanged,
 }
 

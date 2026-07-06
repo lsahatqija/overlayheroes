@@ -10,7 +10,7 @@ public class HeroManager : MonoBehaviour<GameManager, GameSettings>
     GameManager m_GameManager;
     GameSettings m_GameSettings;
 
-    List<Hero> m_Party;
+    public List<Hero> m_Party { get; private set; }
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
