@@ -5,36 +5,34 @@ using System.Collections.Generic;
 using System.Data.Common;
 using Sisus.Init;
 
-public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
+[Service]
+public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
 {
-    List<Enemy> m_Enemies;
+    public List<Enemy> m_Enemies { get; private set; }
+    public int MaxPartySize { get; private set; }
     Transform m_EnemyContainer;
     [SerializeField] List<Transform> enemySpawnSlots;
 
-    [SerializeField] List<LevelSO> m_Levels;
-
-    GameManager m_GameManager;
     GameSettings m_GameSettings;
-    protected override void Init(GameManager gameManager, GameSettings gameSettings)
+    EnemySpawnPositionService m_SpawnPositionService;
+
+    protected override void Init(GameSettings gameSettings, EnemySpawnPositionService spawnPositionService)
     {
-        this.m_GameManager = gameManager;
         this.m_GameSettings = gameSettings;
+        this.m_SpawnPositionService = spawnPositionService;
     }
 
-    private void Start()
-    {
-        // replace with a game manager that initializes all managers
-        InitializeEnemyManager();
-    }
-
-    public void InitializeEnemyManager()
+    public void InitializeEnemyManager(int maxEnemiesInParty)
     {
         m_Enemies = new List<Enemy>();
+        MaxPartySize = maxEnemiesInParty;
+
         //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
         //EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
         EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
         EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeEnemies);
 
+        enemySpawnSlots = m_SpawnPositionService.spawnSlots;
         m_EnemyContainer = enemySpawnSlots[0].parent;
     }
 
@@ -61,7 +59,7 @@ public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
 
     public void AddEnemyToParty(object parameter)
     {
-        if (m_Enemies.Count >= m_GameManager.maxEnemiesInParty)
+        if (m_Enemies.Count >= MaxPartySize)
             return;
         if (m_Enemies == null)
             m_Enemies = new List<Enemy>();
@@ -127,7 +125,7 @@ public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
 
     private void OrderEnemies()
     {
-        Logging.Instance.Log("Ordering enemies");
+        Logging.Instance.Log("Ordering enemies", LoggingLevel.Verbose);
 
         // order party by preferred position
         for (int i = 0; i < m_Enemies.Count; i++)
@@ -159,5 +157,14 @@ public class EnemyManager : MonoBehaviour<GameManager, GameSettings>
         {
             _enemy.TakeDamage(damageInfo);
         }
+    }
+
+    public void ResetEnemies()
+    {
+        foreach (Enemy enemy in m_Enemies)
+        {
+            Destroy(enemy.gameObject);
+        }
+        m_Enemies.Clear();
     }
 }

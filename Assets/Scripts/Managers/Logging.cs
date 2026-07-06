@@ -48,6 +48,9 @@ public class Logging : MonoBehaviour
             case LoggingLevel.Info:
                 color = Color.white;
                 break;
+            case LoggingLevel.Verbose:
+                color = Color.gray;
+                break;
         }
 
         return color;
@@ -59,5 +62,6 @@ public enum LoggingLevel
     None,
     Error,
     Warning,
-    Info
+    Info,
+    Verbose
 }

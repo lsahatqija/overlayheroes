@@ -113,10 +113,10 @@ public abstract class Ability : ScriptableObject
     {
         if (targets == null || targets.Count == 0)
         {
-            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}");
+            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
             return;
         }
-        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}");
+        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
         if (effectPrefab == null)
             return;
 

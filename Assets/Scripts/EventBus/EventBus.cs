@@ -79,6 +79,8 @@ public enum GameEvent
 
     // Game
     GameStarted,
+    LevelCompleted,
+    ZoneCompleted,
     GameOver,
 
     // Tarot

@@ -1,9 +1,14 @@
 using UnityEngine;
 using Sisus.Init;
+using System;
 
 [Service]
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager>
 {
+    LevelManager m_LevelManager;
+    HeroManager m_HeroManager;
+    EnemyManager m_EnemyManager;
+
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
 
@@ -11,56 +16,110 @@ public class GameManager : MonoBehaviour
 
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
 
+    protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument)
+    {
+        this.m_LevelManager = firstArgument;
+        this.m_EnemyManager = secondArgument;
+        this.m_HeroManager = thirdArgument;
+    }
+
     private void Start()
     {
         InitializeGameManager();
+        //InitializeManagers();
+    }
+
+    private void InitializeManagers()
+    {
+        m_LevelManager.InitializeLevelManager(0);   // Start from zone 0 by default, replace with saved value later
+        m_HeroManager.InitializeHeroManager(maxHeroesInParty);
+        m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty);
     }
 
     public void InitializeGameManager()
     {
+        InitializeManagers();
+
         RequestGameStateChange(GameState.Menu);
         // wait for first recruit to start game
-        EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);
-        //HeroManager.Instance.InitializeHeroManager();
+        EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);     // change to some other event later, like "StartGame" button pressed or something
+
     }
 
     public void StartGame(object parameter)
     {
         if (IsValidTransition(CurrentGameState, GameState.Fight))
         {
+            m_EnemyManager.ResetEnemies();
+
+            EnemyWave enemyWave = m_LevelManager.InitializeLevel();
+            m_EnemyManager.InitializeLevel(enemyWave);
+
             RequestGameStateChange(GameState.Fight);
+
             EventBus.Unsubscribe(GameEvent.HeroRecruited, StartGame);
-            EventBus.Publish(GameEvent.GameStarted, this);
 
             EventBus.Subscribe(GameEvent.HeroPartyWiped, GameOver);
+            EventBus.Subscribe(GameEvent.EnemyPartyWiped, LevelCompleted);
+            EventBus.Subscribe(GameEvent.ZoneCompleted, ZoneCompleted);
 
+            EventBus.Publish(GameEvent.GameStarted, this);
         }
         else
         {
             Logging.Instance.Log($"Invalid state transition from {CurrentGameState} to {GameState.Fight}");
             return;
         }
-
-
     }
 
     public void GameOver(object parameter)
     {
         RequestGameStateChange(GameState.Defeat);
         EventBus.Unsubscribe(GameEvent.HeroPartyWiped, GameOver);
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, LevelCompleted);
+        EventBus.Unsubscribe(GameEvent.ZoneCompleted, ZoneCompleted);
         EventBus.Publish(GameEvent.GameOver, this);
 
-
+        ResetGame();
     }
 
+    public void LevelCompleted(object parameter)
+    {
+        RequestGameStateChange(GameState.Victory);
+        EventBus.Publish(GameEvent.LevelCompleted, this);
+        Invoke("ProgressLevel", 2f);
+    }
 
+    public void ProgressLevel()
+    {
+        RequestGameStateChange(GameState.Fight);
+
+        EnemyWave enemyWave = m_LevelManager.ProgressLevel();
+        m_EnemyManager.InitializeLevel(enemyWave);
+    }
+
+    public void ZoneCompleted(object parameter)
+    {
+        RequestGameStateChange(GameState.Victory);
+        
+        EventBus.Publish(GameEvent.ZoneCompleted, this);
+        Invoke("ProgressLevel", 2f);
+    }
+
+    public void ResetGame()
+    {
+        RequestGameStateChange(GameState.Menu);
+        m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
+        //m_EnemyManager.ResetEnemies();
+        EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);
+    }
 
     public void RequestGameStateChange (GameState newState)
     {
         // check if state transition is allowed
         if (!IsValidTransition(CurrentGameState, newState))
         {
-            Logging.Instance.Log($"Invalid state transition from {CurrentGameState} to {newState}");
+            Logging.Instance.Log($"Invalid state transition from {CurrentGameState} to {newState}", LoggingLevel.Warning);
             return;
         }
 
@@ -88,6 +147,7 @@ public class GameManager : MonoBehaviour
 
         return false;
     }
+
 }
 
 public enum GameState

@@ -28,7 +28,7 @@ public class KnifeThrow : Ability
             ApplyParticleEffect(actors);
         }
         else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Knife Throw");
+            Logging.Instance.Log($"No valid target found by {owner.name} for Knife Throw", LoggingLevel.Verbose);
     }
 
     public override bool CheckCondition()

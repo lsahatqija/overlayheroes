@@ -3,45 +3,34 @@ using UnityEngine;
 using System.Collections.Generic;
 using Sisus.Init;
 
-public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager>
+[Service]
+public class LevelManager : MonoBehaviour<GameSettings>
 {
-    [SerializeField] List<ZoneSO> zones = new List<ZoneSO>();
-    private GameManager gameManager;
-    private EnemyManager enemyManager;
-    private HeroManager heroManager;
+    GameSettings m_GameSettings;
+
+    public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
 
     public int currentZone { get; private set; }
     public int currentLevelInZone { get; private set; }
     public int maxWavesInLevel { get; private set; }
     public int curWaveInLevel { get; private set; }
     public bool inBossWave { get; private set; }
-    public int totalLevelsCompleted { get; private set; }
 
-
-    protected override void Init(GameManager gameManager, EnemyManager enemyManager, HeroManager heroManager)
+    protected override void Init(GameSettings gameSettings)
     {
-        this.gameManager = gameManager;
-        this.enemyManager = enemyManager;
-        this.heroManager = heroManager;
+        this.m_GameSettings = gameSettings;
     }
 
-    private void Start()
-    {
-        InitializeLevelManager();
-    }
-
-    public void InitializeLevelManager()
+    public void InitializeLevelManager(int startingZone = 0)
     {
         LoadLevelResources();
 
-        totalLevelsCompleted = 0;
-        currentZone = 0;
+        currentZone = startingZone;
         currentLevelInZone = 0;
         maxWavesInLevel = 3;
         curWaveInLevel = 0;
         inBossWave = false;
 
-        EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
     }
 
     void LoadLevelResources()
@@ -58,30 +47,32 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
     }
 
-    public void InitializeLevel(object parameter)
+    public EnemyWave InitializeLevel()
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
 
-        enemyManager.InitializeLevel(enemyWave);
+        //enemyManager.InitializeLevel(enemyWave);
         maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         curWaveInLevel = 0;
         inBossWave = false;
 
         EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => ProgressLevel());
+
+        return enemyWave;
     }
 
-    public void ProgressLevel()
+    public EnemyWave ProgressLevel()
     {        
         curWaveInLevel++;
-        totalLevelsCompleted++;
 
         if (curWaveInLevel >= maxWavesInLevel)
         {
             if (!inBossWave)
             {
                 inBossWave = true;
-                CommenceBoss();
-                return;
+                //CommenceBoss();
+                EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
+                return zones[currentZone].levels[currentLevelInZone].bossWave;
             }
             else
             {
@@ -94,8 +85,7 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
             if (currentLevelInZone >= zones[currentZone].levels.Count)
             {
                 Logging.Instance.Log($"{zones[currentZone].ZoneName} Zone completed", LoggingLevel.Info);
-                ProgressZone();
-                return;
+                return ProgressZone();
             }
             curWaveInLevel = 0;
             maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
@@ -105,10 +95,12 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
-        enemyManager.InitializeLevel(enemyWave);
+
+        //enemyManager.InitializeLevel(enemyWave);
+        return enemyWave;
     }
 
-    void ProgressZone()
+    EnemyWave ProgressZone()
     {
         curWaveInLevel = 0;
         currentLevelInZone = 0;
@@ -124,14 +116,17 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
             currentZone = 0;
         }
 
-        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
-        enemyManager.InitializeLevel(enemyWave);
+        EventBus.Publish(GameEvent.ZoneCompleted, zones[currentZone - 1]);
+
+        return zones[currentZone].levels[currentLevelInZone].Waves[0];
+        //enemyManager.InitializeLevel(enemyWave);
     }
 
     void CommenceBoss()
     {
         EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
-        enemyManager.InitializeLevel(enemyWave);
+        //enemyManager.InitializeLevel(enemyWave);
+
         EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
     }
 
@@ -140,8 +135,19 @@ public class LevelManager : MonoBehaviour<GameManager, EnemyManager, HeroManager
         curWaveInLevel = 0;
         currentLevelInZone = 0;
         inBossWave = false;
+    }
 
+    public int GetLevelsCompleted()
+    {
+        int levelsCompleted = 0;
 
+        for (int i = 0; i < currentZone; i++)
+        {
+            levelsCompleted += zones[i].levels.Count;
+        }
+        levelsCompleted += currentLevelInZone;
+
+        return levelsCompleted;
     }
 
     public ZoneSO GetCurrentZone()

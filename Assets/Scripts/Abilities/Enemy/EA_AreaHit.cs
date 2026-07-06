@@ -19,7 +19,7 @@ public class EA_AreaHit : Ability
 
         foreach (Actor target in targets)
         {
-            Logging.Instance.Log($"Enemy {owner.name} uses Area Hit {abilityName} on {target.name}");
+            Logging.Instance.Log($"Enemy {owner.name} uses Area Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
             damage *= ownerStats.s_AttackDamage;

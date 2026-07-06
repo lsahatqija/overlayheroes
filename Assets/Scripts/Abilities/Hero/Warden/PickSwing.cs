@@ -23,7 +23,7 @@ public class PickSwing : Ability
             ApplyParticleEffect(actors);
         }
         else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike");
+            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike", LoggingLevel.Verbose);
     }
 
     public override bool CheckCondition()
