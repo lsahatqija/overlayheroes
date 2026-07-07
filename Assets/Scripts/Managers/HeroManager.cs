@@ -272,7 +272,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         if (m_xpText == null)
         {
-            Debug.LogWarning("XP Text is not assigned in HeroManager.");
+            Logging.Instance.Log("XP Text is not assigned in HeroManager.", LoggingLevel.Warning);
             return;
         }
         m_xpText.SetText($"XP " + experiencePoints);
