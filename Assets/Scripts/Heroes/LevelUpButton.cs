@@ -37,7 +37,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
 
     public void OnPointerEnter(PointerEventData eventData)
     {        
-        levelCost.gameObject.SetActive(true);
+        levelCost.gameObject.SetActive(true); 
+        UpdateCostText();
     }
 
     public void OnPointerExit(PointerEventData eventData)
