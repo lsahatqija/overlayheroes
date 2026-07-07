@@ -13,12 +13,18 @@ public class GameSettings : MonoBehaviour
 
     private void Initialize()
     {
-
         gameSettings = Resources.Load<GameSettingsSO>("Settings/GameSettings");
         if (gameSettings != null)
         {
             gameSettings = Instantiate(gameSettings);
         }
+
+        LoadDefaults();
+    }
+
+    public void LoadDefaults()
+    {
+        SetCharacterSize(Constants.CHARACTER_SIZE_DEFAULT);
     }
 
     public void SetCharacterSize(float size)

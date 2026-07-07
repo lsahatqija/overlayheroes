@@ -659,10 +659,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 566527512}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f62ba191ad207db4bb379cf20a4f704c, type: 3}
+  m_Script: {fileID: 11500000, guid: 754679a1219dccc42ac3696343b44121, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &566527517
+--- !u!114 &566527521
 MonoBehaviour:
   m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
@@ -677,7 +677,7 @@ MonoBehaviour:
   service: {fileID: 566527513}
   toClients: 1
   definingType:
-    scriptAssetGuid: f62ba191ad207db4bb379cf20a4f704c
+    scriptAssetGuid: 754679a1219dccc42ac3696343b44121
     TypeNameAndAssembly: HeroRecruiterMenu, Assembly-CSharp
 --- !u!1 &677744574
 GameObject:
@@ -3470,7 +3470,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5725964194760919812, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 566527517}
+      addedObject: {fileID: 566527521}
   m_SourcePrefab: {fileID: 100100000, guid: adb019a4619c91e4b822beb64be63626, type: 3}
 --- !u!224 &4128381342223964634 stripped
 RectTransform:

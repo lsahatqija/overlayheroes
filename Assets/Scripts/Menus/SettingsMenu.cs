@@ -3,21 +3,20 @@ using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
-public class SettingsMenu : Menu, IInitializable<GameManager, HeroManager, EnemyManager, LevelManager, GameSettings>
+public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 {
     GameSettings m_GameSettings;
 
     [SerializeField] Slider m_characterSizeSlider;
     [SerializeField] TextMeshProUGUI m_characterSizeValue;
 
-
-    public void Init(GameManager firstArgument, HeroManager secondArgument, EnemyManager thirdArgument, LevelManager fourthArgument, GameSettings fifthArgument)
+    public void Init(GameManager gameManager, GameSettings gameSettings)
     {
-        Init (firstArgument, secondArgument, thirdArgument, fourthArgument);
-        m_GameSettings = fifthArgument;
+        Init(gameManager);
+        m_GameSettings = gameSettings;
     }
 
-    protected override bool Init(Context context) => InitArgs.TryGet<SettingsMenu, GameManager, HeroManager, EnemyManager, LevelManager, GameSettings>(this);
+    protected override bool Init(Context context) => InitArgs.TryGet<SettingsMenu, GameManager, GameSettings>(this);
 
     protected override void Start()
     {

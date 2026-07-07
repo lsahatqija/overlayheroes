@@ -5,8 +5,16 @@ using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
-public class EnemyMenu : Menu
+public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 {
+    LevelManager m_LevelManager;
+    public void Init(GameManager gameManager, LevelManager levelManager)
+    {
+        Init(gameManager);
+        m_LevelManager = levelManager;
+    }
+    protected override bool Init(Context context) => InitArgs.TryGet<EnemyMenu, GameManager, LevelManager>(this);
+
     [SerializeField] Transform cardHolder;
     [SerializeField] GameObject enemyCardPrefab;
     List<GameObject> spawnedCards = new List<GameObject>();
