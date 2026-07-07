@@ -22,5 +22,5 @@ public class Constants
     public const float CHARACTER_SPACING_MIN = 0.5f;
     public const float CHARACTER_SPACING_MAX = 2.0f;
 
-
+    public const float EXPERIENCE_SCALING = 1f;
 }

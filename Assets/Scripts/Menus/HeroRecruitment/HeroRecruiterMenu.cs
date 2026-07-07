@@ -35,11 +35,6 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     RecruitList InitializeRecruits()
     {
         GameObject[] recruits = Resources.LoadAll<GameObject>("Prefabs/Heroes/FinalHeroes");
-        /*m_heroPrefabs = new List<GameObject>();
-        foreach (GameObject recruit in recruits)
-        {
-            m_heroPrefabs.Add(recruit);
-        }*/
 
         RecruitList recruitList = ScriptableObject.CreateInstance<RecruitList>();
         foreach (GameObject recruit in recruits)

@@ -3,11 +3,12 @@ using Sisus.Init;
 using System;
 
 [Service]
-public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager>
+public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager, EconomyManager>
 {
     LevelManager m_LevelManager;
     HeroManager m_HeroManager;
     EnemyManager m_EnemyManager;
+    EconomyManager m_EconomyManager;
 
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
@@ -16,11 +17,12 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
 
-    protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument)
+    protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
     {
         this.m_LevelManager = firstArgument;
         this.m_EnemyManager = secondArgument;
         this.m_HeroManager = thirdArgument;
+        this.m_EconomyManager = fourthArgument;
     }
 
     private void Start()
@@ -34,6 +36,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         m_LevelManager.InitializeLevelManager(0);   // Start from zone 0 by default, replace with saved value later
         m_HeroManager.InitializeHeroManager(maxHeroesInParty);
         m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty);
+        m_EconomyManager.InitializeEconomyManager();
     }
 
     public void InitializeGameManager()
@@ -147,7 +150,6 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
         return false;
     }
-
 }
 
 public enum GameState

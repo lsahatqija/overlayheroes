@@ -82,6 +82,7 @@ public enum GameEvent
     LevelCompleted,
     ZoneCompleted,
     GameOver,
+    GameStateChanged,
 
     // Tarot
     TarotCardEquipped,
@@ -93,6 +94,9 @@ public enum GameEvent
     CharacterSizeChanged,
     DialogueToggled,
     QuipsToggled,
-    GameStateChanged,
+
+    // Economy
+    ExperiencePointsChanged,
+    GoldChanged,
 }
 

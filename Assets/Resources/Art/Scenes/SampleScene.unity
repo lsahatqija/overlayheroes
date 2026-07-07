@@ -3305,6 +3305,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
+      propertyPath: m_recruitList
+      value: 
+      objectReference: {fileID: 11400000, guid: 7a4cb18310f4e5143a92bd21059c42e1, type: 2}
+    - target: {fileID: 5291700828087201075, guid: adb019a4619c91e4b822beb64be63626, type: 3}
       propertyPath: m_heroPrefabs.Array.size
       value: 7
       objectReference: {fileID: 0}
