@@ -71,7 +71,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
 public class ActionStat<T>
 {
-    public static event Action<T> OnValueChanged;
+    public event Action<T> OnValueChanged;
     private T _value;
     public T Value
     {
@@ -86,7 +86,7 @@ public class ActionStat<T>
     {
         dynamic currentValue = _value;
         currentValue += amount;
-        Value = currentValue;
+        Value = Mathf.Max(0, currentValue);
     }
 
 }

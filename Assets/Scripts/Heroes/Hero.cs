@@ -19,7 +19,6 @@ public class Hero : Actor
 
     public int currentPosition;
 
-    Button levelUpButton;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
@@ -58,15 +57,19 @@ public class Hero : Actor
         EventBus.Subscribe(GameEvent.HeroHealed, Heal);
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
 
-        levelUpButton = GetComponentInChildren<Button>();
-
         SetQuipText(m_heroData.spawnQuip);
     }
 
     #region Leveling
     [ContextMenu("Level Up")]
-    public void LevelUp()
+    public bool LevelUp()
     {
+        if (!LevelUpAvailable())
+        {
+            Logging.Instance.Log($"Cannot level up hero {m_heroData.HeroType}; conditions not met", LoggingLevel.Info);
+            return false;
+        }
+
         SetActorSprite(ActorSpriteState.LevelUp);
         currentLevel++;
 
@@ -74,6 +77,14 @@ public class Hero : Actor
 
         EventBus.Publish(GameEvent.HeroLeveledUp, this);
         SetQuipText(m_heroData.levelupQuip);
+
+        return true;
+    }
+
+    public bool LevelUpAvailable()
+    {
+        return true;
+        //return m_EconomyManager.ExperiencePoints.Value >= requiredXP;
     }
 
     public void UpdateStats()
@@ -113,28 +124,6 @@ public class Hero : Actor
     public int GetPreferredPosition()
     {
         return m_heroData.positionPreference;
-    }
-
-    public void RequestLevelUp()
-    {
-        m_HeroManager.LevelUpHero(this);
-    }
-
-    public void ToggleLevelUpButton(float xpAvailable)
-    {
-        if (levelUpButton == null)
-            return;
-
-        if (xpAvailable >= requiredXP)
-        {
-            //levelUpButton.gameObject.SetActive(true);
-            levelUpButton.interactable = true;
-        }
-        else
-        {
-            //levelUpButton.gameObject.SetActive(false);
-            levelUpButton.interactable = false;
-        }
     }
 
     public HeroData GetHeroData()
