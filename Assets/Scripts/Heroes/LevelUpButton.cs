@@ -30,8 +30,11 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
 
     private void OnButtonClicked()
     {
-        if (hero.LevelUp())
+        if (hero.LevelUpAvailable())
+        {
             m_EconomyManager.ExperiencePoints.Add(-hero.requiredXP);
+            hero.LevelUp();
+        }
         UpdateCostText();
     }
 
