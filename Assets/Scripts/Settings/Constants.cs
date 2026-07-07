@@ -16,4 +16,11 @@ public class Constants
 
     public const float CHARACTER_SIZE_MIN = 0.1f;
     public const float CHARACTER_SIZE_MAX = 2.0f;
+    public const float CHARACTER_SIZE_DEFAULT = 0.7f;
+
+    public const float CHARACTER_SPACING_DEFAULT = 1.0f;
+    public const float CHARACTER_SPACING_MIN = 0.5f;
+    public const float CHARACTER_SPACING_MAX = 2.0f;
+
+
 }
