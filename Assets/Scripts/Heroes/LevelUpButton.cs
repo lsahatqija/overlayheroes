@@ -69,9 +69,9 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         //levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
     }
 
-    protected override void Init(EconomyManager argument, Hero hero)
+    protected override void Init(EconomyManager economyManager, Hero hero)
     {
-        m_EconomyManager = argument;
+        m_EconomyManager = economyManager;
         this.hero = hero;
     }
 }
