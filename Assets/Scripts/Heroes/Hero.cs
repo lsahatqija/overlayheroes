@@ -12,15 +12,12 @@ public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
 
-    [Range(1, 100)] int currentLevel;
     public int requiredXP { get; private set; }
     int BaseXP = 100;
     float XPGrowthFactor = 1.15f;
 
     public int currentPosition;
 
-    Button levelUpButton;
-    [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
 
@@ -34,8 +31,8 @@ public class Hero : Actor
     {
         base.InitializeActor();
 
-        currentLevel = 1;
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
+        currentLevel.Value = 1;
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
 
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
@@ -58,37 +55,46 @@ public class Hero : Actor
         EventBus.Subscribe(GameEvent.HeroHealed, Heal);
         EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
 
-        levelUpButton = GetComponentInChildren<Button>();
-
         SetQuipText(m_heroData.spawnQuip);
     }
 
     #region Leveling
     [ContextMenu("Level Up")]
-    public void LevelUp()
+    public bool LevelUp()
     {
+        if (!LevelUpAvailable())
+        {
+            Logging.Instance.Log($"Cannot level up hero {m_heroData.HeroType}; conditions not met", LoggingLevel.Info);
+            return false;
+        }
+
         SetActorSprite(ActorSpriteState.LevelUp);
-        currentLevel++;
+        currentLevel.Value++;
 
         UpdateStats();
 
         EventBus.Publish(GameEvent.HeroLeveledUp, this);
         SetQuipText(m_heroData.levelupQuip);
+
+        return true;
+    }
+
+    public bool LevelUpAvailable()
+    {
+        return true;
+        //return m_EconomyManager.ExperiencePoints.Value >= requiredXP;
     }
 
     public void UpdateStats()
     {
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel, XPGrowthFactor));
+        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
 
-        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel}", LoggingLevel.Verbose);
-        m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
-        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel - 1);
+        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel.Value}", LoggingLevel.Verbose);
+        m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel.Value - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
+        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel.Value - 1);
 
-        m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
-
-        if (levelText != null)
-            levelText.SetText($"Lv {currentLevel}");
+        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
     }
     #endregion
 
@@ -113,28 +119,6 @@ public class Hero : Actor
     public int GetPreferredPosition()
     {
         return m_heroData.positionPreference;
-    }
-
-    public void RequestLevelUp()
-    {
-        m_HeroManager.LevelUpHero(this);
-    }
-
-    public void ToggleLevelUpButton(float xpAvailable)
-    {
-        if (levelUpButton == null)
-            return;
-
-        if (xpAvailable >= requiredXP)
-        {
-            //levelUpButton.gameObject.SetActive(true);
-            levelUpButton.interactable = true;
-        }
-        else
-        {
-            //levelUpButton.gameObject.SetActive(false);
-            levelUpButton.interactable = false;
-        }
     }
 
     public HeroData GetHeroData()

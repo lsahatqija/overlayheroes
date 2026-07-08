@@ -18,8 +18,6 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     private bool m_AbilityTokenAvailable;
 
-    int experiencePoints = 0;
-
     [SerializeField] TextMeshProUGUI m_xpText;
 
     protected override void Init(GameSettings gameSettings, HeroSpawnPositionService spawnPositionService)
@@ -35,13 +33,11 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
 
         EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
-        EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
+        //EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
         EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
         EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeHeroes);
 
         StartCoroutine(ResetAbilityToken());
-
-        SetXpText();
 
         m_heroSlots = m_SpawnPositionService.spawnSlots;
         m_HeroContainer = m_heroSlots[0].parent;
@@ -50,7 +46,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     private void OnDestroy()
     {
         EventBus.Unsubscribe(GameEvent.HeroDamaged, HeroDamageReceived);
-        EventBus.Unsubscribe(GameEvent.EnemyDefeated, GainXP);
+        //EventBus.Unsubscribe(GameEvent.EnemyDefeated, GainXP);
         EventBus.Unsubscribe(GameEvent.EnemyDefeated, SetKillQuip);
     }
 
@@ -181,11 +177,6 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             yield return null;
         }
         H.transform.position = pos;
-
-        foreach (Hero hero in m_Party)
-        {
-            hero.ToggleLevelUpButton(experiencePoints);
-        }
     }
 
     public void HeroDamageReceived(object parameter)
@@ -214,20 +205,6 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         m_AbilityTokenAvailable = true;
     }
 
-    public void GainXP(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-
-        if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
-            return;
-        experiencePoints += damageInfo.Target.xpValue;
-        SetXpText();
-        foreach (Hero hero in m_Party)
-        {
-            hero.ToggleLevelUpButton(experiencePoints);
-        }        
-    }
-
     public void SetKillQuip(object parameter)
     {
         if (Random.Range(0f, 1f) > Constants.QUIP_CHANCE)
@@ -239,48 +216,6 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         {
             hero.SetQuipText(hero.GetHeroData().killQuip);
         }
-    }
-
-    public void ReduceXP(int amount)
-    {
-        experiencePoints -= amount;
-
-        foreach (Hero hero in m_Party)
-        {
-            hero.ToggleLevelUpButton(experiencePoints);
-        }
-    }
-
-    public void LevelUpHero(Hero hero)
-    {
-        if (!m_Party.Contains(hero))
-            return;
-        
-        int reqXp = hero.requiredXP;
-        if (reqXp > experiencePoints)
-        {
-            Debug.LogWarning($"Not enough XP to level up {hero.name}. Required: {reqXp}, Available: {experiencePoints}");
-            return;
-        }
-        hero.LevelUp();
-        ReduceXP(reqXp);
-        //EventBus.Publish(GameEvent.HeroLeveledUp, hero);
-        SetXpText();
-    }
-
-    public void SetXpText()
-    {
-        if (m_xpText == null)
-        {
-            Logging.Instance.Log("XP Text is not assigned in HeroManager.", LoggingLevel.Warning);
-            return;
-        }
-        m_xpText.SetText($"XP " + experiencePoints);
-    }
-
-    public int GetXpAvailable()
-    {
-        return experiencePoints;
     }
 
     public bool IsHeroInParty(HeroClass heroClass)

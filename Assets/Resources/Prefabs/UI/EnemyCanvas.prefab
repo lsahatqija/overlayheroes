@@ -139,6 +139,7 @@ MonoBehaviour:
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1017,6 +1018,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1918,6 +1920,7 @@ GameObject:
   - component: {fileID: 5962683675023365963}
   - component: {fileID: 5578868733427345511}
   - component: {fileID: 436824955999769701}
+  - component: {fileID: 2634954244232028706}
   m_Layer: 5
   m_Name: EnemyCanvas
   m_TagString: Untagged
@@ -2012,6 +2015,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2634954244232028706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8642072648698799471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f69046c8ab74bea43b5c89d9eb4e2405, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCanvas
+  levelText: {fileID: 0}
+  m_HealthBar: {fileID: 1885626286980113070}
+  m_StaminaBar: {fileID: 7198391620210147679}
 --- !u!1 &8835529092412938632
 GameObject:
   m_ObjectHideFlags: 0

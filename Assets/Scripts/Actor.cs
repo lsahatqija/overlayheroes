@@ -17,8 +17,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     public LevelManager m_LevelManager { get; private set; }
 
 
-    public float m_CurrentHealth { get; protected set; }
-    public float m_CurrentStamina { get; protected set; }
+    public ActionStat<int> currentLevel { get; private set; } = new ActionStat<int>();
+    public ActionStat<float> m_CurrentHealth { get; protected set; } = new ActionStat<float>();
+    public ActionStat<float> m_CurrentStamina { get; protected set; } = new ActionStat<float>();
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
     public ActorStats m_CurrentActorStats;
@@ -31,8 +32,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     protected List<Ability> m_Abilities;
 
-    [SerializeField] Slider m_HealthBar;
-    [SerializeField] Slider m_StaminaBar;
     private bool m_Resting;
     private float m_RestStaminaBonus = 5f;
 
@@ -55,7 +54,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     protected virtual void Update()
     {
-        UpdateHealthBar();
         if (!m_IsAlive || m_Busy)
         {
             return;
@@ -66,21 +64,20 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             CastAbility();
 
         // regenerate health over time
-        m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_MiracleEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
+        m_CurrentHealth.Value = Mathf.Clamp(m_CurrentHealth.Value + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_MiracleEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
         
         // regenerate stamina over time
         float staminaRegen = m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime;
         if (m_Resting)
         {
             staminaRegen *= m_RestStaminaBonus;
-            if (m_CurrentStamina >= m_CurrentActorStats.s_MaximumStamina)
+            if (m_CurrentStamina.Value >= m_CurrentActorStats.s_MaximumStamina)
             {
                 m_Resting = false;
                 animator.SetBool("Recovery", false);
             }
         }
-        m_CurrentStamina = Mathf.Clamp(m_CurrentStamina + staminaRegen, 0, m_CurrentActorStats.s_MaximumStamina);
-        UpdateStaminaBar();
+        m_CurrentStamina.Value = Mathf.Clamp(m_CurrentStamina.Value + staminaRegen, 0, m_CurrentActorStats.s_MaximumStamina);
     }
 
     public virtual void InitializeActor()
@@ -151,8 +148,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         m_CurrentActorStats.s_ResistanceBleed = m_BaseActorStats.s_ResistanceBleed;
         m_CurrentActorStats.s_ItemDropChance = m_BaseActorStats.s_ItemDropChance;
 
-        m_CurrentHealth = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina = m_CurrentActorStats.s_MaximumStamina;
+        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
     }
 
     public virtual void CastAbility()
@@ -237,14 +234,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
                 }       // apply resistances
 
                 // prevent one shots if enabled and above 90% health
-                if (PreventOneShot && finalDamage >= m_CurrentHealth && m_CurrentHealth > m_CurrentActorStats.s_MaximumHealth * .9f)
+                if (PreventOneShot && finalDamage >= m_CurrentHealth.Value && m_CurrentHealth.Value > m_CurrentActorStats.s_MaximumHealth * .9f)
                 {
-                    finalDamage = m_CurrentHealth - 1;
+                    finalDamage = m_CurrentHealth.Value - 1;
                 }
 
                 // Apply damage logic here (reduce health, trigger animations, etc.)
-                m_CurrentHealth -= finalDamage;
-                if (m_CurrentHealth <= 0)
+                m_CurrentHealth.Value -= finalDamage;
+                if (m_CurrentHealth.Value <= 0)
                 {
                     Die(damage);
                     animator.SetBool("Death", true);
@@ -268,17 +265,17 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
             bool IsCrit = UnityEngine.Random.value < healInfo.CritChance;
             float finalHeal = IsCrit ? healInfo.HealAmount * healInfo.CritMultiplier : healInfo.HealAmount;
-            m_CurrentHealth = Mathf.Clamp(m_CurrentHealth + finalHeal * m_CurrentActorStats.s_MiracleEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
+            m_CurrentHealth.Value = Mathf.Clamp(m_CurrentHealth.Value + finalHeal * m_CurrentActorStats.s_MiracleEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
         }
     }
 
     public void ProcessStamina(float delta)
     {
         // reduce or increase (or neither) stamina based on delta
-        m_CurrentStamina -= delta;
-        if (m_CurrentStamina < 0)
+        m_CurrentStamina.Value -= delta;
+        if (m_CurrentStamina.Value < 0)
         {
-            m_CurrentStamina = 0;
+            m_CurrentStamina.Value = 0;
             m_Resting = true;
             animator.SetBool("Recovery", true);
         }
@@ -318,12 +315,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     public float HealthPercentage()
     {
-        return m_CurrentHealth / m_CurrentActorStats.s_MaximumHealth;
+        return m_CurrentHealth.Value / m_CurrentActorStats.s_MaximumHealth;
     }
 
     public float StaminaPercentage()
     {
-        return m_CurrentStamina / m_CurrentActorStats.s_MaximumStamina;
+        return m_CurrentStamina.Value / m_CurrentActorStats.s_MaximumStamina;
     }
 
     public ActorStats GetCurrentStats()
@@ -339,22 +336,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     public virtual void Deinitialize(object parameter)
     {
         
-    }
-
-    void UpdateHealthBar()
-    {
-        if (m_HealthBar != null)
-        {
-            m_HealthBar.value = HealthPercentage();
-        }
-    }
-
-    void UpdateStaminaBar()
-    {
-        if (m_StaminaBar != null)
-        {
-            m_StaminaBar.value = StaminaPercentage();
-        }
     }
 
     private void OnMouseEnter()
