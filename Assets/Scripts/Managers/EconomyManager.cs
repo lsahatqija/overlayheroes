@@ -13,6 +13,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
     public ActionStat<int> ExperiencePoints { get; private set; } = new ActionStat<int>();
     public float ExperienceScaling { get; private set; } = 1f;
+    IDisposable enemyDefeatedSubscription;
 
     protected override void Init(GameSettings argument)
     {
@@ -28,7 +29,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         ExperiencePoints.Value = 0;
 
         // Subscribe to relevant events
-        EventBus.Subscribe(GameEvent.EnemyDefeated, EarnExperience);
+        enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(EarnExperience);
     }
 
     public void SetExperienceScaling(float scaling)
@@ -42,10 +43,8 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         EventBus.Publish(GameEvent.GoldChanged, Gold);
     }
 
-    public void EarnExperience(object parameter)
+    public void EarnExperience(DamageInfo damageInfo)
     {
-        DamageInfo damageInfo = parameter as DamageInfo;
-
         if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
             return;
         ExperiencePoints.Add((int)(damageInfo.Target.xpValue * ExperienceScaling));
@@ -68,7 +67,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.EnemyDefeated, EarnExperience);
+        enemyDefeatedSubscription?.Dispose();
     }
 }
 

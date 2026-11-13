@@ -16,7 +16,7 @@ public class HolyStrike : Ability
             return;
         
         DamageInfo dmgInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-        EventBus.Publish(GameEvent.EnemyDamaged, dmgInfo);
+        CombatEvents.ApplyDamage(dmgInfo);
 
         target.ProcessStamina(BaseStaminaAmount * currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue));
         

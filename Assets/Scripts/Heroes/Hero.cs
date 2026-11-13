@@ -52,10 +52,6 @@ public class Hero : Actor
         m_IsAlive = true;
         UpdateStats();
 
-        // Subcribe to events here
-        // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
-        EventBus.Subscribe(GameEvent.HeroHealed, Heal);
-        EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
 
         SetQuipText(m_heroData.spawnQuip);
     }
@@ -104,8 +100,6 @@ public class Hero : Actor
     {
         base.Die(parameter);
 
-        //EventBus.Publish(GameEvent.HeroDied, parameter);
-
         m_HeroManager.HeroDied(this);
 
         SetQuipText(m_heroData.deathQuip);
@@ -113,9 +107,6 @@ public class Hero : Actor
 
     public override void Deinitialize(object parameter)
     {
-        EventBus.Unsubscribe(GameEvent.HeroDamaged, TakeDamage);
-        EventBus.Unsubscribe(GameEvent.HeroHealed, Heal);
-        EventBus.Unsubscribe(GameEvent.HeroDied, Deinitialize);
     }
 
     public int GetPreferredPosition()

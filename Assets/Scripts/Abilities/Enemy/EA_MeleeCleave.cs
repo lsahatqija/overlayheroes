@@ -29,7 +29,7 @@ public class EA_MeleeCleave : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);
     }

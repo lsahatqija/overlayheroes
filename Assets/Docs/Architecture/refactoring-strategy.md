@@ -463,11 +463,11 @@ rules preventing presentation/platform code from entering the domain.
 
 ### Phase 2 — Typed contracts and lifecycle cleanup
 
-- **Status: not started.**
-- [ ] Introduce typed events alongside the existing EventBus.
-- [ ] Move one feature slice at a time and bridge legacy events temporarily.
-- [ ] Give every subscription explicit ownership and disposal.
-- [ ] Remove managers that exist only to route already-targeted messages.
+- **Status: complete (2026-11-13).** Resume at Phase 3.
+- [x] Introduce typed events alongside the existing EventBus.
+- [x] Move one feature slice at a time and bridge legacy events temporarily.
+- [x] Give every subscription explicit ownership and disposal.
+- [x] Remove managers that exist only to route already-targeted messages.
 
 Exit criterion: combat-critical flows no longer depend on `Action<object>`.
 

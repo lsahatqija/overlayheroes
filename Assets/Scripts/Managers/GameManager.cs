@@ -83,7 +83,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     {
         RequestGameStateChange(GameState.Defeat);
         EventBus.Unsubscribe(GameEvent.HeroPartyWiped, GameOver);
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, LevelCompleted);
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
+        EventBus.Unsubscribe(GameEvent.LevelCompleted, LevelCompleted);
         EventBus.Unsubscribe(GameEvent.ZoneCompleted, ZoneCompleted);
         EventBus.Publish(GameEvent.GameOver, this);
 
@@ -157,6 +158,16 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
         //m_EnemyManager.ResetEnemies();
         EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);
+    }
+
+    private void OnDestroy()
+    {
+        EventBus.Unsubscribe(GameEvent.HeroRecruited, StartGame);
+        EventBus.Unsubscribe(GameEvent.HeroPartyWiped, GameOver);
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
+        EventBus.Unsubscribe(GameEvent.LevelCompleted, LevelCompleted);
+        EventBus.Unsubscribe(GameEvent.ZoneCompleted, ZoneCompleted);
+        EventBus.Unsubscribe(GameEvent.BossDefeated, LevelCompleted);
     }
 
     public void RequestGameStateChange (GameState newState)

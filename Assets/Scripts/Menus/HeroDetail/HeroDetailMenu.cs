@@ -211,5 +211,11 @@ public class HeroDetailMenu : Menu
             EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
         }
     }
+
+    private void OnDestroy()
+    {
+        EventBus.Unsubscribe(GameEvent.HeroInspect, OpenHero);
+        EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+    }
 }
 }

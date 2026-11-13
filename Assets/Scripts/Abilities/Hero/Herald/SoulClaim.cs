@@ -16,15 +16,15 @@ public class SoulClaim : Ability
         if (target != null)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
 
             // also heal owner for quarter the amount
             HealInfo selfHealInfo = new HealInfo(owner, owner, scaledDamage * .25f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-            EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
+            CombatEvents.ApplyHealing(selfHealInfo);
         }
 
         List<Actor> actors = new List<Actor>();

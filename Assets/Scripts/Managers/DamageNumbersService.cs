@@ -1,3 +1,4 @@
+using IDisposable = System.IDisposable;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -15,6 +16,9 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
     GameObject _damageNumberPrefab;
 
     VisualFXSettingsSO visualFXSettings;
+    IDisposable damageSubscription;
+    IDisposable healingSubscription;
+    IDisposable statusSubscription;
 
     protected override void Init(GameManager gameManager, GameSettings gameSettings)
     {
@@ -30,11 +34,9 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
     void InitializeDamageNumbers()
     {
-        //EventBus.Subscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
-        //EventBus.Subscribe(GameEvent.HeroDamaged, ShowDamageNumber);
-        EventBus.Subscribe(GameEvent.HeroHealed, ShowHealingNumber);
-        EventBus.Subscribe(GameEvent.DamageEvent, ShowDamageNumber);
-        EventBus.Subscribe(GameEvent.StatusEffectActivated, ShowStatusEffect);
+        damageSubscription = CombatEvents.DamageResolved.Subscribe(ShowDamageNumber);
+        healingSubscription = CombatEvents.HealingResolved.Subscribe(ShowHealingNumber);
+        statusSubscription = CombatEvents.StatusActivated.Subscribe(ShowStatusEffect);
 
         _damageNumberPrefab = Resources.Load<GameObject>("Prefabs/DamageNumber");
         visualFXSettings = Resources.Load<VisualFXSettingsSO>("Settings/VisualFXSettings");
@@ -46,10 +48,8 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         }
     }
 
-    void ShowDamageNumber(object parameter)
+    void ShowDamageNumber(DamageObject damageObject)
     {
-        //DamageInfo damageInfo = parameter as DamageInfo;
-        DamageObject damageObject = parameter as DamageObject;
         if (damageObject == null)
             return;
 
@@ -57,9 +57,8 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
     }
 
-    void ShowHealingNumber(object parameter)
+    void ShowHealingNumber(HealInfo healInfo)
     {
-        HealInfo healInfo = parameter as HealInfo;
         if (healInfo == null)
             return;
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
@@ -155,9 +154,8 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         return number.ToString("F0");
     }
 
-    void ShowStatusEffect(object parameter)
+    void ShowStatusEffect(StatusEffectInfo statusEffectInfo)
     {
-        StatusEffectInfo statusEffectInfo = parameter as StatusEffectInfo;
         if (statusEffectInfo == null)
             return;
         StartCoroutine(StatusFXAndFade(new StatusTextInfo { effectType = statusEffectInfo.EffectType}, statusEffectInfo.Target.transform.position));
@@ -213,11 +211,9 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.EnemyDamaged, ShowDamageNumber);
-        EventBus.Unsubscribe(GameEvent.HeroDamaged, ShowDamageNumber);
-        EventBus.Unsubscribe(GameEvent.HeroHealed, ShowHealingNumber);
-        EventBus.Unsubscribe(GameEvent.DamageEvent, ShowDamageNumber);
-        EventBus.Unsubscribe(GameEvent.StatusEffectActivated, ShowStatusEffect);
+        damageSubscription?.Dispose();
+        healingSubscription?.Dispose();
+        statusSubscription?.Dispose();
     }
 }
 

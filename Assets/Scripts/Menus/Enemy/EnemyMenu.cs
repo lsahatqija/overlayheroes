@@ -37,10 +37,8 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     void InitializeMenu()
     {
         EventBus.Subscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
+        EventBus.Subscribe(GameEvent.EnemyPartySpawned, UpdateProgress);
+        EventBus.Subscribe(GameEvent.EnemyPartyWiped, UpdateProgress);
 
         zoneNameText.SetText("");
         levelNameText.SetText("");
@@ -51,10 +49,8 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     private void OnDestroy()
     {
         EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
+        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, UpdateProgress);
+        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, UpdateProgress);
     }
 
     private void OnEnemySpawned(object param)
@@ -69,6 +65,12 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         PopulateEnemyCards(enemies);
 
         SetLevelName(m_LevelManager.GetCurrentZone().ZoneName, m_LevelManager.GetCurrentLevel().LevelName);
+    }
+
+    private void UpdateProgress(object _)
+    {
+        UpdateLevelProgress();
+        UpdateZoneProgress();
     }
 
     private void PopulateEnemyCards(List<Enemy> enemies)

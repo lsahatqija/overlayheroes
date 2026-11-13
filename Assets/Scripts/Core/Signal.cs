@@ -1,0 +1,39 @@
+using System;
+
+namespace OverlayHeroes.Core
+{
+    public sealed class Signal<T>
+    {
+        private event Action<T> listeners;
+
+        public IDisposable Subscribe(Action<T> listener)
+        {
+            listeners += listener;
+            return new Subscription(this, listener);
+        }
+
+        public void Publish(T value) => listeners?.Invoke(value);
+
+        private sealed class Subscription : IDisposable
+        {
+            private Signal<T> owner;
+            private Action<T> listener;
+
+            public Subscription(Signal<T> owner, Action<T> listener)
+            {
+                this.owner = owner;
+                this.listener = listener;
+            }
+
+            public void Dispose()
+            {
+                if (owner == null)
+                    return;
+
+                owner.listeners -= listener;
+                owner = null;
+                listener = null;
+            }
+        }
+    }
+}

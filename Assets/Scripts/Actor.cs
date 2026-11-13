@@ -251,14 +251,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
                     animator.Play("Damaged");
             }
 
-            EventBus.Publish(GameEvent.DamageEvent, damageObject);
+            CombatEvents.DamageResolved.Publish(damageObject);
         }
     }
 
-    public void Heal(object parameter)
+    public void Heal(HealInfo healInfo)
     {
-        HealInfo healInfo = parameter as HealInfo;
-
         if (healInfo != null && healInfo.Target == this)
         {
             if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)

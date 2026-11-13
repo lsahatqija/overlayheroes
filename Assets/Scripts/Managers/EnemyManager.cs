@@ -29,8 +29,6 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         MaxPartySize = maxEnemiesInParty;
 
         //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
-        //EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
-        EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
         EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeEnemies);
 
         enemySpawnSlots = m_SpawnPositionService.spawnSlots;
@@ -40,6 +38,11 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     public void InitializeWave(EnemyWave wave)
     {
         StartCoroutine(LevelProgressCountdown(wave));
+    }
+
+    private void OnDestroy()
+    {
+        EventBus.Unsubscribe(GameEvent.CharacterSizeChanged, ResizeEnemies);
     }
 
     IEnumerator LevelProgressCountdown(EnemyWave wave)
@@ -146,17 +149,6 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         for (int i = 0; i < m_Enemies.Count; i++)
         {
             m_Enemies[i].transform.position = enemySpawnSlots[i].position;
-        }
-    }
-
-    public void EnemyDamageReceived(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-
-        Enemy _enemy = damageInfo.Target as Enemy;
-        if (m_Enemies.Contains(_enemy))
-        {
-            _enemy.TakeDamage(damageInfo);
         }
     }
 

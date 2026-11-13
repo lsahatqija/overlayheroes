@@ -26,13 +26,11 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus.Subscribe(GameEvent.StatusEffectApplied, ApplyMeter);
         GetComponentInChildren<StatusCanvas>().InitializeCanvas(this);
     }
 
     private void OnDisable()
     {
-        EventBus.Unsubscribe(GameEvent.StatusEffectApplied, ApplyMeter);
     }
 
     private void Update()
@@ -51,10 +49,8 @@ public class StatusEffectHandler : MonoBehaviour
             m_BleedMeter = Mathf.Max(0, m_BleedMeter - m_DecayRate * Time.deltaTime);
     }
 
-    private void ApplyMeter(object parameter)
+    public void ApplyMeter(StatusEffectInfo effect)
     {
-        StatusEffectInfo effect = parameter as StatusEffectInfo;
-
         if (effect == null)
             return;
 
@@ -108,7 +104,7 @@ public class StatusEffectHandler : MonoBehaviour
                 StopCoroutine(activeEffects[effect.EffectType]); // Replace existing effect
             }
 
-            EventBus.Publish(GameEvent.StatusEffectActivated, effect);
+            CombatEvents.StatusActivated.Publish(effect);
             Coroutine effectRoutine = StartCoroutine(HandleEffect(effect));
             activeEffects[effect.EffectType] = effectRoutine;
         }
@@ -128,7 +124,7 @@ public class StatusEffectHandler : MonoBehaviour
 
         EndEffect(effect);
         Logging.Instance.Log($"{gameObject.name} is no longer affected by {effect.EffectType}.", LoggingLevel.Verbose);
-        EventBus.Publish(GameEvent.StatusEffectExpired, effect);
+        CombatEvents.StatusExpired.Publish(effect);
         activeEffects.Remove(effect.EffectType);
     }
 

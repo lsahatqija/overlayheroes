@@ -19,7 +19,7 @@ public class MagicArrow : Ability
             scaledDamage *= 2f;
 
         DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier,  damageType);
-        EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+        CombatEvents.ApplyDamage(damageInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
@@ -31,7 +31,7 @@ public class MagicArrow : Ability
         if (target2 != null)
         {
             DamageInfo damageInfo2 = new DamageInfo(owner, target2, scaledDamage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo2);
+            CombatEvents.ApplyDamage(damageInfo2);
             actors.Add(target2);
         }
 

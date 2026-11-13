@@ -36,8 +36,6 @@ public class Enemy : Actor
 
         m_IsAlive = true;
 
-        EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
-        EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
 
         m_enemyLevel = m_LevelManager.GetLevelsCompleted();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
@@ -56,15 +54,12 @@ public class Enemy : Actor
     public override void Deinitialize(object parameter)
     {
         base.Deinitialize(parameter);
-        EventBus.Unsubscribe(GameEvent.EnemyDamaged, TakeDamage);
-        EventBus.Unsubscribe(GameEvent.EnemyHealed, Heal);
-        EventBus.Unsubscribe(GameEvent.EnemyDefeated, Deinitialize);
     }
 
     public override void Die(object parameter)
     {
         if (!m_IsAlive) return;
-        EventBus.Publish(GameEvent.EnemyDefeated, parameter);
+        CombatEvents.EnemyDefeated.Publish(parameter as DamageInfo);
 
         m_EnemyManager.RemoveEnemyFromParty(this as object);
 

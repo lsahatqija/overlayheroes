@@ -25,11 +25,11 @@ public class HealingSpell : Ability
         healAmount *= currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue);
 
         HealInfo healInfo = new HealInfo(owner, target, healAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-        EventBus.Publish(GameEvent.HeroHealed, healInfo);
+        CombatEvents.ApplyHealing(healInfo);
 
         // also heal owner for half the amount
         HealInfo selfHealInfo = new HealInfo(owner, owner, healAmount * .5f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-        EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
+        CombatEvents.ApplyHealing(selfHealInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
