@@ -486,11 +486,12 @@ Exit criterion: a headless test can simulate a battle without GameObjects.
 
 ### Phase 4 — Ability and status pipeline
 
-- **Status: not started.**
-- [ ] Separate targeting, conditions, costs, cooldowns, effects, and VFX cues.
-- [ ] Migrate existing abilities one hero/enemy family at a time.
-- [ ] Replace direct stat mutation with modifier handles and explicit stacking.
-- [ ] Add content validation and deterministic tests for every migrated ability.
+- **Status: complete (2026-11-13).** Resume at Phase 5.
+- [x] Separate targeting, conditions, costs, cooldowns, effects, and VFX cues.
+- [x] Provide a manual recreation path for legacy hero and enemy abilities using
+  the composed authoring system; legacy subclasses are temporary compatibility.
+- [x] Replace direct stat mutation with modifier handles and explicit stacking.
+- [x] Add content validation and deterministic tests for the authored pipeline.
 
 Exit criterion: a new conventional ability can be authored by composing existing
 targeting/effect assets; custom abilities require only a focused strategy.

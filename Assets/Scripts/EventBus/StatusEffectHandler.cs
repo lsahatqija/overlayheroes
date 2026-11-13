@@ -2,13 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using OverlayHeroes.Combat;
 
 namespace OverlayHeroes.Runtime
 {
 
 public class StatusEffectHandler : MonoBehaviour
 {
-    private Dictionary<StatusEffectType, Coroutine> activeEffects = new Dictionary<StatusEffectType, Coroutine>();
+    private readonly Dictionary<StatusEffectType, ActiveStatus> activeEffects = new Dictionary<StatusEffectType, ActiveStatus>();
 
     public float m_PoisonMeter { get; private set; }
     public float m_FreezeMeter { get; private set; }
@@ -62,55 +63,62 @@ public class StatusEffectHandler : MonoBehaviour
 
         Logging.Instance.Log($"Applying Status Effect Meter of type {effect.EffectType.ToString()} and intensity {effect.Buildup} to {gameObject.name}.", LoggingLevel.Verbose);
 
+        float resistance = self.GetCombatantState().Resistance(ToDamageType(effect.EffectType));
+        int stacks = activeEffects.TryGetValue(effect.EffectType, out ActiveStatus active) ? active.Stacks : 0;
+        float buildup = effect.Buildup * Mathf.Max(0f, 100f - resistance * Mathf.Pow(1.1f, stacks)) * .01f;
+        float threshold = 100f * Mathf.Pow(1.25f, stacks);
+
         switch (effect.EffectType)
         {
             case StatusEffectType.Poison:
-                m_PoisonMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistancePoison) * .01f;
-                if (m_PoisonMeter >= 100f)
+                m_PoisonMeter += buildup;
+                if (m_PoisonMeter >= threshold)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Freeze:
-                m_FreezeMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceFreeze) * .01f;
-                if (m_FreezeMeter >= 100f)
+                m_FreezeMeter += buildup;
+                if (m_FreezeMeter >= threshold)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Curse:
-                m_CurseMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceCurse) * .01f;
-                if (m_CurseMeter >= 100f)
+                m_CurseMeter += buildup;
+                if (m_CurseMeter >= threshold)
                     ApplyEffect(effect);
                 break;
             case StatusEffectType.Bleed:
-                m_BleedMeter += effect.Buildup * (100f - self.m_CurrentActorStats.s_ResistanceBleed) * .01f;
-                if (m_BleedMeter >= 100f)
+                m_BleedMeter += buildup;
+                if (m_BleedMeter >= threshold)
                     ApplyEffect(effect);
                 break;
         }
     }
 
-    private void ApplyEffect(object parameter)
+    private void ApplyEffect(StatusEffectInfo effect)
     {
         if (self == null)
             TryGetComponent(out self);
 
-        StatusEffectInfo effect = parameter as StatusEffectInfo;
         if (effect != null && effect.Target == self)
         {
             Logging.Instance.Log($"{gameObject.name} is affected by {effect.EffectType} for {effect.Duration} seconds.", LoggingLevel.Verbose);
 
-            // Current implementation allows multiple effects of the same type to stack in duration and magnitude.
-            // Uncomment the following lines to prevent stacking and replace existing effects instead.
-            if (activeEffects.ContainsKey(effect.EffectType))
+            int stacks = 1;
+            if (activeEffects.TryGetValue(effect.EffectType, out ActiveStatus existing))
             {
-                StopCoroutine(activeEffects[effect.EffectType]); // Replace existing effect
+                stacks = existing.Stacks + 1;
+                StopCoroutine(existing.Routine);
+                existing.Dispose();
             }
 
+            effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
             CombatEvents.StatusActivated.Publish(effect);
-            Coroutine effectRoutine = StartCoroutine(HandleEffect(effect));
-            activeEffects[effect.EffectType] = effectRoutine;
+            var status = new ActiveStatus(stacks);
+            activeEffects[effect.EffectType] = status;
+            status.Routine = StartCoroutine(HandleEffect(effect, status));
         }
     }
 
-    private IEnumerator HandleEffect(StatusEffectInfo effect)
+    private IEnumerator HandleEffect(StatusEffectInfo effect, ActiveStatus status)
     {
         float elapsedTime = 0f;
 
@@ -122,10 +130,11 @@ public class StatusEffectHandler : MonoBehaviour
             elapsedTime += effect.TickInterval;
         }
 
-        EndEffect(effect);
+        EndEffect(effect, status);
         Logging.Instance.Log($"{gameObject.name} is no longer affected by {effect.EffectType}.", LoggingLevel.Verbose);
         CombatEvents.StatusExpired.Publish(effect);
-        activeEffects.Remove(effect.EffectType);
+        if (activeEffects.TryGetValue(effect.EffectType, out ActiveStatus current) && ReferenceEquals(current, status))
+            activeEffects.Remove(effect.EffectType);
     }
 
     private void ProcessEffect(StatusEffectInfo effect)
@@ -165,30 +174,16 @@ public class StatusEffectHandler : MonoBehaviour
                 break;
         }
     }
-    private void EndEffect(StatusEffectInfo effect)
+    private void EndEffect(StatusEffectInfo effect, ActiveStatus status)
     {
-        switch (effect.EffectType)
-        {
-            case StatusEffectType.Poison:
-                EndPoison(effect);
-                break;
-            case StatusEffectType.Freeze:
-                EndFreeze(effect);
-                break;
-            case StatusEffectType.Curse:
-                EndCurse(effect);
-                break;
-            case StatusEffectType.Bleed:
-                EndBleed(effect);
-                break;
-        }
+        status.Dispose();
     }
 
     private void ApplyPoison(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} becomes poisoned!", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_AttackDamage *= 0.75f; // Reduce damage output by 25%
-        self.m_CurrentActorStats.s_StaminaRegeneration *= 0.5f; // Reduce stamina regeneration by 50%
+        AddModifier(effect, CombatStat.AttackDamage, .75f);
+        AddModifier(effect, CombatStat.StaminaRegeneration, .5f);
         m_PoisonMeter = 0f; // Reset poison meter
     }
     private void PoisonTick(StatusEffectInfo effect)
@@ -196,19 +191,12 @@ public class StatusEffectHandler : MonoBehaviour
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Poison, false));
         self.ProcessStamina(effect.Magnitude * .25f);   // deal stamina damage as well
     }
-    private void EndPoison(StatusEffectInfo effect)
-    {
-        Logging.Instance.Log($"Poison effect on {effect.Target.name} has ended", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_AttackDamage /= 0.75f; // Reset damage output
-        self.m_CurrentActorStats.s_StaminaRegeneration /= 0.5f; // Reset stamina regeneration
-    }
-
     private void ApplyFreeze(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_AttackSpeed *= 0.1f; // Reduce attack speed by 50%
-        self.m_CurrentActorStats.s_DodgeChance *= 0.1f; // Reduce dodge chance by 50%
-        self.m_CurrentActorStats.s_PhysicalResistance *= .5f; // Reduce physical damage resistance by 50%
+        AddModifier(effect, CombatStat.AttackSpeed, .1f);
+        AddModifier(effect, CombatStat.DodgeChance, .1f);
+        AddModifier(effect, CombatStat.PhysicalResistance, .5f);
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
         m_FreezeMeter = 0f; // Reset freeze meter
     }
@@ -216,40 +204,24 @@ public class StatusEffectHandler : MonoBehaviour
     {
         //self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
     }
-    private void EndFreeze(StatusEffectInfo effect)
-    {
-        Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_AttackSpeed /= 0.1f; // Restore attack speed
-        self.m_CurrentActorStats.s_DodgeChance /= 0.1f; // Restore dodge chance
-        self.m_CurrentActorStats.s_PhysicalResistance /= .5f; // Restore physical damage resistance
-    }
-
     private void ApplyCurse(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Cursed", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_ArcaneResistance *= 0.5f; // Reduce magic damage resistance by 50%
-        self.m_CurrentActorStats.s_MiracleResistance *= 0.5f; // Reduce holy damage resistance by 50%
-        self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
+        AddModifier(effect, CombatStat.ArcaneResistance, .5f);
+        AddModifier(effect, CombatStat.HolyResistance, .5f);
+        AddModifier(effect, CombatStat.HealingEfficiency, .5f);
         m_CurseMeter = 0f; // Reset curse meter
     }
     private void CurseTick(StatusEffectInfo effect)
     {
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Curse, false));
     }
-    private void EndCurse(StatusEffectInfo effect)
-    {
-        Logging.Instance.Log($"{effect.Target.name} is no longer Cursed", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_ArcaneResistance /= 0.5f; // Reduce magic damage resistance by 50%
-        self.m_CurrentActorStats.s_MiracleResistance /= 0.5f; // Reduce holy damage resistance by 50%
-        self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
-    }
-
     private void ApplyBleed(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Bleeding", LoggingLevel.Verbose);
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false));
-        self.m_CurrentActorStats.s_MiracleEfficiency *= 0.5f; // Reduce healing efficiency by 50%
-        self.m_CurrentActorStats.s_HealthRegeneration *= 0.5f; // Reduce health regeneration by 50%
+        AddModifier(effect, CombatStat.HealingEfficiency, .5f);
+        AddModifier(effect, CombatStat.HealthRegeneration, .5f);
         m_BleedMeter = 0f; // Reset bleed meter
     }
     private void BleedTick(StatusEffectInfo effect)
@@ -257,11 +229,45 @@ public class StatusEffectHandler : MonoBehaviour
         // damage is percentage based, so Magnitude is a percentage of max health per tick
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.m_CurrentActorStats.s_MaximumHealth * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false));
     }
-    private void EndBleed(StatusEffectInfo effect)
+    private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {
-        Logging.Instance.Log($"{effect.Target.name} is no longer Bleeding", LoggingLevel.Verbose);
-        self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
-        self.m_CurrentActorStats.s_HealthRegeneration /= 0.5f; // Restore health regeneration
+        if (!activeEffects.TryGetValue(effect.EffectType, out ActiveStatus status)) return;
+        string group = "status:" + effect.EffectType;
+        status.Handles.Add(self.ApplyModifier(new CombatModifier(group, stat, ModifierOperation.Multiply,
+            multiplier, group, ModifierStackingPolicy.Replace)));
+    }
+
+    private static float DiminishingStackMultiplier(int stacks, float factor)
+    {
+        float total = 0f;
+        float contribution = 1f;
+        for (int i = 0; i < stacks; i++) { total += contribution; contribution *= Mathf.Clamp01(factor); }
+        return total;
+    }
+
+    private static DamageType ToDamageType(StatusEffectType type)
+    {
+        switch (type)
+        {
+            case StatusEffectType.Poison: return DamageType.Poison;
+            case StatusEffectType.Freeze: return DamageType.Freeze;
+            case StatusEffectType.Curse: return DamageType.Curse;
+            case StatusEffectType.Bleed: return DamageType.Bleed;
+            default: return DamageType.Physical;
+        }
+    }
+
+    private sealed class ActiveStatus : IDisposable
+    {
+        public ActiveStatus(int stacks) => Stacks = stacks;
+        public int Stacks { get; }
+        public Coroutine Routine { get; set; }
+        public List<IDisposable> Handles { get; } = new List<IDisposable>();
+        public void Dispose()
+        {
+            foreach (IDisposable handle in Handles) handle.Dispose();
+            Handles.Clear();
+        }
     }
 }
 }

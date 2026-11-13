@@ -93,6 +93,8 @@ namespace OverlayHeroes.Combat
         public float MaximumStamina { get; set; }
         public float StaminaRegeneration { get; set; }
         public float AttackDamage { get; set; }
+        public float AttackSpeed { get; set; }
+        public float AlchemyEfficiency { get; set; }
         public float CriticalChance { get; set; }
         public float CriticalMultiplier { get; set; }
         public float DodgeChance { get; set; }
@@ -134,6 +136,7 @@ namespace OverlayHeroes.Combat
             Stamina = Clamp(stamina ?? stats.MaximumStamina, 0f, stats.MaximumStamina);
             IsAlive = Health > 0f;
             IsTargetable = IsAlive;
+            Modifiers = new ModifierSet();
         }
 
         public string Id { get; }
@@ -144,6 +147,46 @@ namespace OverlayHeroes.Combat
         public bool IsAlive { get; private set; }
         public bool IsTargetable { get; private set; }
         public bool PreventOneShot { get; set; }
+        public ModifierSet Modifiers { get; }
+
+        public float GetStat(CombatStat stat)
+        {
+            float baseValue;
+            switch (stat)
+            {
+                case CombatStat.HealthRegeneration: baseValue = Stats.HealthRegeneration; break;
+                case CombatStat.StaminaRegeneration: baseValue = Stats.StaminaRegeneration; break;
+                case CombatStat.AttackDamage: baseValue = Stats.AttackDamage; break;
+                case CombatStat.AttackSpeed: baseValue = Stats.AttackSpeed; break;
+                case CombatStat.AlchemyEfficiency: baseValue = Stats.AlchemyEfficiency; break;
+                case CombatStat.DodgeChance: baseValue = Stats.DodgeChance; break;
+                case CombatStat.HealingEfficiency: baseValue = Stats.HealingEfficiency; break;
+                case CombatStat.PhysicalResistance: baseValue = Stats.PhysicalResistance; break;
+                case CombatStat.ArcaneResistance: baseValue = Stats.ArcaneResistance; break;
+                case CombatStat.HolyResistance: baseValue = Stats.HolyResistance; break;
+                case CombatStat.PoisonResistance: baseValue = Stats.PoisonResistance; break;
+                case CombatStat.FreezeResistance: baseValue = Stats.FreezeResistance; break;
+                case CombatStat.CurseResistance: baseValue = Stats.CurseResistance; break;
+                case CombatStat.BleedResistance: baseValue = Stats.BleedResistance; break;
+                default: baseValue = 0f; break;
+            }
+            return Modifiers.Evaluate(stat, baseValue);
+        }
+
+        public float Resistance(DamageType type)
+        {
+            switch (type)
+            {
+                case DamageType.Physical: return GetStat(CombatStat.PhysicalResistance);
+                case DamageType.Arcane: return GetStat(CombatStat.ArcaneResistance);
+                case DamageType.Holy: return GetStat(CombatStat.HolyResistance);
+                case DamageType.Poison: return GetStat(CombatStat.PoisonResistance);
+                case DamageType.Freeze: return GetStat(CombatStat.FreezeResistance);
+                case DamageType.Curse: return GetStat(CombatStat.CurseResistance);
+                case DamageType.Bleed: return GetStat(CombatStat.BleedResistance);
+                default: return 0f;
+            }
+        }
 
         internal void ApplyDamage(float amount)
         {
@@ -239,7 +282,7 @@ namespace OverlayHeroes.Combat
             if (target == null || !target.IsAlive || !target.IsTargetable || request.Amount <= 0f)
                 return new DamageResult(0f, false, true, false);
 
-            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.Stats.DodgeChance))
+            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
             {
                 Record(CombatTraceKind.Miss, request.Source, target, 0f);
                 return new DamageResult(0f, false, true, false);
@@ -247,7 +290,7 @@ namespace OverlayHeroes.Combat
 
             bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
             float damage = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
-            damage *= 1f - Clamp(target.Stats.Resistance(request.DamageType), 0f, 100f) * .01f;
+            damage *= 1f - Clamp(target.Resistance(request.DamageType), 0f, 100f) * .01f;
             damage = Math.Max(0f, damage);
 
             if (target.PreventOneShot && damage >= target.Health && target.Health > target.Stats.MaximumHealth * .9f)
@@ -266,7 +309,7 @@ namespace OverlayHeroes.Combat
             if (target == null || !target.IsAlive || request.Amount <= 0f)
                 return 0f;
 
-            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.Stats.DodgeChance))
+            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
             {
                 Record(CombatTraceKind.Miss, request.Source, target, 0f);
                 return 0f;
@@ -274,7 +317,7 @@ namespace OverlayHeroes.Combat
 
             bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
             float amount = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
-            amount *= Math.Max(0f, target.Stats.HealingEfficiency);
+            amount *= Math.Max(0f, target.GetStat(CombatStat.HealingEfficiency));
             float before = target.Health;
             target.ApplyHealing(amount);
             float applied = target.Health - before;
@@ -298,8 +341,10 @@ namespace OverlayHeroes.Combat
                 return;
             float beforeHealth = target.Health;
             float beforeStamina = target.Stamina;
-            target.ApplyHealing(target.Stats.HealthRegeneration * target.Stats.HealingEfficiency * seconds);
-            target.ApplyStamina(target.Stats.StaminaRegeneration * Math.Max(0f, staminaMultiplier) * seconds);
+            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) *
+                target.GetStat(CombatStat.HealingEfficiency) * seconds);
+            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) *
+                Math.Max(0f, staminaMultiplier) * seconds);
             float restored = target.Health - beforeHealth + target.Stamina - beforeStamina;
             if (restored > 0f)
                 Record(CombatTraceKind.Regeneration, target, target, restored);
@@ -332,7 +377,7 @@ namespace OverlayHeroes.Combat
             {
                 CombatantState attacker = turn % 2 == 0 ? first : second;
                 CombatantState target = turn % 2 == 0 ? second : first;
-                resolver.Damage(new DamageRequest(attacker, target, attacker.Stats.AttackDamage,
+                resolver.Damage(new DamageRequest(attacker, target, attacker.GetStat(CombatStat.AttackDamage),
                     attacker.Stats.CriticalChance, attacker.Stats.CriticalMultiplier, DamageType.Physical));
                 clock.Advance(1d);
             }

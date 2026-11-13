@@ -32,8 +32,8 @@ test in the same change whenever a classification is intentionally resolved.
 | `EnemyMenu` unsubscribes different lambda instances | Defect | Phase 2 |
 | `EnemyCanvas`, `XPText`, and `LevelUpButton` leave subscriptions behind | Defect | Phase 2 / UI slice |
 | `HeroBuffHandler` subscribes in a MonoBehaviour constructor and never unsubscribes | Defect | Phase 2 |
-| Replacing a status coroutine skips cleanup; multiply/divide restoration can corrupt stats | Defect | Phase 4 |
-| `StatusEffectApplier` argument semantics differ from `StatusEffectInfo` construction order | Defect | Phase 4 |
+| Replacing a status coroutine skips cleanup; multiply/divide restoration can corrupt stats | Fixed in Phase 4: exact modifier handles own cleanup and refreshed effects replace their coroutine safely | Phase 4 |
+| `StatusEffectApplier` argument semantics differ from `StatusEffectInfo` construction order | Fixed in Phase 4 | Phase 4 |
 | Dead actors remain target candidates while delayed destruction runs | Fixed in Phase 3: domain death clears targetability immediately | Phase 3 |
 | `GameManager.GameOver` unsubscribes the wrong enemy-party handler | Defect | Phase 2 |
 | `Hero.LevelUpAvailable` always returns true and affordability is partly UI-owned | Defect | Phase 5 |

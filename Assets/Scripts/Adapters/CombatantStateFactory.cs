@@ -36,6 +36,8 @@ namespace OverlayHeroes.Runtime
             combatStats.MaximumStamina = stats.s_MaximumStamina;
             combatStats.StaminaRegeneration = stats.s_StaminaRegeneration;
             combatStats.AttackDamage = stats.s_AttackDamage;
+            combatStats.AttackSpeed = stats.s_AttackSpeed;
+            combatStats.AlchemyEfficiency = stats.s_AlchemyEfficiency;
             combatStats.CriticalChance = stats.s_CriticalChance;
             combatStats.CriticalMultiplier = stats.s_CriticalDamageMultiplier;
             combatStats.DodgeChance = stats.s_DodgeChance;

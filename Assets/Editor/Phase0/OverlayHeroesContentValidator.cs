@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using OverlayHeroes.Runtime;
 
 namespace OverlayHeroes.Phase0
 {
@@ -64,6 +65,7 @@ namespace OverlayHeroes.Phase0
             ValidateZonesAndLevels(issues);
             ValidateAuthoredContentExists(issues);
             ValidateHeroClasses(issues);
+            ValidateAuthoredAbilities(issues);
             ValidateResourceLoads(issues);
             ValidateMissingScripts(issues);
             return issues;
@@ -198,6 +200,19 @@ namespace OverlayHeroes.Phase0
                         $"HeroClass {heroClass.intValue} is also used by {existing}; party lookup may be ambiguous."));
                 else
                     classes.Add(heroClass.intValue, path);
+            }
+        }
+
+        private static void ValidateAuthoredAbilities(ICollection<ValidationIssue> issues)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:Ability", new[] { "Assets/Resources/Abilities" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                Ability ability = AssetDatabase.LoadAssetAtPath<Ability>(path);
+                if (ability == null || !ability.UsesAuthoredPipeline)
+                    continue;
+                foreach (string error in ability.ValidateAuthoredDefinition())
+                    issues.Add(new ValidationIssue(ValidationSeverity.Error, path, error));
             }
         }
 

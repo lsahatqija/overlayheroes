@@ -1,7 +1,10 @@
 {
   "name": "OverlayHeroes.Phase0.Editor",
   "rootNamespace": "OverlayHeroes.Phase0",
-  "references": [],
+  "references": [
+    "OverlayHeroes.Runtime",
+    "OverlayHeroes.Core"
+  ],
   "includePlatforms": [
     "Editor"
   ],

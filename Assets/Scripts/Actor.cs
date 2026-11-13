@@ -160,11 +160,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         {
             if (ability != null && ability.CanUse())
             {
-                StartCoroutine(BusyCooldown(1f * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
-                StartCoroutine(AbilityCooldown(ability, ability.cooldown * (1f / m_CurrentActorStats.s_AttackSpeed) + 1f));
+                float attackSpeed = Mathf.Max(.01f, GetCombatantState().GetStat(CombatStat.AttackSpeed));
+                StartCoroutine(BusyCooldown(1f * (1f / attackSpeed) + 1f));
+                StartCoroutine(AbilityCooldown(ability, ability.CooldownSeconds * (1f / attackSpeed) + 1f));
                 ability.Use(m_CurrentActorStats);
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}", LoggingLevel.Verbose);
-                ProcessStamina(ability.staminaCost);
+                ProcessStamina(ability.StaminaCost);
                 SetActorSprite(ActorSpriteState.Attack);
                 break;
             }
@@ -218,7 +219,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         {
             EnsureCombatRuntime();
             m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
-                healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier));
+                healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier, healInfo.CanBeDodged));
             SyncFromCombatant();
         }
     }
@@ -276,6 +277,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         EnsureCombatRuntime();
         return CombatantState;
     }
+
+    public IDisposable ApplyModifier(CombatModifier modifier) => GetCombatantState().Modifiers.Apply(modifier);
 
     protected void RebuildCombatantState()
     {
