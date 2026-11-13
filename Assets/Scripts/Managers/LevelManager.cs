@@ -56,7 +56,7 @@ public class LevelManager : MonoBehaviour<GameSettings>
         curWaveInLevel = 0;
         inBossWave = false;
 
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => ProgressLevel());
+        //EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => ProgressLevel());
 
         return enemyWave;
     }
@@ -78,6 +78,7 @@ public class LevelManager : MonoBehaviour<GameSettings>
             {
                 inBossWave = false;
                 EventBus.Publish(GameEvent.BossDefeated, zones[currentZone].levels[currentLevelInZone]);
+
             }
             
             Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
@@ -90,7 +91,11 @@ public class LevelManager : MonoBehaviour<GameSettings>
             curWaveInLevel = 0;
             maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
         }
-       
+        else
+        {
+            EventBus.Publish(GameEvent.WaveCompleted, zones[currentZone].levels[currentLevelInZone]);
+        }
+
         // we pick a random wave from the list, excluding the first wave
         // this lets us use a small number of defined waves for longer levels
         int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
@@ -122,12 +127,36 @@ public class LevelManager : MonoBehaviour<GameSettings>
         //enemyManager.InitializeLevel(enemyWave);
     }
 
-    void CommenceBoss()
+    public void ProgressWave()
     {
-        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].bossWave;
-        //enemyManager.InitializeLevel(enemyWave);
+        curWaveInLevel++;
+        curWaveInLevel = Mathf.Clamp(curWaveInLevel, 0, maxWavesInLevel - 1);
+    }
 
-        EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
+    public EnemyWave GetCurrentWave()
+    {
+        if (inBossWave)
+            return zones[currentZone].levels[currentLevelInZone].bossWave;
+        else
+        {
+            int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
+            return zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
+        }
+    }
+
+    public bool IsLastWaveInLevel()
+    {
+        return curWaveInLevel >= maxWavesInLevel;
+    }
+
+    public bool IsLastLevelInZone()
+    {
+        return currentLevelInZone >= zones[currentZone].levels.Count - 1;
+    }
+
+    public bool IsLastZone()
+    {
+        return currentZone >= zones.Count - 1;
     }
 
     public void ResetToCheckpoint()
@@ -175,4 +204,18 @@ public class LevelManager : MonoBehaviour<GameSettings>
         return new Vector2(currentZone, zones.Count);
     }
 
+    internal void ProgressToNextLevel()
+    {
+        Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
+        currentLevelInZone++;
+        curWaveInLevel = 0;
+    }
+
+    internal void ProgressToNextZone()
+    {
+        Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
+        currentZone++;
+        curWaveInLevel = 0;
+        currentLevelInZone = 0;
+    }
 }

@@ -79,6 +79,7 @@ public enum GameEvent
 
     // Game
     GameStarted,
+    WaveCompleted,
     LevelCompleted,
     ZoneCompleted,
     GameOver,
