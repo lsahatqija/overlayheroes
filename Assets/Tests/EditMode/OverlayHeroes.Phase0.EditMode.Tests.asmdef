@@ -3,7 +3,8 @@
   "rootNamespace": "OverlayHeroes.Phase0.Tests",
   "references": [
     "OverlayHeroes.Phase0.Editor",
-    "OverlayHeroes.Runtime"
+    "OverlayHeroes.Runtime",
+    "OverlayHeroes.Core"
   ],
   "includePlatforms": [
     "Editor"

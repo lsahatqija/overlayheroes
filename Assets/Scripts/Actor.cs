@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
+using OverlayHeroes.Combat;
 
 namespace OverlayHeroes.Runtime
 {
@@ -30,6 +31,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     protected bool m_Busy;
     [HideInInspector] public bool m_Targetable;
     [HideInInspector] public bool m_IsAlive;
+    public CombatantState CombatantState { get; private set; }
+
+    CombatResolver m_CombatResolver;
 
     protected List<Ability> m_Abilities;
 
@@ -64,21 +68,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         if (!m_Resting)
             CastAbility();
 
-        // regenerate health over time
-        m_CurrentHealth.Value = Mathf.Clamp(m_CurrentHealth.Value + m_CurrentActorStats.s_HealthRegeneration * m_CurrentActorStats.s_MiracleEfficiency * Time.deltaTime, 0, m_CurrentActorStats.s_MaximumHealth);
-        
-        // regenerate stamina over time
-        float staminaRegen = m_CurrentActorStats.s_StaminaRegeneration * Time.deltaTime;
-        if (m_Resting)
+        EnsureCombatRuntime();
+        m_CombatResolver.Regenerate(CombatantState, Time.deltaTime, m_Resting ? m_RestStaminaBonus : 1f);
+        SyncFromCombatant();
+        if (m_Resting && CombatantState.Stamina >= CombatantState.Stats.MaximumStamina)
         {
-            staminaRegen *= m_RestStaminaBonus;
-            if (m_CurrentStamina.Value >= m_CurrentActorStats.s_MaximumStamina)
-            {
-                m_Resting = false;
-                animator.SetBool("Recovery", false);
-            }
+            m_Resting = false;
+            animator.SetBool("Recovery", false);
         }
-        m_CurrentStamina.Value = Mathf.Clamp(m_CurrentStamina.Value + staminaRegen, 0, m_CurrentActorStats.s_MaximumStamina);
     }
 
     public virtual void InitializeActor()
@@ -151,6 +148,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
         m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
         m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
+        RebuildCombatantState();
     }
 
     public virtual void CastAbility()
@@ -189,67 +187,26 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         a.isUseable = true;
     }
 
-    public void TakeDamage(object parameter)
+    public void TakeDamage(DamageInfo damage)
     {
-        DamageInfo damage = parameter as DamageInfo;
         if (damage != null && damage.Target == this)
         {
-            DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, damage.DamageAmount, false, false, damage.DamageType);
+            EnsureCombatRuntime();
+            CombatantState.PreventOneShot = PreventOneShot;
+            DamageResult result = m_CombatResolver.Damage(new DamageRequest(
+                damage.Attacker?.GetCombatantState(), CombatantState, damage.DamageAmount,
+                damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged));
 
-            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance && damage.CanBeDodged)
+            DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
+                result.Critical, result.Missed, damage.DamageType);
+            if (result.Killed)
             {
-                damageObject.Miss = true;
+                Die(damage);
+                animator?.SetBool("Death", true);
             }
-            else
-            {
-                bool IsCrit = UnityEngine.Random.value < damage.CritChance;
-                float finalDamage = IsCrit ? damage.DamageAmount * damage.CritMultiplier : damage.DamageAmount;
-                if (IsCrit)
-                {
-                    damageObject.Crit = true;
-                    damageObject.DamageAmount = finalDamage;
-                }
-                switch (damage.DamageType)
-                {
-                    case DamageType.Physical:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_PhysicalResistance) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Arcane:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ArcaneResistance) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Holy:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_MiracleResistance) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Poison:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistancePoison) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Freeze:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceFreeze) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Curse:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceCurse) * .01f, 0f, finalDamage);
-                        break;
-                    case DamageType.Bleed:
-                        finalDamage = Mathf.Clamp(finalDamage * (100f - m_CurrentActorStats.s_ResistanceBleed) * .01f, 0f, finalDamage);
-                        break;
-                }       // apply resistances
-
-                // prevent one shots if enabled and above 90% health
-                if (PreventOneShot && finalDamage >= m_CurrentHealth.Value && m_CurrentHealth.Value > m_CurrentActorStats.s_MaximumHealth * .9f)
-                {
-                    finalDamage = m_CurrentHealth.Value - 1;
-                }
-
-                // Apply damage logic here (reduce health, trigger animations, etc.)
-                m_CurrentHealth.Value -= finalDamage;
-                if (m_CurrentHealth.Value <= 0)
-                {
-                    Die(damage);
-                    animator.SetBool("Death", true);
-                }
-                else
-                    animator.Play("Damaged");
-            }
+            else if (!result.Missed)
+                animator?.Play("Damaged");
+            SyncFromCombatant();
 
             CombatEvents.DamageResolved.Publish(damageObject);
         }
@@ -259,25 +216,22 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     {
         if (healInfo != null && healInfo.Target == this)
         {
-            if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
-                return;
-
-            bool IsCrit = UnityEngine.Random.value < healInfo.CritChance;
-            float finalHeal = IsCrit ? healInfo.HealAmount * healInfo.CritMultiplier : healInfo.HealAmount;
-            m_CurrentHealth.Value = Mathf.Clamp(m_CurrentHealth.Value + finalHeal * m_CurrentActorStats.s_MiracleEfficiency, 1f, m_CurrentActorStats.s_MaximumHealth);
+            EnsureCombatRuntime();
+            m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
+                healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier));
+            SyncFromCombatant();
         }
     }
 
     public void ProcessStamina(float delta)
     {
-        // reduce or increase (or neither) stamina based on delta
-        m_CurrentStamina.Value -= delta;
-        if (m_CurrentStamina.Value < 0)
+        EnsureCombatRuntime();
+        if (m_CombatResolver.SpendStamina(CombatantState, delta))
         {
-            m_CurrentStamina.Value = 0;
             m_Resting = true;
-            animator.SetBool("Recovery", true);
+            animator?.SetBool("Recovery", true);
         }
+        SyncFromCombatant();
     }
 
     public virtual void Die(object parameter)
@@ -288,7 +242,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         DamageInfo damage = parameter as DamageInfo;
         Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}", LoggingLevel.Verbose);
 
-        m_IsAlive = false;
+        SyncFromCombatant();
 
         SetActorSprite(ActorSpriteState.Death);
     }
@@ -315,6 +269,59 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     public float HealthPercentage()
     {
         return m_CurrentHealth.Value / m_CurrentActorStats.s_MaximumHealth;
+    }
+
+    public CombatantState GetCombatantState()
+    {
+        EnsureCombatRuntime();
+        return CombatantState;
+    }
+
+    protected void RebuildCombatantState()
+    {
+        if (m_CurrentActorStats == null)
+            return;
+
+        CombatantState = CombatantStateFactory.Create(GetInstanceID().ToString(),
+            this is Hero ? CombatFaction.Heroes : CombatFaction.Enemies, m_CurrentActorStats,
+            m_CurrentHealth.Value, m_CurrentStamina.Value, PreventOneShot);
+        EnsureResolver();
+        SyncFromCombatant();
+    }
+
+    private void EnsureCombatRuntime()
+    {
+        if (CombatantState == null)
+            RebuildCombatantState();
+        else if (m_CurrentActorStats != null)
+            CombatantStateFactory.UpdateStats(CombatantState, m_CurrentActorStats);
+        EnsureResolver();
+    }
+
+    private void EnsureResolver()
+    {
+        if (m_CombatResolver == null)
+            m_CombatResolver = new CombatResolver(new UnityRandomSource(), new UnityCombatClock());
+    }
+
+    private void SyncFromCombatant()
+    {
+        if (CombatantState == null)
+            return;
+        m_CurrentHealth.Value = CombatantState.Health;
+        m_CurrentStamina.Value = CombatantState.Stamina;
+        m_IsAlive = CombatantState.IsAlive;
+        m_Targetable = CombatantState.IsTargetable;
+    }
+
+    private sealed class UnityRandomSource : IRandomSource
+    {
+        public float NextUnit() => UnityEngine.Random.value;
+    }
+
+    private sealed class UnityCombatClock : ICombatClock
+    {
+        public double Now => Time.timeAsDouble;
     }
 
     public float StaminaPercentage()

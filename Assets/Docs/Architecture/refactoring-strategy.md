@@ -473,13 +473,13 @@ Exit criterion: combat-critical flows no longer depend on `Action<object>`.
 
 ### Phase 3 — Extract combat runtime
 
-- **Status: not started.**
-- [ ] Introduce pure runtime stats, combatant state, clock, and random interfaces.
-- [ ] Adapt current Hero/Enemy MonoBehaviours as views over domain combatants.
-- [ ] Move damage, healing, stamina, regeneration, death, and targetability into
+- **Status: complete (2026-11-13).** Resume at Phase 4.
+- [x] Introduce pure runtime stats, combatant state, clock, and random interfaces.
+- [x] Adapt current Hero/Enemy MonoBehaviours as views over domain combatants.
+- [x] Move damage, healing, stamina, regeneration, death, and targetability into
   the resolver/domain.
-- [ ] Keep old ScriptableObjects through adapter factories.
-- [ ] Add reproducible seeded battle traces using the new random source, clock,
+- [x] Keep old ScriptableObjects through adapter factories.
+- [x] Add reproducible seeded battle traces using the new random source, clock,
   and trace sink.
 
 Exit criterion: a headless test can simulate a battle without GameObjects.

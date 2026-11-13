@@ -93,6 +93,7 @@ public class Hero : Actor
 
         m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
         m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
+        RebuildCombatantState();
     }
     #endregion
 

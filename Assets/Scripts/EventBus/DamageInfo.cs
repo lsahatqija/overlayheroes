@@ -25,14 +25,4 @@ public class DamageInfo
     }
 }
 
-public enum DamageType
-{
-    Physical,
-    Arcane,
-    Holy,
-    Poison,
-    Freeze,
-    Curse,
-    Bleed
-}
 }

@@ -49,6 +49,9 @@ public class Enemy : Actor
     {
         m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
+        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
+        RebuildCombatantState();
     }
 
     public override void Deinitialize(object parameter)
