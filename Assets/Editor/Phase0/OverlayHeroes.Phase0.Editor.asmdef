@@ -1,0 +1,16 @@
+{
+  "name": "OverlayHeroes.Phase0.Editor",
+  "rootNamespace": "OverlayHeroes.Phase0",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

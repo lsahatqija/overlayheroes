@@ -431,101 +431,118 @@ first-party namespaces and assemblies.
 
 ### Phase 0 — Baseline and safety rails
 
-- Record supported build targets and produce a clean player build.
-- Add EditMode characterization tests for stat scaling, damage, healing,
+- **Status: complete (2026-11-13).** Resume at Phase 1.
+- [x] Record supported build targets and produce a Windows x64 player build.
+- [x] Add EditMode characterization tests for stat scaling, damage, healing,
   targeting, status buildup, wave progression, and XP spending.
-- Add a minimal PlayMode smoke test for bootstrap, recruitment, and one wave.
-- Capture representative balance values and seeded combat traces.
-- Fix only correctness blockers that prevent reliable characterization.
+- [x] Add a minimal PlayMode smoke test for scene bootstrap, the recruitment
+  surface, and runtime access to authored zone/wave content.
+- [x] Capture representative balance values and deterministic formula
+  checkpoints. Full seeded battle traces are deferred to Phase 3 because the
+  legacy runtime has no injectable random source, clock, or trace sink.
+- [x] Capture overlay UI references at 1920x1080 and 1280x720.
+- [x] Fix only correctness blockers that prevent reliable characterization.
 
 Exit criterion: reproducible build and tests describing current intended
 behavior, including explicitly accepted quirks.
 
 ### Phase 1 — Compilation boundaries
 
-- Introduce first-party namespaces and asmdefs.
-- Remove runtime imports of UnityEditor, NUnit, Visual Scripting, and unused
-  framework namespaces.
-- Create separate Runtime, Editor, and Tests assemblies.
-- Add validation for missing references, duplicate content IDs, and Resources
-  assumptions.
+- **Status: not started.**
+- [ ] Introduce first-party namespaces and asmdefs.
+- [x] Remove runtime imports of UnityEditor and NUnit required for the Phase 0
+  player build.
+- [ ] Remove runtime Visual Scripting and unused framework imports.
+- [ ] Create separate Runtime, Editor, and Tests assemblies.
+- [x] Add baseline validation for missing script references and required authored
+  content.
+- [ ] Add validation for duplicate content IDs and Resources assumptions.
 
 Exit criterion: clean Editor and player compilation with assembly dependency
 rules preventing presentation/platform code from entering the domain.
 
 ### Phase 2 — Typed contracts and lifecycle cleanup
 
-- Introduce typed events alongside the existing EventBus.
-- Move one feature slice at a time and bridge legacy events temporarily.
-- Give every subscription explicit ownership and disposal.
-- Remove managers that exist only to route already-targeted messages.
+- **Status: not started.**
+- [ ] Introduce typed events alongside the existing EventBus.
+- [ ] Move one feature slice at a time and bridge legacy events temporarily.
+- [ ] Give every subscription explicit ownership and disposal.
+- [ ] Remove managers that exist only to route already-targeted messages.
 
 Exit criterion: combat-critical flows no longer depend on `Action<object>`.
 
 ### Phase 3 — Extract combat runtime
 
-- Introduce pure runtime stats, combatant state, clock, and random interfaces.
-- Adapt current Hero/Enemy MonoBehaviours as views over domain combatants.
-- Move damage, healing, stamina, regeneration, death, and targetability into the
-  resolver/domain.
-- Keep old ScriptableObjects through adapter factories.
+- **Status: not started.**
+- [ ] Introduce pure runtime stats, combatant state, clock, and random interfaces.
+- [ ] Adapt current Hero/Enemy MonoBehaviours as views over domain combatants.
+- [ ] Move damage, healing, stamina, regeneration, death, and targetability into
+  the resolver/domain.
+- [ ] Keep old ScriptableObjects through adapter factories.
+- [ ] Add reproducible seeded battle traces using the new random source, clock,
+  and trace sink.
 
 Exit criterion: a headless test can simulate a battle without GameObjects.
 
 ### Phase 4 — Ability and status pipeline
 
-- Separate targeting, conditions, costs, cooldowns, effects, and VFX cues.
-- Migrate existing abilities one hero/enemy family at a time.
-- Replace direct stat mutation with modifier handles and explicit stacking.
-- Add content validation and deterministic tests for every migrated ability.
+- **Status: not started.**
+- [ ] Separate targeting, conditions, costs, cooldowns, effects, and VFX cues.
+- [ ] Migrate existing abilities one hero/enemy family at a time.
+- [ ] Replace direct stat mutation with modifier handles and explicit stacking.
+- [ ] Add content validation and deterministic tests for every migrated ability.
 
 Exit criterion: a new conventional ability can be authored by composing existing
 targeting/effect assets; custom abilities require only a focused strategy.
 
 ### Phase 5 — Progression and economy
 
-- Replace duplicate level/game progression paths with one state machine.
-- Make XP spending atomic: validate and spend inside one application operation.
-- Rename the shared XP currency to **Essence** throughout domain and UI while
+- **Status: not started.**
+- [ ] Replace duplicate level/game progression paths with one state machine.
+- [ ] Make XP spending atomic: validate and spend inside one application operation.
+- [ ] Rename the shared XP currency to **Essence** throughout domain and UI while
   preserving serialized migrations.
-- Separate encounter state, persistent campaign state, and presentation delays.
-- Introduce versioned save DTOs once persistence requirements are confirmed.
-- Model NG+ cycle and unbounded scaling explicitly; use numeric caps or a large-
-  number representation before ordinary numeric types can overflow.
+- [ ] Separate encounter state, persistent campaign state, and presentation delays.
+- [ ] Introduce versioned save DTOs once persistence requirements are confirmed.
+- [ ] Model NG+ cycle and unbounded scaling explicitly; use numeric caps or a
+  large-number representation before ordinary numeric types can overflow.
 
 Exit criterion: progression can be tested through all zone/level/boss boundaries
 without waiting for coroutines.
 
 ### Phase 6 — Tarot, items, and dialogue
 
-- Build tarot and item loadouts on the shared effect/modifier system.
-- Keep inventory ownership separate from equipped effects.
-- Move dialogue selection and queuing into a coordinator; keep the view limited
-  to display, advance, and skip.
-- Add localization keys instead of using authored display text as identifiers.
+- **Status: not started.**
+- [ ] Build tarot and item loadouts on the shared effect/modifier system.
+- [ ] Keep inventory ownership separate from equipped effects.
+- [ ] Move dialogue selection and queuing into a coordinator; keep the view
+  limited to display, advance, and skip.
+- [ ] Add localization keys instead of using authored display text as identifiers.
 
 Exit criterion: tarot and items are additive modules, not branches inside Actor
 or manager classes.
 
 ### Phase 7 — UI Toolkit and platform hardening
 
-- Create PanelSettings, shared USS tokens, reusable elements, and binding
+- **Status: not started.**
+- [ ] Create PanelSettings, shared USS tokens, reusable elements, and binding
   conventions, then migrate uGUI panels by vertical slice.
-- Convert polling UI to event-driven presenters.
-- Separate corpse/effect timing from domain membership and targetability.
-- Isolate transparent-window behavior behind a Windows adapter.
-- Keep the overlay progressing while unfocused and define suspend/resume catch-up
-  semantics for sleep, lock, and application restart.
-- Reduce or replace string-based Resources loading with serialized catalogs or
-  Addressables if project scale justifies it.
+- [ ] Convert polling UI to event-driven presenters.
+- [ ] Separate corpse/effect timing from domain membership and targetability.
+- [ ] Isolate transparent-window behavior behind a Windows adapter.
+- [ ] Keep the overlay progressing while unfocused and define suspend/resume
+  catch-up semantics for sleep, lock, and application restart.
+- [ ] Reduce or replace string-based Resources loading with serialized catalogs
+  or Addressables if project scale justifies it.
 
 Exit criterion: UI and overlay changes do not change combat behavior.
 
 ### Phase 8 — Remove compatibility layer
 
-- Delete the legacy EventBus and obsolete manager APIs after all callers move.
-- Remove temporary adapters and migrate remaining serialized fields safely.
-- Run full content validation, regression tests, and target builds.
+- **Status: not started.**
+- [ ] Delete the legacy EventBus and obsolete manager APIs after all callers move.
+- [ ] Remove temporary adapters and migrate remaining serialized fields safely.
+- [ ] Run full content validation, regression tests, and target builds.
 
 ## Change-management rules
 

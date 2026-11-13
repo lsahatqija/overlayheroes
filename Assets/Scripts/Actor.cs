@@ -258,7 +258,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     {
         HealInfo healInfo = parameter as HealInfo;
 
-        if (healInfo != null || healInfo.Target == this.gameObject)
+        if (healInfo != null && healInfo.Target == this)
         {
             if (UnityEngine.Random.value < m_CurrentActorStats.s_DodgeChance)
                 return;

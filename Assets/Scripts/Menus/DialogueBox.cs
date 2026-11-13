@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
-using NUnit.Framework;
 using Sisus.Init;
 
 public class DialogueBox : MonoBehaviour<HeroManager>
