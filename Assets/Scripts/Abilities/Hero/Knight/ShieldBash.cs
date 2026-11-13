@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Shield Bash", menuName = "Ability/Knight/Shield Bash")]
 public class ShieldBash : Ability
@@ -31,4 +33,5 @@ public class ShieldBash : Ability
 
         return false;
     }
+}
 }

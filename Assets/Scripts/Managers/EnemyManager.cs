@@ -1,8 +1,10 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using System.Data.Common;
 using Sisus.Init;
+
+namespace OverlayHeroes.Runtime
+{
 
 [Service]
 public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
@@ -166,4 +168,5 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         }
         m_Enemies.Clear();
     }
+}
 }

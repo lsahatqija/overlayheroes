@@ -2,7 +2,8 @@
   "name": "OverlayHeroes.Phase0.EditMode.Tests",
   "rootNamespace": "OverlayHeroes.Phase0.Tests",
   "references": [
-    "OverlayHeroes.Phase0.Editor"
+    "OverlayHeroes.Phase0.Editor",
+    "OverlayHeroes.Runtime"
   ],
   "includePlatforms": [
     "Editor"

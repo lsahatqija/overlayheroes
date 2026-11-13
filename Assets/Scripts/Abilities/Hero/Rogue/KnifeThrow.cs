@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Knife Throw", menuName = "Ability/Rogue/Knife Throw")]
 public class KnifeThrow : Ability
 {
@@ -38,4 +41,5 @@ public class KnifeThrow : Ability
 
         return false;
     }
+}
 }

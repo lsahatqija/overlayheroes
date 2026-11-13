@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu (fileName = "Healing Spell", menuName = "Ability/Cleric/HealingSpell")]
 public class HealingSpell : Ability
 {
@@ -45,4 +48,5 @@ public class HealingSpell : Ability
 
         return false;
     }
+}
 }

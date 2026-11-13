@@ -393,7 +393,7 @@ MonoBehaviour:
   toClients: 4
   definingType:
     scriptAssetGuid: 5048ae5e6cb1dd94f94da6654cc98247
-    TypeNameAndAssembly: HeroManager, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.HeroManager, OverlayHeroes.Runtime
 --- !u!1 &435703376
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,7 +628,7 @@ MonoBehaviour:
   toClients: 6
   definingType:
     scriptAssetGuid: 6940a0a75ebeb3545ab3f80dc07fab20
-    TypeNameAndAssembly: EnemySpawnPositionService, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.EnemySpawnPositionService, OverlayHeroes.Runtime
 --- !u!114 &524974473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -678,7 +678,7 @@ MonoBehaviour:
   toClients: 1
   definingType:
     scriptAssetGuid: 754679a1219dccc42ac3696343b44121
-    TypeNameAndAssembly: HeroRecruiterMenu, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.HeroRecruiterMenu, OverlayHeroes.Runtime
 --- !u!1 &677744574
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,7 +991,7 @@ MonoBehaviour:
   toClients: 6
   definingType:
     scriptAssetGuid: 0fa67057568ebfe408c476aab04d1596
-    TypeNameAndAssembly: HeroSpawnPositionService, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.HeroSpawnPositionService, OverlayHeroes.Runtime
 --- !u!114 &789692610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1193,7 +1193,7 @@ MonoBehaviour:
   toClients: 4
   definingType:
     scriptAssetGuid: 27c431efdb2978f48a24ede3cc2885a4
-    TypeNameAndAssembly: LevelManager, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.LevelManager, OverlayHeroes.Runtime
 --- !u!1 &1069577334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1471,7 +1471,7 @@ MonoBehaviour:
   toClients: 4
   definingType:
     scriptAssetGuid: 6f59a94c3990cc7468dcd3d5f1704a78
-    TypeNameAndAssembly: EnemyManager, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.EnemyManager, OverlayHeroes.Runtime
 --- !u!1 &1445243418
 GameObject:
   m_ObjectHideFlags: 0

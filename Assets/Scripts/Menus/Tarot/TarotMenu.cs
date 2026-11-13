@@ -4,6 +4,9 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Rendering;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class TarotMenu : Menu
 {
     // replace this with card SOs
@@ -93,4 +96,5 @@ public class TarotMenu : Menu
         if (itemNameText != null)
             itemNameText.SetText(itemName);
     }
+}
 }

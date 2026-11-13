@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "RecruitList", menuName = "RecruitList", order = 1)]
 public class RecruitList : ScriptableObject
 {
@@ -20,4 +23,5 @@ public class RecruitList : ScriptableObject
             heroPrefabs.Remove(heroPrefab);
         }
     }
+}
 }

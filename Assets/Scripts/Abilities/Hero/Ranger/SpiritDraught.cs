@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "SpiritDraught", menuName = "Ability/Ranger/SpiritDraught")]
 public class SpiritDraught : Ability
 {
@@ -41,4 +44,5 @@ public class SpiritDraught : Ability
 
         return false;
     }
+}
 }

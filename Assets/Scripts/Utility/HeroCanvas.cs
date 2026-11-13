@@ -3,6 +3,9 @@ using Sisus.Init;
 using TMPro;
 using UnityEngine.UI;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
 {
     Hero m_Hero;
@@ -61,4 +64,5 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
             m_StaminaBar.value = m_Hero.StaminaPercentage();
         }
     }
+}
 }

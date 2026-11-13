@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 {
@@ -229,4 +232,5 @@ class NumberInfo
 class StatusTextInfo
 {
     public StatusEffectType effectType;
+}
 }

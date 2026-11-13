@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "GameSettings", menuName = "Settings/Game Settings", order = 1)]
 public class GameSettingsSO : ScriptableObject
 {
@@ -33,4 +36,5 @@ public enum Languages
     Japanese,
     Chinese,
     Korean
+}
 }

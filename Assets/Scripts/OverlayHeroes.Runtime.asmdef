@@ -1,0 +1,20 @@
+{
+  "name": "OverlayHeroes.Runtime",
+  "rootNamespace": "OverlayHeroes.Runtime",
+  "references": [
+    "OverlayHeroes.Core",
+    "InitArgs",
+    "InitArgs.Services",
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

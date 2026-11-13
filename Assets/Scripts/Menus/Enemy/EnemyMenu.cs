@@ -4,6 +4,9 @@ using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 {
     LevelManager m_LevelManager;
@@ -95,4 +98,5 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     {
         zoneProgressSlider.value = m_LevelManager.GetZoneProgression().x / m_LevelManager.GetZoneProgression().y;
     }
+}
 }

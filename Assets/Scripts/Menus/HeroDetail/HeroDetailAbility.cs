@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HeroDetailAbility : MonoBehaviour
 {
     [SerializeField] Image abilityIcon;
@@ -133,4 +136,5 @@ public class HeroDetailAbility : MonoBehaviour
 
         return $"{scalingAttribute}\n{scalingFactor}";
     }
+}
 }

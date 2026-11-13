@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "ScytheCleave", menuName = "Ability/Herald/ScytheCleave")]
 public class ScytheCleave : Ability
 {
@@ -31,4 +34,5 @@ public class ScytheCleave : Ability
 
         return false;
     }
+}
 }

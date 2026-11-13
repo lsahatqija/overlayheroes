@@ -7,6 +7,9 @@ using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
@@ -143,4 +146,5 @@ public class Hero : Actor
         yield return new WaitForSeconds(3f);
         quipText.SetText("");
     }
+}
 }

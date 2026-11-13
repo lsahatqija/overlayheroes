@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, LevelManager>
 {
     HeroManager m_HeroManager;
@@ -72,4 +75,5 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
         
         m_HeroManager.AddHeroToParty(hero);
     }
+}
 }

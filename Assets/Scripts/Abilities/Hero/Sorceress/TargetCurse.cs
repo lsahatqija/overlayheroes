@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
@@ -28,4 +31,5 @@ public class TargetCurse : Ability
 
         return false;
     }
+}
 }

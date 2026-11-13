@@ -5,6 +5,9 @@ using System.Collections;
 using System.Collections.Generic;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class DialogueBox : MonoBehaviour<HeroManager>
 {
     HeroManager m_heroManager;
@@ -148,4 +151,5 @@ struct DialogueData
         this.portrait = portrait;
         this.isRight = isRight;
     }
+}
 }

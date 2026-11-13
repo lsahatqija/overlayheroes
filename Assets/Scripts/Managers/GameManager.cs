@@ -2,6 +2,9 @@ using UnityEngine;
 using Sisus.Init;
 using System;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager, EconomyManager>
 {
@@ -201,4 +204,5 @@ public enum GameState
     Defeat,     // all heroes are dead, game over
     Victory,    // all enemies are dead, level completed
     Resting,    // between zones, heroes can rest and recover, and the player can itemize in a relaxed state
+}
 }

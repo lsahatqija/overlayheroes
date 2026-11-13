@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HeroBuffHandler : MonoBehaviour
 {
     public HeroBuffHandler()
@@ -17,4 +20,5 @@ public class HeroBuffHandler : MonoBehaviour
             // Apply buff logic here (increase stats, visual effects, etc.)
         }
     }
+}
 }

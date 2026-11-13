@@ -1,3 +1,5 @@
+namespace OverlayHeroes.Runtime
+{
 public class Constants
 {
     public const string HERO_TAG = "Hero";
@@ -23,4 +25,5 @@ public class Constants
     public const float CHARACTER_SPACING_MAX = 2.0f;
 
     public const float EXPERIENCE_SCALING = 1f;
+}
 }

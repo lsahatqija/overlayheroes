@@ -3,6 +3,9 @@ using Sisus.Init;
 using TMPro;
 using UnityEngine.UI;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class EnemyCanvas : MonoBehaviour<Enemy>
 {
     Enemy m_Enemy;
@@ -54,4 +57,5 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
             m_StaminaBar.value = m_Enemy.StaminaPercentage();
         }
     }
+}
 }

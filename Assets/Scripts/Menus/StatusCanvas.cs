@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class StatusCanvas : MonoBehaviour
 {
     StatusEffectHandler m_StatusEffectHandler;
@@ -53,4 +56,5 @@ public class StatusCanvas : MonoBehaviour
             m_BleedMeter.value = m_StatusEffectHandler.m_BleedMeter / 100f;
         }
     }
+}
 }

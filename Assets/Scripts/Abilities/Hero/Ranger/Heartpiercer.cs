@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Heartpiercer", menuName = "Ability/Ranger/Heartpiercer")]
 public class Heartpiercer : Ability
 {
@@ -38,4 +41,5 @@ public class Heartpiercer : Ability
 
         return false;
     }
+}
 }

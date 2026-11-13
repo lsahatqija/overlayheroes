@@ -63,6 +63,8 @@ namespace OverlayHeroes.Phase0
             ValidateBuildScenes(issues);
             ValidateZonesAndLevels(issues);
             ValidateAuthoredContentExists(issues);
+            ValidateHeroClasses(issues);
+            ValidateResourceLoads(issues);
             ValidateMissingScripts(issues);
             return issues;
         }
@@ -179,6 +181,42 @@ namespace OverlayHeroes.Phase0
             RequireAssets("t:HeroData", "Assets/Resources", "hero definitions", issues);
             RequireAssets("t:EnemyData", "Assets/Resources", "enemy definitions", issues);
             RequireAssets("t:Ability", "Assets/Resources/Abilities", "ability definitions", issues);
+        }
+
+        private static void ValidateHeroClasses(ICollection<ValidationIssue> issues)
+        {
+            var classes = new Dictionary<int, string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:HeroData", new[] { "Assets/Resources" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                UnityEngine.Object asset = AssetDatabase.LoadMainAssetAtPath(path);
+                if (asset == null) continue;
+                SerializedProperty heroClass = new SerializedObject(asset).FindProperty("HeroClass");
+                if (heroClass == null) continue;
+                if (classes.TryGetValue(heroClass.intValue, out string existing))
+                    issues.Add(new ValidationIssue(ValidationSeverity.Warning, path,
+                        $"HeroClass {heroClass.intValue} is also used by {existing}; party lookup may be ambiguous."));
+                else
+                    classes.Add(heroClass.intValue, path);
+            }
+        }
+
+        private static void ValidateResourceLoads(ICollection<ValidationIssue> issues)
+        {
+            RequireResource("Prefabs/DamageNumber", "GameObject", issues);
+            RequireResource("Settings/GameSettings", "GameSettingsSO", issues);
+            RequireResource("Settings/VisualFXSettings", "VisualFXSettingsSO", issues);
+            RequireAssets("t:ZoneSO", "Assets/Resources/Levels/Zones", "loadable zones", issues);
+            RequireAssets("t:Prefab", "Assets/Resources/Prefabs/Heroes/FinalHeroes", "recruitable hero prefabs", issues);
+        }
+
+        private static void RequireResource(string resourcePath, string expectedType, ICollection<ValidationIssue> issues)
+        {
+            UnityEngine.Object[] matches = Resources.LoadAll(resourcePath);
+            int matching = matches.Count(asset => asset != null && asset.GetType().Name == expectedType);
+            if (matching != 1)
+                issues.Add(new ValidationIssue(ValidationSeverity.Error, "Resources/" + resourcePath,
+                    $"Expected one {expectedType} at this Resources path, found {matching}."));
         }
 
         private static void RequireAssets(

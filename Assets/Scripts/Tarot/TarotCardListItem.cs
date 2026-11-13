@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -55,4 +57,5 @@ public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerEx
         }
     }
 
+}
 }

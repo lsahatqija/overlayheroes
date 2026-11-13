@@ -2,6 +2,9 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 public abstract class Ability : ScriptableObject
 {
     public string abilityName;
@@ -135,4 +138,5 @@ public abstract class Ability : ScriptableObject
         scaledBuildup = statusEffectBuildup * currentStats.s_AlchemyEfficiency;
         scaledStatusDamage = statusEffectDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactorStatus);
     }
+}
 }

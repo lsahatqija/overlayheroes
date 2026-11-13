@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Nuke", menuName = "Ability/Enemy/Nuke")]
 [Tooltip("Deal damage to all heroes.")]
@@ -35,4 +37,5 @@ public class EA_Nuke : Ability
 
         return false;
     }
+}
 }

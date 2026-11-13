@@ -5,6 +5,9 @@ using System.Linq;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 {
@@ -238,4 +241,5 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         return null;
     }
 
+}
 }

@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Holy Strike", menuName = "Ability/Cleric/Holy Strike")]
 public class HolyStrike : Ability
 {
@@ -29,4 +32,5 @@ public class HolyStrike : Ability
 
         return false;
     }
+}
 }

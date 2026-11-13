@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class StatusEffectInfo
 {
     public Actor Caster;      // Who applied the effect
@@ -29,4 +32,5 @@ public enum StatusEffectType
     Freeze,
     Curse,
     Bleed
+}
 }

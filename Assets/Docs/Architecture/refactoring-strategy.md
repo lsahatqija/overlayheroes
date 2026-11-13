@@ -448,15 +448,15 @@ behavior, including explicitly accepted quirks.
 
 ### Phase 1 — Compilation boundaries
 
-- **Status: not started.**
-- [ ] Introduce first-party namespaces and asmdefs.
+- **Status: complete (2026-11-13).** Resume at Phase 2.
+- [x] Introduce first-party namespaces and asmdefs.
 - [x] Remove runtime imports of UnityEditor and NUnit required for the Phase 0
   player build.
-- [ ] Remove runtime Visual Scripting and unused framework imports.
-- [ ] Create separate Runtime, Editor, and Tests assemblies.
+- [x] Remove runtime Visual Scripting and unused framework imports.
+- [x] Create separate Runtime, Editor, and Tests assemblies.
 - [x] Add baseline validation for missing script references and required authored
   content.
-- [ ] Add validation for duplicate content IDs and Resources assumptions.
+- [x] Add validation for duplicate content IDs and Resources assumptions.
 
 Exit criterion: clean Editor and player compilation with assembly dependency
 rules preventing presentation/platform code from entering the domain.

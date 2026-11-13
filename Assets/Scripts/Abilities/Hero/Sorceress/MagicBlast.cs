@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Magic Blast", menuName = "Ability/Sorceress/Magic Blast")]
 public class MagicBlast : Ability
 {
@@ -37,4 +40,5 @@ public class MagicBlast : Ability
         return false;
     }
 
+}
 }

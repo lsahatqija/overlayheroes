@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "SoulClaim", menuName = "Ability/Herald/SoulClaim")]
 public class SoulClaim : Ability
 {
@@ -38,4 +41,5 @@ public class SoulClaim : Ability
 
         return false;
     }
+}
 }

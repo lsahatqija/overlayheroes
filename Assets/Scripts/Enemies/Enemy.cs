@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System;
 using UnityEngine.EventSystems;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class Enemy : Actor
 {
     [SerializeField] EnemyData m_enemyData;
@@ -77,4 +80,5 @@ public class Enemy : Actor
     {
         return m_enemyData;
     }
+}
 }

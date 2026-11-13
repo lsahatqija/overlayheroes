@@ -3,6 +3,9 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class TarotDetailMenu : Menu
 {
     [SerializeField] Image cardImage;
@@ -53,4 +56,5 @@ public class TarotDetailMenu : Menu
             panel.SetActive(show);
         }
     }
+}
 }

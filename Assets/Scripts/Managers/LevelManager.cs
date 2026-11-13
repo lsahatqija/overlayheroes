@@ -2,6 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class LevelManager : MonoBehaviour<GameSettings>
 {
@@ -217,4 +220,5 @@ public class LevelManager : MonoBehaviour<GameSettings>
         curWaveInLevel = 0;
         currentLevelInZone = 0;
     }
+}
 }

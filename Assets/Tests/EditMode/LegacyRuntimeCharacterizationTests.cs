@@ -213,8 +213,9 @@ namespace OverlayHeroes.Phase0.Tests
 
         private static Type RuntimeType(string name)
         {
+            string fullName = "OverlayHeroes.Runtime." + name;
             Type type = AppDomain.CurrentDomain.GetAssemblies()
-                .Select(assembly => assembly.GetType(name, false))
+                .Select(assembly => assembly.GetType(fullName, false))
                 .FirstOrDefault(candidate => candidate != null);
             Assert.That(type, Is.Not.Null, $"Runtime type '{name}' was not found.");
             return type;

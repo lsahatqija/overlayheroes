@@ -2,12 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
-using Unity.VisualScripting;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelManager>
 {
@@ -441,4 +442,4 @@ public enum ActorSpriteState
     Death,
     LevelUp
 }
-
+}

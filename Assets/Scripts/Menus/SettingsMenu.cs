@@ -3,6 +3,9 @@ using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 {
     GameSettings m_GameSettings;
@@ -35,4 +38,5 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_GameSettings.SetCharacterSize(slider.value);
         m_characterSizeValue.SetText(m_characterSizeSlider.value.ToString("F2"));
     }
+}
 }

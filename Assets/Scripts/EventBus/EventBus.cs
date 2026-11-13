@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+namespace OverlayHeroes.Runtime
+{
+
 public static class EventBus
 {
     private static Dictionary<GameEvent, Action<object>> eventDictionary = new Dictionary<GameEvent, Action<object>>();
@@ -100,4 +103,4 @@ public enum GameEvent
     ExperiencePointsChanged,
     GoldChanged,
 }
-
+}

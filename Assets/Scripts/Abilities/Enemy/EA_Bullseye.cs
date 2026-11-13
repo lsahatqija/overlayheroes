@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Bullseye", menuName = "Ability/Enemy/Bullseye")]
@@ -37,4 +40,5 @@ public class EA_Bullseye : Ability
 
         return false;
     }
+}
 }

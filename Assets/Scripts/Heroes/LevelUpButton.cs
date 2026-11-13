@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     EconomyManager m_EconomyManager;
@@ -74,4 +77,5 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         m_EconomyManager = economyManager;
         this.hero = hero;
     }
+}
 }

@@ -3,6 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class StatusEffectHandler : MonoBehaviour
 {
     private Dictionary<StatusEffectType, Coroutine> activeEffects = new Dictionary<StatusEffectType, Coroutine>();
@@ -264,4 +267,5 @@ public class StatusEffectHandler : MonoBehaviour
         self.m_CurrentActorStats.s_MiracleEfficiency /= 0.5f; // Restore healing efficiency
         self.m_CurrentActorStats.s_HealthRegeneration /= 0.5f; // Restore health regeneration
     }
+}
 }

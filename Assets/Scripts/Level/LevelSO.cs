@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Level", menuName = "ScriptableObjects/LevelSO", order = 1)]
 public class LevelSO : ScriptableObject
 {
@@ -21,4 +24,5 @@ public class Dialogue
     public string TalkerName;
     public Sprite DialoguePortrait;
     public string DialogueText;
+}
 }

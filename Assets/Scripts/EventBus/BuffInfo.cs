@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class BuffInfo
 {
     public Actor Caster;  // The hero or enemy casting the buff
@@ -32,4 +35,5 @@ public enum BuffType
     SpellWard,      // increase magical damage resistance
     Elemental,      // increase elemental damage
     Accursed,       // when aflicted by a status effect, apply that status effect to attacks
+}
 }

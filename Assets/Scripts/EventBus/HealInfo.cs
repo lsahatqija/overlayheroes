@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HealInfo
 {
     public Actor Healer; // Hero or Enemy dealing damage
@@ -16,4 +19,5 @@ public class HealInfo
         CritChance = critChance;
         CritMultiplier = critMult;
     }
+}
 }

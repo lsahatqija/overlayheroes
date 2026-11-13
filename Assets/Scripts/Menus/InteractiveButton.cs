@@ -2,6 +2,9 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.EventSystems;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class InteractiveButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     TextMeshProUGUI buttonText;
@@ -40,4 +43,5 @@ public class InteractiveButton : MonoBehaviour, IPointerEnterHandler, IPointerEx
             buttonText.SetText("");
         }
     }
+}
 }

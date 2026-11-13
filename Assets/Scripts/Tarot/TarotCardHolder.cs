@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     // TODO
@@ -72,4 +75,5 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
             EventBus.Publish(GameEvent.TarotCardInspect, tarotCard);
         }
     }
+}
 }

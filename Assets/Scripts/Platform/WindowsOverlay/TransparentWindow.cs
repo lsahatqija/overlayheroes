@@ -3,7 +3,10 @@ using System.Runtime.InteropServices;
 using System.Collections;
 using System.Collections.Generic;
 using System;
-using UnityEngine.Diagnostics;
+using UnityEngine.EventSystems;
+
+namespace OverlayHeroes.Platform.WindowsOverlay
+{
 
 public class TransparentWindow : MonoBehaviour
 {
@@ -64,8 +67,7 @@ public class TransparentWindow : MonoBehaviour
 
     private void Update()
     {
-        //SetClickThrough(Physics2D.OverlapPoint(CodeMonkey.Utils.UtilsClass.GetMouseWorldPosition()) == null);
-        SetClickThrough(!CodeMonkey.Utils.UtilsClass.IsPointerOverUI());
+        SetClickThrough(EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
 
     }
 
@@ -80,4 +82,5 @@ public class TransparentWindow : MonoBehaviour
             SetWindowLong(hWnd, GWL_EXSTYLE, WS_EX_LAYERED);
         }
     }
+}
 }

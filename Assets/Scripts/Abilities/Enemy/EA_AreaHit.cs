@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Area Hit", menuName = "Ability/Enemy/Area Hit")]
 [Tooltip("Hits 2 adjacent random targets in the hero party")]
 public class EA_AreaHit : Ability
@@ -37,4 +40,5 @@ public class EA_AreaHit : Ability
 
         return false;
     }
+}
 }

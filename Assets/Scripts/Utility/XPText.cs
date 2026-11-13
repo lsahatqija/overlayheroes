@@ -2,6 +2,9 @@ using UnityEngine;
 using Sisus.Init;
 using TMPro;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class XPText : MonoBehaviour<EconomyManager>
 {
     EconomyManager m_EconomyManager;
@@ -27,4 +30,5 @@ public class XPText : MonoBehaviour<EconomyManager>
             m_xpText.SetText($"XP {xp}");
         }
     }
+}
 }

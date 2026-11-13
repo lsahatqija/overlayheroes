@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Melee Cleave", menuName = "Ability/Enemy/Melee Cleave")]
 [Tooltip("Deal damage to two closest heroes.")]
@@ -39,4 +41,5 @@ public class EA_MeleeCleave : Ability
 
         return false;
     }
+}
 }

@@ -1,6 +1,9 @@
 using Sisus.Init;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class GameSettings : MonoBehaviour
 {
@@ -36,4 +39,5 @@ public class GameSettings : MonoBehaviour
         gameSettings.SaveSettings();
         EventBus.Publish(GameEvent.CharacterSizeChanged, size);
     }
+}
 }

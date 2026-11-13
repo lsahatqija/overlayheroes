@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Knight/Melee Strike")]
 public class MeleeStrike : Ability
 {
@@ -31,4 +34,5 @@ public class MeleeStrike : Ability
 
         return false;
     }
+}
 }

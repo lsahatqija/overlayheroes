@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, IPointerExitHandler
 {
     HeroManager m_heroManager;
@@ -53,4 +56,5 @@ public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, I
             Logging.Instance.Log("Hero component not found on the parent GameObject.", LoggingLevel.Info);
         }
     }
+}
 }

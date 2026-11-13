@@ -2,6 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class QuitButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] TextMeshProUGUI quitText;
@@ -36,4 +39,5 @@ public class QuitButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         Application.Quit();
     }
+}
 }

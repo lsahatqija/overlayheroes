@@ -1,0 +1,16 @@
+{
+  "name": "OverlayHeroes.Platform.WindowsOverlay",
+  "rootNamespace": "OverlayHeroes.Platform.WindowsOverlay",
+  "references": [
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

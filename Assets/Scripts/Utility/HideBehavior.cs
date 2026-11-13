@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HideBehavior : MonoBehaviour
 {
     bool isHidden = false;
@@ -49,4 +52,5 @@ public class HideBehavior : MonoBehaviour
 
         mainCamera.cullingMask = isHidden ? 0 : -1; // 0 = nothing, -1 = everything
     }
+}
 }

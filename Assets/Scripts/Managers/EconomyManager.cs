@@ -2,6 +2,9 @@ using Sisus.Init;
 using System;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class EconomyManager : MonoBehaviour<GameSettings>
 {
@@ -89,4 +92,5 @@ public class ActionStat<T>
         Value = Mathf.Max(0, currentValue);
     }
 
+}
 }

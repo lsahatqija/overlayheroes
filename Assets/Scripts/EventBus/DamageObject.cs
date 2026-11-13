@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class DamageObject
 {
     public Actor Attacker; // Hero or Enemy dealing damage
@@ -18,4 +21,5 @@ public class DamageObject
         Miss = miss;
         DamageType = damageType;
     }
+}
 }

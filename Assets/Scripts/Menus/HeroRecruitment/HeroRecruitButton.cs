@@ -1,9 +1,11 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -76,4 +78,5 @@ public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnter
     }
 
     
+}
 }

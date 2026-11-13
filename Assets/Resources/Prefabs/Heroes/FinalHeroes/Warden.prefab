@@ -259,7 +259,7 @@ MonoBehaviour:
   toClients: 6
   definingType:
     scriptAssetGuid: 8d05ae6f751b4104fba14d659b6b5fb7
-    TypeNameAndAssembly: Hero, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.Hero, OverlayHeroes.Runtime
 --- !u!114 &-5054836331803251499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,7 +276,7 @@ MonoBehaviour:
   toClients: 1
   definingType:
     scriptAssetGuid: 874369370ba56c646861748d349fbebc
-    TypeNameAndAssembly: StatusEffectHandler, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.StatusEffectHandler, OverlayHeroes.Runtime
 --- !u!1 &4419786423277181088
 GameObject:
   m_ObjectHideFlags: 0

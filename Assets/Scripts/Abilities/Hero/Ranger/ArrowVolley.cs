@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "ArrowVolley", menuName = "Ability/Ranger/ArrowVolley")]
 public class ArrowVolley : Ability
 {
@@ -33,4 +36,5 @@ public class ArrowVolley : Ability
 
         return false;
     }
+}
 }

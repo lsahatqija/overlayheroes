@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "DirgeOfDissonance", menuName = "Ability/Bard/DirgeOfDissonance")]
 public class DirgeOfDissonance : Ability
 {
@@ -34,4 +37,5 @@ public class DirgeOfDissonance : Ability
 
         return false;
     }
+}
 }

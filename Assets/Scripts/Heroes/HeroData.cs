@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "New Hero Data", order = 0)]
 public class HeroData : ScriptableObject
 {
@@ -46,4 +49,5 @@ public enum  HeroClass
     Rogue,
     Sorceress,
     Warden
+}
 }

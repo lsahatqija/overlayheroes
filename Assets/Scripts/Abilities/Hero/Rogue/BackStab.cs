@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Back Stab", menuName = "Ability/Rogue/Back Stab")]
 public class BackStab : Ability
 {
@@ -40,4 +43,5 @@ public class BackStab : Ability
 
         return false;
     }
+}
 }

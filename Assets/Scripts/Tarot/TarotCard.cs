@@ -1,6 +1,9 @@
 using UnityEngine;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "New Tarot Card", menuName = "Tarot/Tarot Card")]
 public class TarotCard : ScriptableObject<HeroManager, EnemyManager>
 {
@@ -30,4 +33,5 @@ public class TarotCard : ScriptableObject<HeroManager, EnemyManager>
         m_heroManager = heroManager;
         m_enemyManager = enemyManager;
     }
+}
 }

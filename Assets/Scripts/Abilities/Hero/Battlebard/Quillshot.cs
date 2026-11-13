@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Quillshot", menuName = "Ability/Bard/Quillshot")]
 public class Quillshot : Ability
 {
@@ -38,4 +41,5 @@ public class Quillshot : Ability
 
         return false;
     }
+}
 }

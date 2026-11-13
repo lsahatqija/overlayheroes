@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "PickSwing", menuName = "Ability/Warden/PickSwing")]
 public class PickSwing : Ability
 {
@@ -33,4 +36,5 @@ public class PickSwing : Ability
 
         return false;
     }
+}
 }

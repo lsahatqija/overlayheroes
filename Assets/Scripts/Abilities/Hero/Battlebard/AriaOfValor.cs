@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "AriaOfValor", menuName = "Ability/Bard/AriaOfValor")]
 public class AriaOfValor : Ability
 {
@@ -38,4 +41,5 @@ public class AriaOfValor : Ability
 
         return false;
     }
+}
 }

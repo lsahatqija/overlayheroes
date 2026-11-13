@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class Menu : MonoBehaviour<GameManager>
 {
     public GameManager m_GameManager { get; private set; }
@@ -26,4 +29,5 @@ public class Menu : MonoBehaviour<GameManager>
     {
         this.m_GameManager = gameManager;
     }
+}
 }

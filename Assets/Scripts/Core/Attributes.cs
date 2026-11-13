@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Serializable]
 public class Attributes
 {
@@ -27,4 +30,5 @@ public enum AttributeList
     Willpower,
     Constitution,
     Luck
+}
 }

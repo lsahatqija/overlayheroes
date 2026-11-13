@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class HeroDetailMenu : Menu
 {
     [SerializeField] List<GameObject> m_panels;
@@ -209,4 +212,4 @@ public class HeroDetailMenu : Menu
         }
     }
 }
-
+}

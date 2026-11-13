@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Magic Arrow", menuName = "Ability/Sorceress/Magic Arrow")]
 public class MagicArrow : Ability
@@ -54,4 +56,5 @@ public class MagicArrow : Ability
 
         return false;
     }
+}
 }

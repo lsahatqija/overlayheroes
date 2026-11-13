@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "BlastCharge", menuName = "Ability/Warden/BlastCharge")]
 public class BlastCharge : Ability
@@ -41,4 +43,5 @@ public class BlastCharge : Ability
 
         return false;
     }
+}
 }
