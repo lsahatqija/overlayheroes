@@ -7,13 +7,30 @@ using OverlayHeroes.Combat;
 namespace OverlayHeroes.Runtime
 {
     public enum AbilityTargetSide { Self, Allies, Enemies, Any }
-    public enum AbilityTargetPreference { Frontmost, Backmost, Random, LowestHealth, HighestHealth, All }
+    public enum AbilityTargetStatePreference
+    {
+        None,
+        Random,
+        HighestHealth,
+        LowestHealth,
+        NoStatusEffect,
+        HighestStamina,
+        LowestStamina,
+        Poisoned,
+        Frozen,
+        Cursed,
+        Bleeding
+    }
 
     [Serializable]
     public sealed class AbilityTargetingDefinition
     {
         public AbilityTargetSide side = AbilityTargetSide.Enemies;
-        public AbilityTargetPreference preference = AbilityTargetPreference.Frontmost;
+        public bool position1 = true;
+        public bool position2;
+        public bool position3;
+        public bool position4;
+        public AbilityTargetStatePreference statePreference;
         [Min(1)] public int maximumTargets = 1;
         public bool requireAlive = true;
         public bool requireTargetable = true;
@@ -177,30 +194,83 @@ namespace OverlayHeroes.Runtime
                     break;
             }
 
-            candidates = candidates.Where(candidate => IsAllowed(ability, candidate)).Distinct().ToList();
-            switch (ability.targeting.preference)
+            candidates = candidates.Where(candidate => IsAllowed(ability, candidate) && MatchesPosition(ability, candidate))
+                .Distinct().ToList();
+            switch (ability.targeting.statePreference)
             {
-                case AbilityTargetPreference.Backmost: candidates.Reverse(); break;
-                case AbilityTargetPreference.Random:
+                case AbilityTargetStatePreference.Random:
                     for (int i = candidates.Count - 1; i > 0; i--)
                     {
                         int index = UnityEngine.Random.Range(0, i + 1);
                         Actor temp = candidates[i]; candidates[i] = candidates[index]; candidates[index] = temp;
                     }
                     break;
-                case AbilityTargetPreference.LowestHealth:
+                case AbilityTargetStatePreference.LowestHealth:
                     candidates = candidates.OrderBy(candidate => candidate.HealthPercentage()).ToList();
                     break;
-                case AbilityTargetPreference.HighestHealth:
+                case AbilityTargetStatePreference.HighestHealth:
                     candidates = candidates.OrderByDescending(candidate => candidate.HealthPercentage()).ToList();
+                    break;
+                case AbilityTargetStatePreference.NoStatusEffect:
+                    candidates = candidates.OrderBy(HasStatusEffect).ToList();
+                    break;
+                case AbilityTargetStatePreference.LowestStamina:
+                    candidates = candidates.OrderBy(candidate => candidate.StaminaPercentage()).ToList();
+                    break;
+                case AbilityTargetStatePreference.HighestStamina:
+                    candidates = candidates.OrderByDescending(candidate => candidate.StaminaPercentage()).ToList();
+                    break;
+                case AbilityTargetStatePreference.Poisoned:
+                    candidates = OrderByStatus(candidates, StatusEffectType.Poison);
+                    break;
+                case AbilityTargetStatePreference.Frozen:
+                    candidates = OrderByStatus(candidates, StatusEffectType.Freeze);
+                    break;
+                case AbilityTargetStatePreference.Cursed:
+                    candidates = OrderByStatus(candidates, StatusEffectType.Curse);
+                    break;
+                case AbilityTargetStatePreference.Bleeding:
+                    candidates = OrderByStatus(candidates, StatusEffectType.Bleed);
                     break;
             }
 
-            if (ability.targeting.preference != AbilityTargetPreference.All &&
-                candidates.Count > ability.targeting.maximumTargets)
+            if (candidates.Count > ability.targeting.maximumTargets)
                 candidates.RemoveRange(ability.targeting.maximumTargets, candidates.Count - ability.targeting.maximumTargets);
             return candidates;
         }
+
+        public static bool IsPositionSelected(AbilityTargetingDefinition targeting, int position)
+        {
+            if (!targeting.position1 && !targeting.position2 && !targeting.position3 && !targeting.position4)
+                return position >= 1 && position <= 4;
+            switch (position)
+            {
+                case 1: return targeting.position1;
+                case 2: return targeting.position2;
+                case 3: return targeting.position3;
+                case 4: return targeting.position4;
+                default: return false;
+            }
+        }
+
+        private static bool MatchesPosition(Ability ability, Actor candidate)
+        {
+            if (ability.targeting.side == AbilityTargetSide.Self)
+                return true;
+            if (candidate.TryGetComponent(out AbilityTargetSlot slot))
+                return IsPositionSelected(ability.targeting, slot.AdjacentPosition);
+            int index = candidate is Hero
+                ? candidate.m_HeroManager.GetHeroParty().IndexOf((Hero)candidate)
+                : candidate is Enemy ? candidate.m_EnemyManager.GetEnemyList().IndexOf((Enemy)candidate) : -1;
+            return IsPositionSelected(ability.targeting, index + 1);
+        }
+
+        private static bool HasStatusEffect(Actor candidate) =>
+            candidate.TryGetComponent(out StatusEffectHandler handler) && handler.HasAnyActiveStatus;
+
+        private static List<Actor> OrderByStatus(IEnumerable<Actor> candidates, StatusEffectType type) =>
+            candidates.OrderByDescending(candidate =>
+                candidate.TryGetComponent(out StatusEffectHandler handler) && handler.HasActiveStatus(type)).ToList();
 
         private static bool IsAllowed(Ability ability, Actor candidate)
         {

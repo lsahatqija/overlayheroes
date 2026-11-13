@@ -22,7 +22,8 @@ namespace OverlayHeroes.EditorTools
             Ability ability = ScriptableObject.CreateInstance<Ability>();
             ability.abilityName = "Basic Damage Ability";
             ability.targeting.side = AbilityTargetSide.Enemies;
-            ability.targeting.preference = AbilityTargetPreference.Frontmost;
+            ability.targeting.position1 = true;
+            ability.targeting.statePreference = AbilityTargetStatePreference.None;
             ability.targeting.maximumTargets = 1;
             ability.cost.stamina = 10f;
             ability.cooldownDefinition.seconds = 5f;

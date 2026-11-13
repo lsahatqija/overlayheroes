@@ -32,7 +32,8 @@ namespace OverlayHeroes.Phase0.Tests
                 .SetValue(ability, true);
             ability.abilityName = "Test Strike";
             ability.targeting.side = AbilityTargetSide.Enemies;
-            ability.targeting.preference = AbilityTargetPreference.LowestHealth;
+            ability.targeting.position1 = true;
+            ability.targeting.statePreference = AbilityTargetStatePreference.LowestHealth;
             ability.damage.enabled = true;
             ability.damage.amount = 12f;
             ability.damage.type = DamageType.Arcane;
@@ -44,6 +45,26 @@ namespace OverlayHeroes.Phase0.Tests
 
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
             Object.DestroyImmediate(ability);
+        }
+
+        [Test]
+        public void PositionalTargetingAllowsAnyCombinationOfTheFourSlots()
+        {
+            var targeting = new AbilityTargetingDefinition { position1 = false, position2 = true, position4 = true };
+
+            Assert.That(AuthoredAbilityExecutor.IsPositionSelected(targeting, 1), Is.False);
+            Assert.That(AuthoredAbilityExecutor.IsPositionSelected(targeting, 2), Is.True);
+            Assert.That(AuthoredAbilityExecutor.IsPositionSelected(targeting, 3), Is.False);
+            Assert.That(AuthoredAbilityExecutor.IsPositionSelected(targeting, 4), Is.True);
+        }
+
+        [Test]
+        public void NoSelectedPositionMeansAllFourPositions()
+        {
+            var targeting = new AbilityTargetingDefinition { position1 = false };
+
+            for (int position = 1; position <= 4; position++)
+                Assert.That(AuthoredAbilityExecutor.IsPositionSelected(targeting, position), Is.True);
         }
     }
 }

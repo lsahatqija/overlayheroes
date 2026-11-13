@@ -10,6 +10,8 @@ namespace OverlayHeroes.Runtime
 public class StatusEffectHandler : MonoBehaviour
 {
     private readonly Dictionary<StatusEffectType, ActiveStatus> activeEffects = new Dictionary<StatusEffectType, ActiveStatus>();
+    public bool HasAnyActiveStatus => activeEffects.Count > 0;
+    public bool HasActiveStatus(StatusEffectType type) => activeEffects.ContainsKey(type);
 
     public float m_PoisonMeter { get; private set; }
     public float m_FreezeMeter { get; private set; }

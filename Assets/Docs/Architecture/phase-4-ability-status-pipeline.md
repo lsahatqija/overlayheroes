@@ -10,8 +10,9 @@ effect, and a presentation-only VFX cue.
 Create **Ability > Composed Ability**, or copy
 `Resources/Abilities/Templates/Basic Damage Ability.asset`. Configure:
 
-- target side, preference, maximum count, owner exclusion, alive/targetable
-  requirements, and target health range;
+- target side, any combination of the four positional slots, a separate state
+  preference, maximum count, owner exclusion, alive/targetable requirements,
+  and target health range;
 - owner health/stamina and minimum-valid-target conditions;
 - stamina cost and cooldown;
 - damage and healing independently, including amount, damage type, attribute
@@ -25,6 +26,13 @@ Assign the resulting asset to a hero or enemy data ability list. Existing
 subclassed ability assets are not migrated: they remain temporary compatibility
 while content is manually recreated in the composed authoring system, then may
 be deleted.
+
+Position selection happens before state preference. Summons use an
+`AbilityTargetSlot` component whose adjacent position (1–4) makes them eligible
+whenever that main position is selected. State preference then orders eligible
+targets by random choice, health, stamina, absence of active status effects, or
+the active Poison, Freeze, Curse, and Bleed effects. Selecting no positions is
+equivalent to selecting all four.
 
 ## Runtime boundaries
 

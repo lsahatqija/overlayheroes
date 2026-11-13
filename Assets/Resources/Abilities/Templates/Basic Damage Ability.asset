@@ -15,7 +15,11 @@ MonoBehaviour:
   useAuthoredPipeline: 1
   targeting:
     side: 2
-    preference: 0
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
     maximumTargets: 1
     requireAlive: 1
     requireTargetable: 1
