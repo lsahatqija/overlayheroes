@@ -56,14 +56,15 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             m_EnemyManager.ResetEnemies();
 
             EnemyWave enemyWave = m_LevelManager.InitializeLevel();
-            m_EnemyManager.InitializeLevel(enemyWave);
+            m_EnemyManager.InitializeWave(enemyWave);
 
             RequestGameStateChange(GameState.Fight);
 
             EventBus.Unsubscribe(GameEvent.HeroRecruited, StartGame);
 
             EventBus.Subscribe(GameEvent.HeroPartyWiped, GameOver);
-            EventBus.Subscribe(GameEvent.EnemyPartyWiped, LevelCompleted);
+            EventBus.Subscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
+            EventBus.Subscribe(GameEvent.LevelCompleted, LevelCompleted);
             EventBus.Subscribe(GameEvent.ZoneCompleted, ZoneCompleted);
 
             EventBus.Publish(GameEvent.GameStarted, this);
@@ -86,27 +87,65 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         ResetGame();
     }
 
-    public void LevelCompleted(object parameter)
-    {
-        RequestGameStateChange(GameState.Victory);
-        EventBus.Publish(GameEvent.LevelCompleted, this);
-        Invoke("ProgressLevel", 2f);
-    }
-
     public void ProgressLevel()
     {
         RequestGameStateChange(GameState.Fight);
 
-        EnemyWave enemyWave = m_LevelManager.ProgressLevel();
-        m_EnemyManager.InitializeLevel(enemyWave);
+        EnemyWave enemyWave = m_LevelManager.GetCurrentWave();
+        m_EnemyManager.InitializeWave(enemyWave);
+    }
+
+    public void WaveCompleted(object parameter)
+    {
+        RequestGameStateChange(GameState.Victory);
+        EventBus.Publish(GameEvent.WaveCompleted, this);
+
+        // check if there are more waves in the current level, if so, progress to the next wave, otherwise, progress to the next level
+        if (m_LevelManager.IsLastWaveInLevel())
+        {
+            EventBus.Publish(GameEvent.BossSpawned, this);
+            EventBus.Subscribe(GameEvent.BossDefeated, LevelCompleted);
+        }
+        else
+        {
+            m_LevelManager.ProgressWave();
+            Invoke("ProgressLevel", 2f);
+        }
+    }
+
+    public void LevelCompleted(object parameter)
+    {
+        // a level is a series of waves with a boss at the end, so when the boss is defeated, the level is completed
+        RequestGameStateChange(GameState.Resting);
+        EventBus.Publish(GameEvent.LevelCompleted, this);
+        EventBus.Unsubscribe(GameEvent.BossDefeated, LevelCompleted);
+
+        if (m_LevelManager.IsLastLevelInZone())
+        {
+            ZoneCompleted(null);
+        }
+        else
+        {
+            m_LevelManager.ProgressToNextLevel();
+            Invoke("ProgressLevel", 5f);
+        }
     }
 
     public void ZoneCompleted(object parameter)
     {
-        RequestGameStateChange(GameState.Victory);
-        
+        // a zone is a series of levels, so when the last level in a zone is completed, the zone is completed
+        RequestGameStateChange(GameState.Resting);        
         EventBus.Publish(GameEvent.ZoneCompleted, this);
-        Invoke("ProgressLevel", 2f);
+
+        if (m_LevelManager.IsLastZone())
+        {
+            Logging.Instance.Log("All zones completed! Game completed!");
+        }
+        else
+        {
+            m_LevelManager.ProgressToNextZone();
+            Invoke("ProgressLevel", 5f);
+        }
     }
 
     public void ResetGame()
@@ -146,6 +185,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 return newState == GameState.Menu || newState == GameState.Resting;
             case GameState.Victory:
                 return newState == GameState.Menu || newState == GameState.Fight || newState == GameState.Resting;
+            case GameState.Resting:
+                return newState == GameState.Menu || newState == GameState.Fight;
         }
 
         return false;

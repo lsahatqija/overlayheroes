@@ -36,7 +36,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         m_EnemyContainer = enemySpawnSlots[0].parent;
     }
 
-    public void InitializeLevel(EnemyWave wave)
+    public void InitializeWave(EnemyWave wave)
     {
         StartCoroutine(LevelProgressCountdown(wave));
     }
