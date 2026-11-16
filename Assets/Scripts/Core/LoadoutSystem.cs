@@ -5,8 +5,6 @@ using OverlayHeroes.Combat;
 namespace OverlayHeroes.Loadouts
 {
     public enum EffectActivation { Passive, Triggered, Active }
-    public enum InventoryAddResult { Stored, Pending }
-    public enum ItemRarity { Common, Uncommon, Rare, Epic, Legendary }
     public enum ItemAffixKind { Prefix, Suffix }
 
     public sealed class EffectDefinition
@@ -108,28 +106,6 @@ namespace OverlayHeroes.Loadouts
         public IReadOnlyList<CombatModifier> Modifiers { get; }
     }
 
-    public sealed class ItemInstance
-    {
-        internal ItemInstance(string instanceId, ItemBaseDefinition baseItem, ItemAffixDefinition prefix,
-            ItemAffixDefinition suffix, ItemRarity rarity, IReadOnlyList<CombatModifier> modifiers)
-        {
-            InstanceId = instanceId;
-            BaseItem = baseItem;
-            Prefix = prefix;
-            Suffix = suffix;
-            Rarity = rarity;
-            Modifiers = modifiers;
-        }
-
-        public string InstanceId { get; }
-        public ItemBaseDefinition BaseItem { get; }
-        public ItemAffixDefinition Prefix { get; }
-        public ItemAffixDefinition Suffix { get; }
-        public ItemRarity Rarity { get; }
-        public IReadOnlyList<CombatModifier> Modifiers { get; }
-        public bool IsFavorite { get; set; }
-    }
-
     public sealed class ItemCatalog
     {
         public ItemCatalog(IReadOnlyList<ItemBaseDefinition> baseItems,
@@ -169,148 +145,6 @@ namespace OverlayHeroes.Loadouts
                 result.Add(definition);
             }
             return result;
-        }
-    }
-
-    public sealed class ItemGenerationRules
-    {
-        public int AffixCount(ItemRarity rarity)
-        {
-            switch (rarity)
-            {
-                case ItemRarity.Common: return 0;
-                case ItemRarity.Uncommon: return 1;
-                default: return 2;
-            }
-        }
-    }
-
-    public static class ItemGenerator
-    {
-        public static ItemInstance Generate(string instanceId, ItemBaseDefinition baseItem,
-            ItemAffixDefinition prefix, ItemAffixDefinition suffix, ItemRarity rarity)
-        {
-            if (string.IsNullOrWhiteSpace(instanceId)) throw new ArgumentException("An instance id is required.", nameof(instanceId));
-            if (baseItem == null) throw new ArgumentNullException(nameof(baseItem));
-            if (prefix != null && prefix.Kind != ItemAffixKind.Prefix) throw new ArgumentException("Prefix slot requires a prefix.", nameof(prefix));
-            if (suffix != null && suffix.Kind != ItemAffixKind.Suffix) throw new ArgumentException("Suffix slot requires a suffix.", nameof(suffix));
-            var modifiers = new List<CombatModifier>(baseItem.Modifiers);
-            if (prefix != null) modifiers.AddRange(prefix.Modifiers);
-            if (suffix != null) modifiers.AddRange(suffix.Modifiers);
-            return new ItemInstance(instanceId, baseItem, prefix, suffix, rarity, modifiers);
-        }
-
-        public static ItemInstance Generate(string instanceId, ItemCatalog catalog, ItemRarity rarity,
-            IRandomSource random, ItemGenerationRules rules = null)
-        {
-            if (catalog == null) throw new ArgumentNullException(nameof(catalog));
-            if (random == null) throw new ArgumentNullException(nameof(random));
-            rules = rules ?? new ItemGenerationRules();
-            ItemBaseDefinition baseItem = Pick(catalog.BaseItems, random);
-            int affixCount = rules.AffixCount(rarity);
-            ItemAffixDefinition prefix = null;
-            ItemAffixDefinition suffix = null;
-            if (affixCount == 1)
-            {
-                bool usePrefix = random.NextUnit() < .5f;
-                if (usePrefix && catalog.Prefixes.Count > 0) prefix = Pick(catalog.Prefixes, random);
-                else if (catalog.Suffixes.Count > 0) suffix = Pick(catalog.Suffixes, random);
-                else if (catalog.Prefixes.Count > 0) prefix = Pick(catalog.Prefixes, random);
-            }
-            else if (affixCount >= 2)
-            {
-                if (catalog.Prefixes.Count > 0) prefix = Pick(catalog.Prefixes, random);
-                if (catalog.Suffixes.Count > 0) suffix = Pick(catalog.Suffixes, random);
-            }
-            return Generate(instanceId, baseItem, prefix, suffix, rarity);
-        }
-
-        private static T Pick<T>(IReadOnlyList<T> values, IRandomSource random) =>
-            values[Math.Min(values.Count - 1, (int)(Math.Max(0f, Math.Min(.999999f, random.NextUnit())) * values.Count))];
-    }
-
-    internal sealed class CapacityStore<T> where T : class
-    {
-        private readonly List<T> owned = new List<T>();
-        private readonly List<T> pending = new List<T>();
-
-        public CapacityStore(int capacity)
-        {
-            if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
-            Capacity = capacity;
-        }
-
-        public int Capacity { get; }
-        public IReadOnlyList<T> Owned => owned;
-        public IReadOnlyList<T> Pending => pending;
-
-        public InventoryAddResult Add(T item)
-        {
-            if (item == null) throw new ArgumentNullException(nameof(item));
-            if (owned.Count < Capacity)
-            {
-                owned.Add(item);
-                return InventoryAddResult.Stored;
-            }
-            pending.Add(item);
-            return InventoryAddResult.Pending;
-        }
-
-        public bool Remove(T item) => owned.Remove(item);
-
-        public bool ResolvePending(T pendingItem, T replacedItem = null)
-        {
-            if (!pending.Remove(pendingItem)) return false;
-            if (replacedItem != null && !owned.Remove(replacedItem))
-            {
-                pending.Add(pendingItem);
-                return false;
-            }
-            if (owned.Count >= Capacity)
-            {
-                pending.Add(pendingItem);
-                return false;
-            }
-            owned.Add(pendingItem);
-            return true;
-        }
-    }
-
-    public sealed class LootInventory
-    {
-        public const int Capacity = 12;
-        private readonly CapacityStore<ItemInstance> store = new CapacityStore<ItemInstance>(Capacity);
-        public IReadOnlyList<ItemInstance> Items => store.Owned;
-        public IReadOnlyList<ItemInstance> PendingLoot => store.Pending;
-        public InventoryAddResult AddLoot(ItemInstance item) => store.Add(item);
-        public bool Remove(ItemInstance item) => store.Remove(item);
-        public bool ResolvePending(ItemInstance pending, ItemInstance replaced = null) => store.ResolvePending(pending, replaced);
-    }
-
-    public sealed class ItemLootSystem
-    {
-        private readonly ItemCatalog catalog;
-        private readonly IRandomSource random;
-        private readonly ItemGenerationRules rules;
-        private long nextInstanceId;
-
-        public ItemLootSystem(ItemCatalog catalog, IRandomSource random, LootInventory inventory = null,
-            ItemGenerationRules rules = null)
-        {
-            this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-            this.random = random ?? throw new ArgumentNullException(nameof(random));
-            this.rules = rules ?? new ItemGenerationRules();
-            Inventory = inventory ?? new LootInventory();
-        }
-
-        public LootInventory Inventory { get; }
-
-        public ItemInstance Drop(ItemRarity rarity)
-        {
-            string instanceId = "loot." + (++nextInstanceId);
-            ItemInstance item = ItemGenerator.Generate(instanceId, catalog, rarity, random, rules);
-            Inventory.AddLoot(item);
-            return item;
         }
     }
 
@@ -406,21 +240,6 @@ namespace OverlayHeroes.Loadouts
 
         public TarotDefinition Get(int slot) => equipped[slot];
         public void Dispose() { foreach (ModifierLoadout loadout in heroes.Values) loadout.Dispose(); heroes.Clear(); }
-    }
-
-    public sealed class HeroItemLoadout : IDisposable
-    {
-        public const int SlotCount = 2;
-        private readonly ModifierLoadout loadout;
-        public HeroItemLoadout(ModifierSet target) => loadout = new ModifierLoadout(SlotCount, target);
-        public void Equip(int slot, ItemInstance item)
-        {
-            if (item == null) throw new ArgumentNullException(nameof(item));
-            loadout.Equip(slot, new EffectDefinition(item.InstanceId, item.BaseItem.LocalizationKey,
-                EffectActivation.Passive, item.Modifiers));
-        }
-        public void Unequip(int slot) => loadout.Unequip(slot);
-        public void Dispose() => loadout.Dispose();
     }
 
     public sealed class ActiveEffectState : IDisposable

@@ -517,8 +517,10 @@ without waiting for coroutines.
 ### Phase 6 — Tarot, items, and dialogue
 
 - **Status: complete (2026-11-16).** Resume at Phase 7.
-- [x] Build tarot and item loadouts on the shared effect/modifier system.
-- [x] Keep inventory ownership separate from equipped effects.
+- [x] Build tarot on the shared effect/modifier system and establish validated
+  base-item, affix, and catalog authoring for items.
+- [x] Defer runtime item generation, loot ownership, and per-hero equipment to
+  a later item-system phase.
 - [x] Move dialogue selection and queuing into a coordinator; keep the view
   limited to display, advance, and skip.
 - [x] Add localization keys instead of using authored display text as identifiers.

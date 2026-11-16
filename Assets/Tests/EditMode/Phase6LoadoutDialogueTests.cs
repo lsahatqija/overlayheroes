@@ -9,25 +9,21 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class Phase6LoadoutDialogueTests
     {
         [Test]
-        public void InventoryOwnershipIsIndependentFromEquippedEffectsAndOverflowIsPending()
+        public void ItemCatalogKeepsAuthoredBasesPrefixesAndSuffixesSeparate()
         {
-            var first = Item("first", 5f);
-            var overflow = Item("overflow", 7f);
-            var inventory = new LootInventory();
-            var modifiers = new ModifierSet();
-            using var loadout = new HeroItemLoadout(modifiers);
+            var baseItem = new ItemBaseDefinition("weapon.sword", "item.sword", new[] { Modifier("base", 2f) });
+            var prefix = new ItemAffixDefinition("prefix.strong", "affix.strong", ItemAffixKind.Prefix,
+                new[] { Modifier("prefix", 3f) });
+            var suffix = new ItemAffixDefinition("suffix.frost", "affix.frost", ItemAffixKind.Suffix,
+                new[] { Modifier("suffix", 4f) });
 
-            Assert.That(inventory.AddLoot(first), Is.EqualTo(InventoryAddResult.Stored));
-            for (int i = 1; i < LootInventory.Capacity; i++)
-                inventory.AddLoot(Item("filler" + i, 0f));
-            Assert.That(inventory.AddLoot(overflow), Is.EqualTo(InventoryAddResult.Pending));
-            loadout.Equip(0, first);
-            Assert.That(modifiers.Evaluate(CombatStat.AttackDamage, 10f), Is.EqualTo(15f));
+            var catalog = new ItemCatalog(new[] { baseItem }, new[] { prefix }, new[] { suffix });
 
-            Assert.That(inventory.Remove(first), Is.True);
-            Assert.That(modifiers.Evaluate(CombatStat.AttackDamage, 10f), Is.EqualTo(15f));
-            loadout.Unequip(0);
-            Assert.That(modifiers.Evaluate(CombatStat.AttackDamage, 10f), Is.EqualTo(10f));
+            Assert.That(catalog.BaseItems, Is.EqualTo(new[] { baseItem }));
+            Assert.That(catalog.Prefixes, Is.EqualTo(new[] { prefix }));
+            Assert.That(catalog.Suffixes, Is.EqualTo(new[] { suffix }));
+            Assert.Throws<System.ArgumentException>(() =>
+                new ItemCatalog(new[] { baseItem }, new[] { suffix }, new[] { prefix }));
         }
 
         [Test]
@@ -61,48 +57,6 @@ namespace OverlayHeroes.Phase0.Tests
             foreach (TarotDefinition definition in definitions)
                 Assert.That(collection.Unlock(definition.Id), Is.True);
             Assert.That(collection.Unlocked, Has.Count.EqualTo(20));
-        }
-
-        [Test]
-        public void LootItemsAreGeneratedFromBasePrefixSuffixAndRarityForOneHero()
-        {
-            var baseItem = new ItemBaseDefinition("weapon.sword", "item.sword", new[] { Modifier("base", 2f) });
-            var prefix = new ItemAffixDefinition("prefix.strong", "affix.strong", ItemAffixKind.Prefix,
-                new[] { Modifier("prefix", 3f) });
-            var suffix = new ItemAffixDefinition("suffix.frost", "affix.frost", ItemAffixKind.Suffix,
-                new[] { Modifier("suffix", 4f) });
-            ItemInstance item = ItemGenerator.Generate("drop.1", baseItem, prefix, suffix, ItemRarity.Rare);
-            var equippedHero = new ModifierSet();
-            var otherHero = new ModifierSet();
-            using var loadout = new HeroItemLoadout(equippedHero);
-            loadout.Equip(0, item);
-
-            Assert.That(item.BaseItem, Is.SameAs(baseItem));
-            Assert.That(item.Prefix, Is.SameAs(prefix));
-            Assert.That(item.Suffix, Is.SameAs(suffix));
-            Assert.That(item.Rarity, Is.EqualTo(ItemRarity.Rare));
-            Assert.That(equippedHero.Evaluate(CombatStat.AttackDamage, 10f), Is.EqualTo(19f));
-            Assert.That(otherHero.Evaluate(CombatStat.AttackDamage, 10f), Is.EqualTo(10f));
-        }
-
-        [Test]
-        public void EnemyLootPipelineRollsOnlyAuthoredPartsIntoDedicatedInventory()
-        {
-            var baseItem = new ItemBaseDefinition("armor.mail", "item.mail", new[] { Modifier("base", 1f) });
-            var prefix = new ItemAffixDefinition("prefix.stalwart", "affix.stalwart", ItemAffixKind.Prefix,
-                new[] { Modifier("prefix", 2f) });
-            var suffix = new ItemAffixDefinition("suffix.thorns", "affix.thorns", ItemAffixKind.Suffix,
-                new[] { Modifier("suffix", 3f) });
-            var catalog = new ItemCatalog(new[] { baseItem }, new[] { prefix }, new[] { suffix });
-            var loot = new ItemLootSystem(catalog, new FixedRandom(.25f));
-
-            ItemInstance dropped = loot.Drop(ItemRarity.Rare);
-
-            Assert.That(dropped.InstanceId, Is.EqualTo("loot.1"));
-            Assert.That(dropped.BaseItem, Is.SameAs(baseItem));
-            Assert.That(dropped.Prefix, Is.SameAs(prefix));
-            Assert.That(dropped.Suffix, Is.SameAs(suffix));
-            Assert.That(loot.Inventory.Items, Has.Count.EqualTo(1));
         }
 
         [Test]
@@ -140,10 +94,6 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(DialogueCoordinator<string>.Select(new[] { "no", "yes" }, value => value == "yes", .1f), Is.EqualTo("yes"));
         }
 
-        static ItemInstance Item(string id, float amount) => ItemGenerator.Generate(id,
-            new ItemBaseDefinition("item.definition", "item.test.name", new[] { Modifier(id, amount) }),
-            null, null, ItemRarity.Common);
-
         static EffectDefinition Effect(string id, float amount) => new EffectDefinition(id,
             "tarot.test.name", EffectActivation.Passive, new[] { Modifier(id, amount) });
 
@@ -153,11 +103,5 @@ namespace OverlayHeroes.Phase0.Tests
         static DialogueLine<string> Line(string key) => new DialogueLine<string>(
             new LocalizedText(key + ".speaker", "Speaker"), new LocalizedText(key + ".text", "Text"), "portrait", true);
 
-        sealed class FixedRandom : IRandomSource
-        {
-            readonly float value;
-            public FixedRandom(float value) => this.value = value;
-            public float NextUnit() => value;
-        }
     }
 }
