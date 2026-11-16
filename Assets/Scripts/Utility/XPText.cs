@@ -18,16 +18,16 @@ public class XPText : MonoBehaviour<EconomyManager>
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        m_EconomyManager.ExperiencePoints.OnValueChanged += UpdateText;
+        m_EconomyManager.Essence.OnValueChanged += UpdateText;
         TryGetComponent(out m_xpText);
         UpdateText(0);
     }
 
-    void UpdateText(int xp) 
+    void UpdateText(long essence)
     {
         if (m_xpText != null)
         {
-            m_xpText.SetText($"XP {xp}");
+            m_xpText.SetText($"Essence {essence}");
         }
     }
 }

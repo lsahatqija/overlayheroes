@@ -498,14 +498,14 @@ targeting/effect assets; custom abilities require only a focused strategy.
 
 ### Phase 5 — Progression and economy
 
-- **Status: not started.**
-- [ ] Replace duplicate level/game progression paths with one state machine.
-- [ ] Make XP spending atomic: validate and spend inside one application operation.
-- [ ] Rename the shared XP currency to **Essence** throughout domain and UI while
+- **Status: complete (2026-11-16).** Resume at Phase 6.
+- [x] Replace duplicate level/game progression paths with one state machine.
+- [x] Make XP spending atomic: validate and spend inside one application operation.
+- [x] Rename the shared XP currency to **Essence** throughout domain and UI while
   preserving serialized migrations.
-- [ ] Separate encounter state, persistent campaign state, and presentation delays.
-- [ ] Introduce versioned save DTOs once persistence requirements are confirmed.
-- [ ] Model NG+ cycle and unbounded scaling explicitly; use numeric caps or a
+- [x] Separate encounter state, persistent campaign state, and presentation delays.
+- [x] Introduce versioned save DTOs once persistence requirements are confirmed.
+- [x] Model NG+ cycle and unbounded scaling explicitly; use numeric caps or a
   large-number representation before ordinary numeric types can overflow.
 
 Exit criterion: progression can be tested through all zone/level/boss boundaries

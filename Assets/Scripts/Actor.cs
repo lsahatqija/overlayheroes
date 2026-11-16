@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
 using OverlayHeroes.Combat;
+using UnityEngine.Serialization;
 
 namespace OverlayHeroes.Runtime
 {
@@ -43,8 +44,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     SpriteRenderer m_actorSprite;
     List<SpriteRenderer> m_SpriteRenderers;
 
-    [SerializeField] public int xpValue = 100;
-    protected float xpMultiplier = 1.75f;
+    [FormerlySerializedAs("xpValue")]
+    [SerializeField] public int essenceValue = 100;
+    protected float essenceMultiplier = 1.75f;
 
     [SerializeField] ActorSprites m_actorSprites;
     Coroutine actorSpriteResetCoroutine;

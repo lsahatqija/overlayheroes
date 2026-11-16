@@ -162,7 +162,7 @@ MonoBehaviour:
   PreventOneShot: 0
   m_Targetable: 0
   m_IsAlive: 0
-  xpValue: 100
+  essenceValue: 100
   m_actorSprites:
     idle: {fileID: 21300000, guid: 68216fe9fe8ed7e4fbaec181fb791c58, type: 3}
     death: {fileID: 21300000, guid: 851936cb6305c5b4daea69b1c12470cb, type: 3}

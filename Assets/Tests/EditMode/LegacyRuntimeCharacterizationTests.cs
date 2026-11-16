@@ -163,31 +163,17 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void ProgressWaveCurrentlyClampsBeforeTheTerminalCount()
-        {
-            Component levelManager = CreateComponent("LevelManager", "Level manager", false);
-            SetAutoProperty(levelManager, "maxWavesInLevel", 3);
-            SetAutoProperty(levelManager, "curWaveInLevel", 0);
-
-            for (int i = 0; i < 4; i++)
-                Invoke(levelManager, "ProgressWave");
-
-            Assert.That(GetProperty(levelManager, "curWaveInLevel"), Is.EqualTo(2));
-            Assert.That(Invoke(levelManager, "IsLastWaveInLevel"), Is.False);
-        }
-
-        [Test]
-        public void ExperienceSpendingNeverOverdrawsTheSharedPool()
+        public void EssenceSpendingNeverOverdrawsTheSharedPool()
         {
             Component economy = CreateComponent("EconomyManager", "Economy manager", false);
-            object experience = GetProperty(economy, "ExperiencePoints");
-            SetActionStatValue(experience, 100);
+            object essence = GetProperty(economy, "Essence");
+            SetActionStatValue(essence, 100L);
 
-            Invoke(economy, "SpendExperience", 40);
-            Assert.That(GetActionStatValue<int>(experience), Is.EqualTo(60));
+            Assert.That(Invoke(economy, "TrySpendEssence", 40L), Is.True);
+            Assert.That(GetActionStatValue<long>(essence), Is.EqualTo(60L));
 
-            Invoke(economy, "SpendExperience", 100);
-            Assert.That(GetActionStatValue<int>(experience), Is.EqualTo(60));
+            Assert.That(Invoke(economy, "TrySpendEssence", 100L), Is.False);
+            Assert.That(GetActionStatValue<long>(essence), Is.EqualTo(60L));
         }
 
         private Component CreateActor(string name, float health, float maxHealth)

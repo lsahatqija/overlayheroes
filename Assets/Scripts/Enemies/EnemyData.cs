@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace OverlayHeroes.Runtime
 {
@@ -13,7 +14,8 @@ public class EnemyData : ScriptableObject
     public ActorStats baseStats;
     public Attributes enemyAttributes;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector
-    public int experienceReward;
+    [FormerlySerializedAs("experienceReward")]
+    public int essenceReward;
 
     [Tooltip("The enemy's position preference in the team. 1 is the most forward position, 5 is the most back position.")]
     [Range(1, 5)] public int positionPreference;

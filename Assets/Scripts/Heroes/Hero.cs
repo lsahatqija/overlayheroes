@@ -14,9 +14,11 @@ public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
 
-    public int requiredXP { get; private set; }
-    int BaseXP = 100;
-    float XPGrowthFactor = 1.15f;
+    public int requiredEssence { get; private set; }
+    [Obsolete("Use requiredEssence.")]
+    public int requiredXP => requiredEssence;
+    int BaseEssence = 100;
+    float EssenceGrowthFactor = 1.15f;
 
     public int currentPosition;
 
@@ -34,7 +36,7 @@ public class Hero : Actor
         base.InitializeActor();
 
         currentLevel.Value = 1;
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
+        requiredEssence = (int)(BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
 
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
@@ -60,12 +62,11 @@ public class Hero : Actor
     [ContextMenu("Level Up")]
     public bool LevelUp()
     {
-        if (!LevelUpAvailable())
-        {
-            Logging.Instance.Log($"Cannot level up hero {m_heroData.HeroType}; conditions not met", LoggingLevel.Info);
-            return false;
-        }
+        return m_GameManager.TryLevelUp(this);
+    }
 
+    internal void ApplyLevelUp()
+    {
         SetActorSprite(ActorSpriteState.LevelUp);
         currentLevel.Value++;
 
@@ -74,18 +75,19 @@ public class Hero : Actor
         EventBus.Publish(GameEvent.HeroLeveledUp, this);
         SetQuipText(m_heroData.levelupQuip);
 
-        return true;
     }
 
+    public bool CanLevelUp => currentLevel.Value < int.MaxValue;
+
+    [Obsolete("Use GameManager.TryLevelUp for an atomic validation and purchase.")]
     public bool LevelUpAvailable()
     {
-        return true;
-        //return m_EconomyManager.ExperiencePoints.Value >= requiredXP;
+        return CanLevelUp;
     }
 
     public void UpdateStats()
     {
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
+        requiredEssence = (int)Mathf.Min(int.MaxValue, BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
 
         Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel.Value}", LoggingLevel.Verbose);
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel.Value - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);

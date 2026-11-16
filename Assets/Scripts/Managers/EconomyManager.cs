@@ -1,6 +1,7 @@
 using Sisus.Init;
 using System;
 using UnityEngine;
+using OverlayHeroes.Progression;
 
 namespace OverlayHeroes.Runtime
 {
@@ -11,8 +12,10 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     GameSettings m_GameSettings;
 
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
-    public ActionStat<int> ExperiencePoints { get; private set; } = new ActionStat<int>();
-    public float ExperienceScaling { get; private set; } = 1f;
+    public ActionStat<long> Essence { get; private set; } = new ActionStat<long>();
+    [Obsolete("Use Essence.")]
+    public ActionStat<long> ExperiencePoints => Essence;
+    public float EssenceScaling { get; private set; } = 1f;
     IDisposable enemyDefeatedSubscription;
 
     protected override void Init(GameSettings argument)
@@ -24,17 +27,17 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     {
         // Initialize economy-related data here
 
-        // Load saved gold and experience points from  other persistent storage
+        // Load saved gold and Essence from persistent storage.
         Gold.Value = 0;
-        ExperiencePoints.Value = 0;
+        Essence.Value = 0;
 
         // Subscribe to relevant events
-        enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(EarnExperience);
+        enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(EarnEssence);
     }
 
-    public void SetExperienceScaling(float scaling)
+    public void SetEssenceScaling(float scaling)
     {
-        ExperienceScaling = scaling;
+        EssenceScaling = scaling;
     }
 
     public void AddGold(int amount)
@@ -43,27 +46,41 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         EventBus.Publish(GameEvent.GoldChanged, Gold);
     }
 
-    public void EarnExperience(DamageInfo damageInfo)
+    public void EarnEssence(DamageInfo damageInfo)
     {
         if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
             return;
-        ExperiencePoints.Add((int)(damageInfo.Target.xpValue * ExperienceScaling));
+        var wallet = new EssenceWallet(Essence.Value);
+        wallet.Earn((long)(damageInfo.Target.essenceValue * EssenceScaling));
+        Essence.Value = wallet.Balance;
 
-        EventBus.Publish(GameEvent.ExperiencePointsChanged, ExperiencePoints);
+        EventBus.Publish(GameEvent.EssenceChanged, Essence);
     }
 
-    public void SpendExperience(int amount)
+    public bool TrySpendEssence(long amount)
     {
-        if (ExperiencePoints.Value >= amount)
+        var wallet = new EssenceWallet(Essence.Value);
+        if (wallet.TrySpend(amount))
         {
-            ExperiencePoints.Add(-amount);
-            EventBus.Publish(GameEvent.ExperiencePointsChanged, ExperiencePoints);
+            Essence.Value = wallet.Balance;
+            EventBus.Publish(GameEvent.EssenceChanged, Essence);
+            return true;
         }
-        else
-        {
-            Logging.Instance.Log("Not enough experience points to spend.", LoggingLevel.Verbose);
-        }
+
+        Logging.Instance.Log("Not enough Essence to spend.", LoggingLevel.Verbose);
+        return false;
     }
+
+    public bool TryLevelUp(Hero hero)
+    {
+        if (hero == null || !hero.CanLevelUp || !TrySpendEssence(hero.requiredEssence))
+            return false;
+        hero.ApplyLevelUp();
+        return true;
+    }
+
+    [Obsolete("Use TrySpendEssence.")]
+    public void SpendExperience(int amount) => TrySpendEssence(amount);
 
     private void OnDestroy()
     {

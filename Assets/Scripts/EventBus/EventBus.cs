@@ -121,7 +121,9 @@ public enum GameEvent
     QuipsToggled,
 
     // Economy
-    ExperiencePointsChanged,
+    EssenceChanged,
+    [Obsolete("Use EssenceChanged.")]
+    ExperiencePointsChanged = EssenceChanged,
     GoldChanged,
 }
 }

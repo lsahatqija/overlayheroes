@@ -27,17 +27,13 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         else
             Logging.Instance.Log("Button component not found on the parent GameObject.", LoggingLevel.Info);
 
-        m_EconomyManager.ExperiencePoints.OnValueChanged += ToggleButton;
-        ToggleButton(m_EconomyManager.ExperiencePoints.Value);
+        m_EconomyManager.Essence.OnValueChanged += ToggleButton;
+        ToggleButton(m_EconomyManager.Essence.Value);
     }
 
     private void OnButtonClicked()
     {
-        if (hero.LevelUpAvailable())
-        {
-            m_EconomyManager.ExperiencePoints.Add(-hero.requiredXP);
-            hero.LevelUp();
-        }
+        m_EconomyManager.TryLevelUp(hero);
         UpdateCostText();
     }
 
@@ -54,7 +50,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
 
     public void UpdateCostText()
     {
-        levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
+        levelCost.SetText($"-{hero.requiredEssence} Essence");
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -66,10 +62,9 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         }
     }
 
-    void ToggleButton(int input)
+    void ToggleButton(long input)
     {
-        button.interactable = input >= hero.requiredXP;
-        //levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
+        button.interactable = hero.CanLevelUp && input >= hero.requiredEssence;
     }
 
     protected override void Init(EconomyManager economyManager, Hero hero)

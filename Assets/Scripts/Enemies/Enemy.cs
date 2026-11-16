@@ -40,7 +40,7 @@ public class Enemy : Actor
         m_enemyLevel = m_LevelManager.GetLevelsCompleted();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
 
-        xpValue = (int)(m_enemyData.experienceReward + Mathf.Pow((m_enemyLevel), xpMultiplier));
+        essenceValue = (int)(m_enemyData.essenceReward + Mathf.Pow(m_enemyLevel, essenceMultiplier));
         //m_enemyLevel = 1; // For testing purposes only, remove later
         UpdateStats(m_enemyLevel);
     }
