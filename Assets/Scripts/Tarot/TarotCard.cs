@@ -1,5 +1,7 @@
 using UnityEngine;
 using Sisus.Init;
+using System.Collections.Generic;
+using OverlayHeroes.Loadouts;
 
 namespace OverlayHeroes.Runtime
 {
@@ -10,23 +12,20 @@ public class TarotCard : ScriptableObject<HeroManager, EnemyManager>
     protected HeroManager m_heroManager;
     protected EnemyManager m_enemyManager;
 
+    public string cardId;
+    public string cardNameKey;
     public string cardName;
     public string cardSubtitle;
     [TextArea] public string cardDescription;
     [TextArea] public string cardFlavorText;
     public Sprite cardSprite;
+    public EffectActivation activation;
+    [Min(0f)] public float cooldownSeconds;
+    [Min(0)] public int charges;
+    public List<CombatModifierDefinition> modifiers = new List<CombatModifierDefinition>();
 
-    public virtual void ApplyEffect(GameObject target)
-    {
-        Debug.Log($"Applying effect of {cardName} to {target.name}");
-        // Implement specific effect logic in derived classes
-    }
-
-    public virtual void RemoveEffect(GameObject target)
-    {
-        Debug.Log($"Removing effect of {cardName} from {target.name}");
-        // Implement specific removal logic in derived classes
-    }
+    public TarotDefinition CreateDefinition() => new TarotDefinition(LoadoutAuthoring.Create(
+        cardId, cardNameKey, activation, modifiers, cooldownSeconds, charges));
 
     protected override void Init(HeroManager heroManager, EnemyManager enemyManager)
     {

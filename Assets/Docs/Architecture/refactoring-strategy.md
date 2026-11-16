@@ -272,6 +272,10 @@ by dividing the current value; overlapping effects make that incorrect.
 Tarot applies party-scoped modifiers/triggers. Items use the same machinery with
 a hero-scoped target and inventory/equipment ownership.
 
+Tarot cards are a fixed, fully authored catalog. Game events unlock cards into
+an unlimited retained collection; cards cannot be destroyed, and their effects
+apply to the whole hero party.
+
 Status reapplication uses no fixed stack cap. A successful reapplication
 refreshes duration and adds a diminishing percentage to combined damage. While
 a status is active, both its buildup threshold and effective resistance grow
@@ -295,9 +299,8 @@ Items are runtime instances generated from authored base, rarity, prefix/affix,
 and suffix definitions. Save data stores stable definition IDs, generated rolls,
 and instance IDs rather than serializing Unity asset references directly.
 
-Item acquisition adapters may include enemy drops, boss rewards, shops,
-crafting, and unlocks. Inventory is a capacity-limited grid with stable item
-instance IDs. Favorite state is persisted. Destroying an item returns a
+Items enter the inventory only as enemy loot. Inventory is a capacity-limited
+grid with stable item instance IDs. Favorite state is persisted. Destroying an item returns a
 calculated amount of Essence. `Destroy All` operates only on non-favorites and
 must show the number of items and total Essence before confirmation; the save
 transaction must be atomic so partial destruction cannot occur.
@@ -513,12 +516,12 @@ without waiting for coroutines.
 
 ### Phase 6 — Tarot, items, and dialogue
 
-- **Status: not started.**
-- [ ] Build tarot and item loadouts on the shared effect/modifier system.
-- [ ] Keep inventory ownership separate from equipped effects.
-- [ ] Move dialogue selection and queuing into a coordinator; keep the view
+- **Status: complete (2026-11-16).** Resume at Phase 7.
+- [x] Build tarot and item loadouts on the shared effect/modifier system.
+- [x] Keep inventory ownership separate from equipped effects.
+- [x] Move dialogue selection and queuing into a coordinator; keep the view
   limited to display, advance, and skip.
-- [ ] Add localization keys instead of using authored display text as identifiers.
+- [x] Add localization keys instead of using authored display text as identifiers.
 
 Exit criterion: tarot and items are additive modules, not branches inside Actor
 or manager classes.

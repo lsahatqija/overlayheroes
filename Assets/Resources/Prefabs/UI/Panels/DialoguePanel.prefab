@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4307212248872811063}
   - component: {fileID: 8616505178388678670}
+  - component: {fileID: 3063032952823044542}
   m_Layer: 5
   m_Name: DialoguePanel
   m_TagString: Untagged
@@ -47,13 +48,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0e7ea158b3942149a4acae4ceaef9f1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: 
   dialogueBox: {fileID: 4444849798818447974}
   rightDialoguePortrait: {fileID: 6227845600974941755}
   leftDialoguePortrait: {fileID: 5224059801198452766}
   talkerName: {fileID: 6815454549582679525}
   dialogueText: {fileID: 7299022595599101170}
+  localization: {fileID: 0}
+--- !u!114 &3063032952823044542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138013933469348454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d546b5c49f96745478af4386899b5a94, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueCoordinatorService
 --- !u!1 &1634377759987474502
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,6 +171,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -902,6 +917,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0

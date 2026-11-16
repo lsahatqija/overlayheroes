@@ -38,8 +38,6 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
         cardImage.enabled = true;
         cardImage.sprite = tarotCard.cardSprite;
 
-        // TODO : Activate card effects here
-        tarotCard.ApplyEffect(gameObject);
     }
 
     public void UnequipCard()
@@ -49,8 +47,6 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
         cardImage.sprite = defaultImage;
         //cardImage.enabled = false;
 
-        // TODO : Deactivate card effects here
-        tarotCard.RemoveEffect(gameObject);
         tarotCard = null;
     }
 

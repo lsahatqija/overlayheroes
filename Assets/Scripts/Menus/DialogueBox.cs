@@ -1,155 +1,55 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using System.Collections;
-using System.Collections.Generic;
+using System;
+using OverlayHeroes.Dialogue;
 using Sisus.Init;
+using TMPro;
+using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
-
-public class DialogueBox : MonoBehaviour<HeroManager>
-{
-    HeroManager m_heroManager;
-
-    [SerializeField] GameObject dialogueBox;
-    [SerializeField] Image rightDialoguePortrait;
-    [SerializeField] Image leftDialoguePortrait;
-    [SerializeField] TextMeshProUGUI talkerName;
-    [SerializeField] TextMeshProUGUI dialogueText;
-
-    List<DialogueData> dialogueQueue = new List<DialogueData>();
-    Coroutine currentDialogueCoroutine;
-    protected override void Init(HeroManager heroManager)
+    public sealed class DialogueBox : MonoBehaviour<DialogueCoordinatorService>, UnityEngine.EventSystems.IPointerClickHandler
     {
-        this.m_heroManager = heroManager;
-    }
+        DialogueCoordinatorService coordinator;
+        IDisposable currentChangedSubscription;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Initialize();
-    }
+        [SerializeField] GameObject dialogueBox;
+        [SerializeField] UnityEngine.UI.Image rightDialoguePortrait;
+        [SerializeField] UnityEngine.UI.Image leftDialoguePortrait;
+        [SerializeField] TextMeshProUGUI talkerName;
+        [SerializeField] TextMeshProUGUI dialogueText;
+        [SerializeField] EnglishLocalizationCatalog localization;
 
-    private void Initialize()
-    {
-        EventBus.Subscribe(GameEvent.BossSpawned, ShowIntroDialogue);
-        EventBus.Subscribe(GameEvent.BossDefeated, ShowOutroDialogue);
+        protected override void Init(DialogueCoordinatorService coordinator) => this.coordinator = coordinator;
 
-        dialogueBox.SetActive(false);
-    }
-
-    private void OnDestroy()
-    {
-        EventBus.Unsubscribe(GameEvent.BossSpawned, ShowIntroDialogue);
-        EventBus.Unsubscribe(GameEvent.BossDefeated, ShowOutroDialogue);
-    }
-
-    void ShowIntroDialogue(object paramater)
-    {
-        LevelSO level = paramater as LevelSO;
-
-        if (level.BossIntro == null)
-            return;
-
-        dialogueQueue.Add(new DialogueData(level.BossIntro.TalkerName, level.BossIntro.DialogueText, level.BossIntro.DialoguePortrait, true));        
-        if (currentDialogueCoroutine == null)
+        void Start()
         {
-            currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
+            currentChangedSubscription = coordinator.Queue.CurrentChanged.Subscribe(Display);
+            dialogueBox.SetActive(false);
+            Display(coordinator.Queue.Current);
         }
 
-        ShowHeroReply(level.HeroIntroReply);
+        void OnDestroy() => currentChangedSubscription?.Dispose();
+
+        public void Advance() => coordinator.Queue.Advance();
+        public void Skip() => coordinator.Queue.Skip();
+        public void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+        {
+            if (eventData.button == UnityEngine.EventSystems.PointerEventData.InputButton.Right) Skip();
+            else Advance();
+        }
+
+        void Display(DialogueLine<Sprite>? line)
+        {
+            dialogueBox.SetActive(line.HasValue);
+            if (!line.HasValue) return;
+
+            DialogueLine<Sprite> value = line.Value;
+            rightDialoguePortrait.transform.parent.gameObject.SetActive(value.IsRight);
+            leftDialoguePortrait.transform.parent.gameObject.SetActive(!value.IsRight);
+            rightDialoguePortrait.sprite = leftDialoguePortrait.sprite = value.Portrait;
+            dialogueText.SetText(Resolve(value.Text));
+            talkerName.SetText(Resolve(value.Speaker));
+        }
+
+        string Resolve(LocalizedText text) => localization == null ? text.EnglishFallback : localization.Resolve(text);
     }
-
-    void ShowHeroReply(object parameter)
-    {
-        List<Dialogue> replies = parameter as List<Dialogue>;
-
-        if (replies == null || replies.Count == 0) return;
-
-        // only pick from replies from heroes in the party
-        List<Dialogue> validReplies = new List<Dialogue>();
-        foreach (Dialogue reply in replies)
-        {
-            System.Enum.TryParse(reply.TalkerName, out HeroClass heroClass);
-            if (m_heroManager.IsHeroInParty(heroClass))
-            {
-                reply.TalkerName = m_heroManager.GetHeroByClass(heroClass).GetHeroData().HeroName;
-                validReplies.Add(reply);
-            }
-        }
-
-        if (validReplies.Count == 0) return;
-        Dialogue selectedReply = validReplies[Random.Range(0, validReplies.Count)];
-        dialogueQueue.Add(new DialogueData(selectedReply.TalkerName, selectedReply.DialogueText, selectedReply.DialoguePortrait, false));
-        if (currentDialogueCoroutine == null)
-        {
-            currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
-        }
-    }
-
-    void ShowOutroDialogue(object paramater)
-    {
-        LevelSO level = paramater as LevelSO;
-
-        if (level.BossOutro == null) return;
-
-        dialogueQueue.Add(new DialogueData(level.BossIntro.TalkerName, level.BossOutro.DialogueText, level.BossOutro.DialoguePortrait, true));
-        if (currentDialogueCoroutine == null)
-        {
-            currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
-        }
-    }
-
-    IEnumerator DisplayDialogue()
-    {
-        if (dialogueQueue.Count == 0)
-        {
-            currentDialogueCoroutine = null;
-            yield break;
-        }
-
-        dialogueBox.SetActive(true);
-        if (dialogueQueue[0].isRight)
-        {
-            rightDialoguePortrait.transform.parent.gameObject.SetActive(true);
-            leftDialoguePortrait.transform.parent.gameObject.SetActive(false);
-        }
-        else
-        {
-            rightDialoguePortrait.transform.parent.gameObject.SetActive(false);
-            leftDialoguePortrait.transform.parent.gameObject.SetActive(true);
-        }
-        rightDialoguePortrait.sprite = leftDialoguePortrait.sprite = dialogueQueue[0].portrait;
-        dialogueText.SetText(dialogueQueue[0].text);
-        talkerName.SetText(dialogueQueue[0].talkerName);
-
-        // allow skip later
-        yield return new WaitForSeconds(5f);
-
-        dialogueQueue.RemoveAt(0);
-        dialogueBox.SetActive(false);
-
-        if (dialogueQueue.Count > 0)
-            currentDialogueCoroutine = StartCoroutine(DisplayDialogue());
-        else
-            currentDialogueCoroutine = null;
-    }
-
-}
-
-struct DialogueData
-{
-    public string talkerName;
-    public string text;
-    public Sprite portrait;
-    public bool isRight;
-    public DialogueData(string talker, string text, Sprite portrait, bool isRight)
-    {
-        this.talkerName = talker;
-        this.text = text;
-        this.portrait = portrait;
-        this.isRight = isRight;
-    }
-}
 }

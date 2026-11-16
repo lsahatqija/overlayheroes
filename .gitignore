@@ -52,6 +52,7 @@ ExportedObj/
 *.pdb.meta
 *.mdb.meta
 *.meta
+
 *.png.meta
 *.jpg.meta
 
@@ -75,3 +76,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 *.meta
+
+# Phase 6 source identities are referenced by serialized Unity assets.
+!Assets/Scripts/Core/DialogueRuntime.cs.meta
+!Assets/Scripts/Core/LoadoutSystem.cs.meta
+!Assets/Scripts/Menus/DialogueCoordinatorService.cs.meta
+!Assets/Scripts/Tarot/LoadoutAuthoring.cs.meta
+!Assets/Tests/EditMode/Phase6LoadoutDialogueTests.cs.meta

@@ -129,8 +129,9 @@ than removing the original question.
     communicate active stack counts per status.
 58. **Active-effect UI:** Player-activated tarot/item effects are available only
     during active combat through a dynamically populated hotbar.
-59. **Item acquisition:** Support enemy drops, boss rewards, shops, crafting, and
-    unlock systems, although none are implemented yet.
+59. **Item acquisition:** Items enter the inventory only when enemies drop them
+    as loot. Boss rewards, shops, crafting, and item unlock systems are out of
+    scope.
 60. **Inventory:** Use a capacity-limited grid. Items can be favorited or
     destroyed; destruction returns Essence. `Destroy All` affects only
     non-favorite items.
@@ -183,6 +184,12 @@ than removing the original question.
 85. **Localization keys:** Use human-readable, feature-scoped keys.
 86. **Visual parity:** Capture reference screenshots at target resolutions before
     each UI panel migration and use them as acceptance references.
+87. **Tarot collection:** Tarot cards come from a fixed authored catalog and are
+    unlocked by game events. The retained collection has no capacity and cards
+    cannot be destroyed. Equipped tarot effects apply to the entire hero party.
+88. **Item scope:** Runtime items combine an authored base, optional authored
+    prefix and suffix, and rarity. Equipped item effects apply only to the hero
+    carrying the item.
 
 ## P0 — Must answer before finalizing the architecture
 
