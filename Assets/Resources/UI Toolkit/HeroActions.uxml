@@ -1,0 +1,1 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="row"><ui:Button name="levelUp" text="Level up" class="button"/><ui:Label name="levelCost"/><ui:Button name="inspect" text="Details" class="button"/></ui:VisualElement></ui:UXML>

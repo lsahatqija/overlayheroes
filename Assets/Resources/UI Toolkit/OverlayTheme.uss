@@ -1,0 +1,32 @@
+:root {
+    --ink: #f4ead7;
+    --muted: #b9aa91;
+    --panel: rgba(18, 15, 20, 0.94);
+    --panel-soft: rgba(42, 33, 42, 0.92);
+    --accent: #d3a64b;
+    --danger: #a94b4b;
+    color: var(--ink);
+}
+
+.screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; align-items: center; }
+.is-hidden { display: none; }
+.panel { min-width: 420px; max-width: 900px; max-height: 92%; padding: 18px; background-color: var(--panel); border-width: 2px; border-color: var(--accent); border-radius: 8px; }
+.panel-title { font-size: 25px; -unity-font-style: bold; color: var(--accent); margin-bottom: 12px; -unity-text-align: middle-center; }
+.subtitle { font-size: 16px; color: var(--muted); margin-bottom: 8px; -unity-text-align: middle-center; }
+.row { flex-direction: row; align-items: center; }
+.grow { flex-grow: 1; }
+.list { flex-grow: 1; }
+.card-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.card { width: 140px; min-height: 180px; margin: 6px; padding: 8px; background-color: var(--panel-soft); border-width: 1px; border-color: #765f3b; }
+.portrait { height: 120px; margin-bottom: 6px; -unity-background-scale-mode: scale-to-fit; }
+.detail-image { width: 250px; height: 360px; margin-right: 18px; -unity-background-scale-mode: scale-to-fit; }
+.button { margin: 5px; min-height: 34px; background-color: #473a32; color: var(--ink); border-width: 1px; border-color: var(--accent); }
+.button:hover { background-color: #66513b; }
+.progress { height: 12px; margin: 4px 0; }
+.meter { height: 7px; margin-top: 2px; }
+.stats { flex-direction: row; flex-wrap: wrap; }
+.stat { width: 190px; margin: 2px 5px; }
+.dialogue { position: absolute; left: 12%; right: 12%; bottom: 5%; padding: 18px; background-color: var(--panel); border-width: 2px; border-color: var(--accent); }
+.dialogue-portrait { width: 110px; height: 110px; -unity-background-scale-mode: scale-to-fit; }
+.dialogue-text { flex-grow: 1; white-space: normal; font-size: 17px; margin: 0 12px; }
+.world-status { min-width: 160px; padding: 5px; background-color: rgba(10, 8, 12, 0.75); }

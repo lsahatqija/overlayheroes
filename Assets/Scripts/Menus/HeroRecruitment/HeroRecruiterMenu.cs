@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
@@ -14,8 +15,7 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     //List<GameObject> m_heroPrefabs;
     [SerializeField] RecruitList m_recruitList;
 
-    [SerializeField] GameObject heroRecruiterPrefab;
-    [SerializeField] Transform heroRecruiterHolder;
+    VisualElement recruitList;
 
     public void Init(GameManager gameManager, HeroManager heroManager, LevelManager levelManager)
     {
@@ -29,8 +29,10 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     protected override void Start()
     {
         base.Start();
-
-        //InitializeRecruits();
+        m_root = ToolkitView.Mount(this, "RecruitMenu").Q("root");
+        ToolkitView.SetVisible(m_root, m_menuOpen);
+        recruitList = m_root.Q("recruitList");
+        m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         PopulateHeroList();
     }
 
@@ -54,10 +56,23 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
 
         foreach (GameObject pf in m_recruitList.HeroPrefabs)
         {
-            GameObject hrgo = Instantiate(heroRecruiterPrefab, heroRecruiterHolder);
-            hrgo.TryGetComponent(out HeroRecruitButton hr);
-            if (hr != null)
-                hr.AssignHeroPrefab(pf);
+            if (!pf.TryGetComponent(out Hero hero)) continue;
+            HeroData data = hero.GetHeroData();
+            VisualElement card = new VisualElement();
+            card.AddToClassList("card");
+            VisualElement portrait = new VisualElement();
+            portrait.AddToClassList("portrait");
+            ToolkitView.SetSprite(portrait, data.heroPortrait);
+            card.Add(portrait);
+            card.Add(new Label(data.HeroClass.ToString()));
+            Button recruit = new Button(() => RecruitHero(pf)) { text = "Recruit" };
+            recruit.AddToClassList("button");
+            card.Add(recruit);
+            card.RegisterCallback<PointerUpEvent>(evt =>
+            {
+                if (evt.button == 1) EventBus.Publish(GameEvent.HeroInspect, hero);
+            });
+            recruitList.Add(card);
         }
     }
 

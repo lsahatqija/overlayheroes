@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
@@ -10,8 +9,8 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 {
     GameSettings m_GameSettings;
 
-    [SerializeField] Slider m_characterSizeSlider;
-    [SerializeField] TextMeshProUGUI m_characterSizeValue;
+    Slider m_characterSizeSlider;
+    Label m_characterSizeValue;
 
     public void Init(GameManager gameManager, GameSettings gameSettings)
     {
@@ -24,19 +23,25 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     protected override void Start()
     {
         base.Start();
+        m_root = ToolkitView.Mount(this, "Settings").Q("root");
+        ToolkitView.SetVisible(m_root, m_menuOpen);
+        m_characterSizeSlider = m_root.Q<Slider>("characterSize");
+        m_characterSizeValue = m_root.Q<Label>("characterSizeValue");
+        m_characterSizeSlider.RegisterValueChangedCallback(evt => SetCharacterSize(evt.newValue));
+        m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         InitializeValues();
     }
 
     void InitializeValues()
     {
         m_characterSizeSlider.value = m_GameSettings.gameSettings.CharacterSize;
-        m_characterSizeValue.SetText(m_characterSizeSlider.value.ToString("F2"));
+        m_characterSizeValue.text = m_characterSizeSlider.value.ToString("F2");
     }
 
-    public void SetCharacterSize(Slider slider)
+    public void SetCharacterSize(float value)
     {
-        m_GameSettings.SetCharacterSize(slider.value);
-        m_characterSizeValue.SetText(m_characterSizeSlider.value.ToString("F2"));
+        m_GameSettings.SetCharacterSize(value);
+        m_characterSizeValue.text = value.ToString("F2");
     }
 }
 }

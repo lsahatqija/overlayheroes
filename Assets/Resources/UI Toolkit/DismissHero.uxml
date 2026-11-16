@@ -1,0 +1,1 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root"><ui:Button name="dismiss" text="Dismiss" class="button"/></ui:VisualElement></ui:UXML>

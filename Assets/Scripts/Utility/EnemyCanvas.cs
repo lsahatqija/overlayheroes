@@ -1,7 +1,6 @@
 using UnityEngine;
 using Sisus.Init;
-using TMPro;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
@@ -16,13 +15,16 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
         //m_StatusEffectHandler = statusEffectHandler;
     }
 
-    [SerializeField] TextMeshProUGUI levelText;
-
-    [SerializeField] Slider m_HealthBar;
-    [SerializeField] Slider m_StaminaBar;
+    Label levelText;
+    ProgressBar m_HealthBar;
+    ProgressBar m_StaminaBar;
 
     private void Start()
     {
+        VisualElement root = ToolkitView.Mount(this, "ActorStatus");
+        levelText = root.Q<Label>("level");
+        m_HealthBar = root.Q<ProgressBar>("health");
+        m_StaminaBar = root.Q<ProgressBar>("stamina");
         // Initialize values
         UpdateLevelText(0);
         UpdateHealthBar(m_Enemy.HealthPercentage());
@@ -38,7 +40,7 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
     {
         if (levelText != null)
         {
-            levelText.SetText($"Lv {level}");
+            levelText.text = $"Lv {level}";
         }
     }
 
@@ -46,7 +48,7 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
     {
         if (m_HealthBar != null)
         {
-            m_HealthBar.value = m_Enemy.HealthPercentage();
+            m_HealthBar.value = m_Enemy.HealthPercentage() * 100f;
         }
     }
 
@@ -54,8 +56,16 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
     {
         if (m_StaminaBar != null)
         {
-            m_StaminaBar.value = m_Enemy.StaminaPercentage();
+            m_StaminaBar.value = m_Enemy.StaminaPercentage() * 100f;
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (m_Enemy == null) return;
+        m_Enemy.currentLevel.OnValueChanged -= UpdateLevelText;
+        m_Enemy.m_CurrentHealth.OnValueChanged -= UpdateHealthBar;
+        m_Enemy.m_CurrentStamina.OnValueChanged -= UpdateStaminaBar;
     }
 }
 }

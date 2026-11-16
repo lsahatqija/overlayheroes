@@ -1,31 +1,27 @@
 using System;
-using TMPro;
-using UnityEngine.UI;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
 {
 
-public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 {
     EconomyManager m_EconomyManager;
     Hero hero;
 
-    [SerializeField] TextMeshProUGUI levelCost;
+    Label levelCost;
     Button button;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        levelCost.SetText("");
-
-        TryGetComponent(out button);
-        if (button != null)
-            button.onClick.AddListener(OnButtonClicked);
-        else
-            Logging.Instance.Log("Button component not found on the parent GameObject.", LoggingLevel.Info);
+        VisualElement root = ToolkitView.Mount(this, "HeroActions");
+        levelCost = root.Q<Label>("levelCost");
+        button = root.Q<Button>("levelUp");
+        button.clicked += OnButtonClicked;
+        root.Q<Button>("inspect").clicked += () => EventBus.Publish(GameEvent.HeroInspect, hero);
 
         m_EconomyManager.Essence.OnValueChanged += ToggleButton;
         ToggleButton(m_EconomyManager.Essence.Value);
@@ -37,40 +33,25 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         UpdateCostText();
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
-    {        
-        levelCost.gameObject.SetActive(true); 
-        UpdateCostText();
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        levelCost.gameObject.SetActive(false);
-    }
-
     public void UpdateCostText()
     {
-        levelCost.SetText($"-{hero.requiredEssence} Essence");
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            EventBus.Publish(GameEvent.HeroInspect, hero);
-        }
+        levelCost.text = $"-{hero.requiredEssence} Essence";
     }
 
     void ToggleButton(long input)
     {
-        button.interactable = hero.CanLevelUp && input >= hero.requiredEssence;
+        button.SetEnabled(hero.CanLevelUp && input >= hero.requiredEssence);
     }
 
     protected override void Init(EconomyManager economyManager, Hero hero)
     {
         m_EconomyManager = economyManager;
         this.hero = hero;
+    }
+
+    void OnDestroy()
+    {
+        if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= ToggleButton;
     }
 }
 }

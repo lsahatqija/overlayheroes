@@ -1,27 +1,29 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using System.Collections.Generic;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
 
 public class TarotDetailMenu : Menu
 {
-    [SerializeField] Image cardImage;
-    [SerializeField] TextMeshProUGUI cardNameText;
-    [SerializeField] TextMeshProUGUI cardSubtitleText;
-    [SerializeField] TextMeshProUGUI cardDescriptionText;
-    [SerializeField] TextMeshProUGUI cardFlavorText;
-
-    [SerializeField] List<GameObject> m_panels;
+    VisualElement cardImage;
+    Label cardNameText;
+    Label cardSubtitleText;
+    Label cardDescriptionText;
+    Label cardFlavorText;
 
     protected override void Start()
     {
         base.Start();
-
+        m_root = ToolkitView.Mount(this, "TarotDetail").Q("root");
+        cardImage = m_root.Q("cardImage");
+        cardNameText = m_root.Q<Label>("cardName");
+        cardSubtitleText = m_root.Q<Label>("cardSubtitle");
+        cardDescriptionText = m_root.Q<Label>("cardDescription");
+        cardFlavorText = m_root.Q<Label>("cardFlavor");
+        m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
-        TogglePanels(false);
+        ToolkitView.SetVisible(m_root, false);
     }
 
     private void OnDestroy()
@@ -31,7 +33,7 @@ public class TarotDetailMenu : Menu
 
     public void OpenCard(object parameter)
     {
-        TogglePanels(true);
+        ToolkitView.SetVisible(m_root, true);
         TarotCard card = parameter as TarotCard;
         Logging.Instance.Log($"Inspecting card: {card.cardName}", LoggingLevel.Verbose);
 
@@ -42,19 +44,12 @@ public class TarotDetailMenu : Menu
 
     public void SetCardInfo(TarotCard card)
     {
-        if (card != null) cardImage.sprite = card.cardSprite;
+        if (card != null) ToolkitView.SetSprite(cardImage, card.cardSprite);
         if (cardNameText != null) cardNameText.text = card.cardName;
         if (cardSubtitleText != null) cardSubtitleText.text = card.cardSubtitle;
         if (cardDescriptionText != null) cardDescriptionText.text = card.cardDescription;
         if (cardFlavorText != null) cardFlavorText.text = card.cardFlavorText;
     }
 
-    void TogglePanels(bool show)
-    {
-        foreach (var panel in m_panels)
-        {
-            panel.SetActive(show);
-        }
-    }
 }
 }

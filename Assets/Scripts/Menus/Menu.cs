@@ -1,7 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic;
-using TMPro;
 using Sisus.Init;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
@@ -13,6 +12,7 @@ public class Menu : MonoBehaviour<GameManager>
     protected bool m_menuOpen = false;
 
     protected Animator m_animator;
+    protected VisualElement m_root;
 
     protected virtual void Start()
     {
@@ -22,7 +22,9 @@ public class Menu : MonoBehaviour<GameManager>
     public virtual void ToggleMenu()
     {
         m_menuOpen = !m_menuOpen;
-        m_animator.SetBool("Open", m_menuOpen);
+        if (m_animator != null)
+            m_animator.SetBool("Open", m_menuOpen);
+        ToolkitView.SetVisible(m_root, m_menuOpen);
     }
 
     protected override void Init(GameManager gameManager)

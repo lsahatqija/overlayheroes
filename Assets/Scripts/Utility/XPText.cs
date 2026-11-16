@@ -1,6 +1,6 @@
 using UnityEngine;
 using Sisus.Init;
-using TMPro;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
@@ -8,7 +8,7 @@ namespace OverlayHeroes.Runtime
 public class XPText : MonoBehaviour<EconomyManager>
 {
     EconomyManager m_EconomyManager;
-    TextMeshProUGUI m_xpText;
+    Label m_xpText;
 
     protected override void Init(EconomyManager economyManager)
     {
@@ -19,16 +19,21 @@ public class XPText : MonoBehaviour<EconomyManager>
     void Start()
     {
         m_EconomyManager.Essence.OnValueChanged += UpdateText;
-        TryGetComponent(out m_xpText);
-        UpdateText(0);
+        m_xpText = ToolkitView.Mount(this, "Hud").Q<Label>("essence");
+        UpdateText(m_EconomyManager.Essence.Value);
     }
 
     void UpdateText(long essence)
     {
         if (m_xpText != null)
         {
-            m_xpText.SetText($"Essence {essence}");
+            m_xpText.text = $"Essence {essence}";
         }
+    }
+
+    void OnDestroy()
+    {
+        if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= UpdateText;
     }
 }
 }

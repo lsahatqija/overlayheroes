@@ -1,0 +1,1 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="screen"><ui:VisualElement class="panel"><ui:Label text="Recruit a Hero" class="panel-title"/><ui:ScrollView name="recruitList" class="card-grid grow"/><ui:Button name="closeButton" text="Close" class="button"/></ui:VisualElement></ui:VisualElement></ui:UXML>

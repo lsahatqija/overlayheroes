@@ -9,6 +9,7 @@ namespace OverlayHeroes.Runtime
 
 public class StatusEffectHandler : MonoBehaviour
 {
+    public event Action MetersChanged;
     private readonly Dictionary<StatusEffectType, ActiveStatus> activeEffects = new Dictionary<StatusEffectType, ActiveStatus>();
     public bool HasAnyActiveStatus => activeEffects.Count > 0;
     public bool HasActiveStatus(StatusEffectType type) => activeEffects.ContainsKey(type);
@@ -38,6 +39,10 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void Update()
     {
+        float poison = m_PoisonMeter;
+        float freeze = m_FreezeMeter;
+        float curse = m_CurseMeter;
+        float bleed = m_BleedMeter;
         // Decay current status effect build up if not active
         if (!activeEffects.ContainsKey(StatusEffectType.Poison))
             m_PoisonMeter = Mathf.Max(0, m_PoisonMeter - m_DecayRate * Time.deltaTime);
@@ -50,6 +55,10 @@ public class StatusEffectHandler : MonoBehaviour
         
         if (!activeEffects.ContainsKey(StatusEffectType.Bleed))
             m_BleedMeter = Mathf.Max(0, m_BleedMeter - m_DecayRate * Time.deltaTime);
+
+        if (!Mathf.Approximately(poison, m_PoisonMeter) || !Mathf.Approximately(freeze, m_FreezeMeter)
+            || !Mathf.Approximately(curse, m_CurseMeter) || !Mathf.Approximately(bleed, m_BleedMeter))
+            MetersChanged?.Invoke();
     }
 
     public void ApplyMeter(StatusEffectInfo effect)
@@ -93,6 +102,7 @@ public class StatusEffectHandler : MonoBehaviour
                     ApplyEffect(effect);
                 break;
         }
+        MetersChanged?.Invoke();
     }
 
     private void ApplyEffect(StatusEffectInfo effect)

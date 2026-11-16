@@ -1,16 +1,15 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
 {
 
-public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, IPointerExitHandler
+public class DismissButton : MonoBehaviour<HeroManager>
 {
     HeroManager m_heroManager;
 
-    [SerializeField] TextMeshProUGUI dismissText;
+    Button dismissButton;
     Hero hero;
     bool dismissalPrimed;
 
@@ -23,18 +22,8 @@ public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, I
     void Start()
     {
         hero = GetComponentInParent<Hero>();
-        dismissText.SetText("");
-        dismissalPrimed = false;
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        dismissText.SetText("Dismiss?");
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        dismissText.SetText("");
+        dismissButton = ToolkitView.Mount(this, "DismissHero").Q<Button>("dismiss");
+        dismissButton.clicked += Dismiss;
         dismissalPrimed = false;
     }
 
@@ -43,7 +32,7 @@ public class DismissButton : MonoBehaviour<HeroManager>, IPointerEnterHandler, I
         if (!dismissalPrimed)
         {
             dismissalPrimed = true;
-            dismissText.SetText("Sure?");
+            dismissButton.text = "Confirm dismiss";
             return;
         }
 

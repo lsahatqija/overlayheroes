@@ -530,10 +530,10 @@ or manager classes.
 
 ### Phase 7 — UI Toolkit and platform hardening
 
-- **Status: not started.**
-- [ ] Create PanelSettings, shared USS tokens, reusable elements, and binding
+- **Status: in progress (UI Toolkit migration complete 2026-11-16).**
+- [x] Create PanelSettings, shared USS tokens, reusable elements, and binding
   conventions, then migrate uGUI panels by vertical slice.
-- [ ] Convert polling UI to event-driven presenters.
+- [x] Convert polling UI to event-driven presenters.
 - [ ] Separate corpse/effect timing from domain membership and targetability.
 - [ ] Isolate transparent-window behavior behind a Windows adapter.
 - [ ] Keep the overlay progressing while unfocused and define suspend/resume

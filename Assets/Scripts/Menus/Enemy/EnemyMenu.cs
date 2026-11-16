@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
@@ -17,20 +16,22 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     }
     protected override bool Init(Context context) => InitArgs.TryGet<EnemyMenu, GameManager, LevelManager>(this);
 
-    [SerializeField] Transform cardHolder;
-    [SerializeField] GameObject enemyCardPrefab;
-    List<GameObject> spawnedCards = new List<GameObject>();
-
-    [SerializeField] TextMeshProUGUI zoneNameText;
-    [SerializeField] TextMeshProUGUI levelNameText;
-
-    [SerializeField] Slider levelProgressSlider;
-    [SerializeField] Slider zoneProgressSlider;
+    VisualElement cardHolder;
+    Label zoneNameText;
+    Label levelNameText;
+    ProgressBar levelProgressSlider;
+    ProgressBar zoneProgressSlider;
 
     protected override void Start()
     {
         base.Start();
-        
+        m_root = ToolkitView.Mount(this, "EnemyMenu").Q("root");
+        ToolkitView.SetVisible(m_root, m_menuOpen);
+        cardHolder = m_root.Q("enemyCards");
+        zoneNameText = m_root.Q<Label>("zoneName");
+        levelNameText = m_root.Q<Label>("levelName");
+        levelProgressSlider = m_root.Q<ProgressBar>("levelProgress");
+        zoneProgressSlider = m_root.Q<ProgressBar>("zoneProgress");
         InitializeMenu();
     }
 
@@ -40,8 +41,8 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         EventBus.Subscribe(GameEvent.EnemyPartySpawned, UpdateProgress);
         EventBus.Subscribe(GameEvent.EnemyPartyWiped, UpdateProgress);
 
-        zoneNameText.SetText("");
-        levelNameText.SetText("");
+        zoneNameText.text = "";
+        levelNameText.text = "";
         UpdateLevelProgress();
         UpdateZoneProgress();
     }
@@ -55,11 +56,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 
     private void OnEnemySpawned(object param)
     {
-        foreach (GameObject c in spawnedCards)
-        {
-            Destroy(c);
-        }
-        spawnedCards = new List<GameObject>();
+        cardHolder.Clear();
 
         List<Enemy> enemies = param as List<Enemy>;
         PopulateEnemyCards(enemies);
@@ -77,28 +74,33 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     {
         foreach (Enemy e in enemies)
         {
-            GameObject card = Instantiate(enemyCardPrefab, cardHolder);
-            card.TryGetComponent(out EnemyCard EC);
-            if (EC)
-                EC.SetCardValue(e.GetEnemyData().EnemyClass, e.GetEnemyData().EnemyPortrait);
-            spawnedCards.Add(card);
+            VisualElement card = new VisualElement();
+            card.AddToClassList("card");
+            VisualElement portrait = new VisualElement();
+            portrait.AddToClassList("portrait");
+            ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
+            card.Add(portrait);
+            card.Add(new Label(e.GetEnemyData().EnemyClass));
+            cardHolder.Add(card);
         }
     }
 
     private void SetLevelName(string zoneName, string levelName)
     {
-        zoneNameText.SetText(zoneName);
-        levelNameText.SetText(levelName);
+        zoneNameText.text = zoneName;
+        levelNameText.text = levelName;
     }
 
     private void UpdateLevelProgress()
     {
-        levelProgressSlider.value = m_LevelManager.GetLevelProgression().x / m_LevelManager.GetLevelProgression().y;
+        Vector2 progression = m_LevelManager.GetLevelProgression();
+        levelProgressSlider.value = progression.y <= 0f ? 0f : progression.x / progression.y * 100f;
     }
 
     private void UpdateZoneProgress()
     {
-        zoneProgressSlider.value = m_LevelManager.GetZoneProgression().x / m_LevelManager.GetZoneProgression().y;
+        Vector2 progression = m_LevelManager.GetZoneProgression();
+        zoneProgressSlider.value = progression.y <= 0f ? 0f : progression.x / progression.y * 100f;
     }
 }
 }
