@@ -14,6 +14,7 @@ public class TarotMenu : Menu
     readonly List<TarotCard> equippedCards = new List<TarotCard>();
     VisualElement equippedContainer;
     VisualElement cardListContent;
+    VisualElement cardList;
     Button cardListButton;
     Label itemNameText;
 
@@ -21,13 +22,14 @@ public class TarotMenu : Menu
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "TarotMenu").Q("root");
-        ToolkitView.SetVisible(m_root, m_menuOpen);
+        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
         equippedContainer = m_root.Q("equippedCards");
-        cardListContent = m_root.Q("cardList");
+        cardList = m_root.Q("cardList");
+        cardListContent = m_root.Q("cardScroll");
         cardListButton = m_root.Q<Button>("cardListButton");
         itemNameText = m_root.Q<Label>("itemName");
         cardListButton.clicked += ToggleCardList;
-        m_root.Q<Button>("closeButton").clicked += ToggleMenu;
+        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         InitializeMenu();
     }
 
@@ -42,8 +44,7 @@ public class TarotMenu : Menu
             cardListContent.Add(card);
         }
 
-        ToolkitView.SetVisible(cardListContent, false);
-        ToolkitView.SetVisible(cardListButton, m_menuOpen);
+        ToolkitView.SetOpen(cardList, false);
 
         EventBus.Subscribe(GameEvent.TarotCardEquipped, EquipCard);
 
@@ -59,14 +60,13 @@ public class TarotMenu : Menu
     {
         base.ToggleMenu();
 
-        ToolkitView.SetVisible(cardListButton, m_menuOpen);
         if (!m_menuOpen)
-            ToolkitView.SetVisible(cardListContent, false);
+            ToolkitView.SetOpen(cardList, false);
     }
 
     public void ToggleCardList()
     {
-        ToolkitView.SetVisible(cardListContent, cardListContent.ClassListContains("is-hidden"));
+        ToolkitView.SetOpen(cardList, !cardList.ClassListContains("is-open"));
     }
 
     public void EquipCard(object parameter)
@@ -92,7 +92,7 @@ public class TarotMenu : Menu
     Button CreateCard(TarotCard card, System.Action action)
     {
         Button button = new Button(action) { text = card.cardName };
-        button.AddToClassList("card");
+        button.AddToClassList("tarot-card");
         ToolkitView.SetSprite(button, card.cardSprite);
         return button;
     }

@@ -1,1 +1,21 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="screen"><ui:VisualElement class="panel"><ui:Label text="Settings" class="panel-title"/><ui:Label text="Character size"/><ui:Slider name="characterSize" low-value="0.25" high-value="3"/><ui:Label name="characterSizeValue" class="subtitle"/><ui:Button name="closeButton" text="Close" class="button"/></ui:VisualElement></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
+    <ui:VisualElement name="drawer" class="bottom-drawer rpg-panel">
+      <ui:Button name="toggleButton" text="SETTINGS" class="drawer-tab" />
+      <ui:Label text="SETTINGS" class="rpg-title" />
+      <ui:VisualElement class="settings-grid">
+        <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="ACTOR SIZE" class="setting-label" /><ui:Slider name="characterSize" low-value="0.25" high-value="3" class="rpg-slider" /><ui:Label name="characterSizeValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="MASTER VOLUME" class="setting-label" /><ui:Slider name="masterVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="masterVolumeValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SOUNDS VOLUME" class="setting-label" /><ui:Slider name="soundsVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label text="Linked" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:Toggle name="showDialogue" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="LANGUAGE" class="setting-label" /><ui:DropdownField name="language" class="rpg-dropdown" /></ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

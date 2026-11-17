@@ -29,7 +29,8 @@ namespace OverlayHeroes.Runtime
         void LoadLevelResources()
         {
             zones.Clear();
-            zones.AddRange(Resources.LoadAll<ZoneSO>("Levels/Zones"));
+            if (RuntimeAssets.Catalog != null)
+                zones.AddRange(RuntimeAssets.Catalog.zones);
             zones.RemoveAll(zone => zone == null);
             zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
         }

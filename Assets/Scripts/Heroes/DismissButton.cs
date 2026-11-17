@@ -12,6 +12,7 @@ public class DismissButton : MonoBehaviour<HeroManager>
     Button dismissButton;
     Hero hero;
     bool dismissalPrimed;
+    VisualElement root;
 
     protected override void Init(HeroManager heroManager)
     {
@@ -22,9 +23,15 @@ public class DismissButton : MonoBehaviour<HeroManager>
     void Start()
     {
         hero = GetComponentInParent<Hero>();
-        dismissButton = ToolkitView.Mount(this, "DismissHero").Q<Button>("dismiss");
+        root = ToolkitView.Mount(this, "DismissHero", 11f).Q("root");
+        dismissButton = root.Q<Button>("dismiss");
         dismissButton.clicked += Dismiss;
         dismissalPrimed = false;
+    }
+
+    void LateUpdate()
+    {
+        if (hero != null) ToolkitView.PositionAtWorld(root, hero.transform.position, new Vector2(42f, 82f));
     }
 
     public void Dismiss()

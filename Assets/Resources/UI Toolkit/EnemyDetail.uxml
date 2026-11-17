@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="detail-root" picking-mode="Ignore">
+    <ui:VisualElement class="detail-book">
+      <ui:VisualElement class="detail-page detail-left">
+        <ui:Label name="enemyClass" class="rpg-title" />
+        <ui:VisualElement name="enemyPortrait" class="detail-art" />
+      </ui:VisualElement>
+      <ui:VisualElement class="detail-page detail-right">
+        <ui:Button name="closeButton" text="×" class="close-button" />
+        <ui:Label name="enemyRank" class="rpg-heading" />
+        <ui:Label name="enemyTags" class="rpg-subtitle" />
+        <ui:VisualElement class="rule" />
+        <ui:ScrollView class="detail-scroll">
+          <ui:Label text="ABILITIES" class="rpg-heading" />
+          <ui:VisualElement name="abilities" />
+          <ui:VisualElement class="rule" />
+          <ui:Label text="ATTRIBUTES" class="rpg-heading" />
+          <ui:VisualElement name="attributes" class="stats-grid" />
+          <ui:VisualElement class="rule" />
+          <ui:Label text="STATS" class="rpg-heading" />
+          <ui:VisualElement name="stats" class="stats-grid" />
+        </ui:ScrollView>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

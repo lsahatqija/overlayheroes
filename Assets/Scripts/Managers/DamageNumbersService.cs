@@ -38,8 +38,8 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         healingSubscription = CombatEvents.HealingResolved.Subscribe(ShowHealingNumber);
         statusSubscription = CombatEvents.StatusActivated.Subscribe(ShowStatusEffect);
 
-        _damageNumberPrefab = Resources.Load<GameObject>("Prefabs/DamageNumber");
-        visualFXSettings = Resources.Load<VisualFXSettingsSO>("Settings/VisualFXSettings");
+        _damageNumberPrefab = RuntimeAssets.Catalog?.damageNumberPrefab;
+        visualFXSettings = RuntimeAssets.Catalog?.visualFxSettings;
         if (visualFXSettings == null)
         {
             Logging.Instance.Log("VisualFXSettingsSO not found in Resources/Settings/VisualFXSettings");

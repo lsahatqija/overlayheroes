@@ -1,1 +1,10 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="row"><ui:Button name="levelUp" text="Level up" class="button"/><ui:Label name="levelCost"/><ui:Button name="inspect" text="Details" class="button"/></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="actor-hud">
+    <ui:Label name="levelCost" class="actor-cost" />
+    <ui:VisualElement class="actor-actions row">
+      <ui:Button name="levelUp" text="+" tooltip="Level up hero" class="round-action" />
+      <ui:Button name="inspect" text="i" tooltip="Inspect hero" class="round-action" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

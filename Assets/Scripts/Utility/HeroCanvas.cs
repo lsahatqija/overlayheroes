@@ -22,10 +22,12 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     ProgressBar m_CurseBar;
     ProgressBar m_FreezeBar;
     ProgressBar m_BleedBar;
+    VisualElement m_Root;
 
     private void Start()
     {
-        VisualElement root = ToolkitView.Mount(this, "ActorStatus");
+        VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
+        m_Root = root.Q("root");
         levelText = root.Q<Label>("level");
         m_HealthBar = root.Q<ProgressBar>("health");
         m_StaminaBar = root.Q<ProgressBar>("stamina");
@@ -45,6 +47,8 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         m_StatusEffectHandler.MetersChanged += UpdateStatusMeters;
         UpdateStatusMeters();
     }
+
+    void LateUpdate() => ToolkitView.PositionAtWorld(m_Root, m_Hero.transform.position, new Vector2(0f, -12f));
 
     private void OnDestroy()
     {

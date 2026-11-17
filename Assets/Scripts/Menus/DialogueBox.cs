@@ -15,6 +15,8 @@ namespace OverlayHeroes.Runtime
         VisualElement root;
         VisualElement rightDialoguePortrait;
         VisualElement leftDialoguePortrait;
+        VisualElement rightDialoguePortraitFrame;
+        VisualElement leftDialoguePortraitFrame;
         Label talkerName;
         Label dialogueText;
 
@@ -22,9 +24,11 @@ namespace OverlayHeroes.Runtime
 
         void Start()
         {
-            root = ToolkitView.Mount(this, "Dialogue").Q("root");
+            root = ToolkitView.Mount(this, "Dialogue", 40f).Q("root");
             rightDialoguePortrait = root.Q("rightPortrait");
             leftDialoguePortrait = root.Q("leftPortrait");
+            rightDialoguePortraitFrame = root.Q("rightPortraitFrame");
+            leftDialoguePortraitFrame = root.Q("leftPortraitFrame");
             talkerName = root.Q<Label>("speaker");
             dialogueText = root.Q<Label>("dialogueText");
             root.RegisterCallback<PointerUpEvent>(OnPointerUp);
@@ -44,12 +48,12 @@ namespace OverlayHeroes.Runtime
 
         void Display(DialogueLine<Sprite>? line)
         {
-            ToolkitView.SetVisible(root, line.HasValue);
+            ToolkitView.SetOpen(root, line.HasValue);
             if (!line.HasValue) return;
 
             DialogueLine<Sprite> value = line.Value;
-            ToolkitView.SetVisible(rightDialoguePortrait, value.IsRight);
-            ToolkitView.SetVisible(leftDialoguePortrait, !value.IsRight);
+            ToolkitView.SetVisible(rightDialoguePortraitFrame, value.IsRight);
+            ToolkitView.SetVisible(leftDialoguePortraitFrame, !value.IsRight);
             ToolkitView.SetSprite(rightDialoguePortrait, value.Portrait);
             ToolkitView.SetSprite(leftDialoguePortrait, value.Portrait);
             dialogueText.text = Resolve(value.Text);

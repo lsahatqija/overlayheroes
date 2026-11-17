@@ -15,7 +15,7 @@ public class TarotDetailMenu : Menu
     protected override void Start()
     {
         base.Start();
-        m_root = ToolkitView.Mount(this, "TarotDetail").Q("root");
+        m_root = ToolkitView.Mount(this, "TarotDetail", 50f).Q("root");
         cardImage = m_root.Q("cardImage");
         cardNameText = m_root.Q<Label>("cardName");
         cardSubtitleText = m_root.Q<Label>("cardSubtitle");
@@ -23,7 +23,7 @@ public class TarotDetailMenu : Menu
         cardFlavorText = m_root.Q<Label>("cardFlavor");
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
-        ToolkitView.SetVisible(m_root, false);
+        ToolkitView.SetOpen(m_root, false);
     }
 
     private void OnDestroy()
@@ -33,8 +33,8 @@ public class TarotDetailMenu : Menu
 
     public void OpenCard(object parameter)
     {
-        ToolkitView.SetVisible(m_root, true);
         TarotCard card = parameter as TarotCard;
+        if (card == null) return;
         Logging.Instance.Log($"Inspecting card: {card.cardName}", LoggingLevel.Verbose);
 
         SetCardInfo(card);

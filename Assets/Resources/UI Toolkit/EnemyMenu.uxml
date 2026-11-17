@@ -1,1 +1,15 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="screen"><ui:VisualElement class="panel"><ui:Label name="zoneName" class="panel-title"/><ui:Label name="levelName" class="subtitle"/><ui:ProgressBar name="zoneProgress" class="progress"/><ui:ProgressBar name="levelProgress" class="progress"/><ui:VisualElement name="enemyCards" class="card-grid"/></ui:VisualElement></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
+    <ui:VisualElement name="drawer" class="side-drawer drawer-right rpg-panel">
+      <ui:Button name="toggleButton" text="ENEMIES" class="drawer-tab" />
+      <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
+      <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />
+      <ui:Label text="LEVEL PROGRESS" class="rpg-subtitle" />
+      <ui:ProgressBar name="levelProgress" class="rpg-progress" />
+      <ui:Label text="ZONE PROGRESS" class="rpg-subtitle" />
+      <ui:ProgressBar name="zoneProgress" class="rpg-progress" />
+      <ui:ScrollView name="enemyCards" class="enemy-list" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

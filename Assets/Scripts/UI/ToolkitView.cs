@@ -5,7 +5,7 @@ namespace OverlayHeroes.Runtime
 {
     internal static class ToolkitView
     {
-        public static VisualElement Mount(MonoBehaviour owner, string resourceName)
+        public static VisualElement Mount(MonoBehaviour owner, string resourceName, float sortingOrder = 0f)
         {
             foreach (Canvas canvas in owner.GetComponentsInChildren<Canvas>(true))
                 canvas.enabled = false;
@@ -15,11 +15,17 @@ namespace OverlayHeroes.Runtime
                 document = owner.gameObject.AddComponent<UIDocument>();
 
             if (document.panelSettings == null)
-                document.panelSettings = Resources.Load<PanelSettings>("UI Toolkit/OverlayPanelSettings");
+                document.panelSettings = RuntimeAssets.Catalog?.panelSettings;
 
-            VisualTreeAsset tree = Resources.Load<VisualTreeAsset>($"UI Toolkit/{resourceName}");
+            VisualTreeAsset tree = RuntimeAssets.Catalog?.GetUi(resourceName);
             document.visualTreeAsset = tree;
+            document.sortingOrder = sortingOrder;
             VisualElement root = document.rootVisualElement;
+            root.style.position = Position.Absolute;
+            root.style.left = 0;
+            root.style.top = 0;
+            root.style.right = 0;
+            root.style.bottom = 0;
             if (tree == null)
                 Debug.LogError($"Missing UI Toolkit document: {resourceName}", owner);
             return root;
@@ -29,6 +35,30 @@ namespace OverlayHeroes.Runtime
         {
             if (element != null)
                 element.EnableInClassList("is-hidden", !visible);
+        }
+
+        public static void SetOpen(VisualElement element, bool open)
+        {
+            if (element == null) return;
+            element.EnableInClassList("is-open", open);
+            element.pickingMode = open ? PickingMode.Position : PickingMode.Ignore;
+        }
+
+        public static void PositionAtWorld(VisualElement element, Vector3 worldPosition, Vector2 pixelOffset)
+        {
+            if (element?.panel == null || Camera.main == null) return;
+            Vector3 screen = Camera.main.WorldToScreenPoint(worldPosition);
+            if (screen.z <= 0f)
+            {
+                element.style.display = DisplayStyle.None;
+                return;
+            }
+
+            element.style.display = DisplayStyle.Flex;
+            Vector2 panel = RuntimePanelUtils.ScreenToPanel(element.panel,
+                new Vector2(screen.x + pixelOffset.x, Screen.height - screen.y - pixelOffset.y));
+            element.style.left = panel.x;
+            element.style.top = panel.y;
         }
 
         public static void SetSprite(VisualElement element, Sprite sprite)

@@ -13,11 +13,12 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     Label levelCost;
     Button button;
+    VisualElement root;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        VisualElement root = ToolkitView.Mount(this, "HeroActions");
+        root = ToolkitView.Mount(this, "HeroActions", 11f).Q("root");
         levelCost = root.Q<Label>("levelCost");
         button = root.Q<Button>("levelUp");
         button.clicked += OnButtonClicked;
@@ -26,6 +27,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         m_EconomyManager.Essence.OnValueChanged += ToggleButton;
         ToggleButton(m_EconomyManager.Essence.Value);
     }
+
+    void LateUpdate() => ToolkitView.PositionAtWorld(root, hero.transform.position, new Vector2(-28f, 82f));
 
     private void OnButtonClicked()
     {

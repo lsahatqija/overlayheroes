@@ -1,1 +1,16 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="screen"><ui:VisualElement class="panel"><ui:Label text="Tarot" class="panel-title"/><ui:VisualElement name="equippedCards" class="card-grid"/><ui:Button name="cardListButton" text="Choose a card" class="button"/><ui:ScrollView name="cardList" class="card-grid is-hidden"/><ui:Label name="itemName" class="subtitle"/><ui:Button name="closeButton" text="Close" class="button"/></ui:VisualElement></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
+    <ui:VisualElement name="cardList" class="tarot-list-drawer rpg-panel">
+      <ui:Label text="CARD COLLECTION" class="rpg-title" />
+      <ui:ScrollView name="cardScroll" mode="Horizontal" class="tarot-scroll" />
+    </ui:VisualElement>
+    <ui:VisualElement name="drawer" class="bottom-drawer rpg-panel">
+      <ui:Button name="toggleButton" text="TAROT" class="drawer-tab" />
+      <ui:Label text="EQUIPPED TAROT" class="rpg-title" />
+      <ui:VisualElement name="equippedCards" class="tarot-equipped" />
+      <ui:Label name="itemName" class="rpg-heading" />
+      <ui:Button name="cardListButton" text="OPEN CARD COLLECTION" class="rpg-button" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

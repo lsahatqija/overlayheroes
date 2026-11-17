@@ -26,12 +26,16 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "EnemyMenu").Q("root");
-        ToolkitView.SetVisible(m_root, m_menuOpen);
+        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         cardHolder = m_root.Q("enemyCards");
         zoneNameText = m_root.Q<Label>("zoneName");
         levelNameText = m_root.Q<Label>("levelName");
         levelProgressSlider = m_root.Q<ProgressBar>("levelProgress");
         zoneProgressSlider = m_root.Q<ProgressBar>("zoneProgress");
+        GameObject detailObject = new GameObject("EnemyDetailView");
+        detailObject.transform.SetParent(transform, false);
+        detailObject.AddComponent<EnemyDetailMenu>();
         InitializeMenu();
     }
 
@@ -75,12 +79,15 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         foreach (Enemy e in enemies)
         {
             VisualElement card = new VisualElement();
-            card.AddToClassList("card");
+            card.AddToClassList("enemy-card");
             VisualElement portrait = new VisualElement();
-            portrait.AddToClassList("portrait");
+            portrait.AddToClassList("list-portrait");
             ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
             card.Add(portrait);
-            card.Add(new Label(e.GetEnemyData().EnemyClass));
+            Label name = new Label(e.GetEnemyData().EnemyClass);
+            name.AddToClassList("list-name");
+            card.Add(name);
+            card.RegisterCallback<PointerUpEvent>(_ => EventBus.Publish(GameEvent.EnemyInspect, e));
             cardHolder.Add(card);
         }
     }

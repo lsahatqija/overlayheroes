@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using Sisus.Init;
 using IDisposable = System.IDisposable;
+using OverlayHeroes.Platform;
 
 namespace OverlayHeroes.Runtime
 {
@@ -87,8 +88,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public void HeroDied(object parameter)
     {
         Hero hero = parameter as Hero;
-
-        StartCoroutine(RemoveHeroFromParty(hero));
+        RetireHero(hero);
         hero.Deinitialize(hero);
     }
 
@@ -97,28 +97,14 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         DamageInfo damageInfo = parameter as DamageInfo;
         Hero _hero = damageInfo.Target as Hero;
         
-        StartCoroutine(RemoveHeroFromParty(_hero));
+        RetireHero(_hero);
     }
 
-    public IEnumerator RemoveHeroFromParty(Hero _hero)
+    void RetireHero(Hero hero)
     {
-        if (m_Party.Contains(_hero))
-        {
-            if (m_Party.Count == 1)
-            {
-                EventBus.Publish(GameEvent.HeroPartyWiped, null);
-            }
-
-            yield return new WaitForSeconds(5f);
-
-            m_Party.Remove(_hero);
-            Destroy(_hero.gameObject);
-        }
-
-        /*if (m_Party.Count == 0)
-        {
-            EventBus.Publish(GameEvent.HeroPartyWiped, null);
-        }*/
+        if (!PartyRetirement.Retire(m_Party, hero)) return;
+        hero.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
+        if (m_Party.Count == 0) EventBus.Publish(GameEvent.HeroPartyWiped, null);
     }
 
     public void DismissHeroFromParty(Hero hero)

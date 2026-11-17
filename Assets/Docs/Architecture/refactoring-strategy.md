@@ -530,15 +530,15 @@ or manager classes.
 
 ### Phase 7 — UI Toolkit and platform hardening
 
-- **Status: in progress (UI Toolkit migration complete 2026-11-16).**
+- **Status: complete (2026-11-17).** Resume at Phase 8.
 - [x] Create PanelSettings, shared USS tokens, reusable elements, and binding
   conventions, then migrate uGUI panels by vertical slice.
 - [x] Convert polling UI to event-driven presenters.
-- [ ] Separate corpse/effect timing from domain membership and targetability.
-- [ ] Isolate transparent-window behavior behind a Windows adapter.
-- [ ] Keep the overlay progressing while unfocused and define suspend/resume
+- [x] Separate corpse/effect timing from domain membership and targetability.
+- [x] Isolate transparent-window behavior behind a Windows adapter.
+- [x] Keep the overlay progressing while unfocused and define suspend/resume
   catch-up semantics for sleep, lock, and application restart.
-- [ ] Reduce or replace string-based Resources loading with serialized catalogs
+- [x] Reduce or replace string-based Resources loading with serialized catalogs
   or Addressables if project scale justifies it.
 
 Exit criterion: UI and overlay changes do not change combat behavior.

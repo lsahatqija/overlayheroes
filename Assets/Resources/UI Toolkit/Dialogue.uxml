@@ -1,1 +1,15 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root" class="dialogue is-hidden"><ui:Label name="speaker" class="panel-title"/><ui:VisualElement class="row"><ui:VisualElement name="leftPortrait" class="dialogue-portrait"/><ui:Label name="dialogueText" class="dialogue-text"/><ui:VisualElement name="rightPortrait" class="dialogue-portrait"/></ui:VisualElement><ui:Label text="Click to continue · Right-click to skip" class="subtitle"/></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="dialogue-root">
+    <ui:VisualElement name="dialogueBox" class="dialogue-box">
+      <ui:Label name="speaker" class="dialogue-speaker" />
+      <ui:Label name="dialogueText" class="dialogue-line" />
+    </ui:VisualElement>
+    <ui:VisualElement name="leftPortraitFrame" class="dialogue-portrait dialogue-left portrait-frame">
+      <ui:VisualElement name="leftPortrait" class="portrait-image" />
+    </ui:VisualElement>
+    <ui:VisualElement name="rightPortraitFrame" class="dialogue-portrait dialogue-right portrait-frame">
+      <ui:VisualElement name="rightPortrait" class="portrait-image" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using Sisus.Init;
+using OverlayHeroes.Platform;
 
 namespace OverlayHeroes.Runtime
 {
@@ -90,25 +91,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     public void RemoveEnemyFromParty(object parameter)
     {
         Enemy _enemy = parameter as Enemy;
-
-        StartCoroutine(RemoveEnemyFromParty(_enemy));
-    }
-
-    public IEnumerator RemoveEnemyFromParty(Enemy enemy)
-    {
-        yield return new WaitForSeconds(5f);
-
-        if (m_Enemies.Contains(enemy))
-        {
-            m_Enemies.Remove(enemy);
-            Destroy(enemy.gameObject);
-        }
-
-        if (m_Enemies.Count == 0)
-        {
-            //LevelManager.Instance.ProgressLevel();
-            EventBus.Publish(GameEvent.EnemyPartyWiped, this);
-        }
+        if (!PartyRetirement.Retire(m_Enemies, _enemy)) return;
+        _enemy.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
+        if (m_Enemies.Count == 0) EventBus.Publish(GameEvent.EnemyPartyWiped, this);
     }
 
     public List<Enemy> GetEnemyList()

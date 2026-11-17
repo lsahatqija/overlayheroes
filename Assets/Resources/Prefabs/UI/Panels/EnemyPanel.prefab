@@ -953,7 +953,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2937689292282290749}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.29642856
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1226,6 +1226,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1670,12 +1671,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52ba43b9c8624194da88107e048d72cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardHolder: {fileID: 1438610734866886261}
-  enemyCardPrefab: {fileID: 8414272008600376300, guid: cca615a8600bd5d459b28888fd6fd88d, type: 3}
-  zoneNameText: {fileID: 1807846848215490436}
-  levelNameText: {fileID: 7433550898620809644}
-  levelProgressSlider: {fileID: 2960620958982774713}
-  zoneProgressSlider: {fileID: 3404835048138259269}
 --- !u!1 &8053049204292069015
 GameObject:
   m_ObjectHideFlags: 0
@@ -1868,7 +1863,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -194}
+  m_AnchoredPosition: {x: 0, y: -388}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8104858851817410311
@@ -1974,6 +1969,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -2110,6 +2106,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0

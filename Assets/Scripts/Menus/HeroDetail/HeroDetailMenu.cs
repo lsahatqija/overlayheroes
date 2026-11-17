@@ -13,13 +13,13 @@ public class HeroDetailMenu : Menu
     protected override void Start()
     {
         base.Start();
-        m_root = ToolkitView.Mount(this, "HeroDetail").Q("root");
+        m_root = ToolkitView.Mount(this, "HeroDetail", 50f).Q("root");
         heroClass = m_root.Q<Label>("heroClass"); heroName = m_root.Q<Label>("heroName");
         heroTitle = m_root.Q<Label>("heroTitle"); heroPortrait = m_root.Q("heroPortrait");
         attributes = m_root.Q("attributes"); stats = m_root.Q("stats"); abilities = m_root.Q("abilities");
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.HeroInspect, OpenHero);
-        ToolkitView.SetVisible(m_root, false);
+        ToolkitView.SetOpen(m_root, false);
     }
 
     public void OpenHero(object parameter)
@@ -67,8 +67,8 @@ public class HeroDetailMenu : Menu
         abilities.Clear();
         foreach (Ability ability in values)
         {
-            VisualElement row = new VisualElement(); row.AddToClassList("row");
-            VisualElement icon = new VisualElement(); icon.AddToClassList("portrait"); ToolkitView.SetSprite(icon, ability.icon);
+            VisualElement row = new VisualElement(); row.AddToClassList("ability-row");
+            VisualElement icon = new VisualElement(); icon.AddToClassList("ability-icon"); ToolkitView.SetSprite(icon, ability.icon);
             row.Add(icon); row.Add(new Label($"{ability.abilityName}\n{ability.damageType} {ability.BaseDamage}\n{ability.scalingAttribute}")); abilities.Add(row);
         }
     }

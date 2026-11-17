@@ -125,5 +125,6 @@ public enum GameEvent
     [Obsolete("Use EssenceChanged.")]
     ExperiencePointsChanged = EssenceChanged,
     GoldChanged,
+    EnemyInspect,
 }
 }

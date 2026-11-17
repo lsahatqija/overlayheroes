@@ -18,10 +18,12 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
     Label levelText;
     ProgressBar m_HealthBar;
     ProgressBar m_StaminaBar;
+    VisualElement m_Root;
 
     private void Start()
     {
-        VisualElement root = ToolkitView.Mount(this, "ActorStatus");
+        VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
+        m_Root = root.Q("root");
         levelText = root.Q<Label>("level");
         m_HealthBar = root.Q<ProgressBar>("health");
         m_StaminaBar = root.Q<ProgressBar>("stamina");
@@ -35,6 +37,8 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
         m_Enemy.m_CurrentHealth.OnValueChanged += UpdateHealthBar;
         m_Enemy.m_CurrentStamina.OnValueChanged += UpdateStaminaBar;
     }
+
+    void LateUpdate() => ToolkitView.PositionAtWorld(m_Root, m_Enemy.transform.position, new Vector2(0f, -12f));
 
     void UpdateLevelText(int level)
     {

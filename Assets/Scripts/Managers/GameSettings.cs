@@ -16,7 +16,7 @@ public class GameSettings : MonoBehaviour
 
     private void Initialize()
     {
-        gameSettings = Resources.Load<GameSettingsSO>("Settings/GameSettings");
+        gameSettings = RuntimeAssets.Catalog?.defaultSettings;
         if (gameSettings != null)
         {
             gameSettings = Instantiate(gameSettings);
@@ -38,6 +38,36 @@ public class GameSettings : MonoBehaviour
         gameSettings.CharacterSize = Mathf.Clamp(size, Constants.CHARACTER_SIZE_MIN, Constants.CHARACTER_SIZE_MAX);
         gameSettings.SaveSettings();
         EventBus.Publish(GameEvent.CharacterSizeChanged, size);
+    }
+
+    public void SetVolume(float volume)
+    {
+        if (gameSettings == null) return;
+        gameSettings.Volume = Mathf.Clamp01(volume);
+        AudioListener.volume = gameSettings.Volume;
+        gameSettings.SaveSettings();
+    }
+
+    public void SetAfkMode(bool enabled)
+    {
+        if (gameSettings == null) return;
+        gameSettings.AFKMode = enabled;
+        gameSettings.SaveSettings();
+    }
+
+    public void SetDialogueEnabled(bool enabled)
+    {
+        if (gameSettings == null) return;
+        gameSettings.DialogueEnabled = enabled;
+        gameSettings.SaveSettings();
+        EventBus.Publish(GameEvent.DialogueToggled, enabled);
+    }
+
+    public void SetLanguage(Languages language)
+    {
+        if (gameSettings == null) return;
+        gameSettings.Language = language;
+        gameSettings.SaveSettings();
     }
 }
 }
