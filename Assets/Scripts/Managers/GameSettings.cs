@@ -48,6 +48,13 @@ public class GameSettings : MonoBehaviour
         gameSettings.SaveSettings();
     }
 
+    public void SetSoundsVolume(float volume)
+    {
+        if (gameSettings == null) return;
+        gameSettings.SoundsVolume = Mathf.Clamp01(volume);
+        gameSettings.SaveSettings();
+    }
+
     public void SetAfkMode(bool enabled)
     {
         if (gameSettings == null) return;

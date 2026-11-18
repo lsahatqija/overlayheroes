@@ -30,9 +30,15 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "RecruitMenu").Q("root");
-        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         recruitList = m_root.Q("recruitList");
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
+        if (FindFirstObjectByType<HeroDetailMenu>() == null)
+        {
+            GameObject detailObject = new GameObject("HeroDetailView");
+            detailObject.transform.SetParent(transform, false);
+            detailObject.AddComponent<HeroDetailMenu>();
+        }
         PopulateHeroList();
     }
 
@@ -59,15 +65,18 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
             card.AddToClassList("recruit-card");
             VisualElement portrait = new VisualElement();
             portrait.AddToClassList("list-portrait");
+            portrait.AddToClassList("portrait-frame");
             ToolkitView.SetSprite(portrait, data.heroPortrait);
             card.Add(portrait);
             Label name = new Label(data.HeroClass.ToString());
             name.AddToClassList("list-name");
             card.Add(name);
-            card.RegisterCallback<ClickEvent>(_ => RecruitHero(pf));
             card.RegisterCallback<PointerUpEvent>(evt =>
             {
-                if (evt.button == 1) EventBus.Publish(GameEvent.HeroInspect, hero);
+                if (evt.button == 1)
+                    EventBus.Publish(GameEvent.HeroInspect, hero);
+                else if (evt.button == 0)
+                    RecruitHero(pf);
             });
             recruitList.Add(card);
         }

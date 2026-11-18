@@ -6,9 +6,15 @@
       <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
       <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />
       <ui:Label text="LEVEL PROGRESS" class="rpg-subtitle" />
-      <ui:ProgressBar name="levelProgress" class="rpg-progress" />
+      <ui:VisualElement name="levelProgress" class="enemy-progress">
+        <ui:VisualElement name="levelProgressFill" class="enemy-progress-fill" />
+        <ui:Label name="levelProgressText" class="enemy-progress-text" />
+      </ui:VisualElement>
       <ui:Label text="ZONE PROGRESS" class="rpg-subtitle" />
-      <ui:ProgressBar name="zoneProgress" class="rpg-progress" />
+      <ui:VisualElement name="zoneProgress" class="enemy-progress">
+        <ui:VisualElement name="zoneProgressFill" class="enemy-progress-fill" />
+        <ui:Label name="zoneProgressText" class="enemy-progress-text" />
+      </ui:VisualElement>
       <ui:ScrollView name="enemyCards" class="enemy-list" />
     </ui:VisualElement>
   </ui:VisualElement>

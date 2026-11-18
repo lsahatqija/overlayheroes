@@ -19,20 +19,24 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     VisualElement cardHolder;
     Label zoneNameText;
     Label levelNameText;
-    ProgressBar levelProgressSlider;
-    ProgressBar zoneProgressSlider;
+    VisualElement levelProgressFill;
+    VisualElement zoneProgressFill;
+    Label levelProgressText;
+    Label zoneProgressText;
 
     protected override void Start()
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "EnemyMenu").Q("root");
-        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         cardHolder = m_root.Q("enemyCards");
         zoneNameText = m_root.Q<Label>("zoneName");
         levelNameText = m_root.Q<Label>("levelName");
-        levelProgressSlider = m_root.Q<ProgressBar>("levelProgress");
-        zoneProgressSlider = m_root.Q<ProgressBar>("zoneProgress");
+        levelProgressFill = m_root.Q("levelProgressFill");
+        zoneProgressFill = m_root.Q("zoneProgressFill");
+        levelProgressText = m_root.Q<Label>("levelProgressText");
+        zoneProgressText = m_root.Q<Label>("zoneProgressText");
         GameObject detailObject = new GameObject("EnemyDetailView");
         detailObject.transform.SetParent(transform, false);
         detailObject.AddComponent<EnemyDetailMenu>();
@@ -82,6 +86,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
             card.AddToClassList("enemy-card");
             VisualElement portrait = new VisualElement();
             portrait.AddToClassList("list-portrait");
+            portrait.AddToClassList("portrait-frame");
             ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
             card.Add(portrait);
             Label name = new Label(e.GetEnemyData().EnemyClass);
@@ -101,13 +106,20 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     private void UpdateLevelProgress()
     {
         Vector2 progression = m_LevelManager.GetLevelProgression();
-        levelProgressSlider.value = progression.y <= 0f ? 0f : progression.x / progression.y * 100f;
+        SetProgress(levelProgressFill, levelProgressText, progression);
     }
 
     private void UpdateZoneProgress()
     {
         Vector2 progression = m_LevelManager.GetZoneProgression();
-        zoneProgressSlider.value = progression.y <= 0f ? 0f : progression.x / progression.y * 100f;
+        SetProgress(zoneProgressFill, zoneProgressText, progression);
+    }
+
+    static void SetProgress(VisualElement fill, Label text, Vector2 progression)
+    {
+        float percent = progression.y <= 0f ? 0f : Mathf.Clamp01(progression.x / progression.y) * 100f;
+        fill.style.width = Length.Percent(percent);
+        text.text = $"{progression.x:0} / {progression.y:0}";
     }
 }
 }

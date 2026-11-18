@@ -49,6 +49,7 @@ namespace OverlayHeroes.Runtime
         void Display(DialogueLine<Sprite>? line)
         {
             ToolkitView.SetOpen(root, line.HasValue);
+            ToolkitView.SetHierarchyPicking(root, line.HasValue);
             if (!line.HasValue) return;
 
             DialogueLine<Sprite> value = line.Value;

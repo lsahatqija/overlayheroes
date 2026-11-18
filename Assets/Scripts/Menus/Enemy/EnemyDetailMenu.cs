@@ -29,6 +29,7 @@ namespace OverlayHeroes.Runtime
             root.Q<Button>("closeButton").clicked += Close;
             EventBus.Subscribe(GameEvent.EnemyInspect, Open);
             ToolkitView.SetOpen(root, false);
+            ToolkitView.SetHierarchyPicking(root, false);
         }
 
         void Open(object parameter)
@@ -43,9 +44,14 @@ namespace OverlayHeroes.Runtime
             FillStats(enemy.GetCurrentStats());
             FillAbilities(data.abilities);
             ToolkitView.SetOpen(root, true);
+            ToolkitView.SetHierarchyPicking(root, true);
         }
 
-        void Close() => ToolkitView.SetOpen(root, false);
+        void Close()
+        {
+            ToolkitView.SetOpen(root, false);
+            ToolkitView.SetHierarchyPicking(root, false);
+        }
 
         void FillAttributes(Attributes value)
         {

@@ -10,8 +10,8 @@ public class DismissButton : MonoBehaviour<HeroManager>
     HeroManager m_heroManager;
 
     Button dismissButton;
+    VisualElement confirmation;
     Hero hero;
-    bool dismissalPrimed;
     VisualElement root;
 
     protected override void Init(HeroManager heroManager)
@@ -25,8 +25,10 @@ public class DismissButton : MonoBehaviour<HeroManager>
         hero = GetComponentInParent<Hero>();
         root = ToolkitView.Mount(this, "DismissHero", 11f).Q("root");
         dismissButton = root.Q<Button>("dismiss");
-        dismissButton.clicked += Dismiss;
-        dismissalPrimed = false;
+        confirmation = root.Q("dismissConfirmation");
+        dismissButton.clicked += () => ToolkitView.SetVisible(confirmation, true);
+        root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
+        root.Q<Button>("confirmDismiss").clicked += Dismiss;
     }
 
     void LateUpdate()
@@ -36,15 +38,9 @@ public class DismissButton : MonoBehaviour<HeroManager>
 
     public void Dismiss()
     {
-        if (!dismissalPrimed)
-        {
-            dismissalPrimed = true;
-            dismissButton.text = "Confirm dismiss";
-            return;
-        }
-
         if (hero != null)
         {
+            ToolkitView.SetVisible(confirmation, false);
             m_heroManager.DismissHeroFromParty(hero);
         }
         else

@@ -22,7 +22,7 @@ public class TarotMenu : Menu
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "TarotMenu").Q("root");
-        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         equippedContainer = m_root.Q("equippedCards");
         cardList = m_root.Q("cardList");
         cardListContent = m_root.Q("cardScroll");
@@ -38,13 +38,14 @@ public class TarotMenu : Menu
         foreach (TarotCard s in tarotCards)
         {
             Button card = CreateCard(s, () => EquipCard(s));
+            card.AddToClassList("collection-card");
             card.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(s.cardName));
             card.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
             card.RegisterCallback<PointerUpEvent>(evt => { if (evt.button == 1) EventBus.Publish(GameEvent.TarotCardInspect, s); });
             cardListContent.Add(card);
         }
 
-        ToolkitView.SetOpen(cardList, false);
+        SetCardListOpen(false);
 
         EventBus.Subscribe(GameEvent.TarotCardEquipped, EquipCard);
 
@@ -61,12 +62,20 @@ public class TarotMenu : Menu
         base.ToggleMenu();
 
         if (!m_menuOpen)
-            ToolkitView.SetOpen(cardList, false);
+            SetCardListOpen(false);
     }
 
     public void ToggleCardList()
     {
-        ToolkitView.SetOpen(cardList, !cardList.ClassListContains("is-open"));
+        SetCardListOpen(!cardList.ClassListContains("is-open"));
+    }
+
+    void SetCardListOpen(bool open)
+    {
+        ToolkitView.SetOpen(cardList, open);
+        ToolkitView.SetHierarchyPicking(cardList, open);
+        cardList.SetEnabled(open);
+        cardListButton.text = open ? "CARDS ▼" : "CARDS ▲";
     }
 
     public void EquipCard(object parameter)
@@ -75,7 +84,9 @@ public class TarotMenu : Menu
         if (card == null && parameter is TarotCardListItem item) card = item.tarotCard;
         if (card == null || equippedCards.Count >= 3 || equippedCards.Contains(card)) return;
         equippedCards.Add(card);
-        equippedContainer.Add(CreateCard(card, () => Unequip(card)));
+        Button equipped = CreateCard(card, () => Unequip(card));
+        equipped.AddToClassList("equipped-card");
+        equippedContainer.Add(equipped);
     }
 
     public void UnequipCard(int index)
@@ -102,7 +113,11 @@ public class TarotMenu : Menu
         equippedCards.Remove(card);
         equippedContainer.Clear();
         foreach (TarotCard equipped in equippedCards)
-            equippedContainer.Add(CreateCard(equipped, () => Unequip(equipped)));
+        {
+            Button button = CreateCard(equipped, () => Unequip(equipped));
+            button.AddToClassList("equipped-card");
+            equippedContainer.Add(button);
+        }
     }
 }
 }

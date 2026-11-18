@@ -87,3 +87,5 @@ crashlytics-build.properties
 !Assets/Scripts/Items/ItemBaseAsset.cs.meta
 !Assets/Scripts/Items/ItemAffixAsset.cs.meta
 !Assets/Scripts/Items/ItemCatalogAsset.cs.meta
+
+/.agents/skills

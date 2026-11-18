@@ -2,15 +2,15 @@
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="actor-hud">
     <ui:VisualElement class="actor-statuses">
-      <ui:ProgressBar name="poison" class="rpg-progress poison is-hidden" />
-      <ui:ProgressBar name="curse" class="rpg-progress curse is-hidden" />
-      <ui:ProgressBar name="freeze" class="rpg-progress freeze is-hidden" />
-      <ui:ProgressBar name="bleed" class="rpg-progress bleed is-hidden" />
+      <ui:VisualElement name="poison" class="actor-meter poison is-hidden"><ui:VisualElement name="poisonFill" class="actor-meter-fill" /></ui:VisualElement>
+      <ui:VisualElement name="curse" class="actor-meter curse is-hidden"><ui:VisualElement name="curseFill" class="actor-meter-fill" /></ui:VisualElement>
+      <ui:VisualElement name="freeze" class="actor-meter freeze is-hidden"><ui:VisualElement name="freezeFill" class="actor-meter-fill" /></ui:VisualElement>
+      <ui:VisualElement name="bleed" class="actor-meter bleed is-hidden"><ui:VisualElement name="bleedFill" class="actor-meter-fill" /></ui:VisualElement>
     </ui:VisualElement>
     <ui:Label name="level" class="actor-level" />
     <ui:VisualElement class="actor-vitals">
-      <ui:ProgressBar name="health" class="rpg-progress health" />
-      <ui:ProgressBar name="stamina" class="rpg-progress stamina" />
+      <ui:VisualElement name="health" class="actor-meter health"><ui:VisualElement name="healthFill" class="actor-meter-fill" /></ui:VisualElement>
+      <ui:VisualElement name="stamina" class="actor-meter stamina"><ui:VisualElement name="staminaFill" class="actor-meter-fill" /></ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

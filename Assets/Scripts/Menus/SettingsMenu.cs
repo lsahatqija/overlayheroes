@@ -13,8 +13,10 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 
     Slider m_characterSizeSlider;
     Slider m_masterVolumeSlider;
+    Slider m_soundsVolumeSlider;
     Label m_characterSizeValue;
     Label m_masterVolumeValue;
+    Label m_soundsVolumeValue;
 
     public void Init(GameManager gameManager, GameSettings gameSettings)
     {
@@ -28,14 +30,17 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "Settings").Q("root");
-        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         m_characterSizeSlider = m_root.Q<Slider>("characterSize");
         m_characterSizeValue = m_root.Q<Label>("characterSizeValue");
         m_masterVolumeSlider = m_root.Q<Slider>("masterVolume");
         m_masterVolumeValue = m_root.Q<Label>("masterVolumeValue");
+        m_soundsVolumeSlider = m_root.Q<Slider>("soundsVolume");
+        m_soundsVolumeValue = m_root.Q<Label>("soundsVolumeValue");
         m_characterSizeSlider.RegisterValueChangedCallback(evt => SetCharacterSize(evt.newValue));
         m_masterVolumeSlider.RegisterValueChangedCallback(evt => SetMasterVolume(evt.newValue));
+        m_soundsVolumeSlider.RegisterValueChangedCallback(evt => SetSoundsVolume(evt.newValue));
         m_root.Q<Toggle>("afkMode").RegisterValueChangedCallback(evt => m_GameSettings.SetAfkMode(evt.newValue));
         m_root.Q<Toggle>("showDialogue").RegisterValueChangedCallback(evt => m_GameSettings.SetDialogueEnabled(evt.newValue));
         DropdownField language = m_root.Q<DropdownField>("language");
@@ -50,6 +55,8 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_characterSizeValue.text = m_characterSizeSlider.value.ToString("F2");
         m_masterVolumeSlider.value = m_GameSettings.gameSettings.Volume;
         m_masterVolumeValue.text = $"{m_masterVolumeSlider.value * 100f:F0}%";
+        m_soundsVolumeSlider.value = m_GameSettings.gameSettings.SoundsVolume;
+        m_soundsVolumeValue.text = $"{m_soundsVolumeSlider.value * 100f:F0}%";
         m_root.Q<Toggle>("afkMode").value = m_GameSettings.gameSettings.AFKMode;
         m_root.Q<Toggle>("showDialogue").value = m_GameSettings.gameSettings.DialogueEnabled;
         m_root.Q<DropdownField>("language").value = m_GameSettings.gameSettings.Language.ToString();
@@ -65,6 +72,12 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     {
         m_GameSettings.SetVolume(value);
         m_masterVolumeValue.text = $"{value * 100f:F0}%";
+    }
+
+    void SetSoundsVolume(float value)
+    {
+        m_GameSettings.SetSoundsVolume(value);
+        m_soundsVolumeValue.text = $"{value * 100f:F0}%";
     }
 }
 }

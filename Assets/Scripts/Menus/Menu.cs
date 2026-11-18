@@ -25,7 +25,7 @@ public class Menu : MonoBehaviour<GameManager>
         if (m_animator != null)
             m_animator.SetBool("Open", m_menuOpen);
         VisualElement drawer = m_root?.Q("drawer") ?? m_root;
-        ToolkitView.SetOpen(drawer, m_menuOpen);
+        ToolkitView.SetDrawerOpen(drawer, m_menuOpen);
     }
 
     protected override void Init(GameManager gameManager)

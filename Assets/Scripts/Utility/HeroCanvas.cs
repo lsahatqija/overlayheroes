@@ -16,12 +16,12 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     }
 
     Label levelText;
-    ProgressBar m_HealthBar;
-    ProgressBar m_StaminaBar;
-    ProgressBar m_PoisonBar;
-    ProgressBar m_CurseBar;
-    ProgressBar m_FreezeBar;
-    ProgressBar m_BleedBar;
+    VisualElement m_HealthFill;
+    VisualElement m_StaminaFill;
+    VisualElement m_PoisonBar, m_PoisonFill;
+    VisualElement m_CurseBar, m_CurseFill;
+    VisualElement m_FreezeBar, m_FreezeFill;
+    VisualElement m_BleedBar, m_BleedFill;
     VisualElement m_Root;
 
     private void Start()
@@ -29,12 +29,12 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
         levelText = root.Q<Label>("level");
-        m_HealthBar = root.Q<ProgressBar>("health");
-        m_StaminaBar = root.Q<ProgressBar>("stamina");
-        m_PoisonBar = root.Q<ProgressBar>("poison");
-        m_CurseBar = root.Q<ProgressBar>("curse");
-        m_FreezeBar = root.Q<ProgressBar>("freeze");
-        m_BleedBar = root.Q<ProgressBar>("bleed");
+        m_HealthFill = root.Q("healthFill");
+        m_StaminaFill = root.Q("staminaFill");
+        m_PoisonBar = root.Q("poison"); m_PoisonFill = root.Q("poisonFill");
+        m_CurseBar = root.Q("curse"); m_CurseFill = root.Q("curseFill");
+        m_FreezeBar = root.Q("freeze"); m_FreezeFill = root.Q("freezeFill");
+        m_BleedBar = root.Q("bleed"); m_BleedFill = root.Q("bleedFill");
         // Initialize values
         UpdateLevelText(1);
         UpdateHealthBar(m_Hero.HealthPercentage());
@@ -68,32 +68,26 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
 
     void UpdateHealthBar(float health)
     {
-        if (m_HealthBar != null)
-        {
-            m_HealthBar.value = m_Hero.HealthPercentage() * 100f;
-        }
+        ToolkitView.SetPercentFill(m_HealthFill, m_Hero.HealthPercentage());
     }
 
     void UpdateStaminaBar(float stamina)
     {
-        if (m_StaminaBar != null)
-        {
-            m_StaminaBar.value = m_Hero.StaminaPercentage() * 100f;
-        }
+        ToolkitView.SetPercentFill(m_StaminaFill, m_Hero.StaminaPercentage());
     }
 
     void UpdateStatusMeters()
     {
-        SetMeter(m_PoisonBar, m_StatusEffectHandler.m_PoisonMeter);
-        SetMeter(m_CurseBar, m_StatusEffectHandler.m_CurseMeter);
-        SetMeter(m_FreezeBar, m_StatusEffectHandler.m_FreezeMeter);
-        SetMeter(m_BleedBar, m_StatusEffectHandler.m_BleedMeter);
+        SetMeter(m_PoisonBar, m_PoisonFill, m_StatusEffectHandler.m_PoisonMeter);
+        SetMeter(m_CurseBar, m_CurseFill, m_StatusEffectHandler.m_CurseMeter);
+        SetMeter(m_FreezeBar, m_FreezeFill, m_StatusEffectHandler.m_FreezeMeter);
+        SetMeter(m_BleedBar, m_BleedFill, m_StatusEffectHandler.m_BleedMeter);
     }
 
-    static void SetMeter(ProgressBar meter, float value)
+    static void SetMeter(VisualElement meter, VisualElement fill, float value)
     {
         if (meter == null) return;
-        meter.value = value;
+        ToolkitView.SetPercentFill(fill, value / 100f);
         ToolkitView.SetVisible(meter, value > 0f);
     }
 }

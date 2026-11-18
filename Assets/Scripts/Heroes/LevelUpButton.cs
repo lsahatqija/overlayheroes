@@ -21,6 +21,13 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         root = ToolkitView.Mount(this, "HeroActions", 11f).Q("root");
         levelCost = root.Q<Label>("levelCost");
         button = root.Q<Button>("levelUp");
+        VisualElement levelUpControl = root.Q("levelUpControl");
+        levelUpControl.RegisterCallback<PointerEnterEvent>(_ =>
+        {
+            UpdateCostText();
+            ToolkitView.SetVisible(levelCost, true);
+        });
+        levelUpControl.RegisterCallback<PointerLeaveEvent>(_ => ToolkitView.SetVisible(levelCost, false));
         button.clicked += OnButtonClicked;
         root.Q<Button>("inspect").clicked += () => EventBus.Publish(GameEvent.HeroInspect, hero);
 

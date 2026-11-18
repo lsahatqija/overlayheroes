@@ -9,6 +9,7 @@ public class GameSettingsSO : ScriptableObject
     public int StartingGold = 100;
     public float CharacterSize = .7f;
     public float Volume = 1f;
+    public float SoundsVolume = 1f;
     public bool AFKMode = false;
     public bool DialogueEnabled = true;
     public bool QuipsEnabled = true;

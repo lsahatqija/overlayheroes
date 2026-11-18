@@ -20,6 +20,7 @@ public class HeroDetailMenu : Menu
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.HeroInspect, OpenHero);
         ToolkitView.SetOpen(m_root, false);
+        ToolkitView.SetHierarchyPicking(m_root, false);
     }
 
     public void OpenHero(object parameter)
@@ -86,6 +87,7 @@ public class HeroDetailMenu : Menu
     public override void ToggleMenu()
     {
         base.ToggleMenu();
+        ToolkitView.SetHierarchyPicking(m_root, m_menuOpen);
         if (!m_menuOpen) EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
     }
 

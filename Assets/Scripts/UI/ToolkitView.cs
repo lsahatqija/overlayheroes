@@ -7,7 +7,7 @@ namespace OverlayHeroes.Runtime
     {
         public static VisualElement Mount(MonoBehaviour owner, string resourceName, float sortingOrder = 0f)
         {
-            foreach (Canvas canvas in owner.GetComponentsInChildren<Canvas>(true))
+            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 canvas.enabled = false;
 
             UIDocument document = owner.GetComponent<UIDocument>();
@@ -21,6 +21,7 @@ namespace OverlayHeroes.Runtime
             document.visualTreeAsset = tree;
             document.sortingOrder = sortingOrder;
             VisualElement root = document.rootVisualElement;
+            root.pickingMode = PickingMode.Ignore;
             root.style.position = Position.Absolute;
             root.style.left = 0;
             root.style.top = 0;
@@ -44,6 +45,22 @@ namespace OverlayHeroes.Runtime
             element.pickingMode = open ? PickingMode.Position : PickingMode.Ignore;
         }
 
+        public static void SetHierarchyPicking(VisualElement element, bool enabled)
+        {
+            if (element == null) return;
+            element.pickingMode = enabled ? PickingMode.Position : PickingMode.Ignore;
+            foreach (VisualElement child in element.Children())
+                SetHierarchyPicking(child, enabled);
+        }
+
+        public static void SetDrawerOpen(VisualElement drawer, bool open)
+        {
+            SetOpen(drawer, open);
+            SetHierarchyPicking(drawer, open);
+            Button tab = drawer?.Q<Button>("toggleButton");
+            if (tab != null) tab.pickingMode = PickingMode.Position;
+        }
+
         public static void PositionAtWorld(VisualElement element, Vector3 worldPosition, Vector2 pixelOffset)
         {
             if (element?.panel == null || Camera.main == null) return;
@@ -65,6 +82,12 @@ namespace OverlayHeroes.Runtime
         {
             if (element != null)
                 element.style.backgroundImage = sprite == null ? StyleKeyword.None : new StyleBackground(sprite);
+        }
+
+        public static void SetPercentFill(VisualElement fill, float normalizedValue)
+        {
+            if (fill != null)
+                fill.style.width = Length.Percent(Mathf.Clamp01(normalizedValue) * 100f);
         }
     }
 }

@@ -24,6 +24,7 @@ public class TarotDetailMenu : Menu
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
         ToolkitView.SetOpen(m_root, false);
+        ToolkitView.SetHierarchyPicking(m_root, false);
     }
 
     private void OnDestroy()
@@ -49,6 +50,12 @@ public class TarotDetailMenu : Menu
         if (cardSubtitleText != null) cardSubtitleText.text = card.cardSubtitle;
         if (cardDescriptionText != null) cardDescriptionText.text = card.cardDescription;
         if (cardFlavorText != null) cardFlavorText.text = card.cardFlavorText;
+    }
+
+    public override void ToggleMenu()
+    {
+        base.ToggleMenu();
+        ToolkitView.SetHierarchyPicking(m_root, m_menuOpen);
     }
 
 }
