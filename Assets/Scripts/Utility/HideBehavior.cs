@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -12,15 +14,16 @@ public class HideBehavior : MonoBehaviour
 
     GameObject[] s_CharacterContainers;
     Camera mainCamera;
+    IDisposable toggleSubscription;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Initialize();
-        EventBus.Subscribe(GameEvent.ToggleGameVisibility, ToggleVisibility);
+        toggleSubscription = RuntimeEvents.ToggleGameVisibility.Subscribe(ToggleVisibility);
     }
 
-    void OnDestroy() => EventBus.Unsubscribe(GameEvent.ToggleGameVisibility, ToggleVisibility);
+    void OnDestroy() => toggleSubscription?.Dispose();
 
     private void Initialize()
     {
@@ -33,11 +36,11 @@ public class HideBehavior : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F3))
         {
-            ToggleVisibility(null);
+            ToggleVisibility(Unit.Value);
         }
     }
 
-    void ToggleVisibility(object _)
+    void ToggleVisibility(Unit _)
     {
         isHidden = !isHidden;
         ToggleCharacters();

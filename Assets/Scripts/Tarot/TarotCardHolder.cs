@@ -12,7 +12,7 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // TODO
     // This class will manage the equipping and uneqipping of tarot cards on the tarot menu
     // In this prototype, we will just display the card in the holder when equipped
-    // Later, we will activate the card's effects through SOs and the EventBus system
+    // Later, we will activate the card's authored effects.
 
     [SerializeField] Image cardImage;
     Sprite defaultImage;
@@ -68,7 +68,7 @@ public class TarotCardHolder : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Logging.Instance.Log($"Clicked on {tarotCard.cardName} with button {eventData.button}");
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            EventBus.Publish(GameEvent.TarotCardInspect, tarotCard);
+            RuntimeEvents.TarotCardInspect.Publish(tarotCard);
         }
     }
 }

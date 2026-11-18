@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Sisus.Init;
+using System;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -23,6 +25,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     VisualElement zoneProgressFill;
     Label levelProgressText;
     Label zoneProgressText;
+    IDisposable spawnedSubscription, spawnedProgressSubscription, wipedProgressSubscription;
 
     protected override void Start()
     {
@@ -45,9 +48,9 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 
     void InitializeMenu()
     {
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, UpdateProgress);
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, UpdateProgress);
+        spawnedSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(OnEnemySpawned);
+        spawnedProgressSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(_ => UpdateProgress());
+        wipedProgressSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => UpdateProgress());
 
         zoneNameText.text = "";
         levelNameText.text = "";
@@ -57,22 +60,21 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, UpdateProgress);
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, UpdateProgress);
+        spawnedSubscription?.Dispose();
+        spawnedProgressSubscription?.Dispose();
+        wipedProgressSubscription?.Dispose();
     }
 
-    private void OnEnemySpawned(object param)
+    private void OnEnemySpawned(List<Enemy> enemies)
     {
         cardHolder.Clear();
 
-        List<Enemy> enemies = param as List<Enemy>;
         PopulateEnemyCards(enemies);
 
         SetLevelName(m_LevelManager.GetCurrentZone().ZoneName, m_LevelManager.GetCurrentLevel().LevelName);
     }
 
-    private void UpdateProgress(object _)
+    private void UpdateProgress()
     {
         UpdateLevelProgress();
         UpdateZoneProgress();
@@ -92,7 +94,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
             Label name = new Label(e.GetEnemyData().EnemyClass);
             name.AddToClassList("list-name");
             card.Add(name);
-            card.RegisterCallback<PointerUpEvent>(_ => EventBus.Publish(GameEvent.EnemyInspect, e));
+            card.RegisterCallback<PointerUpEvent>(_ => RuntimeEvents.EnemyInspect.Publish(e));
             cardHolder.Add(card);
         }
     }

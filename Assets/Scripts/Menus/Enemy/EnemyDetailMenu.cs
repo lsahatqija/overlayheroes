@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System;
 
 namespace OverlayHeroes.Runtime
 {
@@ -16,6 +17,7 @@ namespace OverlayHeroes.Runtime
         VisualElement attributes;
         VisualElement stats;
         VisualElement abilities;
+        IDisposable inspectSubscription;
 
         void Start()
         {
@@ -29,15 +31,15 @@ namespace OverlayHeroes.Runtime
             stats = root.Q("stats");
             abilities = root.Q("abilities");
             root.Q<Button>("closeButton").clicked += Close;
-            EventBus.Subscribe(GameEvent.EnemyInspect, Open);
+            inspectSubscription = RuntimeEvents.EnemyInspect.Subscribe(Open);
             ToolkitView.SetOpen(root, false);
             ToolkitView.SetHierarchyPicking(detailBook, false);
             root.pickingMode = PickingMode.Ignore;
         }
 
-        void Open(object parameter)
+        void Open(Enemy enemy)
         {
-            if (!(parameter is Enemy enemy)) return;
+            if (enemy == null) return;
             EnemyData data = enemy.GetEnemyData();
             enemyClass.text = data.EnemyClass;
             enemyRank.text = data.EnemyType.ToString();
@@ -103,6 +105,6 @@ namespace OverlayHeroes.Runtime
             }
         }
 
-        void OnDestroy() => EventBus.Unsubscribe(GameEvent.EnemyInspect, Open);
+        void OnDestroy() => inspectSubscription?.Dispose();
     }
 }

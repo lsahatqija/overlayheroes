@@ -15,8 +15,6 @@ public class Hero : Actor
     [SerializeField] HeroData m_heroData;
 
     public int requiredEssence { get; private set; }
-    [Obsolete("Use requiredEssence.")]
-    public int requiredXP => requiredEssence;
     int BaseEssence = 100;
     float EssenceGrowthFactor = 1.15f;
 
@@ -72,18 +70,12 @@ public class Hero : Actor
 
         UpdateStats();
 
-        EventBus.Publish(GameEvent.HeroLeveledUp, this);
+        RuntimeEvents.HeroLeveledUp.Publish(this);
         SetQuipText(m_heroData.levelupQuip);
 
     }
 
     public bool CanLevelUp => currentLevel.Value < int.MaxValue;
-
-    [Obsolete("Use GameManager.TryLevelUp for an atomic validation and purchase.")]
-    public bool LevelUpAvailable()
-    {
-        return CanLevelUp;
-    }
 
     public void UpdateStats()
     {

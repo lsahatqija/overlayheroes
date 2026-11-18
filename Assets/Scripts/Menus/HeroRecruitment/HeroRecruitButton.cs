@@ -73,7 +73,7 @@ public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnter
         Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            EventBus.Publish(GameEvent.HeroInspect, hero);
+            RuntimeEvents.HeroInspect.Publish(hero);
         }
     }
 

@@ -6,6 +6,7 @@ using TMPro;
 using Sisus.Init;
 using IDisposable = System.IDisposable;
 using OverlayHeroes.Platform;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -25,6 +26,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     [SerializeField] TextMeshProUGUI m_xpText;
     IDisposable enemyDefeatedSubscription;
+    IDisposable characterSizeSubscription;
 
     protected override void Init(GameSettings gameSettings, HeroSpawnPositionService spawnPositionService)
     {
@@ -39,7 +41,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
 
         enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(SetKillQuip);
-        EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeHeroes);
+        characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeHeroes);
 
         StartCoroutine(ResetAbilityToken());
 
@@ -50,7 +52,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     private void OnDestroy()
     {
         enemyDefeatedSubscription?.Dispose();
-        EventBus.Unsubscribe(GameEvent.CharacterSizeChanged, ResizeHeroes);
+        characterSizeSubscription?.Dispose();
     }
 
     public void AddHeroToParty(object parameter)
@@ -74,10 +76,10 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         m_Party.Add(_hero);
         OrderHeroes();
 
-        EventBus.Publish(GameEvent.HeroRecruited, _hero);
+        RuntimeEvents.HeroRecruited.Publish(_hero);
     }
 
-    public void ResizeHeroes(object parameter)
+    public void ResizeHeroes(float _)
     {
         foreach (Hero hero in m_Party)
         {
@@ -104,7 +106,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         if (!PartyRetirement.Retire(m_Party, hero)) return;
         hero.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
-        if (m_Party.Count == 0) EventBus.Publish(GameEvent.HeroPartyWiped, null);
+        if (m_Party.Count == 0) RuntimeEvents.HeroPartyWiped.Publish(Unit.Value);
     }
 
     public void DismissHeroFromParty(Hero hero)

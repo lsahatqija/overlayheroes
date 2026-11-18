@@ -1,4 +1,5 @@
 using OverlayHeroes.Core;
+using System.Collections.Generic;
 
 namespace OverlayHeroes.Runtime
 {
@@ -32,5 +33,29 @@ namespace OverlayHeroes.Runtime
             if (buff?.Target != null && buff.Target.TryGetComponent(out HeroBuffHandler handler))
                 handler.ReceiveBuff(buff);
         }
+    }
+
+    public static class RuntimeEvents
+    {
+        public static readonly Signal<Hero> HeroRecruited = new Signal<Hero>();
+        public static readonly Signal<Hero> HeroLeveledUp = new Signal<Hero>();
+        public static readonly Signal<Unit> HeroPartyWiped = new Signal<Unit>();
+        public static readonly Signal<Hero> HeroInspect = new Signal<Hero>();
+        public static readonly Signal<List<Enemy>> EnemyPartySpawned = new Signal<List<Enemy>>();
+        public static readonly Signal<Unit> EnemyPartyWiped = new Signal<Unit>();
+        public static readonly Signal<Enemy> EnemyInspect = new Signal<Enemy>();
+        public static readonly Signal<Unit> GameStarted = new Signal<Unit>();
+        public static readonly Signal<Unit> GameOver = new Signal<Unit>();
+        public static readonly Signal<GameState> GameStateChanged = new Signal<GameState>();
+        public static readonly Signal<LevelSO> WaveCompleted = new Signal<LevelSO>();
+        public static readonly Signal<LevelSO> LevelCompleted = new Signal<LevelSO>();
+        public static readonly Signal<Unit> ZoneCompleted = new Signal<Unit>();
+        public static readonly Signal<LevelSO> BossSpawned = new Signal<LevelSO>();
+        public static readonly Signal<LevelSO> BossDefeated = new Signal<LevelSO>();
+        public static readonly Signal<TarotCard> TarotCardEquipped = new Signal<TarotCard>();
+        public static readonly Signal<TarotCard> TarotCardInspect = new Signal<TarotCard>();
+        public static readonly Signal<Unit> ToggleGameVisibility = new Signal<Unit>();
+        public static readonly Signal<float> CharacterSizeChanged = new Signal<float>();
+        public static readonly Signal<bool> DialogueToggled = new Signal<bool>();
     }
 }

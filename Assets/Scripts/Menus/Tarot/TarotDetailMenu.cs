@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using System;
 
 namespace OverlayHeroes.Runtime
 {
@@ -12,6 +13,7 @@ public class TarotDetailMenu : Menu
     Label cardSubtitleText;
     Label cardDescriptionText;
     Label cardFlavorText;
+    IDisposable inspectSubscription;
 
     protected override void Start()
     {
@@ -24,7 +26,7 @@ public class TarotDetailMenu : Menu
         cardDescriptionText = m_root.Q<Label>("cardDescription");
         cardFlavorText = m_root.Q<Label>("cardFlavor");
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
-        EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
+        inspectSubscription = RuntimeEvents.TarotCardInspect.Subscribe(OpenCard);
         ToolkitView.SetOpen(m_root, false);
         ToolkitView.SetHierarchyPicking(detailBook, false);
         m_root.pickingMode = PickingMode.Ignore;
@@ -32,12 +34,11 @@ public class TarotDetailMenu : Menu
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.TarotCardInspect, OpenCard);
+        inspectSubscription?.Dispose();
     }
 
-    public void OpenCard(object parameter)
+    public void OpenCard(TarotCard card)
     {
-        TarotCard card = parameter as TarotCard;
         if (card == null) return;
         Logging.Instance.Log($"Inspecting card: {card.cardName}", LoggingLevel.Verbose);
 

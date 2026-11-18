@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 using Sisus.Init;
 using System;
 using System.Linq;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -32,7 +33,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_root = ToolkitView.Mount(this, "Settings").Q("root");
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
-        m_root.Q<Button>("hideButton").clicked += () => EventBus.Publish(GameEvent.ToggleGameVisibility);
+        m_root.Q<Button>("hideButton").clicked += () => RuntimeEvents.ToggleGameVisibility.Publish(Unit.Value);
         VisualElement quitConfirmation = m_root.Q("quitConfirmation");
         m_root.Q<Button>("quitButton").clicked += () => ToolkitView.SetVisible(quitConfirmation, true);
         m_root.Q<Button>("cancelQuit").clicked += () => ToolkitView.SetVisible(quitConfirmation, false);

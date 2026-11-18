@@ -74,7 +74,7 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
             card.RegisterCallback<PointerUpEvent>(evt =>
             {
                 if (evt.button == 1)
-                    EventBus.Publish(GameEvent.HeroInspect, hero);
+                    RuntimeEvents.HeroInspect.Publish(hero);
                 else if (evt.button == 0)
                     RecruitHero(pf);
             });

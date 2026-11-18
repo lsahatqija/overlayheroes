@@ -2,6 +2,7 @@ using UnityEngine;
 using Sisus.Init;
 using System;
 using OverlayHeroes.Progression;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -13,6 +14,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     HeroManager m_HeroManager;
     EnemyManager m_EnemyManager;
     EconomyManager m_EconomyManager;
+    IDisposable heroRecruitedSubscription;
+    IDisposable heroPartyWipedSubscription;
+    IDisposable enemyPartyWipedSubscription;
 
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
@@ -50,11 +54,11 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
         RequestGameStateChange(GameState.Menu);
         // wait for first recruit to start game
-        EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);     // change to some other event later, like "StartGame" button pressed or something
+        SubscribeForGameStart();
 
     }
 
-    public void StartGame(object parameter)
+    public void StartGame(Hero _)
     {
         if (IsValidTransition(CurrentGameState, GameState.Fight))
         {
@@ -65,12 +69,11 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
             RequestGameStateChange(GameState.Fight);
 
-            EventBus.Unsubscribe(GameEvent.HeroRecruited, StartGame);
-
-            EventBus.Subscribe(GameEvent.HeroPartyWiped, GameOver);
-            EventBus.Subscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
-
-            EventBus.Publish(GameEvent.GameStarted, this);
+            heroRecruitedSubscription?.Dispose();
+            heroRecruitedSubscription = null;
+            heroPartyWipedSubscription = RuntimeEvents.HeroPartyWiped.Subscribe(GameOver);
+            enemyPartyWipedSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(WaveCompleted);
+            RuntimeEvents.GameStarted.Publish(Unit.Value);
         }
         else
         {
@@ -79,12 +82,14 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         }
     }
 
-    public void GameOver(object parameter)
+    public void GameOver(Unit _)
     {
         RequestGameStateChange(GameState.Defeat);
-        EventBus.Unsubscribe(GameEvent.HeroPartyWiped, GameOver);
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
-        EventBus.Publish(GameEvent.GameOver, this);
+        heroPartyWipedSubscription?.Dispose();
+        heroPartyWipedSubscription = null;
+        enemyPartyWipedSubscription?.Dispose();
+        enemyPartyWipedSubscription = null;
+        RuntimeEvents.GameOver.Publish(Unit.Value);
 
         ResetGame();
     }
@@ -99,7 +104,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public bool TryLevelUp(Hero hero) => m_EconomyManager.TryLevelUp(hero);
 
-    public void WaveCompleted(object parameter)
+    public void WaveCompleted(Unit _)
     {
         RequestGameStateChange(GameState.Victory);
         LevelSO completedLevel = m_LevelManager.GetCurrentLevel();
@@ -107,12 +112,12 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         switch (result.Step)
         {
             case ProgressionStep.OrdinaryWave:
-                EventBus.Publish(GameEvent.WaveCompleted, completedLevel);
+                RuntimeEvents.WaveCompleted.Publish(completedLevel);
                 Invoke(nameof(ProgressLevel), progressionDelays.betweenWaves);
                 break;
             case ProgressionStep.BossWave:
-                EventBus.Publish(GameEvent.WaveCompleted, completedLevel);
-                EventBus.Publish(GameEvent.BossSpawned, completedLevel);
+                RuntimeEvents.WaveCompleted.Publish(completedLevel);
+                RuntimeEvents.BossSpawned.Publish(completedLevel);
                 Invoke(nameof(ProgressLevel), progressionDelays.beforeBoss);
                 break;
             case ProgressionStep.LevelCompleted:
@@ -122,9 +127,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 CompleteLevel(completedLevel, true);
                 break;
             case ProgressionStep.CycleCompleted:
-                EventBus.Publish(GameEvent.BossDefeated, completedLevel);
-                EventBus.Publish(GameEvent.LevelCompleted, completedLevel);
-                EventBus.Publish(GameEvent.ZoneCompleted, this);
+                RuntimeEvents.BossDefeated.Publish(completedLevel);
+                RuntimeEvents.LevelCompleted.Publish(completedLevel);
+                RuntimeEvents.ZoneCompleted.Publish(Unit.Value);
                 Logging.Instance.Log($"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
                 RequestGameStateChange(GameState.Resting);
                 Invoke(nameof(ProgressLevel), progressionDelays.betweenZones);
@@ -134,10 +139,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     void CompleteLevel(LevelSO completedLevel, bool zoneCompleted)
     {
-        EventBus.Publish(GameEvent.BossDefeated, completedLevel);
-        EventBus.Publish(GameEvent.LevelCompleted, completedLevel);
+        RuntimeEvents.BossDefeated.Publish(completedLevel);
+        RuntimeEvents.LevelCompleted.Publish(completedLevel);
         if (zoneCompleted)
-            EventBus.Publish(GameEvent.ZoneCompleted, this);
+            RuntimeEvents.ZoneCompleted.Publish(Unit.Value);
         RequestGameStateChange(GameState.Resting);
         Invoke(nameof(ProgressLevel), zoneCompleted ? progressionDelays.betweenZones : progressionDelays.betweenLevels);
     }
@@ -157,14 +162,14 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         RequestGameStateChange(GameState.Menu);
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
         //m_EnemyManager.ResetEnemies();
-        EventBus.Subscribe(GameEvent.HeroRecruited, StartGame);
+        SubscribeForGameStart();
     }
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.HeroRecruited, StartGame);
-        EventBus.Unsubscribe(GameEvent.HeroPartyWiped, GameOver);
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, WaveCompleted);
+        heroRecruitedSubscription?.Dispose();
+        heroPartyWipedSubscription?.Dispose();
+        enemyPartyWipedSubscription?.Dispose();
     }
 
     public void RequestGameStateChange (GameState newState)
@@ -177,7 +182,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         }
 
         CurrentGameState = newState;
-        EventBus.Publish(GameEvent.GameStateChanged, newState);
+        RuntimeEvents.GameStateChanged.Publish(newState);
         Logging.Instance.Log($"Game state changed to {newState}");
     }
 
@@ -201,6 +206,12 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         }
 
         return false;
+    }
+
+    void SubscribeForGameStart()
+    {
+        heroRecruitedSubscription?.Dispose();
+        heroRecruitedSubscription = RuntimeEvents.HeroRecruited.Subscribe(StartGame);
     }
 }
 

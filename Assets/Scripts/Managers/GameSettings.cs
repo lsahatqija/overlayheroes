@@ -37,7 +37,7 @@ public class GameSettings : MonoBehaviour
         
         gameSettings.CharacterSize = Mathf.Clamp(size, Constants.CHARACTER_SIZE_MIN, Constants.CHARACTER_SIZE_MAX);
         gameSettings.SaveSettings();
-        EventBus.Publish(GameEvent.CharacterSizeChanged, size);
+        RuntimeEvents.CharacterSizeChanged.Publish(gameSettings.CharacterSize);
     }
 
     public void SetVolume(float volume)
@@ -67,7 +67,7 @@ public class GameSettings : MonoBehaviour
         if (gameSettings == null) return;
         gameSettings.DialogueEnabled = enabled;
         gameSettings.SaveSettings();
-        EventBus.Publish(GameEvent.DialogueToggled, enabled);
+        RuntimeEvents.DialogueToggled.Publish(enabled);
     }
 
     public void SetLanguage(Languages language)

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using System;
 
 namespace OverlayHeroes.Runtime
 {
@@ -17,6 +18,7 @@ public class TarotMenu : Menu
     VisualElement cardList;
     Button cardListButton;
     Label itemNameText;
+    IDisposable equippedSubscription;
 
     protected override void Start()
     {
@@ -41,20 +43,20 @@ public class TarotMenu : Menu
             card.AddToClassList("collection-card");
             card.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(s.cardName));
             card.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
-            card.RegisterCallback<PointerUpEvent>(evt => { if (evt.button == 1) EventBus.Publish(GameEvent.TarotCardInspect, s); });
+            card.RegisterCallback<PointerUpEvent>(evt => { if (evt.button == 1) RuntimeEvents.TarotCardInspect.Publish(s); });
             cardListContent.Add(card);
         }
 
         SetCardListOpen(false);
 
-        EventBus.Subscribe(GameEvent.TarotCardEquipped, EquipCard);
+        equippedSubscription = RuntimeEvents.TarotCardEquipped.Subscribe(EquipCard);
 
         itemNameText.text = "";
     }
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.TarotCardEquipped, EquipCard);
+        equippedSubscription?.Dispose();
     }
 
     public override void ToggleMenu()
@@ -78,10 +80,8 @@ public class TarotMenu : Menu
         cardListButton.text = open ? "CARDS ▼" : "CARDS ▲";
     }
 
-    public void EquipCard(object parameter)
+    public void EquipCard(TarotCard card)
     {
-        TarotCard card = parameter as TarotCard;
-        if (card == null && parameter is TarotCardListItem item) card = item.tarotCard;
         if (card == null || equippedCards.Count >= 4 || equippedCards.Contains(card)) return;
         equippedCards.Add(card);
         Button equipped = CreateCard(card, () => Unequip(card));

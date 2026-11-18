@@ -545,10 +545,10 @@ Exit criterion: UI and overlay changes do not change combat behavior.
 
 ### Phase 8 — Remove compatibility layer
 
-- **Status: not started.**
-- [ ] Delete the legacy EventBus and obsolete manager APIs after all callers move.
-- [ ] Remove temporary adapters and migrate remaining serialized fields safely.
-- [ ] Run full content validation, regression tests, and target builds.
+- **Status: complete (2026-11-18).**
+- [x] Delete the legacy EventBus and obsolete manager APIs after all callers move.
+- [x] Remove temporary adapters and migrate remaining serialized fields safely.
+- [x] Run full content validation, regression tests, and target builds.
 
 ## Change-management rules
 

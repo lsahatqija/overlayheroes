@@ -13,8 +13,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
     public ActionStat<long> Essence { get; private set; } = new ActionStat<long>();
-    [Obsolete("Use Essence.")]
-    public ActionStat<long> ExperiencePoints => Essence;
     public float EssenceScaling { get; private set; } = 1f;
     IDisposable enemyDefeatedSubscription;
 
@@ -43,7 +41,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     public void AddGold(int amount)
     {
         Gold.Add(amount);
-        EventBus.Publish(GameEvent.GoldChanged, Gold);
     }
 
     public void EarnEssence(DamageInfo damageInfo)
@@ -54,7 +51,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         wallet.Earn((long)(damageInfo.Target.essenceValue * EssenceScaling));
         Essence.Value = wallet.Balance;
 
-        EventBus.Publish(GameEvent.EssenceChanged, Essence);
     }
 
     public bool TrySpendEssence(long amount)
@@ -63,7 +59,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         if (wallet.TrySpend(amount))
         {
             Essence.Value = wallet.Balance;
-            EventBus.Publish(GameEvent.EssenceChanged, Essence);
             return true;
         }
 
@@ -78,9 +73,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         hero.ApplyLevelUp();
         return true;
     }
-
-    [Obsolete("Use TrySpendEssence.")]
-    public void SpendExperience(int amount) => TrySpendEssence(amount);
 
     private void OnDestroy()
     {

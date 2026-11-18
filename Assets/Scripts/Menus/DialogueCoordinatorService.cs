@@ -10,6 +10,8 @@ namespace OverlayHeroes.Runtime
     public sealed class DialogueCoordinatorService : MonoBehaviour<HeroManager>
     {
         HeroManager heroManager;
+        IDisposable bossSpawnedSubscription;
+        IDisposable bossDefeatedSubscription;
 
         public DialogueCoordinator<Sprite> Queue { get; private set; }
 
@@ -21,19 +23,18 @@ namespace OverlayHeroes.Runtime
 
         void Start()
         {
-            EventBus.Subscribe(GameEvent.BossSpawned, EnqueueIntro);
-            EventBus.Subscribe(GameEvent.BossDefeated, EnqueueOutro);
+            bossSpawnedSubscription = RuntimeEvents.BossSpawned.Subscribe(EnqueueIntro);
+            bossDefeatedSubscription = RuntimeEvents.BossDefeated.Subscribe(EnqueueOutro);
         }
 
         void OnDestroy()
         {
-            EventBus.Unsubscribe(GameEvent.BossSpawned, EnqueueIntro);
-            EventBus.Unsubscribe(GameEvent.BossDefeated, EnqueueOutro);
+            bossSpawnedSubscription?.Dispose();
+            bossDefeatedSubscription?.Dispose();
         }
 
-        void EnqueueIntro(object parameter)
+        void EnqueueIntro(LevelSO level)
         {
-            LevelSO level = parameter as LevelSO;
             if (level == null || level.BossIntro == null) return;
             Queue.Enqueue(ToLine(level.BossIntro, level, "boss_intro", true));
 
@@ -42,9 +43,8 @@ namespace OverlayHeroes.Runtime
             if (reply != null) Queue.Enqueue(ToLine(reply, level, "hero_reply", false));
         }
 
-        void EnqueueOutro(object parameter)
+        void EnqueueOutro(LevelSO level)
         {
-            LevelSO level = parameter as LevelSO;
             if (level == null || level.BossOutro == null) return;
             Queue.Enqueue(ToLine(level.BossOutro, level, "boss_outro", true));
         }

@@ -2,6 +2,11 @@ using System;
 
 namespace OverlayHeroes.Core
 {
+    public readonly struct Unit
+    {
+        public static readonly Unit Value = new Unit();
+    }
+
     public sealed class Signal<T>
     {
         private event Action<T> listeners;

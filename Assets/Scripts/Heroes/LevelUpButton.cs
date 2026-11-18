@@ -37,7 +37,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         });
         levelUpControl.RegisterCallback<PointerLeaveEvent>(_ => ToolkitView.SetVisible(levelCost, false));
         button.clicked += OnButtonClicked;
-        root.Q<Button>("inspect").clicked += () => EventBus.Publish(GameEvent.HeroInspect, hero);
+        root.Q<Button>("inspect").clicked += () => RuntimeEvents.HeroInspect.Publish(hero);
         root.Q<Button>("dismiss").clicked += () => ToolkitView.SetVisible(confirmation, true);
         root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
         root.Q<Button>("confirmDismiss").clicked += ConfirmDismiss;

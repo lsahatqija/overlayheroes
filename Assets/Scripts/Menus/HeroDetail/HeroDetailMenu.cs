@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System;
 
 namespace OverlayHeroes.Runtime
 {
@@ -9,6 +10,7 @@ public class HeroDetailMenu : Menu
     Hero displayedHero;
     Label heroClass, heroName, heroTitle;
     VisualElement detailBook, heroPortrait, attributes, stats, abilities;
+    IDisposable inspectSubscription, leveledUpSubscription;
 
     protected override void Start()
     {
@@ -19,17 +21,17 @@ public class HeroDetailMenu : Menu
         heroTitle = m_root.Q<Label>("heroTitle"); heroPortrait = m_root.Q("heroPortrait");
         attributes = m_root.Q("attributes"); stats = m_root.Q("stats"); abilities = m_root.Q("abilities");
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
-        EventBus.Subscribe(GameEvent.HeroInspect, OpenHero);
+        inspectSubscription = RuntimeEvents.HeroInspect.Subscribe(OpenHero);
         ToolkitView.SetOpen(m_root, false);
         ToolkitView.SetHierarchyPicking(detailBook, false);
         m_root.pickingMode = PickingMode.Ignore;
     }
 
-    public void OpenHero(object parameter)
+    public void OpenHero(Hero hero)
     {
-        if (!(parameter is Hero hero)) return;
+        if (hero == null) return;
         SetHeroInfo(hero);
-        if (!m_menuOpen) { ToggleMenu(); EventBus.Subscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp); }
+        if (!m_menuOpen) { ToggleMenu(); leveledUpSubscription = RuntimeEvents.HeroLeveledUp.Subscribe(OpenHeroLeveledUp); }
     }
 
     public void SetHeroInfo(Hero hero)
@@ -82,9 +84,9 @@ public class HeroDetailMenu : Menu
         foreach (string value in values) { Label label = new Label(value); label.AddToClassList("stat"); parent.Add(label); }
     }
 
-    void OpenHeroLeveledUp(object parameter)
+    void OpenHeroLeveledUp(Hero hero)
     {
-        if (parameter is Hero hero && hero == displayedHero) { SetHeroAttributes(hero.GetAttributes()); SetHeroStats(hero.GetCurrentStats()); }
+        if (hero == displayedHero) { SetHeroAttributes(hero.GetAttributes()); SetHeroStats(hero.GetCurrentStats()); }
     }
 
     public override void ToggleMenu()
@@ -92,13 +94,13 @@ public class HeroDetailMenu : Menu
         base.ToggleMenu();
         ToolkitView.SetHierarchyPicking(detailBook, m_menuOpen);
         m_root.pickingMode = PickingMode.Ignore;
-        if (!m_menuOpen) EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        if (!m_menuOpen) { leveledUpSubscription?.Dispose(); leveledUpSubscription = null; }
     }
 
     void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.HeroInspect, OpenHero);
-        EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
+        inspectSubscription?.Dispose();
+        leveledUpSubscription?.Dispose();
     }
 }
 }
