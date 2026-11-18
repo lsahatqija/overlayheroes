@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="detail-root" picking-mode="Ignore">
-    <ui:VisualElement class="detail-book">
+    <ui:VisualElement name="detailBook" class="detail-book">
       <ui:VisualElement class="detail-page detail-left">
         <ui:VisualElement name="cardImage" class="detail-art" />
       </ui:VisualElement>
@@ -10,9 +10,9 @@
         <ui:Label name="cardName" class="rpg-title" />
         <ui:Label name="cardSubtitle" class="rpg-heading" />
         <ui:VisualElement class="rule" />
-        <ui:Label name="cardDescription" class="rpg-copy grow" />
+        <ui:VisualElement class="tarot-copy-section"><ui:Label name="cardDescription" class="rpg-copy" /></ui:VisualElement>
         <ui:VisualElement class="rule" />
-        <ui:Label name="cardFlavor" class="rpg-copy" />
+        <ui:VisualElement class="tarot-copy-section"><ui:Label name="cardFlavor" class="rpg-copy" /></ui:VisualElement>
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>

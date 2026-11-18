@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="actor-hud">
+  <ui:VisualElement name="root" class="actor-status-hud">
     <ui:VisualElement class="actor-statuses">
       <ui:VisualElement name="poison" class="actor-meter poison is-hidden"><ui:VisualElement name="poisonFill" class="actor-meter-fill" /></ui:VisualElement>
       <ui:VisualElement name="curse" class="actor-meter curse is-hidden"><ui:VisualElement name="curseFill" class="actor-meter-fill" /></ui:VisualElement>

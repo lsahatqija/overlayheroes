@@ -22,6 +22,8 @@ public class HeroData : ScriptableObject
     [Range(1, 16)] public int positionPreference;
 
     public Sprite heroPortrait;
+    [Tooltip("Full-page detail art. Falls back to the hero's current idle sprite when empty.")]
+    public Sprite detailArt;
     public Sprite heroCard;
 
     public List<string> spawnQuip;

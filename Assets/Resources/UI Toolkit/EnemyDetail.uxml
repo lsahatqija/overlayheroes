@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="detail-root" picking-mode="Ignore">
-    <ui:VisualElement class="detail-book">
+    <ui:VisualElement name="detailBook" class="detail-book">
       <ui:VisualElement class="detail-page detail-left">
         <ui:Label name="enemyClass" class="rpg-title" />
         <ui:VisualElement name="enemyPortrait" class="detail-art" />

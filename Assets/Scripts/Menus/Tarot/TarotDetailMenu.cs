@@ -7,6 +7,7 @@ namespace OverlayHeroes.Runtime
 public class TarotDetailMenu : Menu
 {
     VisualElement cardImage;
+    VisualElement detailBook;
     Label cardNameText;
     Label cardSubtitleText;
     Label cardDescriptionText;
@@ -16,6 +17,7 @@ public class TarotDetailMenu : Menu
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "TarotDetail", 50f).Q("root");
+        detailBook = m_root.Q("detailBook");
         cardImage = m_root.Q("cardImage");
         cardNameText = m_root.Q<Label>("cardName");
         cardSubtitleText = m_root.Q<Label>("cardSubtitle");
@@ -24,7 +26,8 @@ public class TarotDetailMenu : Menu
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
         ToolkitView.SetOpen(m_root, false);
-        ToolkitView.SetHierarchyPicking(m_root, false);
+        ToolkitView.SetHierarchyPicking(detailBook, false);
+        m_root.pickingMode = PickingMode.Ignore;
     }
 
     private void OnDestroy()
@@ -55,7 +58,8 @@ public class TarotDetailMenu : Menu
     public override void ToggleMenu()
     {
         base.ToggleMenu();
-        ToolkitView.SetHierarchyPicking(m_root, m_menuOpen);
+        ToolkitView.SetHierarchyPicking(detailBook, m_menuOpen);
+        m_root.pickingMode = PickingMode.Ignore;
     }
 
 }

@@ -8,19 +8,21 @@ public class HeroDetailMenu : Menu
 {
     Hero displayedHero;
     Label heroClass, heroName, heroTitle;
-    VisualElement heroPortrait, attributes, stats, abilities;
+    VisualElement detailBook, heroPortrait, attributes, stats, abilities;
 
     protected override void Start()
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "HeroDetail", 50f).Q("root");
+        detailBook = m_root.Q("detailBook");
         heroClass = m_root.Q<Label>("heroClass"); heroName = m_root.Q<Label>("heroName");
         heroTitle = m_root.Q<Label>("heroTitle"); heroPortrait = m_root.Q("heroPortrait");
         attributes = m_root.Q("attributes"); stats = m_root.Q("stats"); abilities = m_root.Q("abilities");
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         EventBus.Subscribe(GameEvent.HeroInspect, OpenHero);
         ToolkitView.SetOpen(m_root, false);
-        ToolkitView.SetHierarchyPicking(m_root, false);
+        ToolkitView.SetHierarchyPicking(detailBook, false);
+        m_root.pickingMode = PickingMode.Ignore;
     }
 
     public void OpenHero(object parameter)
@@ -36,7 +38,8 @@ public class HeroDetailMenu : Menu
         displayedHero = hero;
         HeroData data = hero.GetHeroData();
         heroClass.text = data.HeroClass.ToString(); heroName.text = data.HeroName; heroTitle.text = data.HeroTitle;
-        ToolkitView.SetSprite(heroPortrait, data.heroPortrait);
+        Sprite fallback = hero.GetComponentInChildren<SpriteRenderer>()?.sprite;
+        ToolkitView.SetSprite(heroPortrait, data.detailArt != null ? data.detailArt : fallback);
         SetHeroAttributes(hero.GetAttributes()); SetHeroStats(hero.GetCurrentStats()); SetAbilities(data.abilities);
     }
 
@@ -68,7 +71,7 @@ public class HeroDetailMenu : Menu
         abilities.Clear();
         foreach (Ability ability in values)
         {
-            VisualElement row = new VisualElement(); row.AddToClassList("ability-row");
+            VisualElement row = new VisualElement(); row.AddToClassList("hero-ability");
             VisualElement icon = new VisualElement(); icon.AddToClassList("ability-icon"); ToolkitView.SetSprite(icon, ability.icon);
             row.Add(icon); row.Add(new Label($"{ability.abilityName}\n{ability.damageType} {ability.BaseDamage}\n{ability.scalingAttribute}")); abilities.Add(row);
         }
@@ -87,7 +90,8 @@ public class HeroDetailMenu : Menu
     public override void ToggleMenu()
     {
         base.ToggleMenu();
-        ToolkitView.SetHierarchyPicking(m_root, m_menuOpen);
+        ToolkitView.SetHierarchyPicking(detailBook, m_menuOpen);
+        m_root.pickingMode = PickingMode.Ignore;
         if (!m_menuOpen) EventBus.Unsubscribe(GameEvent.HeroLeveledUp, OpenHeroLeveledUp);
     }
 

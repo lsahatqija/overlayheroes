@@ -82,7 +82,7 @@ public class TarotMenu : Menu
     {
         TarotCard card = parameter as TarotCard;
         if (card == null && parameter is TarotCardListItem item) card = item.tarotCard;
-        if (card == null || equippedCards.Count >= 3 || equippedCards.Contains(card)) return;
+        if (card == null || equippedCards.Count >= 4 || equippedCards.Contains(card)) return;
         equippedCards.Add(card);
         Button equipped = CreateCard(card, () => Unequip(card));
         equipped.AddToClassList("equipped-card");

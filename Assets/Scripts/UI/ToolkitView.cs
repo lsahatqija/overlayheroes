@@ -78,6 +78,12 @@ namespace OverlayHeroes.Runtime
             element.style.top = panel.y;
         }
 
+        public static Vector3 ActorTop(Component actor)
+        {
+            Renderer renderer = actor == null ? null : actor.GetComponentInChildren<Renderer>();
+            return renderer == null ? actor.transform.position : new Vector3(renderer.bounds.center.x, renderer.bounds.max.y, renderer.bounds.center.z);
+        }
+
         public static void SetSprite(VisualElement element, Sprite sprite)
         {
             if (element != null)

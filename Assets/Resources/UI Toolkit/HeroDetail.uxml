@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="detail-root" picking-mode="Ignore">
-    <ui:VisualElement class="detail-book">
+    <ui:VisualElement name="detailBook" class="detail-book">
       <ui:VisualElement class="detail-page detail-left">
         <ui:Label name="heroClass" class="rpg-title" />
         <ui:VisualElement name="heroPortrait" class="detail-art" />
@@ -13,7 +13,7 @@
         <ui:VisualElement class="rule" />
         <ui:ScrollView class="detail-scroll">
           <ui:Label text="ABILITIES" class="rpg-heading" />
-          <ui:VisualElement name="abilities" />
+          <ui:VisualElement name="abilities" class="hero-abilities" />
           <ui:VisualElement class="rule" />
           <ui:Label text="ATTRIBUTES" class="rpg-heading" />
           <ui:VisualElement name="attributes" class="stats-grid" />

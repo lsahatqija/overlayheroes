@@ -8,6 +8,7 @@ namespace OverlayHeroes.Runtime
     public sealed class EnemyDetailMenu : MonoBehaviour
     {
         VisualElement root;
+        VisualElement detailBook;
         Label enemyClass;
         Label enemyRank;
         Label enemyTags;
@@ -19,6 +20,7 @@ namespace OverlayHeroes.Runtime
         void Start()
         {
             root = ToolkitView.Mount(this, "EnemyDetail", 50f).Q("root");
+            detailBook = root.Q("detailBook");
             enemyClass = root.Q<Label>("enemyClass");
             enemyRank = root.Q<Label>("enemyRank");
             enemyTags = root.Q<Label>("enemyTags");
@@ -29,7 +31,8 @@ namespace OverlayHeroes.Runtime
             root.Q<Button>("closeButton").clicked += Close;
             EventBus.Subscribe(GameEvent.EnemyInspect, Open);
             ToolkitView.SetOpen(root, false);
-            ToolkitView.SetHierarchyPicking(root, false);
+            ToolkitView.SetHierarchyPicking(detailBook, false);
+            root.pickingMode = PickingMode.Ignore;
         }
 
         void Open(object parameter)
@@ -39,18 +42,21 @@ namespace OverlayHeroes.Runtime
             enemyClass.text = data.EnemyClass;
             enemyRank.text = data.EnemyType.ToString();
             enemyTags.text = string.Join(" · ", data.enemyTags.Select(tag => tag.ToString()));
-            ToolkitView.SetSprite(portrait, data.EnemyPortrait);
+            Sprite fallback = enemy.GetComponentInChildren<SpriteRenderer>()?.sprite;
+            ToolkitView.SetSprite(portrait, data.DetailArt != null ? data.DetailArt : fallback);
             FillAttributes(enemy.GetAttributes());
             FillStats(enemy.GetCurrentStats());
             FillAbilities(data.abilities);
             ToolkitView.SetOpen(root, true);
-            ToolkitView.SetHierarchyPicking(root, true);
+            ToolkitView.SetHierarchyPicking(detailBook, true);
+            root.pickingMode = PickingMode.Ignore;
         }
 
         void Close()
         {
             ToolkitView.SetOpen(root, false);
-            ToolkitView.SetHierarchyPicking(root, false);
+            ToolkitView.SetHierarchyPicking(detailBook, false);
+            root.pickingMode = PickingMode.Ignore;
         }
 
         void FillAttributes(Attributes value)

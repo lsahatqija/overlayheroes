@@ -1,19 +1,13 @@
 using UnityEngine;
-using Sisus.Init;
 using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
 
-public class EnemyCanvas : MonoBehaviour<Enemy>
+public class EnemyCanvas : MonoBehaviour
 {
     Enemy m_Enemy;
     StatusEffectHandler m_StatusEffectHandler;
-    protected override void Init(Enemy enemy)
-    {
-        m_Enemy = enemy;
-        m_StatusEffectHandler = GetComponent<StatusEffectHandler>();
-    }
 
     Label levelText;
     VisualElement m_HealthFill;
@@ -26,8 +20,18 @@ public class EnemyCanvas : MonoBehaviour<Enemy>
 
     private void Start()
     {
+        m_Enemy = GetComponentInParent<Enemy>();
+        m_StatusEffectHandler = GetComponentInParent<StatusEffectHandler>();
+        if (m_Enemy == null)
+        {
+            Debug.LogError("EnemyCanvas must be parented below an Enemy.", this);
+            enabled = false;
+            return;
+        }
+
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
+        m_Root.AddToClassList("enemy-status-hud");
         levelText = root.Q<Label>("level");
         m_HealthFill = root.Q("healthFill");
         m_StaminaFill = root.Q("staminaFill");

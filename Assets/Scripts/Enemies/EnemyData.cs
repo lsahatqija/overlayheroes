@@ -21,6 +21,8 @@ public class EnemyData : ScriptableObject
     [Range(1, 5)] public int positionPreference;
 
     public Sprite EnemyPortrait;
+    [Tooltip("Full-page detail art. Falls back to the enemy's current idle sprite when empty.")]
+    public Sprite DetailArt;
 
 
     public List<EnemyTags> enemyTags; // e.g., Undead, Demon, Beast, etc.

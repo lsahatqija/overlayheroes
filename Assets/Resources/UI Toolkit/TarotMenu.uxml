@@ -6,7 +6,7 @@
       <ui:ScrollView name="cardScroll" mode="Horizontal" class="tarot-scroll" />
     </ui:VisualElement>
     <ui:VisualElement name="drawer" class="bottom-drawer tarot-drawer rpg-panel">
-      <ui:Button name="toggleButton" text="TAROT" class="drawer-tab tarot-tab" />
+      <ui:Button name="toggleButton" text="&#10022;" tooltip="Tarot" class="drawer-tab tarot-tab icon-tab" />
       <ui:Label text="EQUIPPED TAROT" class="rpg-title" />
       <ui:VisualElement name="equippedCards" class="tarot-equipped" />
       <ui:Label name="itemName" class="rpg-heading" />

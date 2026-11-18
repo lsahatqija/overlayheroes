@@ -2,7 +2,7 @@
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="side-drawer drawer-left rpg-panel">
-      <ui:Button name="toggleButton" text="RECRUIT" class="drawer-tab" />
+      <ui:Button name="toggleButton" text="&#9823;" tooltip="Recruit heroes" class="drawer-tab icon-tab" />
       <ui:Label text="HEROES" class="rpg-title" />
       <ui:Label text="CLICK TO RECRUIT" class="rpg-subtitle" />
       <ui:ScrollView name="recruitList" class="recruit-list" />

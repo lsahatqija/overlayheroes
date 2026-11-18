@@ -32,6 +32,11 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_root = ToolkitView.Mount(this, "Settings").Q("root");
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
+        m_root.Q<Button>("hideButton").clicked += () => EventBus.Publish(GameEvent.ToggleGameVisibility);
+        VisualElement quitConfirmation = m_root.Q("quitConfirmation");
+        m_root.Q<Button>("quitButton").clicked += () => ToolkitView.SetVisible(quitConfirmation, true);
+        m_root.Q<Button>("cancelQuit").clicked += () => ToolkitView.SetVisible(quitConfirmation, false);
+        m_root.Q<Button>("confirmQuit").clicked += Application.Quit;
         m_characterSizeSlider = m_root.Q<Slider>("characterSize");
         m_characterSizeValue = m_root.Q<Label>("characterSizeValue");
         m_masterVolumeSlider = m_root.Q<Slider>("masterVolume");

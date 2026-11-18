@@ -10,14 +10,13 @@ namespace OverlayHeroes.Runtime
     public sealed class DialogueCoordinatorService : MonoBehaviour<HeroManager>
     {
         HeroManager heroManager;
-        float previousTimeScale = 1f;
 
         public DialogueCoordinator<Sprite> Queue { get; private set; }
 
         protected override void Init(HeroManager heroManager)
         {
             this.heroManager = heroManager;
-            Queue = new DialogueCoordinator<Sprite>(SetPaused);
+            Queue = new DialogueCoordinator<Sprite>(_ => { });
         }
 
         void Start()
@@ -30,7 +29,6 @@ namespace OverlayHeroes.Runtime
         {
             EventBus.Unsubscribe(GameEvent.BossSpawned, EnqueueIntro);
             EventBus.Unsubscribe(GameEvent.BossDefeated, EnqueueOutro);
-            if (Queue != null && Queue.IsActive) SetPaused(false);
         }
 
         void EnqueueIntro(object parameter)
@@ -74,16 +72,6 @@ namespace OverlayHeroes.Runtime
         static string KeyPart(string value) => string.IsNullOrWhiteSpace(value)
             ? "unkeyed" : value.Trim().ToLowerInvariant().Replace(' ', '_');
 
-        void SetPaused(bool paused)
-        {
-            if (paused)
-            {
-                if (Time.timeScale > 0f) previousTimeScale = Time.timeScale;
-                Time.timeScale = 0f;
-            }
-            else
-                Time.timeScale = previousTimeScale;
-        }
     }
 
     [CreateAssetMenu(fileName = "English Localization", menuName = "Localization/English Catalog")]

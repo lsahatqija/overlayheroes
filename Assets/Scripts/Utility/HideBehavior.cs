@@ -16,8 +16,11 @@ public class HideBehavior : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Initialize();   
+        Initialize();
+        EventBus.Subscribe(GameEvent.ToggleGameVisibility, ToggleVisibility);
     }
+
+    void OnDestroy() => EventBus.Unsubscribe(GameEvent.ToggleGameVisibility, ToggleVisibility);
 
     private void Initialize()
     {
@@ -30,10 +33,14 @@ public class HideBehavior : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F3))
         {
-            isHidden = !isHidden;
-            ToggleMenus();
-            ToggleCharacters();
+            ToggleVisibility(null);
         }
+    }
+
+    void ToggleVisibility(object _)
+    {
+        isHidden = !isHidden;
+        ToggleCharacters();
     }
 
     void ToggleMenus()
