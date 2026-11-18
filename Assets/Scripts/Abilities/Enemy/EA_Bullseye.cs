@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "Bullseye", menuName = "Ability/Enemy/Bullseye")]
@@ -23,7 +26,7 @@ public class EA_Bullseye : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         List<Actor> targets = new List<Actor>();
         targets.Add(target);
@@ -37,4 +40,5 @@ public class EA_Bullseye : Ability
 
         return false;
     }
+}
 }

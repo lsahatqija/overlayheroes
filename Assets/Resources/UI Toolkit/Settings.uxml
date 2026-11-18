@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
+    <ui:VisualElement name="drawer" class="bottom-drawer rpg-panel">
+      <ui:Button name="toggleButton" text="&#9881;" tooltip="Settings" class="drawer-tab settings-tab icon-tab" />
+      <ui:Button name="hideButton" text="&#9673;" tooltip="Hide actors" class="drawer-tab hide-tab icon-tab" />
+      <ui:Button name="quitButton" text="&#9211;" tooltip="Quit" class="drawer-tab quit-tab icon-tab" />
+      <ui:Label text="SETTINGS" class="rpg-title" />
+      <ui:VisualElement class="settings-grid">
+        <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="ACTOR SIZE" class="setting-label" /><ui:Slider name="characterSize" low-value="0.25" high-value="3" class="rpg-slider" /><ui:Label name="characterSizeValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="MASTER VOLUME" class="setting-label" /><ui:Slider name="masterVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="masterVolumeValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SOUNDS VOLUME" class="setting-label" /><ui:Slider name="soundsVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="soundsVolumeValue" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:Toggle name="showDialogue" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="LANGUAGE" class="setting-label" /><ui:DropdownField name="language" class="rpg-dropdown" /></ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement name="quitConfirmation" class="quit-confirmation rpg-panel is-hidden">
+        <ui:Label text="Quit Overlay Heroes?" class="rpg-heading" />
+        <ui:VisualElement class="row"><ui:Button name="confirmQuit" text="QUIT" class="rpg-button" /><ui:Button name="cancelQuit" text="CANCEL" class="rpg-button" /></ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

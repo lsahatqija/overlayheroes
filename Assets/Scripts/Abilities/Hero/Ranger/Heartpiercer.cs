@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Heartpiercer", menuName = "Ability/Ranger/Heartpiercer")]
 public class Heartpiercer : Ability
 {
@@ -17,11 +20,11 @@ public class Heartpiercer : Ability
         if (target != null)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
 
             List<Actor> actors = new List<Actor>();
             actors.Add(target);
@@ -38,4 +41,5 @@ public class Heartpiercer : Ability
 
         return false;
     }
+}
 }

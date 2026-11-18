@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Melee Cleave", menuName = "Ability/Enemy/Melee Cleave")]
 [Tooltip("Deal damage to two closest heroes.")]
@@ -27,7 +29,7 @@ public class EA_MeleeCleave : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);
     }
@@ -39,4 +41,5 @@ public class EA_MeleeCleave : Ability
 
         return false;
     }
+}
 }

@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "DirgeOfDissonance", menuName = "Ability/Bard/DirgeOfDissonance")]
 public class DirgeOfDissonance : Ability
 {
@@ -17,11 +20,11 @@ public class DirgeOfDissonance : Ability
         foreach (Actor target in actors)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
         }
 
         ApplyParticleEffect(actors);
@@ -34,4 +37,5 @@ public class DirgeOfDissonance : Ability
 
         return false;
     }
+}
 }

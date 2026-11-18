@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Nuke", menuName = "Ability/Enemy/Nuke")]
 [Tooltip("Deal damage to all heroes.")]
@@ -23,7 +25,7 @@ public class EA_Nuke : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);
     }
@@ -35,4 +37,5 @@ public class EA_Nuke : Ability
 
         return false;
     }
+}
 }

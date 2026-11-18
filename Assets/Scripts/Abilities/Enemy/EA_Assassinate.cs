@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Assassinate", menuName = "Ability/Enemy/Assassinate")]
 [Tooltip("Assassinate the enemy with the lowest health percentage.")]
@@ -30,7 +32,7 @@ public class EA_Assassinate : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         List<Actor> targets = new List<Actor>();
         targets.Add(target);
@@ -44,4 +46,5 @@ public class EA_Assassinate : Ability
 
         return false;
     }
+}
 }

@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -27,7 +29,7 @@ public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     public void AttemptEquip()
     {
-        EventBus.Publish(GameEvent.TarotCardEquipped, this);
+        RuntimeEvents.TarotCardEquipped.Publish(tarotCard);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -51,8 +53,9 @@ public class TarotCardListItem : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Logging.Instance.Log($"Clicked on {tarotCard.cardName} with button {eventData.button}");
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            EventBus.Publish(GameEvent.TarotCardInspect, tarotCard);
+            RuntimeEvents.TarotCardInspect.Publish(tarotCard);
         }
     }
 
+}
 }

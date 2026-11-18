@@ -1,6 +1,8 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Magic Blast", menuName = "Ability/Sorceress/Magic Blast")]
 public class MagicBlast : Ability
@@ -24,7 +26,7 @@ public class MagicBlast : Ability
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
 
         ApplyParticleEffect(targets);
@@ -38,4 +40,5 @@ public class MagicBlast : Ability
         return false;
     }
 
+}
 }

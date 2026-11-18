@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Serializable]
 public class ActorStats
 {
@@ -24,4 +27,5 @@ public class ActorStats
     [Range(0f, 100f)] public float s_ResistancePoison;
     [Range(0f, 100f)] public float s_ResistanceBleed;
     [Range(0f, 100f)] public float s_ItemDropChance;
+}
 }

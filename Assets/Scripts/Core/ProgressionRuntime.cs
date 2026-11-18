@@ -1,0 +1,204 @@
+using System;
+using System.Collections.Generic;
+
+namespace OverlayHeroes.Progression
+{
+    public enum EncounterPhase { OrdinaryWave, BossWave }
+    public enum ProgressionStep { OrdinaryWave, BossWave, LevelCompleted, ZoneCompleted, CycleCompleted }
+
+    public sealed class CampaignState
+    {
+        public long Cycle { get; internal set; }
+        public long CompletedLevels { get; internal set; }
+    }
+
+    public sealed class EncounterState
+    {
+        public EncounterState(int zone = 0, int level = 0, int wave = 0,
+            EncounterPhase phase = EncounterPhase.OrdinaryWave)
+        {
+            Zone = zone;
+            Level = level;
+            Wave = wave;
+            Phase = phase;
+        }
+
+        public int Zone { get; internal set; }
+        public int Level { get; internal set; }
+        public int Wave { get; internal set; }
+        public EncounterPhase Phase { get; internal set; }
+    }
+
+    public readonly struct ProgressionResult
+    {
+        public ProgressionResult(ProgressionStep step, EncounterState encounter)
+        {
+            Step = step;
+            Encounter = encounter;
+        }
+
+        public ProgressionStep Step { get; }
+        public EncounterState Encounter { get; }
+    }
+
+    public sealed class CampaignProgression
+    {
+        private readonly IReadOnlyList<IReadOnlyList<int>> ordinaryWaves;
+
+        public CampaignProgression(IReadOnlyList<IReadOnlyList<int>> ordinaryWaves,
+            CampaignState campaign = null, EncounterState encounter = null)
+        {
+            if (ordinaryWaves == null || ordinaryWaves.Count == 0)
+                throw new ArgumentException("At least one zone is required.", nameof(ordinaryWaves));
+            for (int zone = 0; zone < ordinaryWaves.Count; zone++)
+            {
+                if (ordinaryWaves[zone] == null || ordinaryWaves[zone].Count == 0)
+                    throw new ArgumentException("Every zone requires at least one level.", nameof(ordinaryWaves));
+                for (int level = 0; level < ordinaryWaves[zone].Count; level++)
+                    if (ordinaryWaves[zone][level] < 1)
+                        throw new ArgumentException("Every level requires at least one ordinary wave.", nameof(ordinaryWaves));
+            }
+
+            this.ordinaryWaves = ordinaryWaves;
+            Campaign = campaign ?? new CampaignState();
+            Encounter = encounter ?? new EncounterState();
+            ValidateState();
+        }
+
+        public CampaignState Campaign { get; }
+        public EncounterState Encounter { get; }
+
+        public ProgressionResult CompleteEncounter()
+        {
+            if (Encounter.Phase == EncounterPhase.OrdinaryWave)
+            {
+                if (Encounter.Wave + 1 < ordinaryWaves[Encounter.Zone][Encounter.Level])
+                {
+                    Encounter.Wave++;
+                    return Result(ProgressionStep.OrdinaryWave);
+                }
+
+                Encounter.Phase = EncounterPhase.BossWave;
+                return Result(ProgressionStep.BossWave);
+            }
+
+            Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
+            Encounter.Wave = 0;
+            Encounter.Phase = EncounterPhase.OrdinaryWave;
+            if (Encounter.Level + 1 < ordinaryWaves[Encounter.Zone].Count)
+            {
+                Encounter.Level++;
+                return Result(ProgressionStep.LevelCompleted);
+            }
+
+            Encounter.Level = 0;
+            if (Encounter.Zone + 1 < ordinaryWaves.Count)
+            {
+                Encounter.Zone++;
+                return Result(ProgressionStep.ZoneCompleted);
+            }
+
+            Encounter.Zone = 0;
+            Campaign.Cycle = Saturating.Add(Campaign.Cycle, 1);
+            return Result(ProgressionStep.CycleCompleted);
+        }
+
+        public void ResetEncounterToZoneCheckpoint()
+        {
+            Encounter.Level = 0;
+            Encounter.Wave = 0;
+            Encounter.Phase = EncounterPhase.OrdinaryWave;
+        }
+
+        private ProgressionResult Result(ProgressionStep step) => new ProgressionResult(step, Encounter);
+
+        private void ValidateState()
+        {
+            if (Campaign.Cycle < 0 || Campaign.CompletedLevels < 0 || Encounter.Zone < 0 ||
+                Encounter.Zone >= ordinaryWaves.Count || Encounter.Level < 0 ||
+                Encounter.Level >= ordinaryWaves[Encounter.Zone].Count || Encounter.Wave < 0 ||
+                Encounter.Wave >= ordinaryWaves[Encounter.Zone][Encounter.Level])
+                throw new ArgumentOutOfRangeException(nameof(Encounter), "Saved progression is outside the campaign definition.");
+        }
+    }
+
+    public sealed class EssenceWallet
+    {
+        public EssenceWallet(long balance = 0)
+        {
+            if (balance < 0) throw new ArgumentOutOfRangeException(nameof(balance));
+            Balance = balance;
+        }
+
+        public long Balance { get; private set; }
+        public void Earn(long amount)
+        {
+            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            Balance = Saturating.Add(Balance, amount);
+        }
+
+        public bool TrySpend(long amount)
+        {
+            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            if (amount > Balance) return false;
+            Balance -= amount;
+            return true;
+        }
+    }
+
+    public static class NewGamePlusScaling
+    {
+        public static long Scale(long baseValue, long cycle, double multiplierPerCycle = 1.25d, long cap = long.MaxValue)
+        {
+            if (baseValue < 0 || cycle < 0 || multiplierPerCycle < 1d || cap < 0)
+                throw new ArgumentOutOfRangeException();
+            double scaled = baseValue * Math.Pow(multiplierPerCycle, cycle);
+            return double.IsInfinity(scaled) || scaled >= cap ? cap : (long)Math.Round(scaled);
+        }
+    }
+
+    internal static class Saturating
+    {
+        public static long Add(long value, long amount) => amount > long.MaxValue - value ? long.MaxValue : value + amount;
+    }
+
+    [Serializable]
+    public sealed class CampaignSaveDto
+    {
+        public const int CurrentVersion = 1;
+        public int version = CurrentVersion;
+        public long cycle;
+        public long completedLevels;
+        public int zone;
+        public int level;
+        public int wave;
+        public EncounterPhase phase;
+        public long essence;
+    }
+
+    public static class CampaignSaveData
+    {
+        public static CampaignSaveDto Capture(CampaignProgression progression, EssenceWallet wallet)
+        {
+            if (progression == null) throw new ArgumentNullException(nameof(progression));
+            if (wallet == null) throw new ArgumentNullException(nameof(wallet));
+            return new CampaignSaveDto
+            {
+                cycle = progression.Campaign.Cycle,
+                completedLevels = progression.Campaign.CompletedLevels,
+                zone = progression.Encounter.Zone,
+                level = progression.Encounter.Level,
+                wave = progression.Encounter.Wave,
+                phase = progression.Encounter.Phase,
+                essence = wallet.Balance
+            };
+        }
+
+        public static void ValidateVersion(CampaignSaveDto save)
+        {
+            if (save == null) throw new ArgumentNullException(nameof(save));
+            if (save.version != CampaignSaveDto.CurrentVersion)
+                throw new NotSupportedException($"Save version {save.version} is not supported.");
+        }
+    }
+}

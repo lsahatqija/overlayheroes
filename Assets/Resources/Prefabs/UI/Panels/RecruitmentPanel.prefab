@@ -485,7 +485,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 3861977325069569764}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.29642856
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1095,8 +1095,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 754679a1219dccc42ac3696343b44121, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  heroRecruiterPrefab: {fileID: 8414272008600376300, guid: 8e5e7ccc486218f4293efa48ffe152b9, type: 3}
-  heroRecruiterHolder: {fileID: 5615560691621004253}
+  m_recruitList: {fileID: 0}
 --- !u!95 &945597586897787304
 Animator:
   serializedVersion: 7

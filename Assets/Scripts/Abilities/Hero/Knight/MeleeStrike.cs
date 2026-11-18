@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Knight/Melee Strike")]
 public class MeleeStrike : Ability
 {
@@ -14,7 +17,7 @@ public class MeleeStrike : Ability
         if (target != null)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             List<Actor> actors = new List<Actor>();
             actors.Add(target);
@@ -31,4 +34,5 @@ public class MeleeStrike : Ability
 
         return false;
     }
+}
 }

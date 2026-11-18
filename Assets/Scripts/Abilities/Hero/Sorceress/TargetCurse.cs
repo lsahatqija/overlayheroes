@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
@@ -13,7 +16,7 @@ public class TargetCurse : Ability
 
         StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledDamage, 
             statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-        EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+        CombatEvents.ApplyStatus(statusEffectInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
@@ -28,4 +31,5 @@ public class TargetCurse : Ability
 
         return false;
     }
+}
 }

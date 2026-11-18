@@ -2,8 +2,10 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System;
-using UnityEditor;
 using UnityEngine.EventSystems;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class Enemy : Actor
 {
@@ -34,13 +36,11 @@ public class Enemy : Actor
 
         m_IsAlive = true;
 
-        EventBus.Subscribe(GameEvent.EnemyHealed, Heal);
-        EventBus.Subscribe(GameEvent.EnemyDefeated, Deinitialize);
 
         m_enemyLevel = m_LevelManager.GetLevelsCompleted();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
 
-        xpValue = (int)(m_enemyData.experienceReward + Mathf.Pow((m_enemyLevel), xpMultiplier));
+        essenceValue = (int)(m_enemyData.essenceReward + Mathf.Pow(m_enemyLevel, essenceMultiplier));
         //m_enemyLevel = 1; // For testing purposes only, remove later
         UpdateStats(m_enemyLevel);
     }
@@ -49,20 +49,20 @@ public class Enemy : Actor
     {
         m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
         m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
+        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
+        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
+        RebuildCombatantState();
     }
 
     public override void Deinitialize(object parameter)
     {
         base.Deinitialize(parameter);
-        EventBus.Unsubscribe(GameEvent.EnemyDamaged, TakeDamage);
-        EventBus.Unsubscribe(GameEvent.EnemyHealed, Heal);
-        EventBus.Unsubscribe(GameEvent.EnemyDefeated, Deinitialize);
     }
 
     public override void Die(object parameter)
     {
         if (!m_IsAlive) return;
-        EventBus.Publish(GameEvent.EnemyDefeated, parameter);
+        CombatEvents.EnemyDefeated.Publish(parameter as DamageInfo);
 
         m_EnemyManager.RemoveEnemyFromParty(this as object);
 
@@ -78,4 +78,5 @@ public class Enemy : Actor
     {
         return m_enemyData;
     }
+}
 }

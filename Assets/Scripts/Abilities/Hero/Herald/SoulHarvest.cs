@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "SoulHarvest", menuName = "Ability/Herald/SoulHarvest")]
 public class SoulHarvest : Ability
 {
@@ -14,11 +17,11 @@ public class SoulHarvest : Ability
         foreach (Actor target in actors)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
         }
 
         // also buff an ally
@@ -32,4 +35,5 @@ public class SoulHarvest : Ability
 
         return false;
     }
+}
 }

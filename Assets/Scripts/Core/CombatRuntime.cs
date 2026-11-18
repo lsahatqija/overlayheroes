@@ -1,0 +1,388 @@
+using System;
+using System.Collections.Generic;
+
+namespace OverlayHeroes.Runtime
+{
+    public enum DamageType
+    {
+        Physical,
+        Arcane,
+        Holy,
+        Poison,
+        Freeze,
+        Curse,
+        Bleed
+    }
+}
+
+namespace OverlayHeroes.Combat
+{
+    using OverlayHeroes.Runtime;
+
+    public interface ICombatClock
+    {
+        double Now { get; }
+    }
+
+    public interface IRandomSource
+    {
+        float NextUnit();
+    }
+
+    public interface ICombatTraceSink
+    {
+        void Record(CombatTraceEntry entry);
+    }
+
+    public sealed class ManualCombatClock : ICombatClock
+    {
+        public double Now { get; private set; }
+
+        public void Advance(double seconds)
+        {
+            if (seconds < 0d)
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            Now += seconds;
+        }
+    }
+
+    public sealed class SeededRandomSource : IRandomSource
+    {
+        private readonly Random random;
+
+        public SeededRandomSource(int seed) => random = new Random(seed);
+
+        public float NextUnit() => (float)random.NextDouble();
+    }
+
+    public enum CombatFaction { Heroes, Enemies }
+
+    public enum CombatTraceKind { Damage, Miss, Heal, Stamina, Regeneration, Death }
+
+    public readonly struct CombatTraceEntry
+    {
+        public CombatTraceEntry(double time, CombatTraceKind kind, string sourceId, string targetId, float amount)
+        {
+            Time = time;
+            Kind = kind;
+            SourceId = sourceId;
+            TargetId = targetId;
+            Amount = amount;
+        }
+
+        public double Time { get; }
+        public CombatTraceKind Kind { get; }
+        public string SourceId { get; }
+        public string TargetId { get; }
+        public float Amount { get; }
+
+        public override string ToString() => $"{Time:0.###}|{Kind}|{SourceId}|{TargetId}|{Amount:0.###}";
+    }
+
+    public sealed class CombatTrace : ICombatTraceSink
+    {
+        private readonly List<CombatTraceEntry> entries = new List<CombatTraceEntry>();
+        public IReadOnlyList<CombatTraceEntry> Entries => entries;
+        public void Record(CombatTraceEntry entry) => entries.Add(entry);
+    }
+
+    public sealed class CombatStats
+    {
+        public float MaximumHealth { get; set; }
+        public float HealthRegeneration { get; set; }
+        public float MaximumStamina { get; set; }
+        public float StaminaRegeneration { get; set; }
+        public float AttackDamage { get; set; }
+        public float AttackSpeed { get; set; }
+        public float AlchemyEfficiency { get; set; }
+        public float CriticalChance { get; set; }
+        public float CriticalMultiplier { get; set; }
+        public float DodgeChance { get; set; }
+        public float HealingEfficiency { get; set; } = 1f;
+        public float PhysicalResistance { get; set; }
+        public float ArcaneResistance { get; set; }
+        public float HolyResistance { get; set; }
+        public float PoisonResistance { get; set; }
+        public float FreezeResistance { get; set; }
+        public float CurseResistance { get; set; }
+        public float BleedResistance { get; set; }
+
+        public float Resistance(DamageType type)
+        {
+            switch (type)
+            {
+                case DamageType.Physical: return PhysicalResistance;
+                case DamageType.Arcane: return ArcaneResistance;
+                case DamageType.Holy: return HolyResistance;
+                case DamageType.Poison: return PoisonResistance;
+                case DamageType.Freeze: return FreezeResistance;
+                case DamageType.Curse: return CurseResistance;
+                case DamageType.Bleed: return BleedResistance;
+                default: return 0f;
+            }
+        }
+    }
+
+    public sealed class CombatantState
+    {
+        public CombatantState(string id, CombatFaction faction, CombatStats stats, float? health = null, float? stamina = null)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+                throw new ArgumentException("A combatant id is required.", nameof(id));
+            Id = id;
+            Faction = faction;
+            Stats = stats ?? throw new ArgumentNullException(nameof(stats));
+            Health = Clamp(health ?? stats.MaximumHealth, 0f, stats.MaximumHealth);
+            Stamina = Clamp(stamina ?? stats.MaximumStamina, 0f, stats.MaximumStamina);
+            IsAlive = Health > 0f;
+            IsTargetable = IsAlive;
+            Modifiers = new ModifierSet();
+        }
+
+        public string Id { get; }
+        public CombatFaction Faction { get; }
+        public CombatStats Stats { get; }
+        public float Health { get; private set; }
+        public float Stamina { get; private set; }
+        public bool IsAlive { get; private set; }
+        public bool IsTargetable { get; private set; }
+        public bool PreventOneShot { get; set; }
+        public ModifierSet Modifiers { get; }
+
+        public float GetStat(CombatStat stat)
+        {
+            float baseValue;
+            switch (stat)
+            {
+                case CombatStat.HealthRegeneration: baseValue = Stats.HealthRegeneration; break;
+                case CombatStat.StaminaRegeneration: baseValue = Stats.StaminaRegeneration; break;
+                case CombatStat.AttackDamage: baseValue = Stats.AttackDamage; break;
+                case CombatStat.AttackSpeed: baseValue = Stats.AttackSpeed; break;
+                case CombatStat.AlchemyEfficiency: baseValue = Stats.AlchemyEfficiency; break;
+                case CombatStat.DodgeChance: baseValue = Stats.DodgeChance; break;
+                case CombatStat.HealingEfficiency: baseValue = Stats.HealingEfficiency; break;
+                case CombatStat.PhysicalResistance: baseValue = Stats.PhysicalResistance; break;
+                case CombatStat.ArcaneResistance: baseValue = Stats.ArcaneResistance; break;
+                case CombatStat.HolyResistance: baseValue = Stats.HolyResistance; break;
+                case CombatStat.PoisonResistance: baseValue = Stats.PoisonResistance; break;
+                case CombatStat.FreezeResistance: baseValue = Stats.FreezeResistance; break;
+                case CombatStat.CurseResistance: baseValue = Stats.CurseResistance; break;
+                case CombatStat.BleedResistance: baseValue = Stats.BleedResistance; break;
+                default: baseValue = 0f; break;
+            }
+            return Modifiers.Evaluate(stat, baseValue);
+        }
+
+        public float Resistance(DamageType type)
+        {
+            switch (type)
+            {
+                case DamageType.Physical: return GetStat(CombatStat.PhysicalResistance);
+                case DamageType.Arcane: return GetStat(CombatStat.ArcaneResistance);
+                case DamageType.Holy: return GetStat(CombatStat.HolyResistance);
+                case DamageType.Poison: return GetStat(CombatStat.PoisonResistance);
+                case DamageType.Freeze: return GetStat(CombatStat.FreezeResistance);
+                case DamageType.Curse: return GetStat(CombatStat.CurseResistance);
+                case DamageType.Bleed: return GetStat(CombatStat.BleedResistance);
+                default: return 0f;
+            }
+        }
+
+        internal void ApplyDamage(float amount)
+        {
+            Health = Clamp(Health - amount, 0f, Stats.MaximumHealth);
+            if (Health <= 0f)
+            {
+                IsAlive = false;
+                IsTargetable = false;
+            }
+        }
+
+        internal void ApplyHealing(float amount) => Health = Clamp(Health + amount, 0f, Stats.MaximumHealth);
+        internal void ApplyStamina(float amount) => Stamina = Clamp(Stamina + amount, 0f, Stats.MaximumStamina);
+
+        private static float Clamp(float value, float minimum, float maximum) =>
+            Math.Max(minimum, Math.Min(maximum, value));
+    }
+
+    public readonly struct DamageRequest
+    {
+        public DamageRequest(CombatantState source, CombatantState target, float amount, float criticalChance,
+            float criticalMultiplier, DamageType damageType, bool canBeDodged = true)
+        {
+            Source = source;
+            Target = target;
+            Amount = amount;
+            CriticalChance = criticalChance;
+            CriticalMultiplier = criticalMultiplier;
+            DamageType = damageType;
+            CanBeDodged = canBeDodged;
+        }
+
+        public CombatantState Source { get; }
+        public CombatantState Target { get; }
+        public float Amount { get; }
+        public float CriticalChance { get; }
+        public float CriticalMultiplier { get; }
+        public DamageType DamageType { get; }
+        public bool CanBeDodged { get; }
+    }
+
+    public readonly struct DamageResult
+    {
+        public DamageResult(float amount, bool critical, bool missed, bool killed)
+        {
+            Amount = amount;
+            Critical = critical;
+            Missed = missed;
+            Killed = killed;
+        }
+        public float Amount { get; }
+        public bool Critical { get; }
+        public bool Missed { get; }
+        public bool Killed { get; }
+    }
+
+    public readonly struct HealingRequest
+    {
+        public HealingRequest(CombatantState source, CombatantState target, float amount, float criticalChance,
+            float criticalMultiplier, bool canBeDodged = true)
+        {
+            Source = source;
+            Target = target;
+            Amount = amount;
+            CriticalChance = criticalChance;
+            CriticalMultiplier = criticalMultiplier;
+            CanBeDodged = canBeDodged;
+        }
+        public CombatantState Source { get; }
+        public CombatantState Target { get; }
+        public float Amount { get; }
+        public float CriticalChance { get; }
+        public float CriticalMultiplier { get; }
+        public bool CanBeDodged { get; }
+    }
+
+    public sealed class CombatResolver
+    {
+        private readonly IRandomSource random;
+        private readonly ICombatClock clock;
+        private readonly ICombatTraceSink trace;
+
+        public CombatResolver(IRandomSource random, ICombatClock clock, ICombatTraceSink trace = null)
+        {
+            this.random = random ?? throw new ArgumentNullException(nameof(random));
+            this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
+            this.trace = trace;
+        }
+
+        public DamageResult Damage(DamageRequest request)
+        {
+            CombatantState target = request.Target;
+            if (target == null || !target.IsAlive || !target.IsTargetable || request.Amount <= 0f)
+                return new DamageResult(0f, false, true, false);
+
+            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
+            {
+                Record(CombatTraceKind.Miss, request.Source, target, 0f);
+                return new DamageResult(0f, false, true, false);
+            }
+
+            bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
+            float damage = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
+            damage *= 1f - Clamp(target.Resistance(request.DamageType), 0f, 100f) * .01f;
+            damage = Math.Max(0f, damage);
+
+            if (target.PreventOneShot && damage >= target.Health && target.Health > target.Stats.MaximumHealth * .9f)
+                damage = Math.Max(0f, target.Health - 1f);
+
+            target.ApplyDamage(damage);
+            Record(CombatTraceKind.Damage, request.Source, target, damage);
+            if (!target.IsAlive)
+                Record(CombatTraceKind.Death, request.Source, target, 0f);
+            return new DamageResult(damage, critical, false, !target.IsAlive);
+        }
+
+        public float Heal(HealingRequest request)
+        {
+            CombatantState target = request.Target;
+            if (target == null || !target.IsAlive || request.Amount <= 0f)
+                return 0f;
+
+            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
+            {
+                Record(CombatTraceKind.Miss, request.Source, target, 0f);
+                return 0f;
+            }
+
+            bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
+            float amount = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
+            amount *= Math.Max(0f, target.GetStat(CombatStat.HealingEfficiency));
+            float before = target.Health;
+            target.ApplyHealing(amount);
+            float applied = target.Health - before;
+            Record(CombatTraceKind.Heal, request.Source, target, applied);
+            return applied;
+        }
+
+        public bool SpendStamina(CombatantState target, float amount)
+        {
+            if (target == null || amount <= 0f)
+                return false;
+            float before = target.Stamina;
+            target.ApplyStamina(-amount);
+            Record(CombatTraceKind.Stamina, target, target, before - target.Stamina);
+            return amount > before;
+        }
+
+        public void Regenerate(CombatantState target, float seconds, float staminaMultiplier = 1f)
+        {
+            if (target == null || !target.IsAlive || seconds <= 0f)
+                return;
+            float beforeHealth = target.Health;
+            float beforeStamina = target.Stamina;
+            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) *
+                target.GetStat(CombatStat.HealingEfficiency) * seconds);
+            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) *
+                Math.Max(0f, staminaMultiplier) * seconds);
+            float restored = target.Health - beforeHealth + target.Stamina - beforeStamina;
+            if (restored > 0f)
+                Record(CombatTraceKind.Regeneration, target, target, restored);
+        }
+
+        private void Record(CombatTraceKind kind, CombatantState source, CombatantState target, float amount) =>
+            trace?.Record(new CombatTraceEntry(clock.Now, kind, source?.Id, target?.Id, amount));
+
+        private static float Clamp01(float value) => Clamp(value, 0f, 1f);
+        private static float Clamp(float value, float minimum, float maximum) => Math.Max(minimum, Math.Min(maximum, value));
+    }
+
+    public sealed class BattleSimulator
+    {
+        private readonly CombatResolver resolver;
+        private readonly ManualCombatClock clock;
+
+        public BattleSimulator(CombatResolver resolver, ManualCombatClock clock)
+        {
+            this.resolver = resolver ?? throw new ArgumentNullException(nameof(resolver));
+            this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
+        }
+
+        public CombatantState RunDuel(CombatantState first, CombatantState second, int maximumTurns = 1000)
+        {
+            if (first == null || second == null)
+                throw new ArgumentNullException(first == null ? nameof(first) : nameof(second));
+
+            for (int turn = 0; turn < maximumTurns && first.IsAlive && second.IsAlive; turn++)
+            {
+                CombatantState attacker = turn % 2 == 0 ? first : second;
+                CombatantState target = turn % 2 == 0 ? second : first;
+                resolver.Damage(new DamageRequest(attacker, target, attacker.GetStat(CombatStat.AttackDamage),
+                    attacker.Stats.CriticalChance, attacker.Stats.CriticalMultiplier, DamageType.Physical));
+                clock.Advance(1d);
+            }
+
+            return first.IsAlive ? first : second.IsAlive ? second : null;
+        }
+    }
+}

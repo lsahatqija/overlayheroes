@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class DamageInfo
 {
     public Actor Attacker; // Hero or Enemy dealing damage
@@ -22,13 +25,4 @@ public class DamageInfo
     }
 }
 
-public enum DamageType
-{
-    Physical,
-    Arcane,
-    Holy,
-    Poison,
-    Freeze,
-    Curse,
-    Bleed
 }

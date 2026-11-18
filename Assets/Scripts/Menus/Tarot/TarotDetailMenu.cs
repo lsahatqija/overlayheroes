@@ -1,35 +1,45 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using System.Collections.Generic;
+using UnityEngine.UIElements;
+using System;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class TarotDetailMenu : Menu
 {
-    [SerializeField] Image cardImage;
-    [SerializeField] TextMeshProUGUI cardNameText;
-    [SerializeField] TextMeshProUGUI cardSubtitleText;
-    [SerializeField] TextMeshProUGUI cardDescriptionText;
-    [SerializeField] TextMeshProUGUI cardFlavorText;
-
-    [SerializeField] List<GameObject> m_panels;
+    VisualElement cardImage;
+    VisualElement detailBook;
+    Label cardNameText;
+    Label cardSubtitleText;
+    Label cardDescriptionText;
+    Label cardFlavorText;
+    IDisposable inspectSubscription;
 
     protected override void Start()
     {
         base.Start();
-
-        EventBus.Subscribe(GameEvent.TarotCardInspect, OpenCard);
-        TogglePanels(false);
+        m_root = ToolkitView.Mount(this, "TarotDetail", 50f).Q("root");
+        detailBook = m_root.Q("detailBook");
+        cardImage = m_root.Q("cardImage");
+        cardNameText = m_root.Q<Label>("cardName");
+        cardSubtitleText = m_root.Q<Label>("cardSubtitle");
+        cardDescriptionText = m_root.Q<Label>("cardDescription");
+        cardFlavorText = m_root.Q<Label>("cardFlavor");
+        m_root.Q<Button>("closeButton").clicked += ToggleMenu;
+        inspectSubscription = RuntimeEvents.TarotCardInspect.Subscribe(OpenCard);
+        ToolkitView.SetOpen(m_root, false);
+        ToolkitView.SetHierarchyPicking(detailBook, false);
+        m_root.pickingMode = PickingMode.Ignore;
     }
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.TarotCardInspect, OpenCard);
+        inspectSubscription?.Dispose();
     }
 
-    public void OpenCard(object parameter)
+    public void OpenCard(TarotCard card)
     {
-        TogglePanels(true);
-        TarotCard card = parameter as TarotCard;
+        if (card == null) return;
         Logging.Instance.Log($"Inspecting card: {card.cardName}", LoggingLevel.Verbose);
 
         SetCardInfo(card);
@@ -39,18 +49,19 @@ public class TarotDetailMenu : Menu
 
     public void SetCardInfo(TarotCard card)
     {
-        if (card != null) cardImage.sprite = card.cardSprite;
+        if (card != null) ToolkitView.SetSprite(cardImage, card.cardSprite);
         if (cardNameText != null) cardNameText.text = card.cardName;
         if (cardSubtitleText != null) cardSubtitleText.text = card.cardSubtitle;
         if (cardDescriptionText != null) cardDescriptionText.text = card.cardDescription;
         if (cardFlavorText != null) cardFlavorText.text = card.cardFlavorText;
     }
 
-    void TogglePanels(bool show)
+    public override void ToggleMenu()
     {
-        foreach (var panel in m_panels)
-        {
-            panel.SetActive(show);
-        }
+        base.ToggleMenu();
+        ToolkitView.SetHierarchyPicking(detailBook, m_menuOpen);
+        m_root.pickingMode = PickingMode.Ignore;
     }
+
+}
 }

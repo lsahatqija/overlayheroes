@@ -1,6 +1,8 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu (fileName = "Healing Spell", menuName = "Ability/Cleric/HealingSpell")]
 public class HealingSpell : Ability
@@ -23,11 +25,11 @@ public class HealingSpell : Ability
         healAmount *= currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue);
 
         HealInfo healInfo = new HealInfo(owner, target, healAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-        EventBus.Publish(GameEvent.HeroHealed, healInfo);
+        CombatEvents.ApplyHealing(healInfo);
 
         // also heal owner for half the amount
         HealInfo selfHealInfo = new HealInfo(owner, owner, healAmount * .5f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-        EventBus.Publish(GameEvent.HeroHealed, selfHealInfo);
+        CombatEvents.ApplyHealing(selfHealInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
@@ -46,4 +48,5 @@ public class HealingSpell : Ability
 
         return false;
     }
+}
 }

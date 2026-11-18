@@ -4,6 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Sisus.Init;
+using IDisposable = System.IDisposable;
+using OverlayHeroes.Platform;
+using OverlayHeroes.Core;
+
+namespace OverlayHeroes.Runtime
+{
 
 [Service]
 public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
@@ -19,6 +25,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     private bool m_AbilityTokenAvailable;
 
     [SerializeField] TextMeshProUGUI m_xpText;
+    IDisposable enemyDefeatedSubscription;
+    IDisposable characterSizeSubscription;
 
     protected override void Init(GameSettings gameSettings, HeroSpawnPositionService spawnPositionService)
     {
@@ -32,10 +40,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         m_Party = new List<Hero>();
 
 
-        EventBus.Subscribe(GameEvent.HeroDamaged, HeroDamageReceived);
-        //EventBus.Subscribe(GameEvent.EnemyDefeated, GainXP);
-        EventBus.Subscribe(GameEvent.EnemyDefeated, SetKillQuip);
-        EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeHeroes);
+        enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(SetKillQuip);
+        characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeHeroes);
 
         StartCoroutine(ResetAbilityToken());
 
@@ -45,9 +51,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.HeroDamaged, HeroDamageReceived);
-        //EventBus.Unsubscribe(GameEvent.EnemyDefeated, GainXP);
-        EventBus.Unsubscribe(GameEvent.EnemyDefeated, SetKillQuip);
+        enemyDefeatedSubscription?.Dispose();
+        characterSizeSubscription?.Dispose();
     }
 
     public void AddHeroToParty(object parameter)
@@ -71,10 +76,10 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         m_Party.Add(_hero);
         OrderHeroes();
 
-        EventBus.Publish(GameEvent.HeroRecruited, _hero);
+        RuntimeEvents.HeroRecruited.Publish(_hero);
     }
 
-    public void ResizeHeroes(object parameter)
+    public void ResizeHeroes(float _)
     {
         foreach (Hero hero in m_Party)
         {
@@ -85,9 +90,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public void HeroDied(object parameter)
     {
         Hero hero = parameter as Hero;
-
-        StartCoroutine(RemoveHeroFromParty(hero));
-        EventBus.Publish(GameEvent.HeroDied, hero);        
+        RetireHero(hero);
+        hero.Deinitialize(hero);
     }
 
     public void RemoveHeroFromParty(object parameter)
@@ -95,28 +99,14 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         DamageInfo damageInfo = parameter as DamageInfo;
         Hero _hero = damageInfo.Target as Hero;
         
-        StartCoroutine(RemoveHeroFromParty(_hero));
+        RetireHero(_hero);
     }
 
-    public IEnumerator RemoveHeroFromParty(Hero _hero)
+    void RetireHero(Hero hero)
     {
-        if (m_Party.Contains(_hero))
-        {
-            if (m_Party.Count == 1)
-            {
-                EventBus.Publish(GameEvent.HeroPartyWiped, null);
-            }
-
-            yield return new WaitForSeconds(5f);
-
-            m_Party.Remove(_hero);
-            Destroy(_hero.gameObject);
-        }
-
-        /*if (m_Party.Count == 0)
-        {
-            EventBus.Publish(GameEvent.HeroPartyWiped, null);
-        }*/
+        if (!PartyRetirement.Retire(m_Party, hero)) return;
+        hero.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
+        if (m_Party.Count == 0) RuntimeEvents.HeroPartyWiped.Publish(Unit.Value);
     }
 
     public void DismissHeroFromParty(Hero hero)
@@ -179,17 +169,6 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         H.transform.position = pos;
     }
 
-    public void HeroDamageReceived(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-
-        Hero _hero = damageInfo.Target as Hero;
-        if (m_Party.Contains(_hero))
-        {
-            _hero.TakeDamage(damageInfo);
-        }
-    }
-
     public bool RequestAbilityUse()
     {
         if (!m_AbilityTokenAvailable)
@@ -205,12 +184,13 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         m_AbilityTokenAvailable = true;
     }
 
-    public void SetKillQuip(object parameter)
+    public void SetKillQuip(DamageInfo damageInfo)
     {
         if (Random.Range(0f, 1f) > Constants.QUIP_CHANCE)
             return;
 
-        DamageInfo damageInfo = parameter as DamageInfo;
+        if (damageInfo == null)
+            return;
         damageInfo.Attacker.TryGetComponent(out Hero hero);
         if (hero != null && m_Party.Contains(hero))
         {
@@ -238,4 +218,5 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         return null;
     }
 
+}
 }

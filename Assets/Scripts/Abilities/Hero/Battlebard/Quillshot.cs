@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Quillshot", menuName = "Ability/Bard/Quillshot")]
 public class Quillshot : Ability
 {
@@ -14,14 +17,14 @@ public class Quillshot : Ability
         if (target != null)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             float buildup = statusEffectBuildup;
             buildup *= currentStats.s_AlchemyEfficiency;
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
 
             List<Actor> actors = new List<Actor>();
             actors.Add(target);
@@ -38,4 +41,5 @@ public class Quillshot : Ability
 
         return false;
     }
+}
 }

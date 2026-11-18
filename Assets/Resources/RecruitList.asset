@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3f46d99bdf9a045be8f5c0cb147f90, type: 3}
+  m_Name: RecruitList
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.RecruitList
+  heroPrefabs:
+  - {fileID: 3629090027718803186, guid: 21e119dd6c6e4714f9d08f75b2c852ec, type: 3}
+  - {fileID: 3629090027718803186, guid: 43003e1780f1a6e499dddbaf262f19e6, type: 3}
+  - {fileID: 3629090027718803186, guid: bbedae9ae6953dc40b7e2826ff80effc, type: 3}
+  - {fileID: 3629090027718803186, guid: b291e348ccf7fcd42a20707b539456ae, type: 3}
+  - {fileID: 3629090027718803186, guid: 7063afd5c78496341a2083335a3c9a71, type: 3}
+  - {fileID: 3629090027718803186, guid: 3acbc50d329db6042a12459a93f6893e, type: 3}
+  - {fileID: 3629090027718803186, guid: 7b40df74b0ed52e479d815a720374c91, type: 3}
+  - {fileID: 3629090027718803186, guid: 6f63e26c93cabcf42b31721b28157e6a, type: 3}

@@ -1,9 +1,11 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -71,9 +73,10 @@ public class HeroRecruitButton : MonoBehaviour<HeroRecruiterMenu>, IPointerEnter
         Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            EventBus.Publish(GameEvent.HeroInspect, hero);
+            RuntimeEvents.HeroInspect.Publish(hero);
         }
     }
 
     
+}
 }

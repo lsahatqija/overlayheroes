@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "BlastCharge", menuName = "Ability/Warden/BlastCharge")]
 public class BlastCharge : Ability
@@ -24,11 +26,11 @@ public class BlastCharge : Ability
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, scaledStatusDamage,
                 statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
-            EventBus.Publish(GameEvent.StatusEffectApplied, statusEffectInfo);
+            CombatEvents.ApplyStatus(statusEffectInfo);
         }
 
         ApplyParticleEffect(targets);
@@ -41,4 +43,5 @@ public class BlastCharge : Ability
 
         return false;
     }
+}
 }

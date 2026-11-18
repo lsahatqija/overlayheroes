@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class StatusEffectInfo
 {
     public Actor Caster;      // Who applied the effect
@@ -9,8 +12,16 @@ public class StatusEffectInfo
     public float TickInterval;     // How often damage/effects occur
     public float Magnitude;        // How strong the effect is
     public float Buildup;
+    public float DiminishingDamageFactor;
 
-    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration, float tickInterval, float buildup)
+    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration,
+        float tickInterval, float buildup)
+        : this(caster, target, effectType, magnitude, duration, tickInterval, buildup, .5f)
+    {
+    }
+
+    public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration,
+        float tickInterval, float buildup, float diminishingDamageFactor)
     {
         Caster = caster;
         Target = target;
@@ -19,6 +30,7 @@ public class StatusEffectInfo
         Duration = duration;
         TickInterval = tickInterval;
         Buildup = buildup;
+        DiminishingDamageFactor = diminishingDamageFactor;
     }
 }
 
@@ -29,4 +41,5 @@ public enum StatusEffectType
     Freeze,
     Curse,
     Bleed
+}
 }

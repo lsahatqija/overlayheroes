@@ -1,11 +1,14 @@
 using UnityEngine;
 using Sisus.Init;
-using TMPro;
+using UnityEngine.UIElements;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class XPText : MonoBehaviour<EconomyManager>
 {
     EconomyManager m_EconomyManager;
-    TextMeshProUGUI m_xpText;
+    Label m_xpText;
 
     protected override void Init(EconomyManager economyManager)
     {
@@ -15,16 +18,22 @@ public class XPText : MonoBehaviour<EconomyManager>
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        m_EconomyManager.ExperiencePoints.OnValueChanged += UpdateText;
-        TryGetComponent(out m_xpText);
-        UpdateText(0);
+        m_EconomyManager.Essence.OnValueChanged += UpdateText;
+        m_xpText = ToolkitView.Mount(this, "Hud").Q<Label>("essence");
+        UpdateText(m_EconomyManager.Essence.Value);
     }
 
-    void UpdateText(int xp) 
+    void UpdateText(long essence)
     {
         if (m_xpText != null)
         {
-            m_xpText.SetText($"XP {xp}");
+            m_xpText.text = $"Essence {essence}";
         }
     }
+
+    void OnDestroy()
+    {
+        if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= UpdateText;
+    }
+}
 }

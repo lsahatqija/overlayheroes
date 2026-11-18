@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Melee Strike", menuName = "Ability/Enemy/Melee Strike")]
 [Tooltip("Deal damage to closest hero.")]
 public class EA_MeleeStrike : Ability
@@ -23,7 +26,7 @@ public class EA_MeleeStrike : Ability
             damage *= ownerStats.s_AttackDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.HeroDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
         }
         List<Actor> targets = new List<Actor>();
         targets.Add(target);
@@ -37,4 +40,5 @@ public class EA_MeleeStrike : Ability
 
         return false;
     }
+}
 }

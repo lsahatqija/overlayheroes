@@ -1,8 +1,11 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Sisus.Init;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, LevelManager>
 {
@@ -12,8 +15,7 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     //List<GameObject> m_heroPrefabs;
     [SerializeField] RecruitList m_recruitList;
 
-    [SerializeField] GameObject heroRecruiterPrefab;
-    [SerializeField] Transform heroRecruiterHolder;
+    VisualElement recruitList;
 
     public void Init(GameManager gameManager, HeroManager heroManager, LevelManager levelManager)
     {
@@ -27,35 +29,56 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     protected override void Start()
     {
         base.Start();
-
-        //InitializeRecruits();
+        m_root = ToolkitView.Mount(this, "RecruitMenu").Q("root");
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
+        recruitList = m_root.Q("recruitList");
+        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
+        if (FindFirstObjectByType<HeroDetailMenu>() == null)
+        {
+            GameObject detailObject = new GameObject("HeroDetailView");
+            detailObject.transform.SetParent(transform, false);
+            detailObject.AddComponent<HeroDetailMenu>();
+        }
         PopulateHeroList();
     }
 
     RecruitList InitializeRecruits()
     {
-        GameObject[] recruits = Resources.LoadAll<GameObject>("Prefabs/Heroes/FinalHeroes");
-
-        RecruitList recruitList = ScriptableObject.CreateInstance<RecruitList>();
-        foreach (GameObject recruit in recruits)
-        {
-            recruitList.AddHeroPrefab(recruit);
-        }
-
-        return recruitList;
+        return RuntimeAssets.Catalog?.recruits;
     }
 
     private void PopulateHeroList()
     {
         if (m_recruitList == null)
             m_recruitList = InitializeRecruits();
+        if (m_recruitList == null)
+        {
+            Debug.LogError("RecruitList is missing from the runtime content catalog.", this);
+            return;
+        }
 
         foreach (GameObject pf in m_recruitList.HeroPrefabs)
         {
-            GameObject hrgo = Instantiate(heroRecruiterPrefab, heroRecruiterHolder);
-            hrgo.TryGetComponent(out HeroRecruitButton hr);
-            if (hr != null)
-                hr.AssignHeroPrefab(pf);
+            if (!pf.TryGetComponent(out Hero hero)) continue;
+            HeroData data = hero.GetHeroData();
+            VisualElement card = new VisualElement();
+            card.AddToClassList("recruit-card");
+            VisualElement portrait = new VisualElement();
+            portrait.AddToClassList("list-portrait");
+            portrait.AddToClassList("portrait-frame");
+            ToolkitView.SetSprite(portrait, data.heroPortrait);
+            card.Add(portrait);
+            Label name = new Label(data.HeroClass.ToString());
+            name.AddToClassList("list-name");
+            card.Add(name);
+            card.RegisterCallback<PointerUpEvent>(evt =>
+            {
+                if (evt.button == 1)
+                    RuntimeEvents.HeroInspect.Publish(hero);
+                else if (evt.button == 0)
+                    RecruitHero(pf);
+            });
+            recruitList.Add(card);
         }
     }
 
@@ -73,4 +96,5 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
         
         m_HeroManager.AddHeroToParty(hero);
     }
+}
 }

@@ -1,9 +1,13 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using System.Data.Common;
 using Sisus.Init;
+using OverlayHeroes.Platform;
+using OverlayHeroes.Core;
+using System;
+
+namespace OverlayHeroes.Runtime
+{
 
 [Service]
 public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
@@ -15,6 +19,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     GameSettings m_GameSettings;
     EnemySpawnPositionService m_SpawnPositionService;
+    IDisposable characterSizeSubscription;
 
     protected override void Init(GameSettings gameSettings, EnemySpawnPositionService spawnPositionService)
     {
@@ -27,10 +32,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         m_Enemies = new List<Enemy>();
         MaxPartySize = maxEnemiesInParty;
 
-        //EventBus.Subscribe(GameEvent.GameStarted, InitializeLevel);
-        //EventBus.Subscribe(GameEvent.EnemyDefeated, RemoveEnemyFromParty);
-        EventBus.Subscribe(GameEvent.EnemyDamaged, EnemyDamageReceived);
-        EventBus.Subscribe(GameEvent.CharacterSizeChanged, ResizeEnemies);
+        characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeEnemies);
 
         enemySpawnSlots = m_SpawnPositionService.spawnSlots;
         m_EnemyContainer = enemySpawnSlots[0].parent;
@@ -39,6 +41,11 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     public void InitializeWave(EnemyWave wave)
     {
         StartCoroutine(LevelProgressCountdown(wave));
+    }
+
+    private void OnDestroy()
+    {
+        characterSizeSubscription?.Dispose();
     }
 
     IEnumerator LevelProgressCountdown(EnemyWave wave)
@@ -54,7 +61,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             AddEnemyToParty(enemy.gameObject);
         }
 
-        EventBus.Publish(GameEvent.EnemyPartySpawned, m_Enemies);
+        RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
     }
 
     public void AddEnemyToParty(object parameter)
@@ -75,7 +82,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         OrderEnemies();
     }
 
-    public void ResizeEnemies(object parameter)
+    public void ResizeEnemies(float _)
     {
         foreach (Enemy hero in m_Enemies)
         {
@@ -86,25 +93,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     public void RemoveEnemyFromParty(object parameter)
     {
         Enemy _enemy = parameter as Enemy;
-
-        StartCoroutine(RemoveEnemyFromParty(_enemy));
-    }
-
-    public IEnumerator RemoveEnemyFromParty(Enemy enemy)
-    {
-        yield return new WaitForSeconds(5f);
-
-        if (m_Enemies.Contains(enemy))
-        {
-            m_Enemies.Remove(enemy);
-            Destroy(enemy.gameObject);
-        }
-
-        if (m_Enemies.Count == 0)
-        {
-            //LevelManager.Instance.ProgressLevel();
-            EventBus.Publish(GameEvent.EnemyPartyWiped, this);
-        }
+        if (!PartyRetirement.Retire(m_Enemies, _enemy)) return;
+        _enemy.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
+        if (m_Enemies.Count == 0) RuntimeEvents.EnemyPartyWiped.Publish(Unit.Value);
     }
 
     public List<Enemy> GetEnemyList()
@@ -148,17 +139,6 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         }
     }
 
-    public void EnemyDamageReceived(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-
-        Enemy _enemy = damageInfo.Target as Enemy;
-        if (m_Enemies.Contains(_enemy))
-        {
-            _enemy.TakeDamage(damageInfo);
-        }
-    }
-
     public void ResetEnemies()
     {
         foreach (Enemy enemy in m_Enemies)
@@ -167,4 +147,5 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         }
         m_Enemies.Clear();
     }
+}
 }

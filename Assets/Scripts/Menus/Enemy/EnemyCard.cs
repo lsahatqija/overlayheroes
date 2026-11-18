@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class EnemyCard : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI enemyName;
@@ -12,4 +15,5 @@ public class EnemyCard : MonoBehaviour
         enemyName.SetText(enemy);
         enemyPortrait.sprite = portrait;
     }
+}
 }

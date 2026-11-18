@@ -1,7 +1,9 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class EntryPoint : MonoBehaviour
 {
@@ -23,4 +25,5 @@ public class EntryPoint : MonoBehaviour
     {
         
     }
+}
 }

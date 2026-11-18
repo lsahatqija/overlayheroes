@@ -1,7 +1,9 @@
 using UnityEngine;
 using Sisus.Init;
-using TMPro;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
 {
@@ -13,13 +15,26 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         m_StatusEffectHandler = statusEffectHandler;
     }
 
-    [SerializeField] TextMeshProUGUI levelText;
-
-    [SerializeField] Slider m_HealthBar;
-    [SerializeField] Slider m_StaminaBar;
+    Label levelText;
+    VisualElement m_HealthFill;
+    VisualElement m_StaminaFill;
+    VisualElement m_PoisonBar, m_PoisonFill;
+    VisualElement m_CurseBar, m_CurseFill;
+    VisualElement m_FreezeBar, m_FreezeFill;
+    VisualElement m_BleedBar, m_BleedFill;
+    VisualElement m_Root;
 
     private void Start()
     {
+        VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
+        m_Root = root.Q("root");
+        levelText = root.Q<Label>("level");
+        m_HealthFill = root.Q("healthFill");
+        m_StaminaFill = root.Q("staminaFill");
+        m_PoisonBar = root.Q("poison"); m_PoisonFill = root.Q("poisonFill");
+        m_CurseBar = root.Q("curse"); m_CurseFill = root.Q("curseFill");
+        m_FreezeBar = root.Q("freeze"); m_FreezeFill = root.Q("freezeFill");
+        m_BleedBar = root.Q("bleed"); m_BleedFill = root.Q("bleedFill");
         // Initialize values
         UpdateLevelText(1);
         UpdateHealthBar(m_Hero.HealthPercentage());
@@ -29,36 +44,51 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         m_Hero.currentLevel.OnValueChanged += UpdateLevelText;
         m_Hero.m_CurrentHealth.OnValueChanged += UpdateHealthBar;
         m_Hero.m_CurrentStamina.OnValueChanged += UpdateStaminaBar;
+        m_StatusEffectHandler.MetersChanged += UpdateStatusMeters;
+        UpdateStatusMeters();
     }
+
+    void LateUpdate() => ToolkitView.PositionAtWorld(m_Root, m_Hero.transform.position, new Vector2(0f, -12f));
 
     private void OnDestroy()
     {
         m_Hero.currentLevel.OnValueChanged -= UpdateLevelText;
         m_Hero.m_CurrentHealth.OnValueChanged -= UpdateHealthBar;
         m_Hero.m_CurrentStamina.OnValueChanged -= UpdateStaminaBar;
+        m_StatusEffectHandler.MetersChanged -= UpdateStatusMeters;
     }
 
     void UpdateLevelText(int level)
     {
         if (levelText != null)
         {
-            levelText.SetText($"Lv {level}");
+            levelText.text = $"Lv {level}";
         }
     }
 
     void UpdateHealthBar(float health)
     {
-        if (m_HealthBar != null)
-        {
-            m_HealthBar.value = m_Hero.HealthPercentage();
-        }
+        ToolkitView.SetPercentFill(m_HealthFill, m_Hero.HealthPercentage());
     }
 
     void UpdateStaminaBar(float stamina)
     {
-        if (m_StaminaBar != null)
-        {
-            m_StaminaBar.value = m_Hero.StaminaPercentage();
-        }
+        ToolkitView.SetPercentFill(m_StaminaFill, m_Hero.StaminaPercentage());
     }
+
+    void UpdateStatusMeters()
+    {
+        SetMeter(m_PoisonBar, m_PoisonFill, m_StatusEffectHandler.m_PoisonMeter);
+        SetMeter(m_CurseBar, m_CurseFill, m_StatusEffectHandler.m_CurseMeter);
+        SetMeter(m_FreezeBar, m_FreezeFill, m_StatusEffectHandler.m_FreezeMeter);
+        SetMeter(m_BleedBar, m_BleedFill, m_StatusEffectHandler.m_BleedMeter);
+    }
+
+    static void SetMeter(VisualElement meter, VisualElement fill, float value)
+    {
+        if (meter == null) return;
+        ToolkitView.SetPercentFill(fill, value / 100f);
+        ToolkitView.SetVisible(meter, value > 0f);
+    }
+}
 }

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f055947f8af8af649821f6c769f168fd, type: 3}
+  m_Name: RuntimeContentCatalog
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.RuntimeContentCatalog
+  panelSettings: {fileID: 11400000, guid: 2f5020f1cf6fbab44afbb685db559488, type: 2}
+  actorStatus: {fileID: 9197481963319205126, guid: 47c5686d782f9bf4aa8ad3792af28e3b, type: 3}
+  dialogue: {fileID: 9197481963319205126, guid: 1aa8288d81c402b468c5ccc50d5c4f7d, type: 3}
+  dismissHero: {fileID: 9197481963319205126, guid: 83ada396bba73e745900fe2f1bf7d754, type: 3}
+  enemyDetail: {fileID: 9197481963319205126, guid: 6372189c0bd1a5746ac68983b292321c, type: 3}
+  enemyMenu: {fileID: 9197481963319205126, guid: a2e1008138e53dd44b39ac04f9c43202, type: 3}
+  heroActions: {fileID: 9197481963319205126, guid: d6f26bac51c8a3441b06723807de1a27, type: 3}
+  heroDetail: {fileID: 9197481963319205126, guid: 0df19e514375709479ddfe2af6990cc4, type: 3}
+  hud: {fileID: 9197481963319205126, guid: 41a49e1dba0f664418cb50ed21122eaf, type: 3}
+  recruitMenu: {fileID: 9197481963319205126, guid: ed6f146facc330e4188971ef1ea712dd, type: 3}
+  settings: {fileID: 9197481963319205126, guid: f50eb0a5c49f3ea44ba42f811b099be1, type: 3}
+  tarotDetail: {fileID: 9197481963319205126, guid: 614cabb823cb5e842ae6cab6c103074a, type: 3}
+  tarotMenu: {fileID: 9197481963319205126, guid: 4ae3b2af294f3cf45a74b49c1b08576d, type: 3}
+  defaultSettings: {fileID: 11400000, guid: 4a33aa7ef8d802d4193ac7c0eb6c5ed6, type: 2}
+  recruits: {fileID: 11400000, guid: 2ad868bacc451f74598030d74aecd1e1, type: 2}
+  damageNumberPrefab: {fileID: 2306078033407342900, guid: c08b781c191540e4a86d1656f28cf4f7, type: 3}
+  visualFxSettings: {fileID: 11400000, guid: c97090d2b7f5fb541a4e5c80a61bf314, type: 2}
+  zones:
+  - {fileID: 11400000, guid: ca8462eacf998844a9cda51914ffc641, type: 2}
+  - {fileID: 11400000, guid: 36e91a3bdb4559d4296e757ef990a164, type: 2}
+  - {fileID: 11400000, guid: fee4a4b0449d8b749a1c73c8d05e19d2, type: 2}

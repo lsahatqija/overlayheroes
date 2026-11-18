@@ -1,72 +1,92 @@
 using System;
-using TMPro;
-using UnityEngine.UI;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 using Sisus.Init;
 
-public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+namespace OverlayHeroes.Runtime
 {
+
+public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
+{
+    static LevelUpButton openMenu;
     EconomyManager m_EconomyManager;
     Hero hero;
 
-    [SerializeField] TextMeshProUGUI levelCost;
+    Label levelCost;
     Button button;
+    VisualElement root;
+    VisualElement actions;
+    VisualElement confirmation;
+    DismissButton dismissButton;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        levelCost.SetText("");
+        root = ToolkitView.Mount(this, "HeroActions", 11f).Q("root");
+        levelCost = root.Q<Label>("levelCost");
+        button = root.Q<Button>("levelUp");
+        actions = root.Q("actions");
+        confirmation = root.Q("dismissConfirmation");
+        dismissButton = hero.GetComponentInChildren<DismissButton>(true);
+        root.Q<Button>("menuButton").clicked += ToggleActions;
+        VisualElement levelUpControl = root.Q("levelUpControl");
+        levelUpControl.RegisterCallback<PointerEnterEvent>(_ =>
+        {
+            UpdateCostText();
+            ToolkitView.SetVisible(levelCost, true);
+        });
+        levelUpControl.RegisterCallback<PointerLeaveEvent>(_ => ToolkitView.SetVisible(levelCost, false));
+        button.clicked += OnButtonClicked;
+        root.Q<Button>("inspect").clicked += () => RuntimeEvents.HeroInspect.Publish(hero);
+        root.Q<Button>("dismiss").clicked += () => ToolkitView.SetVisible(confirmation, true);
+        root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
+        root.Q<Button>("confirmDismiss").clicked += ConfirmDismiss;
+        SetActionsOpen(false);
 
-        TryGetComponent(out button);
-        if (button != null)
-            button.onClick.AddListener(OnButtonClicked);
-        else
-            Logging.Instance.Log("Button component not found on the parent GameObject.", LoggingLevel.Info);
+        m_EconomyManager.Essence.OnValueChanged += ToggleButton;
+        ToggleButton(m_EconomyManager.Essence.Value);
+    }
 
-        m_EconomyManager.ExperiencePoints.OnValueChanged += ToggleButton;
-        ToggleButton(m_EconomyManager.ExperiencePoints.Value);
+    void LateUpdate() => ToolkitView.PositionAtWorld(root, ToolkitView.ActorTop(hero), new Vector2(-55f, 12f));
+
+    void ToggleActions()
+    {
+        bool opening = actions.ClassListContains("is-hidden");
+        if (opening && openMenu != null && openMenu != this) openMenu.SetActionsOpen(false);
+        SetActionsOpen(opening);
+    }
+
+    void SetActionsOpen(bool open)
+    {
+        ToolkitView.SetVisible(actions, open);
+        if (!open) ToolkitView.SetVisible(confirmation, false);
+        openMenu = open ? this : openMenu == this ? null : openMenu;
+    }
+
+    void ConfirmDismiss()
+    {
+        if (dismissButton == null)
+        {
+            Debug.LogError("Hero is missing its DismissButton component.", hero);
+            return;
+        }
+        dismissButton.Dismiss();
     }
 
     private void OnButtonClicked()
     {
-        if (hero.LevelUpAvailable())
-        {
-            m_EconomyManager.ExperiencePoints.Add(-hero.requiredXP);
-            hero.LevelUp();
-        }
+        m_EconomyManager.TryLevelUp(hero);
         UpdateCostText();
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {        
-        levelCost.gameObject.SetActive(true); 
-        UpdateCostText();
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        levelCost.gameObject.SetActive(false);
     }
 
     public void UpdateCostText()
     {
-        levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
+        levelCost.text = $"-{hero.requiredEssence} Essence";
     }
 
-    public void OnPointerClick(PointerEventData eventData)
+    void ToggleButton(long input)
     {
-        Logging.Instance.Log($"Clicked on {hero.GetHeroData().HeroClass}");
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            EventBus.Publish(GameEvent.HeroInspect, hero);
-        }
-    }
-
-    void ToggleButton(int input)
-    {
-        button.interactable = input >= hero.requiredXP;
-        //levelCost.SetText($"-{hero.requiredXP.ToString()}xp");
+        button.SetEnabled(hero.CanLevelUp && input >= hero.requiredEssence);
     }
 
     protected override void Init(EconomyManager economyManager, Hero hero)
@@ -74,4 +94,11 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>, IPointerEnterH
         m_EconomyManager = economyManager;
         this.hero = hero;
     }
+
+    void OnDestroy()
+    {
+        if (openMenu == this) openMenu = null;
+        if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= ToggleButton;
+    }
+}
 }

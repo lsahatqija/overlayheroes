@@ -2,19 +2,21 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System;
-using UnityEditor;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
 
-    public int requiredXP { get; private set; }
-    int BaseXP = 100;
-    float XPGrowthFactor = 1.15f;
+    public int requiredEssence { get; private set; }
+    int BaseEssence = 100;
+    float EssenceGrowthFactor = 1.15f;
 
     public int currentPosition;
 
@@ -32,7 +34,7 @@ public class Hero : Actor
         base.InitializeActor();
 
         currentLevel.Value = 1;
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
+        requiredEssence = (int)(BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
 
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
@@ -50,10 +52,6 @@ public class Hero : Actor
         m_IsAlive = true;
         UpdateStats();
 
-        // Subcribe to events here
-        // EventBus.Subscribe(GameEvent.HeroDamaged, TakeDamage);
-        EventBus.Subscribe(GameEvent.HeroHealed, Heal);
-        EventBus.Subscribe(GameEvent.HeroDied, Deinitialize);
 
         SetQuipText(m_heroData.spawnQuip);
     }
@@ -62,32 +60,26 @@ public class Hero : Actor
     [ContextMenu("Level Up")]
     public bool LevelUp()
     {
-        if (!LevelUpAvailable())
-        {
-            Logging.Instance.Log($"Cannot level up hero {m_heroData.HeroType}; conditions not met", LoggingLevel.Info);
-            return false;
-        }
+        return m_GameManager.TryLevelUp(this);
+    }
 
+    internal void ApplyLevelUp()
+    {
         SetActorSprite(ActorSpriteState.LevelUp);
         currentLevel.Value++;
 
         UpdateStats();
 
-        EventBus.Publish(GameEvent.HeroLeveledUp, this);
+        RuntimeEvents.HeroLeveledUp.Publish(this);
         SetQuipText(m_heroData.levelupQuip);
 
-        return true;
     }
 
-    public bool LevelUpAvailable()
-    {
-        return true;
-        //return m_EconomyManager.ExperiencePoints.Value >= requiredXP;
-    }
+    public bool CanLevelUp => currentLevel.Value < int.MaxValue;
 
     public void UpdateStats()
     {
-        requiredXP = (int)(BaseXP * Mathf.Pow(currentLevel.Value, XPGrowthFactor));
+        requiredEssence = (int)Mathf.Min(int.MaxValue, BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
 
         Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel.Value}", LoggingLevel.Verbose);
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel.Value - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
@@ -95,14 +87,13 @@ public class Hero : Actor
 
         m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
         m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
+        RebuildCombatantState();
     }
     #endregion
 
     public override void Die(object parameter)
     {
         base.Die(parameter);
-
-        //EventBus.Publish(GameEvent.HeroDied, parameter);
 
         m_HeroManager.HeroDied(this);
 
@@ -111,9 +102,6 @@ public class Hero : Actor
 
     public override void Deinitialize(object parameter)
     {
-        EventBus.Unsubscribe(GameEvent.HeroDamaged, TakeDamage);
-        EventBus.Unsubscribe(GameEvent.HeroHealed, Heal);
-        EventBus.Unsubscribe(GameEvent.HeroDied, Deinitialize);
     }
 
     public int GetPreferredPosition()
@@ -144,4 +132,5 @@ public class Hero : Actor
         yield return new WaitForSeconds(3f);
         quipText.SetText("");
     }
+}
 }

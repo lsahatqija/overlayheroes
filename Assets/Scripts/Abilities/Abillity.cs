@@ -2,8 +2,35 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-public abstract class Ability : ScriptableObject
+namespace OverlayHeroes.Runtime
 {
+
+[CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
+public class Ability : ScriptableObject
+{
+    [Header("Authored Pipeline")]
+    [SerializeField] bool useAuthoredPipeline;
+    public AbilityTargetingDefinition targeting = new AbilityTargetingDefinition();
+    public AbilityConditionDefinition conditions = new AbilityConditionDefinition();
+    public AbilityCostDefinition cost = new AbilityCostDefinition();
+    public AbilityCooldownDefinition cooldownDefinition = new AbilityCooldownDefinition();
+    public AbilityDamageDefinition damage = new AbilityDamageDefinition();
+    public AbilityHealingDefinition healing = new AbilityHealingDefinition();
+    public AbilityStaminaEffectDefinition staminaEffect = new AbilityStaminaEffectDefinition();
+    public AbilityStatusDefinition status = new AbilityStatusDefinition();
+    public AbilityVfxDefinition vfx = new AbilityVfxDefinition();
+
+    public bool UsesAuthoredPipeline => useAuthoredPipeline;
+    public Actor Owner => owner;
+    public float StaminaCost => useAuthoredPipeline ? cost.stamina : staminaCost;
+    public float CooldownSeconds => useAuthoredPipeline ? cooldownDefinition.seconds : cooldown;
+
+    private void OnEnable()
+    {
+        if (GetType() == typeof(Ability))
+            useAuthoredPipeline = true;
+    }
+
     public string abilityName;
     public float cooldown;
     public string animationName = "Attack"; // Animation state to play
@@ -50,12 +77,12 @@ public abstract class Ability : ScriptableObject
 
     public bool CanUse()
     {
-        return CheckCondition() && isUseable;
+        return isUseable && (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition());
     }
 
     public void Use(ActorStats stats)
     {
-        if (CheckCondition())
+        if (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition())
         {
             currentStats = stats;
             SetScalingValue();
@@ -106,8 +133,31 @@ public abstract class Ability : ScriptableObject
     }
 
     // Each ability will implement its own condition check and effect application
-    public abstract bool CheckCondition();
-    public abstract void ApplyEffect();
+    public virtual bool CheckCondition() => useAuthoredPipeline && AuthoredAbilityExecutor.CanUse(this);
+    public virtual void ApplyEffect()
+    {
+        if (useAuthoredPipeline)
+            AuthoredAbilityExecutor.Execute(this);
+    }
+
+    public IReadOnlyList<string> ValidateAuthoredDefinition()
+    {
+        var errors = new List<string>();
+        if (!useAuthoredPipeline) return errors;
+        if (string.IsNullOrWhiteSpace(abilityName)) errors.Add("Ability name is required.");
+        if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
+        if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)
+            errors.Add("Target health restriction minimum exceeds maximum.");
+        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled)
+            errors.Add("At least one effect must be enabled.");
+        if (damage.enabled && damage.amount <= 0f) errors.Add("Damage amount must be positive.");
+        if (healing.enabled && healing.amount <= 0f) errors.Add("Healing amount must be positive.");
+        if (status.enabled && status.type == StatusEffectType.None) errors.Add("Enabled status requires a type.");
+        if (status.enabled && status.buildup <= 0f) errors.Add("Enabled status requires positive buildup.");
+        if (status.enabled && (status.duration <= 0f || status.tickInterval <= 0f))
+            errors.Add("Status duration and tick interval must be positive.");
+        return errors;
+    }
 
     public virtual void ApplyParticleEffect(List<Actor> targets = null, float yOffset = 1f)
     {
@@ -135,4 +185,5 @@ public abstract class Ability : ScriptableObject
         scaledBuildup = statusEffectBuildup * currentStats.s_AlchemyEfficiency;
         scaledStatusDamage = statusEffectDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactorStatus);
     }
+}
 }

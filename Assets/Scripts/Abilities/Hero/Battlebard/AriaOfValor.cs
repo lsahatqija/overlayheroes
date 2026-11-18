@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "AriaOfValor", menuName = "Ability/Bard/AriaOfValor")]
 public class AriaOfValor : Ability
 {
@@ -22,7 +25,7 @@ public class AriaOfValor : Ability
         foreach (Actor target in actors)
         {
             HealInfo healInfo = new HealInfo(owner, target, healAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-            EventBus.Publish(GameEvent.HeroHealed, healInfo);
+            CombatEvents.ApplyHealing(healInfo);
         }
 
         ApplyParticleEffect(actors, 0f);
@@ -38,4 +41,5 @@ public class AriaOfValor : Ability
 
         return false;
     }
+}
 }

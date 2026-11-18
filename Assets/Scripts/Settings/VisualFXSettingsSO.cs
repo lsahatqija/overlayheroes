@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "VisualFXSettingsSO", menuName = "Settings/VisualFXSettingsSO", order = 1)]
 public class VisualFXSettingsSO : ScriptableObject
 {
@@ -15,4 +18,5 @@ public class VisualFXSettingsSO : ScriptableObject
     public float TimeOnScreen = 2f;
     public float NumberSpeed = .45f;
     public float HeightOffset = 4f;
+}
 }

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+namespace OverlayHeroes.Runtime
+{
 
 [CreateAssetMenu(fileName = "Shield Bash", menuName = "Ability/Knight/Shield Bash")]
 public class ShieldBash : Ability
@@ -18,7 +20,7 @@ public class ShieldBash : Ability
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            EventBus.Publish(GameEvent.EnemyDamaged, damageInfo);
+            CombatEvents.ApplyDamage(damageInfo);
             enemy.ProcessStamina(BaseStaminaAmount * currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue));
         }
         ApplyParticleEffect(targets);
@@ -31,4 +33,5 @@ public class ShieldBash : Ability
 
         return false;
     }
+}
 }

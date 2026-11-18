@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 [CreateAssetMenu(fileName = "Holy Strike", menuName = "Ability/Cleric/Holy Strike")]
 public class HolyStrike : Ability
 {
@@ -13,7 +16,7 @@ public class HolyStrike : Ability
             return;
         
         DamageInfo dmgInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-        EventBus.Publish(GameEvent.EnemyDamaged, dmgInfo);
+        CombatEvents.ApplyDamage(dmgInfo);
 
         target.ProcessStamina(BaseStaminaAmount * currentStats.s_MiracleEfficiency * (1f + scalingFactor * scalingValue));
         
@@ -29,4 +32,5 @@ public class HolyStrike : Ability
 
         return false;
     }
+}
 }

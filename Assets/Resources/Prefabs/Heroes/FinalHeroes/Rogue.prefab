@@ -107,7 +107,7 @@ MonoBehaviour:
   PreventOneShot: 0
   m_Targetable: 0
   m_IsAlive: 0
-  xpValue: 100
+  essenceValue: 100
   m_actorSprites:
     idle: {fileID: 21300000, guid: 2c50bfb3f91ff9f41a5e13073b79a18f, type: 3}
     death: {fileID: 21300000, guid: 6a5da6985432f2c4986999a5a6f50cf7, type: 3}
@@ -204,7 +204,7 @@ MonoBehaviour:
   toClients: 1
   definingType:
     scriptAssetGuid: 8d05ae6f751b4104fba14d659b6b5fb7
-    TypeNameAndAssembly: Hero, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.Hero, OverlayHeroes.Runtime
 --- !u!114 &7675003556211977819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   toClients: 1
   definingType:
     scriptAssetGuid: 874369370ba56c646861748d349fbebc
-    TypeNameAndAssembly: StatusEffectHandler, Assembly-CSharp
+    TypeNameAndAssembly: OverlayHeroes.Runtime.StatusEffectHandler, OverlayHeroes.Runtime
 --- !u!1 &4419786423277181088
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class DelayedDestroy : MonoBehaviour
 {
     [SerializeField] float Delay = 5f;
@@ -21,4 +24,5 @@ public class DelayedDestroy : MonoBehaviour
         else
             Destroy(gameObject);
     }
+}
 }

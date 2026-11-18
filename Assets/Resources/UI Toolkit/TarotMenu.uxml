@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
+    <ui:VisualElement name="cardList" class="tarot-list-drawer rpg-panel">
+      <ui:Label text="CARD COLLECTION" class="rpg-title" />
+      <ui:ScrollView name="cardScroll" mode="Horizontal" class="tarot-scroll" />
+    </ui:VisualElement>
+    <ui:VisualElement name="drawer" class="bottom-drawer tarot-drawer rpg-panel">
+      <ui:Button name="toggleButton" text="&#10022;" tooltip="Tarot" class="drawer-tab tarot-tab icon-tab" />
+      <ui:Label text="EQUIPPED TAROT" class="rpg-title" />
+      <ui:VisualElement name="equippedCards" class="tarot-equipped" />
+      <ui:Label name="itemName" class="rpg-heading" />
+      <ui:Button name="cardListButton" text="CARDS ▲" tooltip="Open card collection" class="rpg-button card-list-button" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

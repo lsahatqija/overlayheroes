@@ -1,6 +1,9 @@
 using UnityEngine;
 using Sisus.Init;
 
+namespace OverlayHeroes.Runtime
+{
+
 [Service]
 public class Logging : MonoBehaviour
 {
@@ -64,4 +67,5 @@ public enum LoggingLevel
     Warning,
     Info,
     Verbose
+}
 }

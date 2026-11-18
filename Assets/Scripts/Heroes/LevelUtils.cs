@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace OverlayHeroes.Runtime
+{
+
 public class LevelUtils
 {
     public static ActorStats LevelActorStats(ActorStats baseStats, Attributes curAttributes, int level)
@@ -211,4 +214,5 @@ public class LevelUtils
 
         return curAtts;
     }
+}
 }

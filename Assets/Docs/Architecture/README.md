@@ -16,6 +16,15 @@ the current implementation can be understood before it is changed.
 - [Decision Log and Open Questions](open-questions.md) — product and technical
   decisions that must be answered before the target design is finalized.
 
+- [Phase 0 Baseline and Safety Rails](phase-0-baseline.md) — build, tests,
+  captures, and known limitations established before structural changes.
+- [Known Behavior Classification](known-behavior-classification.md) — preserve,
+  fix, and intentionally undefined behavior.
+- [Migration Safety Rules](migration-safety-rules.md) — mandatory evidence and
+  rollback constraints for every migration.
+- [Representative Balance Snapshot](Baseline/balance-snapshot.md) — executable
+  formula checkpoints and selected authored values.
+
 ## Scope examined
 
 - All 90 first-party C# files under `Assets/Scripts` (about 5,100 lines).

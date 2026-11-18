@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="actor-hud">
+    <ui:VisualElement class="actor-actions row">
+      <ui:Button name="dismiss" text="×" tooltip="Dismiss hero" class="round-action dismiss-action" />
+    </ui:VisualElement>
+    <ui:VisualElement name="dismissConfirmation" class="dismiss-confirmation rpg-panel is-hidden">
+      <ui:Label text="Dismiss this hero?" class="dismiss-prompt" />
+      <ui:VisualElement class="row">
+        <ui:Button name="confirmDismiss" text="CONFIRM" class="rpg-button confirm-button" />
+        <ui:Button name="cancelDismiss" text="CANCEL" class="rpg-button cancel-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

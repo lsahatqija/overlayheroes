@@ -1,9 +1,12 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using UnityEngine.UIElements;
 using Sisus.Init;
+using System;
+using OverlayHeroes.Core;
+
+namespace OverlayHeroes.Runtime
+{
 
 public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 {
@@ -15,85 +18,110 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     }
     protected override bool Init(Context context) => InitArgs.TryGet<EnemyMenu, GameManager, LevelManager>(this);
 
-    [SerializeField] Transform cardHolder;
-    [SerializeField] GameObject enemyCardPrefab;
-    List<GameObject> spawnedCards = new List<GameObject>();
-
-    [SerializeField] TextMeshProUGUI zoneNameText;
-    [SerializeField] TextMeshProUGUI levelNameText;
-
-    [SerializeField] Slider levelProgressSlider;
-    [SerializeField] Slider zoneProgressSlider;
+    VisualElement cardHolder;
+    Label zoneNameText;
+    Label levelNameText;
+    VisualElement levelProgressFill;
+    VisualElement zoneProgressFill;
+    Label levelProgressText;
+    Label zoneProgressText;
+    IDisposable spawnedSubscription, spawnedProgressSubscription, wipedProgressSubscription;
 
     protected override void Start()
     {
         base.Start();
-        
+        m_root = ToolkitView.Mount(this, "EnemyMenu").Q("root");
+        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
+        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
+        cardHolder = m_root.Q("enemyCards");
+        zoneNameText = m_root.Q<Label>("zoneName");
+        levelNameText = m_root.Q<Label>("levelName");
+        levelProgressFill = m_root.Q("levelProgressFill");
+        zoneProgressFill = m_root.Q("zoneProgressFill");
+        levelProgressText = m_root.Q<Label>("levelProgressText");
+        zoneProgressText = m_root.Q<Label>("zoneProgressText");
+        GameObject detailObject = new GameObject("EnemyDetailView");
+        detailObject.transform.SetParent(transform, false);
+        detailObject.AddComponent<EnemyDetailMenu>();
         InitializeMenu();
     }
 
     void InitializeMenu()
     {
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
-        EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
+        spawnedSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(OnEnemySpawned);
+        spawnedProgressSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(_ => UpdateProgress());
+        wipedProgressSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => UpdateProgress());
 
-        zoneNameText.SetText("");
-        levelNameText.SetText("");
+        zoneNameText.text = "";
+        levelNameText.text = "";
         UpdateLevelProgress();
         UpdateZoneProgress();
     }
 
     private void OnDestroy()
     {
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, OnEnemySpawned);
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateLevelProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartySpawned, (obj) => UpdateZoneProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateLevelProgress());
-        EventBus.Unsubscribe(GameEvent.EnemyPartyWiped, (obj) => UpdateZoneProgress());
+        spawnedSubscription?.Dispose();
+        spawnedProgressSubscription?.Dispose();
+        wipedProgressSubscription?.Dispose();
     }
 
-    private void OnEnemySpawned(object param)
+    private void OnEnemySpawned(List<Enemy> enemies)
     {
-        foreach (GameObject c in spawnedCards)
-        {
-            Destroy(c);
-        }
-        spawnedCards = new List<GameObject>();
+        cardHolder.Clear();
 
-        List<Enemy> enemies = param as List<Enemy>;
         PopulateEnemyCards(enemies);
 
         SetLevelName(m_LevelManager.GetCurrentZone().ZoneName, m_LevelManager.GetCurrentLevel().LevelName);
+    }
+
+    private void UpdateProgress()
+    {
+        UpdateLevelProgress();
+        UpdateZoneProgress();
     }
 
     private void PopulateEnemyCards(List<Enemy> enemies)
     {
         foreach (Enemy e in enemies)
         {
-            GameObject card = Instantiate(enemyCardPrefab, cardHolder);
-            card.TryGetComponent(out EnemyCard EC);
-            if (EC)
-                EC.SetCardValue(e.GetEnemyData().EnemyClass, e.GetEnemyData().EnemyPortrait);
-            spawnedCards.Add(card);
+            VisualElement card = new VisualElement();
+            card.AddToClassList("enemy-card");
+            VisualElement portrait = new VisualElement();
+            portrait.AddToClassList("list-portrait");
+            portrait.AddToClassList("portrait-frame");
+            ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
+            card.Add(portrait);
+            Label name = new Label(e.GetEnemyData().EnemyClass);
+            name.AddToClassList("list-name");
+            card.Add(name);
+            card.RegisterCallback<PointerUpEvent>(_ => RuntimeEvents.EnemyInspect.Publish(e));
+            cardHolder.Add(card);
         }
     }
 
     private void SetLevelName(string zoneName, string levelName)
     {
-        zoneNameText.SetText(zoneName);
-        levelNameText.SetText(levelName);
+        zoneNameText.text = zoneName;
+        levelNameText.text = levelName;
     }
 
     private void UpdateLevelProgress()
     {
-        levelProgressSlider.value = m_LevelManager.GetLevelProgression().x / m_LevelManager.GetLevelProgression().y;
+        Vector2 progression = m_LevelManager.GetLevelProgression();
+        SetProgress(levelProgressFill, levelProgressText, progression);
     }
 
     private void UpdateZoneProgress()
     {
-        zoneProgressSlider.value = m_LevelManager.GetZoneProgression().x / m_LevelManager.GetZoneProgression().y;
+        Vector2 progression = m_LevelManager.GetZoneProgression();
+        SetProgress(zoneProgressFill, zoneProgressText, progression);
     }
+
+    static void SetProgress(VisualElement fill, Label text, Vector2 progression)
+    {
+        float percent = progression.y <= 0f ? 0f : Mathf.Clamp01(progression.x / progression.y) * 100f;
+        fill.style.width = Length.Percent(percent);
+        text.text = $"{progression.x:0} / {progression.y:0}";
+    }
+}
 }

@@ -1,221 +1,74 @@
-using NUnit.Framework;
-using UnityEngine;
 using System.Collections.Generic;
+using OverlayHeroes.Progression;
 using Sisus.Init;
+using UnityEngine;
 
-[Service]
-public class LevelManager : MonoBehaviour<GameSettings>
+namespace OverlayHeroes.Runtime
 {
-    GameSettings m_GameSettings;
-
-    public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
-
-    public int currentZone { get; private set; }
-    public int currentLevelInZone { get; private set; }
-    public int maxWavesInLevel { get; private set; }
-    public int curWaveInLevel { get; private set; }
-    public bool inBossWave { get; private set; }
-
-    protected override void Init(GameSettings gameSettings)
+    [Service]
+    public class LevelManager : MonoBehaviour<GameSettings>
     {
-        this.m_GameSettings = gameSettings;
-    }
+        CampaignProgression progression;
 
-    public void InitializeLevelManager(int startingZone = 0)
-    {
-        LoadLevelResources();
+        public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
+        public int currentZone => progression?.Encounter.Zone ?? 0;
+        public int currentLevelInZone => progression?.Encounter.Level ?? 0;
+        public int maxWavesInLevel => CurrentLevel.preBossWaveCount;
+        public int curWaveInLevel => progression?.Encounter.Wave ?? 0;
+        public bool inBossWave => progression?.Encounter.Phase == EncounterPhase.BossWave;
+        public long NewGamePlusCycle => progression?.Campaign.Cycle ?? 0;
 
-        currentZone = startingZone;
-        currentLevelInZone = 0;
-        maxWavesInLevel = 3;
-        curWaveInLevel = 0;
-        inBossWave = false;
+        protected override void Init(GameSettings gameSettings) { }
 
-    }
-
-    void LoadLevelResources()
-    {
-        ZoneSO[] loadedZones = Resources.LoadAll<ZoneSO>("Levels/Zones");
-        foreach (ZoneSO zone in loadedZones)
+        public void InitializeLevelManager(int startingZone = 0)
         {
-            if (zone != null)
+            LoadLevelResources();
+            progression = new CampaignProgression(BuildDefinition(), encounter: new EncounterState(startingZone));
+        }
+
+        void LoadLevelResources()
+        {
+            zones.Clear();
+            if (RuntimeAssets.Catalog != null)
+                zones.AddRange(RuntimeAssets.Catalog.zones);
+            zones.RemoveAll(zone => zone == null);
+            zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
+        }
+
+        IReadOnlyList<IReadOnlyList<int>> BuildDefinition()
+        {
+            var definition = new List<IReadOnlyList<int>>(zones.Count);
+            foreach (ZoneSO zone in zones)
             {
-                zones.Add(zone);
+                var levels = new List<int>(zone.levels.Count);
+                foreach (LevelSO level in zone.levels)
+                    levels.Add(level.preBossWaveCount);
+                definition.Add(levels);
             }
+            return definition;
         }
 
-        zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
-    }
+        public EnemyWave InitializeLevel() => CurrentLevel.Waves[0];
+        public ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
 
-    public EnemyWave InitializeLevel()
-    {
-        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[0];
-
-        //enemyManager.InitializeLevel(enemyWave);
-        maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
-        curWaveInLevel = 0;
-        inBossWave = false;
-
-        //EventBus.Subscribe(GameEvent.EnemyPartyWiped, (obj) => ProgressLevel());
-
-        return enemyWave;
-    }
-
-    public EnemyWave ProgressLevel()
-    {        
-        curWaveInLevel++;
-
-        if (curWaveInLevel >= maxWavesInLevel)
+        public EnemyWave GetCurrentWave()
         {
-            if (!inBossWave)
-            {
-                inBossWave = true;
-                //CommenceBoss();
-                EventBus.Publish(GameEvent.BossSpawned, zones[currentZone].levels[currentLevelInZone]);
-                return zones[currentZone].levels[currentLevelInZone].bossWave;
-            }
-            else
-            {
-                inBossWave = false;
-                EventBus.Publish(GameEvent.BossDefeated, zones[currentZone].levels[currentLevelInZone]);
-
-            }
-            
-            Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
-            currentLevelInZone++;
-            if (currentLevelInZone >= zones[currentZone].levels.Count)
-            {
-                Logging.Instance.Log($"{zones[currentZone].ZoneName} Zone completed", LoggingLevel.Info);
-                return ProgressZone();
-            }
-            curWaveInLevel = 0;
-            maxWavesInLevel = zones[currentZone].levels[currentLevelInZone].preBossWaveCount;
-        }
-        else
-        {
-            EventBus.Publish(GameEvent.WaveCompleted, zones[currentZone].levels[currentLevelInZone]);
+            if (inBossWave)
+                return CurrentLevel.bossWave;
+            if (curWaveInLevel == 0 || CurrentLevel.Waves.Count == 1)
+                return CurrentLevel.Waves[0];
+            return CurrentLevel.Waves[Random.Range(1, CurrentLevel.Waves.Count)];
         }
 
-        // we pick a random wave from the list, excluding the first wave
-        // this lets us use a small number of defined waves for longer levels
-        int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
-        EnemyWave enemyWave = zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
+        public void ResetToCheckpoint() => progression.ResetEncounterToZoneCheckpoint();
+        public int GetLevelsCompleted() => progression.Campaign.CompletedLevels >= int.MaxValue
+            ? int.MaxValue : (int)progression.Campaign.CompletedLevels;
+        public ZoneSO GetCurrentZone() => zones[currentZone];
+        public LevelSO GetCurrentLevel() => CurrentLevel;
+        public Vector2 GetLevelProgression() => new Vector2(curWaveInLevel, maxWavesInLevel);
+        public Vector2 GetZoneProgression() => new Vector2(currentLevelInZone, zones[currentZone].levels.Count);
+        public Vector2 GetGameProgression() => new Vector2(currentZone, zones.Count);
 
-        //enemyManager.InitializeLevel(enemyWave);
-        return enemyWave;
-    }
-
-    EnemyWave ProgressZone()
-    {
-        curWaveInLevel = 0;
-        currentLevelInZone = 0;
-        currentZone++;
-        inBossWave = false;
-
-        if (currentZone >= zones.Count)
-        {
-            // TODO handle end of game
-            Logging.Instance.Log("All zones completed!");
-
-            //repeat 
-            currentZone = 0;
-        }
-
-        EventBus.Publish(GameEvent.ZoneCompleted, zones[currentZone - 1]);
-
-        return zones[currentZone].levels[currentLevelInZone].Waves[0];
-        //enemyManager.InitializeLevel(enemyWave);
-    }
-
-    public void ProgressWave()
-    {
-        curWaveInLevel++;
-        curWaveInLevel = Mathf.Clamp(curWaveInLevel, 0, maxWavesInLevel - 1);
-    }
-
-    public EnemyWave GetCurrentWave()
-    {
-        if (inBossWave)
-            return zones[currentZone].levels[currentLevelInZone].bossWave;
-        else
-        {
-            int randomWave = Random.Range(1, zones[currentZone].levels[currentLevelInZone].Waves.Count);
-            return zones[currentZone].levels[currentLevelInZone].Waves[randomWave];
-        }
-    }
-
-    public bool IsLastWaveInLevel()
-    {
-        return curWaveInLevel >= maxWavesInLevel;
-    }
-
-    public bool IsLastLevelInZone()
-    {
-        return currentLevelInZone >= zones[currentZone].levels.Count - 1;
-    }
-
-    public bool IsLastZone()
-    {
-        return currentZone >= zones.Count - 1;
-    }
-
-    public void ResetToCheckpoint()
-    {
-        curWaveInLevel = 0;
-        currentLevelInZone = 0;
-        inBossWave = false;
-    }
-
-    public int GetLevelsCompleted()
-    {
-        int levelsCompleted = 0;
-
-        for (int i = 0; i < currentZone; i++)
-        {
-            levelsCompleted += zones[i].levels.Count;
-        }
-        levelsCompleted += currentLevelInZone;
-
-        return levelsCompleted;
-    }
-
-    public ZoneSO GetCurrentZone()
-    {
-        return zones[currentZone];
-    }
-
-    public LevelSO GetCurrentLevel()
-    {
-        return zones[currentZone].levels[currentLevelInZone];
-    }
-
-    public Vector2 GetLevelProgression()
-    {
-        return new Vector2(curWaveInLevel, maxWavesInLevel);
-    }
-
-    public Vector2 GetZoneProgression()
-    {
-        return new Vector2(currentLevelInZone, zones[currentZone].levels.Count);
-    }
-
-    public Vector2 GetGameProgression()
-    {
-        return new Vector2(currentZone, zones.Count);
-    }
-
-    internal void ProgressToNextLevel()
-    {
-        Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
-        currentLevelInZone++;
-        curWaveInLevel = 0;
-    }
-
-    internal void ProgressToNextZone()
-    {
-        Logging.Instance.Log($"Level {currentLevelInZone} from {zones[currentZone].ZoneName} completed completed!", LoggingLevel.Info);
-        currentZone++;
-        curWaveInLevel = 0;
-        currentLevelInZone = 0;
+        LevelSO CurrentLevel => zones[currentZone].levels[currentLevelInZone];
     }
 }
