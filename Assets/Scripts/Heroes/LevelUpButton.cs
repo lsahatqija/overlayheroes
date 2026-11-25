@@ -18,7 +18,10 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     VisualElement actions;
     VisualElement confirmation;
     DismissButton dismissButton;
+    Renderer actorRenderer;
     Vector3 anchorOffset;
+    IDisposable characterSizeSubscription;
+    bool refreshAnchor;
     [SerializeField] float verticalPixelOffset = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,6 +33,9 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         actions = root.Q("actions");
         confirmation = root.Q("dismissConfirmation");
         dismissButton = hero.GetComponentInChildren<DismissButton>(true);
+        actorRenderer = hero.GetComponentInChildren<SpriteRenderer>();
+        if (actorRenderer == null)
+            actorRenderer = hero.GetComponentInChildren<Renderer>();
         root.Q<Button>("menuButton").clicked += ToggleActions;
         VisualElement levelUpControl = root.Q("levelUpControl");
         levelUpControl.RegisterCallback<PointerEnterEvent>(_ =>
@@ -44,13 +50,54 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
         root.Q<Button>("confirmDismiss").clicked += ConfirmDismiss;
         SetActionsOpen(false);
-        anchorOffset = ToolkitView.ActorTop(hero) - hero.transform.position;
+        RefreshAnchor();
+        characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(_ => refreshAnchor = true);
 
         m_EconomyManager.Essence.OnValueChanged += ToggleButton;
         ToggleButton(m_EconomyManager.Essence.Value);
     }
 
-    void LateUpdate() => ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
+    void LateUpdate()
+    {
+        if (refreshAnchor)
+        {
+            RefreshAnchor();
+            refreshAnchor = false;
+        }
+
+        ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
+        root.EnableInClassList("is-actor-hovered", IsPointerOverActor());
+    }
+
+    void RefreshAnchor() => anchorOffset = ToolkitView.ActorTop(hero) - hero.transform.position;
+
+    bool IsPointerOverActor()
+    {
+        Camera camera = Camera.main;
+        if (actorRenderer == null || camera == null) return false;
+
+        Bounds bounds = actorRenderer.bounds;
+        Vector3 center = bounds.center;
+        Vector3 extents = bounds.extents;
+        float minX = float.PositiveInfinity;
+        float minY = float.PositiveInfinity;
+        float maxX = float.NegativeInfinity;
+        float maxY = float.NegativeInfinity;
+
+        for (int x = -1; x <= 1; x += 2)
+        for (int y = -1; y <= 1; y += 2)
+        for (int z = -1; z <= 1; z += 2)
+        {
+            Vector3 screen = camera.WorldToScreenPoint(center + Vector3.Scale(extents, new Vector3(x, y, z)));
+            if (screen.z <= 0f) continue;
+            minX = Mathf.Min(minX, screen.x);
+            minY = Mathf.Min(minY, screen.y);
+            maxX = Mathf.Max(maxX, screen.x);
+            maxY = Mathf.Max(maxY, screen.y);
+        }
+
+        return minX <= maxX && new Rect(minX, minY, maxX - minX, maxY - minY).Contains(Input.mousePosition);
+    }
 
     void ToggleActions()
     {
@@ -103,6 +150,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     void OnDestroy()
     {
         if (openMenu == this) openMenu = null;
+        characterSizeSubscription?.Dispose();
         if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= ToggleButton;
     }
 }
