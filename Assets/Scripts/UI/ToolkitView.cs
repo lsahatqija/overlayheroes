@@ -38,6 +38,12 @@ namespace OverlayHeroes.Runtime
                 element.EnableInClassList("is-hidden", !visible);
         }
 
+        public static void SetVisibility(VisualElement element, bool visible)
+        {
+            if (element != null)
+                element.style.visibility = visible ? Visibility.Visible : Visibility.Hidden;
+        }
+
         public static void SetOpen(VisualElement element, bool open)
         {
             if (element == null) return;

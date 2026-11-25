@@ -42,9 +42,7 @@ public class TarotMenu : Menu
         {
             Button card = CreateCard(s, () => EquipCard(s));
             card.AddToClassList("collection-card");
-            card.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(s.cardName));
-            card.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
-            MakeInspectable(card, s);
+            ConfigureCardInteraction(card, s);
             cardListContent.Add(card);
         }
 
@@ -87,7 +85,7 @@ public class TarotMenu : Menu
         equippedCards.Add(card);
         Button equipped = CreateCard(card, () => Unequip(card));
         equipped.AddToClassList("equipped-card");
-        MakeInspectable(equipped, card);
+        ConfigureCardInteraction(equipped, card);
         equippedContainer.Add(equipped);
     }
 
@@ -118,13 +116,15 @@ public class TarotMenu : Menu
         {
             Button button = CreateCard(equipped, () => Unequip(equipped));
             button.AddToClassList("equipped-card");
-            MakeInspectable(button, equipped);
+            ConfigureCardInteraction(button, equipped);
             equippedContainer.Add(button);
         }
     }
 
-    static void MakeInspectable(VisualElement element, TarotCard card)
+    void ConfigureCardInteraction(VisualElement element, TarotCard card)
     {
+        element.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(card.cardName));
+        element.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
         element.RegisterCallback<PointerUpEvent>(evt =>
         {
             if (evt.button == 1)
@@ -149,23 +149,23 @@ public class TarotMenu : Menu
 
         protected override void RegisterCallbacksOnTarget()
         {
-            target.RegisterCallback<PointerDownEvent>(OnPointerDown);
-            target.RegisterCallback<PointerMoveEvent>(OnPointerMove);
-            target.RegisterCallback<PointerUpEvent>(OnPointerUp);
+            target.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+            target.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
+            target.RegisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
             target.RegisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
         }
 
         protected override void UnregisterCallbacksFromTarget()
         {
-            target.UnregisterCallback<PointerDownEvent>(OnPointerDown);
-            target.UnregisterCallback<PointerMoveEvent>(OnPointerMove);
-            target.UnregisterCallback<PointerUpEvent>(OnPointerUp);
+            target.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+            target.UnregisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
+            target.UnregisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
             target.UnregisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
         }
 
         void OnPointerDown(PointerDownEvent evt)
         {
-            if (!CanStartManipulation(evt)) return;
+            if (evt.button != (int)MouseButton.LeftMouse) return;
             pressed = true;
             dragging = false;
             startPosition = lastPosition = evt.position;
@@ -190,7 +190,7 @@ public class TarotMenu : Menu
 
         void OnPointerUp(PointerUpEvent evt)
         {
-            if (!pressed || !CanStopManipulation(evt)) return;
+            if (!pressed || evt.button != (int)MouseButton.LeftMouse) return;
             bool wasDragging = dragging;
             pressed = dragging = false;
             if (target.HasPointerCapture(evt.pointerId))

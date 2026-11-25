@@ -18,6 +18,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     VisualElement actions;
     VisualElement confirmation;
     DismissButton dismissButton;
+    Vector3 anchorOffset;
+    [SerializeField] float verticalPixelOffset = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,12 +44,13 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
         root.Q<Button>("confirmDismiss").clicked += ConfirmDismiss;
         SetActionsOpen(false);
+        anchorOffset = ToolkitView.ActorTop(hero) - hero.transform.position;
 
         m_EconomyManager.Essence.OnValueChanged += ToggleButton;
         ToggleButton(m_EconomyManager.Essence.Value);
     }
 
-    void LateUpdate() => ToolkitView.PositionAtWorld(root, ToolkitView.ActorTop(hero), new Vector2(-55f, 12f));
+    void LateUpdate() => ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
 
     void ToggleActions()
     {
@@ -62,6 +65,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         if (!open) ToolkitView.SetVisible(confirmation, false);
         openMenu = open ? this : openMenu == this ? null : openMenu;
     }
+
+    public void CloseMenu() => SetActionsOpen(false);
 
     void ConfirmDismiss()
     {

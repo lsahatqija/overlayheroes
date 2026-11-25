@@ -30,7 +30,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     protected override void Start()
     {
         base.Start();
-        m_root = ToolkitView.Mount(this, "Settings").Q("root");
+        m_root = ToolkitView.Mount(this, "Settings", 100f).Q("root");
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         m_root.Q<Button>("hideButton").clicked += () => RuntimeEvents.ToggleGameVisibility.Publish(Unit.Value);
