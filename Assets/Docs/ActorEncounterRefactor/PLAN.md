@@ -29,6 +29,8 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 
 ## Groups and scope
 
+Rest clarification: tasks 07, 08, 11 and 12 include timed party rest after waves, longer rest between levels, a dedicated resting sprite/animation state, enhanced regeneration and optional hero dialogue. All dialogue pauses gameplay, including regeneration and the rest countdown; dialogue auto-advance continues independently. Rest resumes without catch-up afterwards. Exact durations remain unspecified in DECISIONS.md. This is planned work, not an implemented feature.
+
 Actor ownership and behaviour: 01–08. Encounter/progression: 09–12. Network authority/composition: 13–15. Integration: 16.
 
 No save/load implementation or schema changes, new equipment integration, new game modes, tactical AI, difficulty curve redesign, UI/art redesign or broad assembly reorganization. Existing save utilities remain as they are. Every feature slice must preserve serialized compatibility or supply an explicit migration/rollback plan.

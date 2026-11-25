@@ -12,6 +12,8 @@ Use 1x regeneration while attacking/normal, 0.5x recovering and 2x resting for b
 
 ## Acceptance criteria
 
+Resting means inter-encounter downtime for the hero party, not the existing stamina recovery flag. Enter/exit rest through coordinator commands; do not end it merely because stamina is full. Suppress casting throughout rest while applying 2x resource regeneration. Recovery remains an in-combat activity with 0.5x regeneration. All dialogue pauses regeneration and the rest countdown, resuming without catch-up when finished/skipped. Cover wave completion -> rest -> next encounter, full resources before rest ends, dialogue pause/resume and retirement during rest.
+
 Equal elapsed time yields the expected restoration regardless of attack cadence. Rest and recovery cannot accidentally stack.
 
 ## Verification and boundaries

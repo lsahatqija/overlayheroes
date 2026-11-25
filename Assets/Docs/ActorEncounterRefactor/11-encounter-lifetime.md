@@ -12,6 +12,8 @@ Remove independent EnemyManager five-second scheduling. Invalidate pending work 
 
 ## Acceptance criteria
 
+On wave completion, place living participating heroes in timed rest before the next encounter. Use a short inter-wave duration and a longer inter-level duration, owned by this coordinator and configurable separately. Rest is the actual pacing interval, not an additional delay before another spawn timer. Activate the next encounter only after rest and any blocking dialogue permit it. Cancel rest transitions on defeat/reset/mode stop. Coordinate with tasks 07, 08 and 12; test cancellation, long level rest, full-resource heroes and pending dialogue.
+
 Defeat during any delay cannot spawn old work; one active encounter; failed transitions cannot spawn; pacing has one owner.
 
 ## Verification and boundaries

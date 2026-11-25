@@ -12,6 +12,8 @@ Remove damage activation and actor availability decisions from animation. Give d
 
 ## Acceptance criteria
 
+Provide a distinct resting animation state and authored sprite. Presentation follows entry into and exit from party rest; it cannot control the rest duration or regeneration. Migrate the new sprite reference without losing existing serialized sprite data. Verify rest-to-fight and rest-to-death visuals; death takes priority.
+
 Gameplay works with no presentation component; playback speed, missing clips and skipped frames do not change combat results.
 
 ## Verification and boundaries

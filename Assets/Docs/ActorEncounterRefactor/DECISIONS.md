@@ -25,6 +25,14 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 
 ## Proposed technical contracts
 
+### Rest-period clarification
+
+Resting is a coordinated downtime state for the living hero party between encounters, distinct from stamina-exhaustion recovery. On wave completion, the encounter coordinator places participating heroes into rest for a short duration. Between levels the rest duration is longer and may contain optional dialogue between heroes. Rest has its own animation state and sprite, selected by presentation from actor state, and applies the approved 2x health/stamina regeneration. Heroes do not cast during rest. Reaching full resources does not end rest early; the coordinator owns its duration and transition into the next encounter.
+
+Exact inter-wave/inter-level durations and hero conversation content/selection rules are not specified. Optional dialogue support does not imply a required conversation after every level. Defeat/reset/mode stop cancels pending rest transitions. Rest must not be implemented as an extra unrelated timer layered on top of spawn delays.
+
+Confirmed: rest dialogue pauses gameplay exactly like boss dialogue. Pause attacks, cast timers, cooldowns, status timers, regeneration and the rest countdown. Dialogue auto-advance continues on its independent clock. On completion or skip, resume the remaining rest duration without gameplay catch-up; dialogue therefore extends wall-clock downtime. The next encounter cannot activate while dialogue is active. Presentation may continue displaying the resting sprite; this is not a request to freeze the dialogue UI or its timer.
+
 These make the approved direction coherent but are not additional confirmed product rules: dead/retired actors cannot be leveled back to life; a valid-target dodge alone does not cancel; combat blocking freezes cast/cooldown/status/regeneration clocks with no catch-up; dialogue advancement uses an independent advancing clock and lives in the coordinator; resting/recovery are mutually exclusive states; notifications describe committed state and membership; UI failures cannot interrupt authoritative death processing.
 
 ## Evidence and safety

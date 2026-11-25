@@ -12,6 +12,8 @@ Coordinator owns auto-advance using time that continues while combat is blocked;
 
 ## Acceptance criteria
 
+Support optional hero-to-hero dialogue during the longer between-level rest. Do not invent mandatory conversations or content-selection policy. Rest dialogue pauses gameplay exactly like boss dialogue: attacks, cast timers, cooldowns, status timers, regeneration and the rest countdown stop. Dialogue advances on its independent clock. Completion/skip resumes the remaining rest time without catch-up, extending wall-clock downtime. Test a conversation near rest expiry, skip, and mode teardown; no stranded block or duplicate next-wave activation.
+
 Queued lines hold the block continuously; dialogue completes even while blocked or view absent; combat resumes safely.
 
 ## Verification and boundaries
