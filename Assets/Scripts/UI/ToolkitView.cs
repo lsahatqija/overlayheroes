@@ -56,9 +56,7 @@ namespace OverlayHeroes.Runtime
         public static void SetDrawerOpen(VisualElement drawer, bool open)
         {
             SetOpen(drawer, open);
-            SetHierarchyPicking(drawer, open);
-            Button tab = drawer?.Q<Button>("toggleButton");
-            if (tab != null) tab.pickingMode = PickingMode.Position;
+            drawer?.Query<Button>(className: "drawer-tab").ForEach(tab => tab.pickingMode = PickingMode.Position);
         }
 
         public static void PositionAtWorld(VisualElement element, Vector3 worldPosition, Vector2 pixelOffset)

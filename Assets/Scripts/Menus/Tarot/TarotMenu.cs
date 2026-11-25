@@ -14,7 +14,7 @@ public class TarotMenu : Menu
 
     readonly List<TarotCard> equippedCards = new List<TarotCard>();
     VisualElement equippedContainer;
-    VisualElement cardListContent;
+    ScrollView cardListContent;
     VisualElement cardList;
     Button cardListButton;
     Label itemNameText;
@@ -27,7 +27,8 @@ public class TarotMenu : Menu
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         equippedContainer = m_root.Q("equippedCards");
         cardList = m_root.Q("cardList");
-        cardListContent = m_root.Q("cardScroll");
+        cardListContent = m_root.Q<ScrollView>("cardScroll");
+        cardListContent.AddManipulator(new HorizontalDragScrollManipulator(cardListContent));
         cardListButton = m_root.Q<Button>("cardListButton");
         itemNameText = m_root.Q<Label>("itemName");
         cardListButton.clicked += ToggleCardList;
@@ -43,7 +44,7 @@ public class TarotMenu : Menu
             card.AddToClassList("collection-card");
             card.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(s.cardName));
             card.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
-            card.RegisterCallback<PointerUpEvent>(evt => { if (evt.button == 1) RuntimeEvents.TarotCardInspect.Publish(s); });
+            MakeInspectable(card, s);
             cardListContent.Add(card);
         }
 
@@ -86,6 +87,7 @@ public class TarotMenu : Menu
         equippedCards.Add(card);
         Button equipped = CreateCard(card, () => Unequip(card));
         equipped.AddToClassList("equipped-card");
+        MakeInspectable(equipped, card);
         equippedContainer.Add(equipped);
     }
 
@@ -116,7 +118,90 @@ public class TarotMenu : Menu
         {
             Button button = CreateCard(equipped, () => Unequip(equipped));
             button.AddToClassList("equipped-card");
+            MakeInspectable(button, equipped);
             equippedContainer.Add(button);
+        }
+    }
+
+    static void MakeInspectable(VisualElement element, TarotCard card)
+    {
+        element.RegisterCallback<PointerUpEvent>(evt =>
+        {
+            if (evt.button == 1)
+                RuntimeEvents.TarotCardInspect.Publish(card);
+        });
+    }
+
+    sealed class HorizontalDragScrollManipulator : PointerManipulator
+    {
+        const float DragThreshold = 5f;
+        readonly ScrollView scrollView;
+        Vector2 startPosition;
+        Vector2 lastPosition;
+        bool pressed;
+        bool dragging;
+
+        public HorizontalDragScrollManipulator(ScrollView scrollView)
+        {
+            this.scrollView = scrollView;
+            activators.Add(new ManipulatorActivationFilter { button = MouseButton.LeftMouse });
+        }
+
+        protected override void RegisterCallbacksOnTarget()
+        {
+            target.RegisterCallback<PointerDownEvent>(OnPointerDown);
+            target.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+            target.RegisterCallback<PointerUpEvent>(OnPointerUp);
+            target.RegisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
+        }
+
+        protected override void UnregisterCallbacksFromTarget()
+        {
+            target.UnregisterCallback<PointerDownEvent>(OnPointerDown);
+            target.UnregisterCallback<PointerMoveEvent>(OnPointerMove);
+            target.UnregisterCallback<PointerUpEvent>(OnPointerUp);
+            target.UnregisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
+        }
+
+        void OnPointerDown(PointerDownEvent evt)
+        {
+            if (!CanStartManipulation(evt)) return;
+            pressed = true;
+            dragging = false;
+            startPosition = lastPosition = evt.position;
+        }
+
+        void OnPointerMove(PointerMoveEvent evt)
+        {
+            if (!pressed) return;
+            Vector2 position = evt.position;
+            if (!dragging && Mathf.Abs(position.x - startPosition.x) < DragThreshold) return;
+            if (!dragging)
+            {
+                dragging = true;
+                target.CapturePointer(evt.pointerId);
+            }
+
+            Scroller scroller = scrollView.horizontalScroller;
+            scroller.value = Mathf.Clamp(scroller.value - (position.x - lastPosition.x), scroller.lowValue, scroller.highValue);
+            lastPosition = position;
+            evt.StopPropagation();
+        }
+
+        void OnPointerUp(PointerUpEvent evt)
+        {
+            if (!pressed || !CanStopManipulation(evt)) return;
+            bool wasDragging = dragging;
+            pressed = dragging = false;
+            if (target.HasPointerCapture(evt.pointerId))
+                target.ReleasePointer(evt.pointerId);
+            if (wasDragging)
+                evt.StopPropagation();
+        }
+
+        void OnPointerCaptureOut(PointerCaptureOutEvent evt)
+        {
+            pressed = dragging = false;
         }
     }
 }

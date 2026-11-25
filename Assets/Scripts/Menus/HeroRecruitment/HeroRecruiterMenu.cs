@@ -63,11 +63,13 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
             HeroData data = hero.GetHeroData();
             VisualElement card = new VisualElement();
             card.AddToClassList("recruit-card");
+            VisualElement portraitFrame = new VisualElement();
+            portraitFrame.AddToClassList("list-portrait-frame");
             VisualElement portrait = new VisualElement();
             portrait.AddToClassList("list-portrait");
-            portrait.AddToClassList("portrait-frame");
             ToolkitView.SetSprite(portrait, data.heroPortrait);
-            card.Add(portrait);
+            portraitFrame.Add(portrait);
+            card.Add(portraitFrame);
             Label name = new Label(data.HeroClass.ToString());
             name.AddToClassList("list-name");
             card.Add(name);

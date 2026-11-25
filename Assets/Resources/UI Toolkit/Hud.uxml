@@ -1,1 +1,6 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:Style src="OverlayTheme.uss"/><ui:VisualElement name="root"><ui:Label name="essence" class="subtitle"/></ui:VisualElement></ui:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="root" class="essence-hud" picking-mode="Ignore">
+    <ui:Label name="essence" class="essence-text" picking-mode="Ignore" />
+  </ui:VisualElement>
+</ui:UXML>
