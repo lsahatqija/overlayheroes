@@ -1,0 +1,35 @@
+@startuml
+title Overlay Heroes - actor ownership and communication
+skinparam shadowing false
+hide empty members
+class Actor
+class Hero
+class Enemy
+class GameManager
+class HeroManager
+class EnemyManager
+class LevelManager
+class Ability <<ScriptableObject>>
+class CombatantState
+class CombatResolver
+class HeroData <<ScriptableObject>>
+class EnemyData <<ScriptableObject>>
+class StatusEffectHandler
+Actor <|-- Hero
+Actor <|-- Enemy
+Actor --> GameManager : injected reference
+Actor --> HeroManager : injected reference
+Actor --> EnemyManager : injected reference
+Actor --> LevelManager : injected reference
+Actor "1" *-- "0..*" Ability : runtime clones
+Actor --> CombatantState : numerical state
+Actor --> CombatResolver : resolves combat
+Hero --> HeroData : authored template
+Enemy --> EnemyData : authored template
+StatusEffectHandler --> Actor : modifiers / periodic effects
+Ability --> Actor : owner / selected targets
+note bottom of Ability
+  Composed definitions use AuthoredAbilityExecutor.
+  Concrete subclasses override conditions/effects.
+end note
+@enduml

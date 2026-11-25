@@ -1,0 +1,35 @@
+# Actor, encounter and authority refactor
+
+Created 2026-11-25. Status: planned; implementation has not started.
+
+This follow-up plan records the latest critique and user decisions. It does not reuse completion claims from [the older architecture roadmap](../Architecture/README.md). Latest explicit decisions take precedence; unrelated historical proposals are not automatically authorized here.
+
+## Tracking
+
+Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent tasks can proceed while a dependent rule is unresolved. Update status to in progress, blocked or complete and record evidence. Check a task only after its acceptance criteria and relevant verification pass. Planning documents do not count as implementation.
+
+| Done | ID | Task | Dependencies | Status | Evidence |
+|---|---|---|---|---|---|
+| [ ] | 01 | [Baseline and contracts](01-baseline.md) | None | planned | Pending |
+| [ ] | 02 | [Authoritative actor state](02-actor-state.md) | 01 | planned | Pending |
+| [ ] | 03 | [Actor initialization and registration](03-actor-readiness.md) | 02 | planned | Pending |
+| [ ] | 04 | [Extract leveling calculations and transaction](04-leveling-service.md) | 02, 03 | planned | Pending |
+| [ ] | 05 | [Atomic death and retirement](05-retirement.md) | 02, 03 | planned | Pending |
+| [ ] | 06 | [Owned casts and locked targeting](06-cast-runtime.md) | 02, 05 | planned | Pending |
+| [ ] | 07 | [Explicit activity and regeneration](07-regeneration.md) | 02, 06 | planned | Pending |
+| [ ] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | planned | Pending |
+| [ ] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | planned | Pending |
+| [ ] | 10 | [Transactional encounter progression](10-progression.md) | 09 | planned | Pending |
+| [ ] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | planned | Pending |
+| [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | planned | Pending |
+| [ ] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | planned | Pending |
+| [ ] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | planned | Pending |
+| [ ] | 15 | [Explicit composition and readiness](15-bootstrap.md) | 03, 09, 14 | planned | Pending |
+| [ ] | 16 | [Migration gate and architecture updates](16-integration.md) | 08, 12, 14, 15 | planned | Pending |
+
+## Groups and scope
+
+Actor ownership and behaviour: 01–08. Encounter/progression: 09–12. Network authority/composition: 13–15. Integration: 16.
+
+No save/load implementation or schema changes, new equipment integration, new game modes, tactical AI, difficulty curve redesign, UI/art redesign or broad assembly reorganization. Existing save utilities remain as they are. Every feature slice must preserve serialized compatibility or supply an explicit migration/rollback plan.
+

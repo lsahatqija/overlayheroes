@@ -1,0 +1,64 @@
+@startuml
+title Overlay Heroes - system overview
+skinparam componentStyle rectangle
+skinparam shadowing false
+component "Sisus Init\nservice injection" as DI
+component GameManager as GM
+component HeroManager as HM
+component EnemyManager as EM
+component LevelManager as LM
+component EconomyManager as EC
+component GameSettings as GS
+component "Hero : Actor" as H
+component "Enemy : Actor" as E
+component "Per-actor Ability clones" as A
+component "CombatEvents\ncommand helpers" as CE
+component "Target Actor" as ACT
+component "StatusEffectHandler /\nHeroBuffHandler" as SH
+component "CombatResolver +\nCombatantState" as CR
+component CampaignProgression as CP
+component "RuntimeEvents" as RE
+component "CombatEvents signals" as CS
+component DamageNumbersService as DN
+component "Menus / dialogue /\npresentation" as UI
+artifact "RuntimeContentCatalog +\nauthored assets" as CAT
+DI --> GM
+DI --> HM
+DI --> EM
+DI --> LM
+DI --> EC
+GM --> LM : initialize / request wave
+GM --> EM : initialize / spawn / reset
+GM --> HM : initialize
+GM --> EC : initialize / level-up transaction
+LM --> CP
+HM --> H : instantiate / order / retire
+EM --> E : instantiate / order / retire
+H --> A : owns
+E --> A : owns
+A --> HM : query parties
+A --> EM : query parties
+A --> CE
+CE --> ACT : damage / heal
+CE --> SH : status / buff
+ACT --> CR
+SH --> ACT : modifiers / ticks
+HM ..> RE : recruitment / wipe
+EM ..> RE : spawned / wipe
+RE ..> GM : notifications
+ACT ..> CS : results
+E ..> CS : EnemyDefeated
+CS ..> EC
+CS ..> HM
+CS ..> DN
+RE ..> UI
+CAT --> LM
+CAT --> UI
+CAT --> GS
+GS ..> RE : CharacterSizeChanged
+legend bottom
+  Solid arrow: call, ownership or data access
+  Dotted arrow: synchronous signal publication/delivery
+  Static source model; serialized wiring is not fully validated.
+endlegend
+@enduml

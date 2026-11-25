@@ -1,0 +1,32 @@
+@startuml
+title Overlay Heroes - ability activation and damage
+skinparam shadowing false
+participant "Owner Actor" as O
+participant "Ability clone" as A
+participant "Party managers" as P
+participant "CombatEvents\ncommand helper" as CE
+participant "Target Actor" as T
+participant CombatResolver as R
+participant "CombatEvents signals" as S
+participant DamageNumbersService as V
+O -> A : CanUse()
+A -> P : Query eligible actors
+O -> O : Start busy and ability cooldowns
+O -> A : Use(current stats)
+A -> O : TriggerAbilityAnimation()
+O -> O : Spend stamina / update sprite
+note over O,A : Coroutine waits 15% of sampled animation length
+O -> A : ApplyEffect()
+A -> P : Resolve targets
+A -> CE : ApplyDamage(request)
+CE -> T : TakeDamage(request)
+T -> R : Damage(request)
+R --> T : DamageResult
+opt Killed
+  T -> T : Die(request) / party retirement
+end
+T -> T : Synchronize state
+T -> S : DamageResolved.Publish(result)
+S -> V : ShowDamageNumber(result)
+note over S,V : Signal callbacks run synchronously during Publish.
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title Overlay Heroes - encounter and progression
+skinparam shadowing false
+participant "Recruitment UI" as UI
+participant HeroManager as H
+participant GameManager as G
+participant "LevelManager /\nCampaignProgression" as L
+participant EnemyManager as E
+participant "Enemy death / combat" as C
+participant EconomyManager as W
+UI -> H : AddHeroToParty(prefab)
+H -> G : HeroRecruited (signal)
+G -> E : ResetEnemies()
+G -> L : InitializeLevel()
+L --> G : First wave
+G -> E : InitializeWave(wave)
+G -> G : Enter Fight / publish GameStarted
+E -> E : Wait 5 seconds / SpawnWave
+E -> UI : EnemyPartySpawned (signal)
+C -> W : EnemyDefeated(DamageInfo) (signal)
+W -> W : Award Essence if attacker is Hero
+C -> E : RemoveEnemyFromParty(enemy)
+opt Enemy party empty
+  E -> G : EnemyPartyWiped (signal)
+  G -> G : Enter Victory
+  G -> L : CompleteEncounter()
+  L --> G : ProgressionResult
+  G -> G : Publish wave/boss/level/zone signals
+  G -> G : Enter Resting for level/zone/cycle completion
+  G -> G : Schedule ProgressLevel after presentation delay
+  G -> G : Enter Fight
+  G -> L : GetCurrentWave()
+  L --> G : Next wave
+  G -> E : InitializeWave(next wave)
+end
+note over G,E
+  GameManager presentation delay precedes
+  EnemyManager's additional 5-second spawn delay.
+end note
+@enduml
