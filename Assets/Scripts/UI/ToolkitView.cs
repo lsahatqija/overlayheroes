@@ -38,6 +38,12 @@ namespace OverlayHeroes.Runtime
                 element.EnableInClassList("is-hidden", !visible);
         }
 
+        public static void SetVisibility(VisualElement element, bool visible)
+        {
+            if (element != null)
+                element.style.visibility = visible ? Visibility.Visible : Visibility.Hidden;
+        }
+
         public static void SetOpen(VisualElement element, bool open)
         {
             if (element == null) return;
@@ -56,9 +62,7 @@ namespace OverlayHeroes.Runtime
         public static void SetDrawerOpen(VisualElement drawer, bool open)
         {
             SetOpen(drawer, open);
-            SetHierarchyPicking(drawer, open);
-            Button tab = drawer?.Q<Button>("toggleButton");
-            if (tab != null) tab.pickingMode = PickingMode.Position;
+            drawer?.Query<Button>(className: "drawer-tab").ForEach(tab => tab.pickingMode = PickingMode.Position);
         }
 
         public static void PositionAtWorld(VisualElement element, Vector3 worldPosition, Vector2 pixelOffset)

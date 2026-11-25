@@ -28,6 +28,12 @@ public class Menu : MonoBehaviour<GameManager>
         ToolkitView.SetDrawerOpen(drawer, m_menuOpen);
     }
 
+    public void CloseMenu()
+    {
+        if (m_menuOpen)
+            ToggleMenu();
+    }
+
     protected override void Init(GameManager gameManager)
     {
         this.m_GameManager = gameManager;

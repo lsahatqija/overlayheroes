@@ -19,7 +19,7 @@ public class XPText : MonoBehaviour<EconomyManager>
     void Start()
     {
         m_EconomyManager.Essence.OnValueChanged += UpdateText;
-        m_xpText = ToolkitView.Mount(this, "Hud").Q<Label>("essence");
+        m_xpText = ToolkitView.Mount(this, "Hud", 10f).Q<Label>("essence");
         UpdateText(m_EconomyManager.Essence.Value);
     }
 
@@ -27,7 +27,7 @@ public class XPText : MonoBehaviour<EconomyManager>
     {
         if (m_xpText != null)
         {
-            m_xpText.text = $"Essence {essence}";
+            m_xpText.text = $"Essence: {essence}";
         }
     }
 

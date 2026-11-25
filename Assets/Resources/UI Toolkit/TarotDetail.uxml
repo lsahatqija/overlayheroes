@@ -6,7 +6,7 @@
         <ui:VisualElement name="cardImage" class="detail-art" />
       </ui:VisualElement>
       <ui:VisualElement class="detail-page detail-right">
-        <ui:Button name="closeButton" text="×" class="close-button" />
+        <ui:Button name="closeButton" tooltip="Close" class="close-button" />
         <ui:Label name="cardName" class="rpg-title" />
         <ui:Label name="cardSubtitle" class="rpg-heading" />
         <ui:VisualElement class="rule" />

@@ -61,6 +61,8 @@ namespace OverlayHeroes.Runtime
             root.pickingMode = PickingMode.Ignore;
         }
 
+        public void CloseMenu() => Close();
+
         void FillAttributes(Attributes value)
         {
             attributes.Clear();

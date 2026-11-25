@@ -86,11 +86,13 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         {
             VisualElement card = new VisualElement();
             card.AddToClassList("enemy-card");
+            VisualElement portraitFrame = new VisualElement();
+            portraitFrame.AddToClassList("list-portrait-frame");
             VisualElement portrait = new VisualElement();
             portrait.AddToClassList("list-portrait");
-            portrait.AddToClassList("portrait-frame");
             ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
-            card.Add(portrait);
+            portraitFrame.Add(portrait);
+            card.Add(portraitFrame);
             Label name = new Label(e.GetEnemyData().EnemyClass);
             name.AddToClassList("list-name");
             card.Add(name);

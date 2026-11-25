@@ -2,7 +2,7 @@
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="side-drawer drawer-right rpg-panel">
-      <ui:Button name="toggleButton" text="&#9760;" tooltip="Enemies" class="drawer-tab icon-tab" />
+      <ui:Button name="toggleButton" tooltip="Enemies" class="drawer-tab icon-tab enemy-icon" />
       <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
       <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />
       <ui:Label text="LEVEL PROGRESS" class="rpg-subtitle" />
