@@ -12,30 +12,13 @@ public class Enemy : Actor
     [SerializeField] EnemyData m_enemyData;
     int m_enemyLevel;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void InitializeActorData()
     {
-        InitializeActor();
-    }
-
-    public override void InitializeActor()
-    {
-        base.InitializeActor();
+        if (m_enemyData == null || m_enemyData.enemyAttributes == null || m_enemyData.baseStats == null)
+            throw new InvalidOperationException("Enemy data, attributes, or base stats are missing.");
 
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;
-
-        InitializeStats();
-        m_Abilities = m_enemyData.abilities;
-        InitializeAbilities();
-
-        foreach (var ability in m_Abilities)
-        {
-            ability.Initialize(this, m_HeroManager, m_EnemyManager);
-        }
-
-        m_IsAlive = true;
-
 
         m_enemyLevel = m_LevelManager.GetLevelsCompleted();
         Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
@@ -43,15 +26,13 @@ public class Enemy : Actor
         essenceValue = (int)(m_enemyData.essenceReward + Mathf.Pow(m_enemyLevel, essenceMultiplier));
         //m_enemyLevel = 1; // For testing purposes only, remove later
         UpdateStats(m_enemyLevel);
+        InitializeAbilities(m_enemyData.abilities);
     }
 
     private void UpdateStats(int level)
     {
         m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
-        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
-        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
-        RebuildCombatantState();
+        ApplyBaseStats(LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level));
     }
 
     public override void Deinitialize(object parameter)
@@ -59,14 +40,13 @@ public class Enemy : Actor
         base.Deinitialize(parameter);
     }
 
-    public override void Die(object parameter)
+    protected override void Die(DamageInfo damage)
     {
-        if (!m_IsAlive) return;
-        CombatEvents.EnemyDefeated.Publish(parameter as DamageInfo);
+        CombatEvents.EnemyDefeated.Publish(damage);
 
         m_EnemyManager.RemoveEnemyFromParty(this as object);
 
-        base.Die(parameter);
+        base.Die(damage);
     }
 
     public int GetPreferredPosition()

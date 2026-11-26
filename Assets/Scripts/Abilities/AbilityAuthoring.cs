@@ -115,7 +115,7 @@ namespace OverlayHeroes.Runtime
     {
         public static bool CanUse(Ability ability)
         {
-            if (ability == null || ability.Owner == null)
+            if (ability == null || ability.Owner == null || !ability.Owner.IsAlive)
                 return false;
             AbilityConditionDefinition condition = ability.conditions;
             float health = ability.Owner.HealthPercentage();
@@ -136,6 +136,8 @@ namespace OverlayHeroes.Runtime
 
             Actor owner = ability.Owner;
             CombatantState ownerState = owner.GetCombatantState();
+            if (ownerState == null)
+                return;
             foreach (Actor target in targets)
             {
                 if (ability.damage.enabled)
@@ -145,8 +147,8 @@ namespace OverlayHeroes.Runtime
                     if (ability.damage.scaleWithAttackDamage)
                         amount *= ownerState.GetStat(CombatStat.AttackDamage);
                     CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
-                        ability.damage.canCritical ? ownerState.Stats.CriticalChance : 0f,
-                        ownerState.Stats.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged));
+                        ability.damage.canCritical ? ownerState.CriticalChance : 0f,
+                        ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged));
                 }
 
                 if (ability.healing.enabled)
@@ -154,8 +156,8 @@ namespace OverlayHeroes.Runtime
                     float amount = Scale(ability.healing.amount, owner, ability.healing.scalingAttribute,
                         ability.healing.scalingPerAttribute);
                     CombatEvents.ApplyHealing(new HealInfo(owner, target, amount,
-                        ability.healing.canCritical ? ownerState.Stats.CriticalChance : 0f,
-                        ownerState.Stats.CriticalMultiplier, ability.healing.canBeDodged));
+                        ability.healing.canCritical ? ownerState.CriticalChance : 0f,
+                        ownerState.CriticalMultiplier, ability.healing.canBeDodged));
                 }
 
                 if (ability.staminaEffect.enabled)
@@ -279,6 +281,8 @@ namespace OverlayHeroes.Runtime
                 ability.targeting.excludeOwner && candidate == ability.Owner)
                 return false;
             CombatantState state = candidate.GetCombatantState();
+            if (state == null)
+                return false;
             if (ability.targeting.requireAlive && !state.IsAlive)
                 return false;
             if (ability.targeting.requireTargetable && !state.IsTargetable)

@@ -3,6 +3,7 @@ using Sisus.Init;
 using System;
 using OverlayHeroes.Progression;
 using OverlayHeroes.Core;
+using System.Collections.Generic;
 
 namespace OverlayHeroes.Runtime
 {
@@ -43,9 +44,59 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     private void InitializeManagers()
     {
         m_LevelManager.InitializeLevelManager(0);   // Start from zone 0 by default, replace with saved value later
-        m_HeroManager.InitializeHeroManager(maxHeroesInParty);
-        m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty);
+        m_HeroManager.InitializeHeroManager(maxHeroesInParty, this);
+        m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty, this);
         m_EconomyManager.InitializeEconomyManager();
+    }
+
+    internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor)
+        where T : Actor
+    {
+        actor = null;
+        if (m_HeroManager == null || m_EnemyManager == null || m_LevelManager == null)
+        {
+            Debug.LogWarning("Cannot spawn actor: roster or level services are unavailable.");
+            return false;
+        }
+        if (prefab == null || !prefab.activeSelf || !prefab.TryGetComponent(out T prototype) || !prototype.enabled)
+        {
+            string prefabName = prefab == null ? "<missing prefab>" : prefab.name;
+            Debug.LogWarning($"Cannot spawn {prefabName}: expected an active {typeof(T).Name}.");
+            return false;
+        }
+
+        try
+        {
+            actor = InstantiateExtensions.Instantiate(prototype, this, m_HeroManager, m_EnemyManager, m_LevelManager, parent);
+            actor.transform.position = position;
+            actor.transform.localScale = Vector3.one * scale;
+            actor.InitializeActor();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            if (actor != null)
+                DiscardActor(actor);
+            actor = null;
+            Debug.LogWarning($"Cannot spawn {prefab.name}: {exception.GetBaseException().Message}", prefab);
+            return false;
+        }
+    }
+
+    internal static void DiscardActor(Actor actor)
+    {
+        actor.gameObject.SetActive(false);
+        Destroy(actor.gameObject);
+    }
+
+    internal static bool HasSpawnSlots(List<Transform> slots, Transform parent, int count)
+    {
+        if (parent == null || !parent.gameObject.activeInHierarchy || slots == null || slots.Count < count)
+            return false;
+        for (int index = 0; index < count; index++)
+            if (slots[index] == null)
+                return false;
+        return true;
     }
 
     public void InitializeGameManager()

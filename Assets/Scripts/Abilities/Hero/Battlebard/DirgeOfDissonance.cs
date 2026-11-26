@@ -13,7 +13,7 @@ public class DirgeOfDissonance : Ability
 
         foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
         {
-            if (!enemy.m_IsAlive) continue;
+            if (!enemy.IsAlive) continue;
             actors.Add(enemy);
         }
 

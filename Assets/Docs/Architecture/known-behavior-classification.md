@@ -39,6 +39,18 @@ test in the same change whenever a classification is intentionally resolved.
 | Hero level affordability was partly UI-owned | Fixed by atomic `EconomyManager.TryLevelUp` | Phase 5 economy test |
 | `TransparentWindow` can execute native style updates in the Editor with no player window handle | Defect/platform isolation problem | Phase 7 |
 
+## Actor encounter follow-up
+
+Source audit at `60979bb`. PlayMode reproduction is pending.
+
+| Observed code path | Classification | Owning step |
+|---|---|---|
+| Level-up replaces the state containing active modifiers. | Defect | Actor encounter 02 |
+| Recruitment publishes before `Hero.Start` initializes combat state. | Defect | Actor encounter 03 |
+| Level-up fills both resources. | Approved behavior change to `LevelUpRestoration` | Actor encounter 04 |
+| Death leaves the animation-timed effect coroutine pending on the corpse object. | Defect | Actor encounter 05–06 |
+| Defeat/reset leaves delayed spawn work scheduled. | Defect | Actor encounter 11 |
+
 ## Intentionally undefined until its owning phase
 
 - Exact deterministic replay compatibility across game versions.

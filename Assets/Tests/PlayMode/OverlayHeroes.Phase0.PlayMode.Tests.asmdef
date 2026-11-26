@@ -2,7 +2,9 @@
   "name": "OverlayHeroes.Phase0.PlayMode.Tests",
   "rootNamespace": "OverlayHeroes.Phase0.Tests",
   "references": [
-    "OverlayHeroes.Runtime"
+    "OverlayHeroes.Runtime",
+    "OverlayHeroes.Core",
+    "InitArgs"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

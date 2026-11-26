@@ -12,12 +12,15 @@ namespace OverlayHeroes.Runtime
 [Service]
 public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
 {
+    private const int WaveSpawnRetries = 2;
+
     public List<Enemy> m_Enemies { get; private set; }
     public int MaxPartySize { get; private set; }
     Transform m_EnemyContainer;
     [SerializeField] List<Transform> enemySpawnSlots;
 
     GameSettings m_GameSettings;
+    GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
 
@@ -27,15 +30,17 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         this.m_SpawnPositionService = spawnPositionService;
     }
 
-    public void InitializeEnemyManager(int maxEnemiesInParty)
+    public void InitializeEnemyManager(int maxEnemiesInParty, GameManager gameManager)
     {
+        m_GameManager = gameManager;
         m_Enemies = new List<Enemy>();
         MaxPartySize = maxEnemiesInParty;
 
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeEnemies);
 
-        enemySpawnSlots = m_SpawnPositionService.spawnSlots;
-        m_EnemyContainer = enemySpawnSlots[0].parent;
+        enemySpawnSlots = m_SpawnPositionService?.spawnSlots;
+        m_EnemyContainer = enemySpawnSlots != null && enemySpawnSlots.Count > 0 && enemySpawnSlots[0] != null
+            ? enemySpawnSlots[0].parent : null;
     }
 
     public void InitializeWave(EnemyWave wave)
@@ -56,30 +61,62 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void SpawnWave(EnemyWave wave)
     {
-        foreach (GameObject enemy in wave.m_Enemies)
+        if (wave?.m_Enemies == null || wave.m_Enemies.Count == 0 || m_Enemies == null)
         {
-            AddEnemyToParty(enemy.gameObject);
+            Debug.LogWarning("Cannot spawn wave: no enemy prefabs or roster are available.");
+            return;
         }
 
-        RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
-    }
-
-    public void AddEnemyToParty(object parameter)
-    {
-        if (m_Enemies.Count >= MaxPartySize)
+        int available = MaxPartySize - m_Enemies.Count;
+        int requested = Mathf.Min(available, wave.m_Enemies.Count);
+        if (requested <= 0 || m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
+            !GameManager.HasSpawnSlots(enemySpawnSlots, m_EnemyContainer, m_Enemies.Count + requested))
+        {
+            Debug.LogWarning("Cannot spawn wave: party is full or spawn settings or slots are unavailable.");
             return;
-        if (m_Enemies == null)
-            m_Enemies = new List<Enemy>();
+        }
 
-        GameObject _enemyGameObject = Instantiate(parameter as GameObject, m_EnemyContainer);
-        _enemyGameObject.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
-        _enemyGameObject.TryGetComponent(out Enemy _enemy);
+        var staged = new List<Enemy>(requested);
+        for (int retry = 0; retry <= WaveSpawnRetries; retry++)
+        {
+            bool finalAttempt = retry == WaveSpawnRetries;
+            bool failed = false;
+            foreach (GameObject prefab in wave.m_Enemies)
+            {
+                if (staged.Count == requested)
+                    break;
+                int slot = m_Enemies.Count + staged.Count;
+                if (m_GameManager.TryCreateActor(prefab, m_EnemyContainer, enemySpawnSlots[slot].position,
+                        m_GameSettings.gameSettings.CharacterSize, out Enemy enemy))
+                {
+                    staged.Add(enemy);
+                }
+                else if (!finalAttempt)
+                {
+                    failed = true;
+                    break;
+                }
+            }
 
-        if (_enemy == null)
+            if (failed)
+            {
+                foreach (Enemy enemy in staged)
+                    GameManager.DiscardActor(enemy);
+                staged.Clear();
+                continue;
+            }
+
+            if (staged.Count == 0)
+            {
+                Debug.LogWarning("Wave spawn produced no ready enemies after retries.");
+                return;
+            }
+
+            m_Enemies.AddRange(staged);
+            OrderEnemies();
+            RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
             return;
-
-        m_Enemies.Add(_enemy);
-        OrderEnemies();
+        }
     }
 
     public void ResizeEnemies(float _)

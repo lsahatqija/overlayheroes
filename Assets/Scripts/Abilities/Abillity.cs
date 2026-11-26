@@ -80,13 +80,10 @@ public class Ability : ScriptableObject
         return isUseable && (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition());
     }
 
-    public void Use(ActorStats stats)
+    public void Use()
     {
         if (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition())
         {
-            currentStats = stats;
-            SetScalingValue();
-            ProcessScalings();
             lastUsedTime = Time.time;
             owner.TriggerAbilityAnimation(animationName, this);
             //ApplyEffect();
@@ -95,36 +92,49 @@ public class Ability : ScriptableObject
             return;
     }
 
+    internal void ResolveEffect()
+    {
+        if (!useAuthoredPipeline && owner != null)
+        {
+            currentStats = owner.GetCurrentStats();
+            SetScalingValue();
+            ProcessScalings();
+        }
+
+        ApplyEffect();
+    }
+
     private void SetScalingValue()
     {
+        Attributes attributes = owner.GetAttributes();
         switch (scalingAttribute)
         {
             case AttributeList.Vitality:
-                scalingValue = owner.GetAttributes().Vitality;
+                scalingValue = attributes.Vitality;
                 break;
             case AttributeList.Strength:
-                scalingValue = owner.GetAttributes().Strength;
+                scalingValue = attributes.Strength;
                 break;
             case AttributeList.Dexterity:
-                scalingValue = owner.GetAttributes().Dexterity;
+                scalingValue = attributes.Dexterity;
                 break;
             case AttributeList.Intelligence:
-                scalingValue = owner.GetAttributes().Intelligence;
+                scalingValue = attributes.Intelligence;
                 break;
             case AttributeList.Faith:
-                scalingValue = owner.GetAttributes().Faith;
+                scalingValue = attributes.Faith;
                 break;
             case AttributeList.Endurance:
-                scalingValue = owner.GetAttributes().Endurance;
+                scalingValue = attributes.Endurance;
                 break;
             case AttributeList.Willpower:
-                scalingValue = owner.GetAttributes().Willpower;
+                scalingValue = attributes.Willpower;
                 break;
             case AttributeList.Constitution:
-                scalingValue = owner.GetAttributes().Constitution;
+                scalingValue = attributes.Constitution;
                 break;
             case AttributeList.Luck:
-                scalingValue = owner.GetAttributes().Luck;
+                scalingValue = attributes.Luck;
                 break;
             default:
                 scalingValue = 1;
@@ -179,7 +189,7 @@ public class Ability : ScriptableObject
         }
     }
 
-    public void ProcessScalings()
+    private void ProcessScalings()
     {
         scaledDamage = BaseDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactor);
         scaledBuildup = statusEffectBuildup * currentStats.s_AlchemyEfficiency;

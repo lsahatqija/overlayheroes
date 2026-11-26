@@ -21,22 +21,22 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
 
     public ActionStat<int> currentLevel { get; private set; } = new ActionStat<int>();
-    public ActionStat<float> m_CurrentHealth { get; protected set; } = new ActionStat<float>();
-    public ActionStat<float> m_CurrentStamina { get; protected set; } = new ActionStat<float>();
+    public event Action ResourcesChanged;
+    public bool IsAlive => CombatantState?.IsAlive == true;
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
-    public ActorStats m_CurrentActorStats;
+    [SerializeField] private ActorStats m_CurrentActorStats;
     protected Attributes m_BaseAttributes;
-    public Attributes m_CurrentAttributes;
-    public bool PreventOneShot = false;
+    [SerializeField] protected Attributes m_CurrentAttributes;
+    [SerializeField] protected bool PreventOneShot;
     protected bool m_Busy;
-    [HideInInspector] public bool m_Targetable;
-    [HideInInspector] public bool m_IsAlive;
     public CombatantState CombatantState { get; private set; }
 
     CombatResolver m_CombatResolver;
 
-    protected List<Ability> m_Abilities;
+    private List<Ability> m_Abilities;
+    private bool initializationStarted;
+    internal bool IsInitialized { get; private set; }
 
     private bool m_Resting;
     private float m_RestStaminaBonus = 5f;
@@ -61,7 +61,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     protected virtual void Update()
     {
-        if (!m_IsAlive || m_Busy)
+        if (!IsInitialized || !IsAlive || m_Busy)
         {
             return;
         }
@@ -69,23 +69,28 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         // cast abilities
         if (!m_Resting)
             CastAbility();
-
-        EnsureCombatRuntime();
         m_CombatResolver.Regenerate(CombatantState, Time.deltaTime, m_Resting ? m_RestStaminaBonus : 1f);
-        SyncFromCombatant();
-        if (m_Resting && CombatantState.Stamina >= CombatantState.Stats.MaximumStamina)
+        ResourcesChanged?.Invoke();
+        if (m_Resting && CombatantState.Stamina >= CombatantState.MaximumStamina)
         {
             m_Resting = false;
             animator.SetBool("Recovery", false);
         }
     }
 
-    public virtual void InitializeActor()
+    internal void InitializeActor()
     {
-        m_IsAlive = true;
+        if (IsInitialized)
+            return;
+        if (initializationStarted)
+            throw new InvalidOperationException("Actor initialization already started.");
+        initializationStarted = true;
+
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
-        //InitializeStats();
+        if (animator == null || !animator.isActiveAndEnabled ||
+            (m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>()) == null)
+            throw new InvalidOperationException("Actor requires an active Animator and a SpriteRenderer.");
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -97,65 +102,44 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             }
         }
 
-        if (animator != null)
-        {
-            m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
-        }
+        if (m_actorSprites.idle == null)
+            m_actorSprites.idle = m_actorSprite.sprite;
+        m_actorSprite.sprite = m_actorSprites.idle;
 
-        if (m_actorSprite != null)
-        {
-            if (m_actorSprites.idle == null)
-            {
-                m_actorSprites.idle = m_actorSprite.sprite;
-                //Logging.Instance.Log("Idle sprite is not set for actor. Defaulting to original.", LoggingLevel.Info);
-            }
-
-            SetActorSprite(ActorSpriteState.Idle);
-        }
-
+        InitializeActorData();
+        if (!IsAlive)
+            throw new InvalidOperationException("Actor must start with positive health.");
         StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
+        IsInitialized = true;
     }
 
-    protected void InitializeAbilities()
+    protected virtual void InitializeActorData() { }
+
+    protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
-        List<Ability> abilities = new List<Ability>();
-        foreach (var ability in m_Abilities)
+        if (authoredAbilities == null || authoredAbilities.Any(ability => ability == null))
+            throw new InvalidOperationException("Actor ability list is missing or contains an empty entry.");
+
+        m_Abilities = new List<Ability>(authoredAbilities.Count);
+        foreach (Ability authoredAbility in authoredAbilities)
         {
-            abilities.Add(Instantiate(ability));
+            Ability ability = Instantiate(authoredAbility);
+            m_Abilities.Add(ability);
+            ability.Initialize(this, m_HeroManager, m_EnemyManager);
         }
-        m_Abilities = abilities;
     }
 
-    protected void InitializeStats()
+    private void OnDestroy()
     {
-        m_CurrentActorStats.s_MaximumHealth = m_BaseActorStats.s_MaximumHealth;
-        m_CurrentActorStats.s_MaximumStamina = m_BaseActorStats.s_MaximumStamina;
-        m_CurrentActorStats.s_HealthRegeneration = m_BaseActorStats.s_HealthRegeneration;
-        m_CurrentActorStats.s_StaminaRegeneration = m_BaseActorStats.s_StaminaRegeneration;
-        m_CurrentActorStats.s_AttackDamage = m_BaseActorStats.s_AttackDamage;
-        m_CurrentActorStats.s_AttackSpeed = m_BaseActorStats.s_AttackSpeed;
-        m_CurrentActorStats.s_CriticalChance = m_BaseActorStats.s_CriticalChance;
-        m_CurrentActorStats.s_CriticalDamageMultiplier = m_BaseActorStats.s_CriticalDamageMultiplier;
-        m_CurrentActorStats.s_DodgeChance = m_BaseActorStats.s_DodgeChance;
-        m_CurrentActorStats.s_ArcaneEfficiency = m_BaseActorStats.s_ArcaneEfficiency;
-        m_CurrentActorStats.s_MiracleEfficiency = m_BaseActorStats.s_MiracleEfficiency;
-        m_CurrentActorStats.s_PhysicalResistance = m_BaseActorStats.s_PhysicalResistance;
-        m_CurrentActorStats.s_ArcaneResistance = m_BaseActorStats.s_ArcaneResistance;
-        m_CurrentActorStats.s_MiracleResistance = m_BaseActorStats.s_MiracleResistance;
-        m_CurrentActorStats.s_ResistanceCurse = m_BaseActorStats.s_ResistanceCurse;
-        m_CurrentActorStats.s_ResistanceFreeze = m_BaseActorStats.s_ResistanceFreeze;
-        m_CurrentActorStats.s_ResistancePoison = m_BaseActorStats.s_ResistancePoison;
-        m_CurrentActorStats.s_ResistanceBleed = m_BaseActorStats.s_ResistanceBleed;
-        m_CurrentActorStats.s_ItemDropChance = m_BaseActorStats.s_ItemDropChance;
-
-        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
-        RebuildCombatantState();
+        if (m_Abilities == null)
+            return;
+        foreach (Ability ability in m_Abilities)
+            Destroy(ability);
     }
 
     public virtual void CastAbility()
     {
-        if (m_Busy || m_Abilities.Count == 0)
+        if (!IsInitialized || !IsAlive || m_Busy || m_Abilities.Count == 0)
             return;
 
         foreach (var ability in m_Abilities)
@@ -165,7 +149,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
                 float attackSpeed = Mathf.Max(.01f, GetCombatantState().GetStat(CombatStat.AttackSpeed));
                 StartCoroutine(BusyCooldown(1f * (1f / attackSpeed) + 1f));
                 StartCoroutine(AbilityCooldown(ability, ability.CooldownSeconds * (1f / attackSpeed) + 1f));
-                ability.Use(m_CurrentActorStats);
+                ability.Use();
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}", LoggingLevel.Verbose);
                 ProcessStamina(ability.StaminaCost);
                 SetActorSprite(ActorSpriteState.Attack);
@@ -192,10 +176,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     public void TakeDamage(DamageInfo damage)
     {
-        if (damage != null && damage.Target == this)
+        if (CombatantState != null && damage != null && damage.Target == this)
         {
-            EnsureCombatRuntime();
-            CombatantState.PreventOneShot = PreventOneShot;
             DamageResult result = m_CombatResolver.Damage(new DamageRequest(
                 damage.Attacker?.GetCombatantState(), CombatantState, damage.DamageAmount,
                 damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged));
@@ -209,7 +191,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             }
             else if (!result.Missed)
                 animator?.Play("Damaged");
-            SyncFromCombatant();
+            ResourcesChanged?.Invoke();
 
             CombatEvents.DamageResolved.Publish(damageObject);
         }
@@ -217,36 +199,30 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     public void Heal(HealInfo healInfo)
     {
-        if (healInfo != null && healInfo.Target == this)
+        if (CombatantState != null && healInfo != null && healInfo.Target == this)
         {
-            EnsureCombatRuntime();
             m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
                 healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier, healInfo.CanBeDodged));
-            SyncFromCombatant();
+            ResourcesChanged?.Invoke();
         }
     }
 
     public void ProcessStamina(float delta)
     {
-        EnsureCombatRuntime();
+        if (CombatantState == null)
+            return;
+
         if (m_CombatResolver.SpendStamina(CombatantState, delta))
         {
             m_Resting = true;
             animator?.SetBool("Recovery", true);
         }
-        SyncFromCombatant();
+        ResourcesChanged?.Invoke();
     }
 
-    public virtual void Die(object parameter)
+    protected virtual void Die(DamageInfo damage)
     {
-        if (!m_IsAlive)
-            return;
-
-        DamageInfo damage = parameter as DamageInfo;
-        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker.name}", LoggingLevel.Verbose);
-
-        SyncFromCombatant();
-
+        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker?.name}", LoggingLevel.Verbose);
         SetActorSprite(ActorSpriteState.Death);
     }
 
@@ -266,57 +242,33 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         float abilityActivationTime = stateInfo.length * 0.15f; // Activate at 15% of the animation
         yield return new WaitForSeconds(abilityActivationTime);
 
-        ability.ApplyEffect();
+        ability.ResolveEffect();
     }
 
-    public float HealthPercentage()
-    {
-        return m_CurrentHealth.Value / m_CurrentActorStats.s_MaximumHealth;
-    }
+    public float HealthPercentage() =>
+        CombatantState != null && CombatantState.MaximumHealth > 0f
+            ? CombatantState.Health / CombatantState.MaximumHealth
+            : 0f;
 
-    public CombatantState GetCombatantState()
-    {
-        EnsureCombatRuntime();
-        return CombatantState;
-    }
+    public CombatantState GetCombatantState() => CombatantState;
 
-    public IDisposable ApplyModifier(CombatModifier modifier) => GetCombatantState().Modifiers.Apply(modifier);
+    public IDisposable ApplyModifier(CombatModifier modifier) => CombatantState.Modifiers.Apply(modifier);
 
-    protected void RebuildCombatantState()
-    {
-        if (m_CurrentActorStats == null)
-            return;
-
-        CombatantState = CombatantStateFactory.Create(GetInstanceID().ToString(),
-            this is Hero ? CombatFaction.Heroes : CombatFaction.Enemies, m_CurrentActorStats,
-            m_CurrentHealth.Value, m_CurrentStamina.Value, PreventOneShot);
-        EnsureResolver();
-        SyncFromCombatant();
-    }
-
-    private void EnsureCombatRuntime()
+    protected void ApplyBaseStats(ActorStats stats)
     {
         if (CombatantState == null)
-            RebuildCombatantState();
-        else if (m_CurrentActorStats != null)
-            CombatantStateFactory.UpdateStats(CombatantState, m_CurrentActorStats);
-        EnsureResolver();
-    }
-
-    private void EnsureResolver()
-    {
-        if (m_CombatResolver == null)
+        {
+            CombatantState = CombatantStateFactory.Create(GetInstanceID().ToString(),
+                this is Hero ? CombatFaction.Heroes : CombatFaction.Enemies, stats,
+                stats.s_MaximumHealth, stats.s_MaximumStamina, PreventOneShot);
             m_CombatResolver = new CombatResolver(new UnityRandomSource(), new UnityCombatClock());
-    }
-
-    private void SyncFromCombatant()
-    {
-        if (CombatantState == null)
-            return;
-        m_CurrentHealth.Value = CombatantState.Health;
-        m_CurrentStamina.Value = CombatantState.Stamina;
-        m_IsAlive = CombatantState.IsAlive;
-        m_Targetable = CombatantState.IsTargetable;
+        }
+        else
+        {
+            CombatantState.UpdateBaseStats(CombatantStateFactory.ToCombatStats(stats), refillResources: true);
+        }
+        m_CurrentActorStats = stats.Copy();
+        ResourcesChanged?.Invoke();
     }
 
     private sealed class UnityRandomSource : IRandomSource
@@ -329,19 +281,42 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         public double Now => Time.timeAsDouble;
     }
 
-    public float StaminaPercentage()
-    {
-        return m_CurrentStamina.Value / m_CurrentActorStats.s_MaximumStamina;
-    }
+    public float StaminaPercentage() =>
+        CombatantState != null && CombatantState.MaximumStamina > 0f
+            ? CombatantState.Stamina / CombatantState.MaximumStamina
+            : 0f;
 
     public ActorStats GetCurrentStats()
     {
-        return m_CurrentActorStats;
+        ActorStats snapshot = m_CurrentActorStats?.Copy() ?? new ActorStats();
+        CombatantState state = CombatantState;
+        if (state == null)
+            return snapshot;
+
+        snapshot.s_MaximumHealth = state.MaximumHealth;
+        snapshot.s_MaximumStamina = state.MaximumStamina;
+        snapshot.s_CriticalChance = state.CriticalChance;
+        snapshot.s_CriticalDamageMultiplier = state.CriticalMultiplier;
+        snapshot.s_HealthRegeneration = state.GetStat(CombatStat.HealthRegeneration);
+        snapshot.s_StaminaRegeneration = state.GetStat(CombatStat.StaminaRegeneration);
+        snapshot.s_AttackDamage = state.GetStat(CombatStat.AttackDamage);
+        snapshot.s_AttackSpeed = state.GetStat(CombatStat.AttackSpeed);
+        snapshot.s_AlchemyEfficiency = state.GetStat(CombatStat.AlchemyEfficiency);
+        snapshot.s_DodgeChance = state.GetStat(CombatStat.DodgeChance);
+        snapshot.s_MiracleEfficiency = state.GetStat(CombatStat.HealingEfficiency);
+        snapshot.s_PhysicalResistance = state.GetStat(CombatStat.PhysicalResistance);
+        snapshot.s_ArcaneResistance = state.GetStat(CombatStat.ArcaneResistance);
+        snapshot.s_MiracleResistance = state.GetStat(CombatStat.HolyResistance);
+        snapshot.s_ResistancePoison = state.GetStat(CombatStat.PoisonResistance);
+        snapshot.s_ResistanceFreeze = state.GetStat(CombatStat.FreezeResistance);
+        snapshot.s_ResistanceCurse = state.GetStat(CombatStat.CurseResistance);
+        snapshot.s_ResistanceBleed = state.GetStat(CombatStat.BleedResistance);
+        return snapshot;
     }
 
     public Attributes GetAttributes()
     {
-        return m_CurrentAttributes;
+        return m_CurrentAttributes?.Copy();
     }
 
     public virtual void Deinitialize(object parameter)
@@ -373,7 +348,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
         }
 
-        if (!m_IsAlive)
+        if (!IsAlive)
         {
             if (m_actorSprites.death != null)
                 m_actorSprite.sprite = m_actorSprites.death;
