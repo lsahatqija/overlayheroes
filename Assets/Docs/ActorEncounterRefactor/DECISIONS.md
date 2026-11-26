@@ -14,6 +14,7 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - Targets lock at cast acceptance. Invalid targets at execution miss and cancel; never retarget automatically.
 - Dialogue blocks combat and advances automatically after a constant delay stored in Constants. Numerical value is not yet specified. Preserve manual advance/skip unless separately changed.
 - Empty waves are filtered before runtime spawning/selection. Prepare a runtime view rather than rewriting authored assets.
+- When an enemy fails initialization, roll back the staged wave while retries remain. After finite retries, proceed with enemies that initialized successfully.
 - Persistence implementation is deferred. Leave existing save helpers as they are.
 
 ## Open decisions and implementation gates

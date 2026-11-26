@@ -50,6 +50,8 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
 
     private void OnDestroy()
     {
+        if (m_Hero == null || m_StatusEffectHandler == null)
+            return;
         m_Hero.currentLevel.OnValueChanged -= UpdateLevelText;
         m_Hero.ResourcesChanged -= UpdateResourceBars;
         m_StatusEffectHandler.MetersChanged -= UpdateStatusMeters;

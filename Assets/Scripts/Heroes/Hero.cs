@@ -23,15 +23,10 @@ public class Hero : Actor
     [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void InitializeActorData()
     {
-        InitializeActor();
-    }
-
-    public override void InitializeActor()
-    {
-        base.InitializeActor();
+        if (m_heroData == null || m_heroData.heroAttributes == null || m_heroData.baseStats == null)
+            throw new InvalidOperationException("Hero data, attributes, or base stats are missing.");
 
         currentLevel.Value = 1;
         requiredEssence = (int)(BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
@@ -39,18 +34,9 @@ public class Hero : Actor
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
 
-        m_Abilities = m_heroData.abilities;
-        InitializeAbilities();
-
-        foreach (var ability in m_Abilities)
-        {
-            ability.Initialize(this, m_HeroManager, m_EnemyManager);
-        }
-
         PreventOneShot = true;
         UpdateStats();
-
-
+        InitializeAbilities(m_heroData.abilities);
         SetQuipText(m_heroData.spawnQuip);
     }
 
@@ -110,7 +96,7 @@ public class Hero : Actor
 
     public void SetQuipText(List<string> quipSet)
     {
-        if (quipText == null || quipSet.Count == 0)
+        if (quipText == null || quipSet == null || quipSet.Count == 0)
             return;
         
         int randomIndex = UnityEngine.Random.Range(0, quipSet.Count);

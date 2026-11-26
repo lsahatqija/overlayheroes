@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using Sisus.Init;
 using IDisposable = System.IDisposable;
@@ -16,6 +15,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 {
     GameSettings m_GameSettings;
     HeroSpawnPositionService m_SpawnPositionService;
+    GameManager m_GameManager;
 
     public List<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
@@ -34,8 +34,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         this.m_SpawnPositionService = spawnPositionService;
     }
 
-    public void InitializeHeroManager(int partySize)
+    public void InitializeHeroManager(int partySize, GameManager gameManager)
     {
+        m_GameManager = gameManager;
         MaxPartySize = partySize;
         m_Party = new List<Hero>();
 
@@ -45,8 +46,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         StartCoroutine(ResetAbilityToken());
 
-        m_heroSlots = m_SpawnPositionService.spawnSlots;
-        m_HeroContainer = m_heroSlots[0].parent;
+        m_heroSlots = m_SpawnPositionService?.spawnSlots;
+        m_HeroContainer = m_heroSlots != null && m_heroSlots.Count > 0 && m_heroSlots[0] != null
+            ? m_heroSlots[0].parent : null;
     }
 
     private void OnDestroy()
@@ -57,26 +59,22 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public void AddHeroToParty(object parameter)
     {
-        if (m_Party.Count >= MaxPartySize)
+        if (m_Party == null || m_Party.Count >= MaxPartySize ||
+            m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
+            !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, m_Party.Count + 1))
         {
-            Logging.Instance.Log($"Cannot add more heroes to the party. Maximum limit of {MaxPartySize} reached.", LoggingLevel.Warning);
+            Debug.LogWarning("Cannot recruit hero: party is full or spawn settings or slots are unavailable.");
             return;
         }
-        if (m_Party == null)
-            m_Party = new List<Hero>();
 
-        GameObject _heroGameObject = Instantiate(parameter as GameObject, m_HeroContainer);
-        _heroGameObject.transform.position = m_heroSlots[m_Party.Count].position;
-        _heroGameObject.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
-        _heroGameObject.TryGetComponent(out Hero _hero);
-
-        if (_hero == null)
+        if (!m_GameManager.TryCreateActor(parameter as GameObject, m_HeroContainer, m_heroSlots[m_Party.Count].position,
+                m_GameSettings.gameSettings.CharacterSize, out Hero hero))
             return;
 
-        m_Party.Add(_hero);
+        m_Party.Add(hero);
         OrderHeroes();
 
-        RuntimeEvents.HeroRecruited.Publish(_hero);
+        RuntimeEvents.HeroRecruited.Publish(hero);
     }
 
     public void ResizeHeroes(float _)

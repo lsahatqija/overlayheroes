@@ -34,7 +34,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     CombatResolver m_CombatResolver;
 
-    protected List<Ability> m_Abilities;
+    private List<Ability> m_Abilities;
+    private bool initializationStarted;
+    internal bool IsInitialized { get; private set; }
 
     private bool m_Resting;
     private float m_RestStaminaBonus = 5f;
@@ -59,7 +61,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     protected virtual void Update()
     {
-        if (!IsAlive || m_Busy)
+        if (!IsInitialized || !IsAlive || m_Busy)
         {
             return;
         }
@@ -76,10 +78,19 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         }
     }
 
-    public virtual void InitializeActor()
+    internal void InitializeActor()
     {
+        if (IsInitialized)
+            return;
+        if (initializationStarted)
+            throw new InvalidOperationException("Actor initialization already started.");
+        initializationStarted = true;
+
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+        if (animator == null || !animator.isActiveAndEnabled ||
+            (m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>()) == null)
+            throw new InvalidOperationException("Actor requires an active Animator and a SpriteRenderer.");
 
         m_SpriteRenderers = new List<SpriteRenderer>();
         SpriteRenderer[] sprites = this.GetComponentsInChildren<SpriteRenderer>();
@@ -91,38 +102,44 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             }
         }
 
-        if (animator != null)
-        {
-            m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
-        }
+        if (m_actorSprites.idle == null)
+            m_actorSprites.idle = m_actorSprite.sprite;
+        m_actorSprite.sprite = m_actorSprites.idle;
 
-        if (m_actorSprite != null)
-        {
-            if (m_actorSprites.idle == null)
-            {
-                m_actorSprites.idle = m_actorSprite.sprite;
-                //Logging.Instance.Log("Idle sprite is not set for actor. Defaulting to original.", LoggingLevel.Info);
-            }
-
-            m_actorSprite.sprite = m_actorSprites.idle;
-        }
-
+        InitializeActorData();
+        if (!IsAlive)
+            throw new InvalidOperationException("Actor must start with positive health.");
         StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
+        IsInitialized = true;
     }
 
-    protected void InitializeAbilities()
+    protected virtual void InitializeActorData() { }
+
+    protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
-        List<Ability> abilities = new List<Ability>();
-        foreach (var ability in m_Abilities)
+        if (authoredAbilities == null || authoredAbilities.Any(ability => ability == null))
+            throw new InvalidOperationException("Actor ability list is missing or contains an empty entry.");
+
+        m_Abilities = new List<Ability>(authoredAbilities.Count);
+        foreach (Ability authoredAbility in authoredAbilities)
         {
-            abilities.Add(Instantiate(ability));
+            Ability ability = Instantiate(authoredAbility);
+            m_Abilities.Add(ability);
+            ability.Initialize(this, m_HeroManager, m_EnemyManager);
         }
-        m_Abilities = abilities;
+    }
+
+    private void OnDestroy()
+    {
+        if (m_Abilities == null)
+            return;
+        foreach (Ability ability in m_Abilities)
+            Destroy(ability);
     }
 
     public virtual void CastAbility()
     {
-        if (!IsAlive || m_Busy || m_Abilities.Count == 0)
+        if (!IsInitialized || !IsAlive || m_Busy || m_Abilities.Count == 0)
             return;
 
         foreach (var ability in m_Abilities)
