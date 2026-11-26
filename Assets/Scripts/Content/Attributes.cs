@@ -7,6 +7,8 @@ namespace OverlayHeroes.Runtime
 [Serializable]
 public class Attributes
 {
+    internal Attributes Copy() => (Attributes)MemberwiseClone();
+
     [Range(1, 1000)] public int Vitality = 1;
     [Range(1, 1000)] public int Strength = 1;
     [Range(1, 1000)] public int Dexterity = 1;

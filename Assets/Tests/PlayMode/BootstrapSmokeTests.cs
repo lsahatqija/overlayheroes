@@ -132,8 +132,9 @@ namespace OverlayHeroes.Phase0.Tests
             {
                 hero.TriggerAbilityAnimation("Attack", ability);
                 Assert.That(ability.Applied, Is.False, "The effect must still be pending before death.");
-                hero.PreventOneShot = false;
-                hero.TakeDamage(new DamageInfo(hero, hero, 1000000f, 0f, 1f, DamageType.Physical, false));
+                var lethalDamage = new DamageInfo(hero, hero, 1000000f, 0f, 1f, DamageType.Physical, false);
+                hero.TakeDamage(lethalDamage);
+                hero.TakeDamage(lethalDamage);
                 Assert.That(hero.GetCombatantState().IsAlive, Is.False);
                 yield return new WaitForSeconds(1f);
 

@@ -7,6 +7,8 @@ namespace OverlayHeroes.Runtime
 [Serializable]
 public class ActorStats
 {
+    internal ActorStats Copy() => (ActorStats)MemberwiseClone();
+
     public float s_MaximumHealth;
     public float s_HealthRegeneration;
     public float s_MaximumStamina;

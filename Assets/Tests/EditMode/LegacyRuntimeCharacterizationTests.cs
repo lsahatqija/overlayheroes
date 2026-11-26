@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using OverlayHeroes.Combat;
 using OverlayHeroes.Phase0;
 using UnityEngine;
 
@@ -73,10 +74,8 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(stats, "s_MaximumHealth", 100f);
             SetField(stats, "s_PhysicalResistance", 20f);
             SetField(stats, "s_DodgeChance", 0f);
-            SetField(actor, "m_CurrentActorStats", stats);
+            Invoke(actor, "ApplyBaseStats", stats);
             SetField(actor, "animator", actor.GetComponent<Animator>());
-            SetField(actor, "m_IsAlive", true);
-            SetActionStatValue(GetProperty(actor, "m_CurrentHealth"), 100f);
 
             Type damageType = RuntimeType("DamageType");
             object physical = Enum.Parse(damageType, "Physical");
@@ -85,7 +84,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             Invoke(actor, "TakeDamage", damage);
 
-            Assert.That(GetActionStatValue<float>(GetProperty(actor, "m_CurrentHealth")), Is.EqualTo(60f).Within(0.0001f));
+            Assert.That(CurrentHealth(actor), Is.EqualTo(60f).Within(0.0001f));
         }
 
         [Test]
@@ -94,9 +93,6 @@ namespace OverlayHeroes.Phase0.Tests
             Component target = CreateActor("Typed damage target", 100f, 100f);
             Animator animator = target.gameObject.AddComponent<Animator>();
             SetField(target, "animator", animator);
-            object stats = GetField<object>(target, "m_CurrentActorStats");
-            SetField(stats, "s_PhysicalResistance", 0f);
-            SetField(target, "m_IsAlive", true);
             Type damageType = RuntimeType("DamageType");
             object physical = Enum.Parse(damageType, "Physical");
             object damage = Activator.CreateInstance(
@@ -149,7 +145,8 @@ namespace OverlayHeroes.Phase0.Tests
             Component handler = host.AddComponent(RuntimeType("StatusEffectHandler"));
             object stats = New("ActorStats");
             SetField(stats, "s_ResistancePoison", 25f);
-            SetField(actor, "m_CurrentActorStats", stats);
+            SetField(stats, "s_MaximumHealth", 100f);
+            Invoke(actor, "ApplyBaseStats", stats);
             SetField(handler, "self", actor);
 
             Type statusType = RuntimeType("StatusEffectType");
@@ -176,21 +173,89 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(GetActionStatValue<long>(essence), Is.EqualTo(60L));
         }
 
-        private Component CreateActor(string name, float health, float maxHealth)
+        [Test]
+        public void ActorKeepsActiveModifierAndRejectsStatSnapshotWrites()
         {
-            Component actor = CreateComponent("Actor", name);
+            Component actor = CreateActor("Stat owner", 100f, 100f);
+            var state = (CombatantState)Invoke(actor, "GetCombatantState");
+            using (state.Modifiers.Apply(new CombatModifier("test", CombatStat.AttackDamage,
+                       ModifierOperation.Add, 5f, "test", ModifierStackingPolicy.Stack)))
+            {
+                object stats = Invoke(actor, "GetCurrentStats");
+                SetField(stats, "s_AttackDamage", 20f);
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(5f));
+
+                Invoke(actor, "ApplyBaseStats", stats);
+                Assert.That(Invoke(actor, "GetCombatantState"), Is.SameAs(state));
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(25f));
+            }
+
+            Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(20f));
+        }
+
+        [Test]
+        public void LegacyAndComposedDamageUseTheSameEffectiveAttackDamage()
+        {
+            Component attacker = CreateActor("Attacker", 100f, 100f, "Hero");
+            Component defender = CreateActor("Defender", 100f, 100f, "Enemy");
+            Component enemyManager = CreateComponent("EnemyManager", "Enemy manager");
+            IList enemies = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(RuntimeType("Enemy")));
+            enemies.Add(defender);
+            SetAutoProperty(enemyManager, "m_Enemies", enemies);
+            SetAutoProperty(attacker, "m_EnemyManager", enemyManager);
+            SetAutoProperty(defender, "m_EnemyManager", enemyManager);
+            SetField(attacker, "m_CurrentAttributes", New("Attributes"));
+
+            var legacy = ScriptableObject.CreateInstance<OverlayHeroes.Runtime.MeleeStrike>();
+            var composed = ScriptableObject.CreateInstance<OverlayHeroes.Runtime.Ability>();
+            try
+            {
+                legacy.BaseDamage = 10f;
+                legacy.scalingFactor = 0f;
+                composed.targeting.side = OverlayHeroes.Runtime.AbilityTargetSide.Enemies;
+                composed.damage.enabled = true;
+                composed.damage.amount = 10f;
+                composed.damage.scaleWithAttackDamage = true;
+                Invoke(legacy, "Initialize", attacker, null, enemyManager);
+                Invoke(composed, "Initialize", attacker, null, enemyManager);
+
+                using ((IDisposable)Invoke(attacker, "ApplyModifier", new CombatModifier("test", CombatStat.AttackDamage,
+                           ModifierOperation.Add, 2f, "test", ModifierStackingPolicy.Stack)))
+                {
+                    Invoke(legacy, "ResolveEffect");
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(80f));
+                    Invoke(composed, "ResolveEffect");
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(60f));
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(legacy);
+                UnityEngine.Object.DestroyImmediate(composed);
+            }
+        }
+
+        private Component CreateActor(string name, float health, float maxHealth, string type = "Actor")
+        {
+            Component actor = CreateComponent(type, name);
             object stats = New("ActorStats");
             SetField(stats, "s_MaximumHealth", maxHealth);
             SetField(stats, "s_MiracleEfficiency", 1f);
             SetField(stats, "s_DodgeChance", 0f);
-            SetField(actor, "m_CurrentActorStats", stats);
-            SetActionStatValue(GetProperty(actor, "m_CurrentHealth"), health);
+            Invoke(actor, "ApplyBaseStats", stats);
+            if (health < maxHealth)
+            {
+                var state = (CombatantState)Invoke(actor, "GetCombatantState");
+                var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+                resolver.Damage(new DamageRequest(null, state, maxHealth - health, 0f, 1f,
+                    OverlayHeroes.Runtime.DamageType.Physical, false));
+            }
             return actor;
         }
 
         private float CurrentHealth(Component actor)
         {
-            return GetActionStatValue<float>(GetProperty(actor, "m_CurrentHealth"));
+            return ((CombatantState)Invoke(actor, "GetCombatantState")).Health;
         }
 
         private void EnsureLoggingService()

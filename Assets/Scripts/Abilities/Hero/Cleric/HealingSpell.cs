@@ -15,7 +15,7 @@ public class HealingSpell : Ability
 
         foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
         {
-            if (!hero.m_IsAlive) continue;
+            if (!hero.IsAlive) continue;
             // get lowest health hero
             if (hero.HealthPercentage() < target.HealthPercentage() && hero != owner)
                 target = hero;

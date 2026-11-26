@@ -25,7 +25,6 @@ public class Enemy : Actor
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;
 
-        InitializeStats();
         m_Abilities = m_enemyData.abilities;
         InitializeAbilities();
 
@@ -34,7 +33,6 @@ public class Enemy : Actor
             ability.Initialize(this, m_HeroManager, m_EnemyManager);
         }
 
-        m_IsAlive = true;
 
 
         m_enemyLevel = m_LevelManager.GetLevelsCompleted();
@@ -48,10 +46,7 @@ public class Enemy : Actor
     private void UpdateStats(int level)
     {
         m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
-        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level);
-        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
-        RebuildCombatantState();
+        ApplyBaseStats(LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level));
     }
 
     public override void Deinitialize(object parameter)
@@ -59,14 +54,13 @@ public class Enemy : Actor
         base.Deinitialize(parameter);
     }
 
-    public override void Die(object parameter)
+    protected override void Die(DamageInfo damage)
     {
-        if (!m_IsAlive) return;
-        CombatEvents.EnemyDefeated.Publish(parameter as DamageInfo);
+        CombatEvents.EnemyDefeated.Publish(damage);
 
         m_EnemyManager.RemoveEnemyFromParty(this as object);
 
-        base.Die(parameter);
+        base.Die(damage);
     }
 
     public int GetPreferredPosition()

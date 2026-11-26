@@ -12,7 +12,7 @@ public class HolyStrike : Ability
     {
         Actor target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
 
-        if (target == null || !target.m_IsAlive)
+        if (target == null || !target.IsAlive)
             return;
         
         DamageInfo dmgInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);

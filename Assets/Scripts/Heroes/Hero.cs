@@ -39,7 +39,6 @@ public class Hero : Actor
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
 
-        InitializeStats();
         m_Abilities = m_heroData.abilities;
         InitializeAbilities();
 
@@ -49,7 +48,6 @@ public class Hero : Actor
         }
 
         PreventOneShot = true;
-        m_IsAlive = true;
         UpdateStats();
 
 
@@ -83,17 +81,13 @@ public class Hero : Actor
 
         Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel.Value}", LoggingLevel.Verbose);
         m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel.Value - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
-        m_CurrentActorStats = LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel.Value - 1);
-
-        m_CurrentHealth.Value = m_CurrentActorStats.s_MaximumHealth;
-        m_CurrentStamina.Value = m_CurrentActorStats.s_MaximumStamina;
-        RebuildCombatantState();
+        ApplyBaseStats(LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel.Value - 1));
     }
     #endregion
 
-    public override void Die(object parameter)
+    protected override void Die(DamageInfo damage)
     {
-        base.Die(parameter);
+        base.Die(damage);
 
         m_HeroManager.HeroDied(this);
 

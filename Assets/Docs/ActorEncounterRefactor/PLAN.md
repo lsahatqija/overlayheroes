@@ -1,6 +1,6 @@
 # Actor, encounter and authority refactor
 
-Created 2026-11-25. Baseline verification is blocked by authored content and bootstrap failures.
+Created 2026-11-25. Baseline recorded at `60979bb`.
 
 This follow-up plan records the latest critique and user decisions. It does not reuse completion claims from [the older architecture roadmap](../Architecture/README.md). Latest explicit decisions take precedence; unrelated historical proposals are not automatically authorized here.
 
@@ -10,8 +10,8 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 
 | Done | ID | Task | Dependencies | Status | Evidence |
 |---|---|---|---|---|---|
-| [ ] | 01 | [Baseline and contracts](01-baseline.md) | None | blocked | Compilation and Windows x64 build succeeded. Original EditMode 25/26, PlayMode 0/2, content validation 42 errors, four focused regressions inconclusive at recruitment setup. See [verification evidence](01-baseline.md#verification-on-unity-6000326f1). |
-| [ ] | 02 | [Authoritative actor state](02-actor-state.md) | 01 | planned | Pending |
+| [x] | 01 | [Baseline and contracts](01-baseline.md) | None | complete | Compilation and Windows x64 build succeeded. Isolated runs recorded original EditMode 25/26, PlayMode 0/2, and 42 content errors. Four opt-in regressions were inconclusive at recruitment setup. See [verification evidence](01-baseline.md#verification-on-unity-6000326f1). |
+| [x] | 02 | [Authoritative actor state](02-actor-state.md) | 01 | complete | Both focused regressions passed. Windows x64 build succeeded. Isolated runs reproduced the baseline smoke and content failures. [Verification evidence](02-actor-state.md#verification-on-unity-6000326f1). |
 | [ ] | 03 | [Actor initialization and registration](03-actor-readiness.md) | 02 | planned | Pending |
 | [ ] | 04 | [Extract leveling calculations and transaction](04-leveling-service.md) | 02, 03 | planned | Pending |
 | [ ] | 05 | [Atomic death and retirement](05-retirement.md) | 02, 03 | planned | Pending |

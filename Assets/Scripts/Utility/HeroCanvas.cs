@@ -37,13 +37,11 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         m_BleedBar = root.Q("bleed"); m_BleedFill = root.Q("bleedFill");
         // Initialize values
         UpdateLevelText(1);
-        UpdateHealthBar(m_Hero.HealthPercentage());
-        UpdateStaminaBar(m_Hero.StaminaPercentage());
+        UpdateResourceBars();
 
         // Subscribe to events
         m_Hero.currentLevel.OnValueChanged += UpdateLevelText;
-        m_Hero.m_CurrentHealth.OnValueChanged += UpdateHealthBar;
-        m_Hero.m_CurrentStamina.OnValueChanged += UpdateStaminaBar;
+        m_Hero.ResourcesChanged += UpdateResourceBars;
         m_StatusEffectHandler.MetersChanged += UpdateStatusMeters;
         UpdateStatusMeters();
     }
@@ -53,8 +51,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     private void OnDestroy()
     {
         m_Hero.currentLevel.OnValueChanged -= UpdateLevelText;
-        m_Hero.m_CurrentHealth.OnValueChanged -= UpdateHealthBar;
-        m_Hero.m_CurrentStamina.OnValueChanged -= UpdateStaminaBar;
+        m_Hero.ResourcesChanged -= UpdateResourceBars;
         m_StatusEffectHandler.MetersChanged -= UpdateStatusMeters;
     }
 
@@ -66,13 +63,9 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         }
     }
 
-    void UpdateHealthBar(float health)
+    void UpdateResourceBars()
     {
         ToolkitView.SetPercentFill(m_HealthFill, m_Hero.HealthPercentage());
-    }
-
-    void UpdateStaminaBar(float stamina)
-    {
         ToolkitView.SetPercentFill(m_StaminaFill, m_Hero.StaminaPercentage());
     }
 
