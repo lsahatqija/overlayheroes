@@ -8,7 +8,7 @@ Move level/stat/attribute calculations out of Actor/Hero/Enemy into a service re
 
 ## Implementation notes
 
-Reuse LevelUtils formulas initially. Spawn passes enemy scaling inputs rather than Enemy querying LevelManager. Validate/calculate paid hero requests before committing charge and application. Apply resource restoration from DECISIONS.md while preserving modifiers.
+Reuse LevelUtils formulas initially. Spawn passes enemy scaling inputs rather than Enemy querying LevelManager. Validate/calculate paid hero requests before committing charge and application. Apply the approved restoration formula through `LevelUpRestoration` for each resource while preserving modifiers.
 
 ## Acceptance criteria
 
