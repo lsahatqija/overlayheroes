@@ -14,6 +14,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 02 | [Authoritative actor state](02-actor-state.md) | 01 | complete | Both focused regressions passed. Windows x64 build succeeded. Isolated runs reproduced the baseline smoke and content failures. [Verification evidence](02-actor-state.md#verification-on-unity-6000326f1). |
 | [x] | 03 | [Actor initialization and registration](03-actor-readiness.md) | 02 | complete | Three focused PlayMode tests passed and Windows x64 build succeeded. Existing isolated-project failures matched the baseline. [Verification evidence](03-actor-readiness.md#verification-on-unity-6000326f1). |
 | [x] | 04 | [Extract leveling calculations and transaction](04-leveling-service.md) | 02, 03 | complete | EditMode 28/28 including content validation. PlayMode 7 passed, 4 opt-in skipped. Windows x64 build succeeded. [Verification evidence](04-leveling-service.md#verification-on-unity-6000326f1). |
+| [ ] | 04.5 | [Attribute, stat, and leveling system](04.5-leveling-system.md) | 04 | planned | Design and implementation sequence recorded. |
 | [ ] | 05 | [Atomic death and retirement](05-retirement.md) | 02, 03 | planned | Pending |
 | [ ] | 06 | [Owned casts and locked targeting](06-cast-runtime.md) | 02, 05 | planned | Pending |
 | [ ] | 07 | [Explicit activity and regeneration](07-regeneration.md) | 02, 06 | planned | Pending |
