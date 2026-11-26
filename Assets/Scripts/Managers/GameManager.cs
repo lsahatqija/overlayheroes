@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting;
     internal void NotifyWaveSpawned() => waitingForNextWave = false;
     internal int CompletedLevels => m_LevelManager.GetLevelsCompleted();
+    internal EconomyManager Economy => m_EconomyManager;
 
     protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
     {

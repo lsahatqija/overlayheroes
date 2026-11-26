@@ -16,6 +16,7 @@ public class HeroData : ScriptableObject
     public AttributeList SecondaryAttribute;
     public AttributeList TertiaryAttribute;
     public HeroType HeroType;
+    [Min(0)] public int recruitmentEssenceCost;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector
 
     [Tooltip("The hero's position preference in the team. 1 is the most forward position, 16 is the most back position.")]

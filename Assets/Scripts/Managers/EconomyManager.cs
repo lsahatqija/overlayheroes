@@ -68,7 +68,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
     public bool TryLevelUp(Hero hero) => LevelingService.TryPurchaseLevel(hero, this);
 
-    internal bool TryCommitLevelUpCharge(int cost)
+    internal bool TryCommitEssenceCharge(int cost)
     {
         if (Essence.Value < cost)
             return false;

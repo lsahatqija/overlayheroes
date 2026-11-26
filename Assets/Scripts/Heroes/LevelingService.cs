@@ -63,7 +63,7 @@ namespace OverlayHeroes.Runtime
             hero.LevelingInProgress = true;
             try
             {
-                if (economy != null && !economy.TryCommitLevelUpCharge(EssenceCost(hero.currentLevel.Value)))
+                if (economy != null && !economy.TryCommitEssenceCharge(EssenceCost(hero.currentLevel.Value)))
                     return false;
 
                 hero.ApplyLevelUp(targetLevel, result.Attributes, result.Stats, result.NextCost);

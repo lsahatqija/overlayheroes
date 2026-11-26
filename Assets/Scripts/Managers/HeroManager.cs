@@ -69,14 +69,36 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             return;
         }
 
+        int cost = GetRecruitmentCost(prefab);
+        EconomyManager economy = m_GameManager.Economy;
+        if (cost > 0 && (economy == null || economy.Essence.Value < cost))
+            return;
+
         if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[m_Party.Count].position,
                 m_GameSettings.gameSettings.CharacterSize, out Hero hero, initialLevel))
             return;
 
+        if (cost > 0 && !economy.TryCommitEssenceCharge(cost))
+        {
+            GameManager.DiscardActor(hero);
+            return;
+        }
+
         m_Party.Add(hero);
         OrderHeroes();
 
+        if (cost > 0)
+            economy.Essence.NotifyCommittedValue();
         RuntimeEvents.HeroRecruited.Publish(hero);
+    }
+
+    private int GetRecruitmentCost(GameObject prefab)
+    {
+        if (m_Party.Count == 0 || prefab == null || !prefab.TryGetComponent(out Hero hero))
+            return 0;
+
+        HeroData data = hero.GetHeroData();
+        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
     }
 
     public void ResizeHeroes(float _)

@@ -244,6 +244,40 @@ namespace OverlayHeroes.Phase0.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator RecruitmentWaivesFirstCostAndChargesOnlySuccessfulAdditionalRecruits()
+        {
+            Hero template = Template<Hero>("Recruitment hero");
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            data.recruitmentEssenceCost = 30;
+            SetField(template, "m_heroData", data);
+
+            heroes.AddHeroToParty(template.gameObject);
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
+            Assert.That(economy.Essence.Value, Is.Zero);
+            heroes.AddHeroToParty(template.gameObject);
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
+
+            economy.Essence.Value = 50;
+            data.abilities = null;
+            LogAssert.Expect(LogType.Warning, "Cannot spawn Recruitment hero: Actor ability list is missing or contains an empty entry.");
+            heroes.AddHeroToParty(template.gameObject);
+            Assert.That(economy.Essence.Value, Is.EqualTo(50));
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
+
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            long publishedBalance = -1;
+            using (RuntimeEvents.HeroRecruited.Subscribe(_ => publishedBalance = economy.Essence.Value))
+                heroes.AddHeroToParty(template.gameObject);
+
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(2));
+            Assert.That(publishedBalance, Is.EqualTo(20));
+            yield return null;
+        }
+
         private Enemy EnemyTemplate(string name, int preference)
         {
             var template = Template<Enemy>(name);

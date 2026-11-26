@@ -14,6 +14,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     Label levelCost;
     Button button;
+    Button menuButton;
     VisualElement root;
     VisualElement actions;
     VisualElement confirmation;
@@ -36,7 +37,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         actorRenderer = hero.GetComponentInChildren<SpriteRenderer>();
         if (actorRenderer == null)
             actorRenderer = hero.GetComponentInChildren<Renderer>();
-        root.Q<Button>("menuButton").clicked += ToggleActions;
+        menuButton = root.Q<Button>("menuButton");
+        menuButton.clicked += ToggleActions;
         VisualElement levelUpControl = root.Q("levelUpControl");
         levelUpControl.RegisterCallback<PointerEnterEvent>(_ =>
         {
@@ -67,7 +69,15 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         RefreshUpgradeButton();
         ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
         root.EnableInClassList("is-actor-hovered", IsPointerOverActor());
+        if (openMenu == this && !IsMenuButtonVisible())
+            CloseMenu();
     }
+
+    bool IsMenuButtonVisible() =>
+        menuButton.panel != null && menuButton.visible &&
+        root.style.display != DisplayStyle.None && root.resolvedStyle.display != DisplayStyle.None &&
+        menuButton.resolvedStyle.display != DisplayStyle.None && menuButton.resolvedStyle.opacity > 0f &&
+        menuButton.worldBound.Overlaps(menuButton.panel.visualTree.worldBound);
 
     void RefreshAnchor() => anchorOffset = ToolkitView.ActorTop(hero) - hero.transform.position;
 
@@ -101,6 +111,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     void ToggleActions()
     {
+        if (!IsMenuButtonVisible())
+            return;
         bool opening = actions.ClassListContains("is-hidden");
         if (opening && openMenu != null && openMenu != this) openMenu.SetActionsOpen(false);
         SetActionsOpen(opening);
@@ -109,11 +121,17 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     void SetActionsOpen(bool open)
     {
         ToolkitView.SetVisible(actions, open);
-        if (!open) ToolkitView.SetVisible(confirmation, false);
+        if (!open)
+        {
+            ToolkitView.SetVisible(confirmation, false);
+            ToolkitView.SetVisible(levelCost, false);
+        }
         openMenu = open ? this : openMenu == this ? null : openMenu;
     }
 
     public void CloseMenu() => SetActionsOpen(false);
+
+    void OnDisable() => CloseMenu();
 
     void ConfirmDismiss()
     {
