@@ -23,7 +23,7 @@ public class DirgeOfDissonance : Ability
             CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+                statusEffectDuration, statusEffectTick, scaledBuildup);
             CombatEvents.ApplyStatus(statusEffectInfo);
         }
 

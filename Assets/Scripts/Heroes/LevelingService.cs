@@ -1,42 +1,60 @@
 using System;
+using System.Numerics;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
     public static class LevelingService
     {
-        internal static (Attributes Attributes, ActorStats Stats, int NextCost) CalculateHero(HeroData data, int level)
+        internal static (Attributes Attributes, ActorStats Stats, BigInteger NextCost) CalculateHero(HeroData data, int level,
+            Attributes current = null, int currentLevel = 1, AttributeList choice = AttributeList.None)
         {
             if (data == null || data.heroAttributes == null || data.baseStats == null)
                 throw new InvalidOperationException("Hero data, attributes, or base stats are missing.");
             if (level < 1)
                 throw new ArgumentOutOfRangeException(nameof(level));
 
-            int growthLevel = level - 1;
-            Attributes attributes = LevelUtils.LevelAttributes(data.heroAttributes, growthLevel,
-                data.PrimaryAttribute, data.SecondaryAttribute, data.TertiaryAttribute);
-            ActorStats stats = LevelUtils.LevelActorStats(data.baseStats, attributes, growthLevel);
-            return (attributes, stats, EssenceCost(level));
+            Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level, current, currentLevel, choice);
+            return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes), ActorProgression.Cost(level));
         }
 
-        internal static (Attributes Attributes, ActorStats Stats, int Reward) CalculateEnemy(EnemyData data, int scalingLevel,
-            float essenceMultiplier)
+        internal static (Attributes Attributes, ActorStats Stats, BigInteger Reward) CalculateEnemy(EnemyData data, int level, float difficulty)
         {
             if (data == null || data.enemyAttributes == null || data.baseStats == null)
                 throw new InvalidOperationException("Enemy data, attributes, or base stats are missing.");
-            if (scalingLevel < 0)
-                throw new ArgumentOutOfRangeException(nameof(scalingLevel));
-
-            Attributes attributes = LevelUtils.LevelAttributesGeneric(data.enemyAttributes, scalingLevel);
-            // Enemy stats historically use authored attributes, while the displayed attributes scale separately.
-            ActorStats stats = LevelUtils.LevelActorStats(data.baseStats, data.enemyAttributes, scalingLevel);
-            return (attributes, stats, (int)(data.essenceReward + Mathf.Pow(scalingLevel, essenceMultiplier)));
+            Attributes attributes = ActorProgression.Allocate(data.enemyAttributes, data.idealAllocation, level);
+            ActorStats stats = ActorProgression.Derive(data.baseStats, data.enemyAttributes, attributes);
+            stats.s_MaximumHealth *= difficulty;
+            stats.s_AttackDamage *= difficulty;
+            stats.s_ArcaneEfficiency *= difficulty;
+            stats.s_HolyPower *= difficulty;
+            stats.s_AlchemyEfficiency *= difficulty;
+            BigInteger reward = (BigInteger)Math.Max(0, data.essenceReward) * (4 + (int)data.EnemyType) * (level + 9L) / 56;
+            reward = ActorProgression.ScaleReward(reward, level);
+            return (attributes, stats, reward);
         }
 
         public static bool TryGrantLevels(Hero hero, int levels) => TryApplyLevels(hero, levels, null);
 
-        internal static bool TryPurchaseLevel(Hero hero, EconomyManager economy) =>
-            TryApplyLevels(hero, 1, economy);
+        internal static bool TryPurchaseLevel(Hero hero, EconomyManager economy, AttributeList choice = AttributeList.None) =>
+            TryApplyLevels(hero, 1, economy, choice);
+
+        internal static ActorStats Preview(Hero hero, AttributeList choice)
+        {
+            int level = hero.currentLevel.Value;
+            HeroData data = hero.GetHeroData();
+            Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level + 1,
+                hero.GetAttributes(), level, choice);
+            ActorStats stats = ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes);
+            return hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(stats), stats);
+        }
+
+        internal static AttributeList Recommend(Hero hero)
+        {
+            HeroData data = hero.GetHeroData();
+            return ActorProgression.Recommend(data.heroAttributes, hero.GetAttributes(),
+                ActorProgression.Weights(data.heroAttributes, data.idealAllocation), hero.currentLevel.Value);
+        }
 
         internal static bool CanLevel(Hero hero) =>
             hero != null && hero.IsInitialized && hero.IsAlive && hero.isActiveAndEnabled &&
@@ -44,9 +62,11 @@ namespace OverlayHeroes.Runtime
             hero.m_GameManager != null && !hero.m_GameManager.IsEncounterResting &&
             hero.currentLevel.Value >= 1 && hero.currentLevel.Value < int.MaxValue;
 
-        private static bool TryApplyLevels(Hero hero, int levels, EconomyManager economy)
+        private static bool TryApplyLevels(Hero hero, int levels, EconomyManager economy, AttributeList choice = AttributeList.None)
         {
             if (!CanLevel(hero) || hero.LevelingInProgress || levels <= 0 ||
+                (choice != AttributeList.None && Array.IndexOf(Attributes.Kinds, choice) < 0) ||
+                (economy != null && economy.Essence.Value < hero.requiredEssence) ||
                 levels > int.MaxValue - hero.currentLevel.Value)
                 return false;
 
@@ -55,7 +75,7 @@ namespace OverlayHeroes.Runtime
                 return false;
 
             int targetLevel = hero.currentLevel.Value + levels;
-            var result = CalculateHero(data, targetLevel);
+            var result = CalculateHero(data, targetLevel, hero.GetAttributes(), hero.currentLevel.Value, choice);
             if (!(result.Stats.s_MaximumHealth > 0f) || float.IsInfinity(result.Stats.s_MaximumHealth) ||
                 !(result.Stats.s_MaximumStamina >= 0f) || float.IsInfinity(result.Stats.s_MaximumStamina))
                 return false;
@@ -63,7 +83,7 @@ namespace OverlayHeroes.Runtime
             hero.LevelingInProgress = true;
             try
             {
-                if (economy != null && !economy.TryCommitEssenceCharge(EssenceCost(hero.currentLevel.Value)))
+                if (economy != null && !economy.TryCommitEssenceCharge(hero.requiredEssence))
                     return false;
 
                 hero.ApplyLevelUp(targetLevel, result.Attributes, result.Stats, result.NextCost);
@@ -77,8 +97,6 @@ namespace OverlayHeroes.Runtime
             }
         }
 
-        private static int EssenceCost(int level) =>
-            (int)Math.Min(int.MaxValue, (double)(100f * Mathf.Pow(level, 1.15f)));
     }
 
     internal static class LevelUpRestoration

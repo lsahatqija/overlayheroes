@@ -13,11 +13,11 @@ public class Enemy : Actor
 
     protected override void InitializeActorData(int initialLevel, int? enemyScalingLevel)
     {
-        var result = LevelingService.CalculateEnemy(m_enemyData, enemyScalingLevel ?? (initialLevel - 1), essenceMultiplier);
+        var result = LevelingService.CalculateEnemy(m_enemyData, initialLevel, m_EnemyManager.Difficulty);
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;
         m_CurrentAttributes = result.Attributes;
-        essenceValue = result.Reward;
+        EssenceReward = result.Reward;
         ApplyBaseStats(result.Stats);
         currentLevel.Value = initialLevel;
         InitializeAbilities(m_enemyData.abilities);

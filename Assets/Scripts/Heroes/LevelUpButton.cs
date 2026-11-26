@@ -18,6 +18,9 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     VisualElement root;
     VisualElement actions;
     VisualElement confirmation;
+    VisualElement allocation;
+    Label allocationCost;
+    readonly System.Collections.Generic.List<Button> allocationChoices = new System.Collections.Generic.List<Button>();
     DismissButton dismissButton;
     Renderer actorRenderer;
     Vector3 anchorOffset;
@@ -33,6 +36,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         button = root.Q<Button>("levelUp");
         actions = root.Q("actions");
         confirmation = root.Q("dismissConfirmation");
+        BuildAllocationPanel();
         dismissButton = hero.GetComponentInChildren<DismissButton>(true);
         actorRenderer = hero.GetComponentInChildren<SpriteRenderer>();
         if (actorRenderer == null)
@@ -71,6 +75,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         root.EnableInClassList("is-actor-hovered", IsPointerOverActor());
         if (openMenu == this && !IsMenuButtonVisible())
             CloseMenu();
+        else if (!allocation.ClassListContains("is-hidden"))
+            RefreshAllocationPanel();
     }
 
     bool IsMenuButtonVisible() =>
@@ -125,6 +131,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         {
             ToolkitView.SetVisible(confirmation, false);
             ToolkitView.SetVisible(levelCost, false);
+            ToolkitView.SetVisible(allocation, false);
         }
         openMenu = open ? this : openMenu == this ? null : openMenu;
     }
@@ -145,9 +152,101 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     private void OnButtonClicked()
     {
-        m_EconomyManager.TryLevelUp(hero);
+        switch (hero.m_HeroManager.Leveling)
+        {
+            case LevelingMethod.Manual:
+                ToolkitView.SetVisible(confirmation, false);
+                ToolkitView.SetVisible(allocation, allocation.ClassListContains("is-hidden"));
+                RefreshAllocationPanel();
+                break;
+            case LevelingMethod.SemiAutomatic:
+                Purchase(AttributeList.None);
+                break;
+        }
+    }
+
+    void BuildAllocationPanel()
+    {
+        allocation = new VisualElement { name = "attributeAllocation" };
+        allocation.AddToClassList("rpg-panel");
+        allocation.AddToClassList("attribute-allocation");
+        allocationCost = new Label();
+        allocation.Add(allocationCost);
+        foreach (AttributeList attribute in Attributes.Kinds)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("allocation-row");
+            var label = new Label(attribute.ToString()) { name = attribute.ToString() };
+            var add = new Button(() => Purchase(attribute)) { text = "+" };
+            add.AddToClassList("rpg-button");
+            StatDisplay.AddTooltip(add, () => PreviewText(attribute));
+            StatDisplay.AddTooltip(label, () => PreviewText(attribute));
+            allocationChoices.Add(add);
+            row.Add(label);
+            row.Add(add);
+            allocation.Add(row);
+        }
+
+        var automatic = new Button(() => Purchase(AttributeList.None)) { text = "Auto" };
+        automatic.AddToClassList("rpg-button");
+        StatDisplay.AddTooltip(automatic, () => $"Auto selects {LevelingService.Recommend(hero)}.\n{PreviewText(AttributeList.None)}");
+        allocationChoices.Add(automatic);
+        allocation.Add(automatic);
+        root.Add(allocation);
+    }
+
+    void RefreshAllocationPanel()
+    {
+        if (hero.m_HeroManager.Leveling != LevelingMethod.Manual || !hero.CanLevelUp)
+        {
+            ToolkitView.SetVisible(allocation, false);
+            return;
+        }
+
+        Attributes attributes = hero.GetAttributes();
+        foreach (AttributeList attribute in Attributes.Kinds)
+            allocation.Q<Label>(attribute.ToString()).text = $"{attribute} {attributes[attribute]}";
+        allocationCost.text = $"{hero.requiredEssence:N0} Essence";
+        bool canPurchase = CanPurchase();
+        foreach (Button choice in allocationChoices)
+            choice.SetEnabled(canPurchase);
+        if (root.panel == null)
+            return;
+
+        Rect bounds = root.panel.visualTree.worldBound;
+        Rect anchor = root.worldBound;
+        allocation.style.left = anchor.xMax + 230f < bounds.xMax ? 104f : -214f;
+        float height = float.IsNaN(allocation.layout.height) ? 0f : allocation.layout.height;
+        allocation.style.top = Mathf.Clamp(anchor.yMin + 24f, bounds.yMin,
+            Mathf.Max(bounds.yMin, bounds.yMax - height)) - anchor.yMin;
+    }
+
+    string PreviewText(AttributeList choice)
+    {
+        if (!hero.CanLevelUp)
+            return string.Empty;
+        AttributeList attribute = choice == AttributeList.None ? LevelingService.Recommend(hero) : choice;
+        var before = new System.Collections.Generic.List<(string Name, string Value, string Help)>(
+            StatDisplay.Rows(hero.GetCurrentStats()));
+        var lines = new System.Collections.Generic.List<string> { StatDisplay.AttributeHelp(attribute) };
+        int index = 0;
+        foreach (var after in StatDisplay.Rows(LevelingService.Preview(hero, attribute)))
+        {
+            if (after.Value != before[index].Value)
+                lines.Add($"{after.Name} {before[index].Value} → {after.Value}");
+            index++;
+        }
+        return string.Join("\n", lines);
+    }
+
+    void Purchase(AttributeList choice)
+    {
+        if (m_EconomyManager.TryLevelUp(hero, choice))
+            ToolkitView.SetVisible(allocation, false);
         UpdateCostText();
     }
+
+    bool CanPurchase() => hero.CanLevelUp && m_EconomyManager.Essence.Value >= hero.requiredEssence;
 
     public void UpdateCostText()
     {
@@ -156,7 +255,12 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     void RefreshUpgradeButton()
     {
-        bool canPurchase = hero.CanLevelUp && m_EconomyManager.Essence.Value >= hero.requiredEssence;
+        bool canPurchase = hero.m_HeroManager.Leveling switch
+        {
+            LevelingMethod.Manual => hero.CanLevelUp,
+            LevelingMethod.SemiAutomatic => CanPurchase(),
+            _ => false
+        };
         if (button.enabledSelf != canPurchase)
             button.SetEnabled(canPurchase);
     }

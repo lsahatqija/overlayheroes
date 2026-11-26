@@ -15,6 +15,10 @@
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:Toggle name="showDialogue" class="rpg-toggle" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="LEVELING" class="setting-label" /><ui:DropdownField name="leveling" class="rpg-dropdown" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Button name="sellLoot" text="Sell loot" class="rpg-button" /><ui:Label name="lootValue" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="LANGUAGE" class="setting-label" /><ui:DropdownField name="language" class="rpg-dropdown" /></ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>

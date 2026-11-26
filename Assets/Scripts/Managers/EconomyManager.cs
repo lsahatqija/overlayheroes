@@ -1,5 +1,7 @@
 using Sisus.Init;
 using System;
+using System.Numerics;
+using System.Collections.Generic;
 using UnityEngine;
 using OverlayHeroes.Progression;
 
@@ -12,7 +14,9 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     GameSettings m_GameSettings;
 
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
-    public ActionStat<long> Essence { get; private set; } = new ActionStat<long>();
+    public ActionStat<BigInteger> Essence { get; } = new ActionStat<BigInteger>();
+    private readonly List<FoundItem> items = new List<FoundItem>();
+    public IReadOnlyList<FoundItem> Items => items.AsReadOnly();
     public float EssenceScaling { get; private set; } = 1f;
     IDisposable enemyDefeatedSubscription;
 
@@ -28,6 +32,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         // Load saved gold and Essence from persistent storage.
         Gold.Value = 0;
         Essence.Value = 0;
+        items.Clear();
 
         // Subscribe to relevant events
         enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(EarnEssence);
@@ -45,39 +50,52 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
     public void EarnEssence(DamageInfo damageInfo)
     {
-        if (damageInfo == null || damageInfo.Attacker == null || !(damageInfo.Attacker is Hero))
+        if (damageInfo?.Attacker is not Hero hero || damageInfo.Target is not Enemy enemy)
             return;
-        var wallet = new EssenceWallet(Essence.Value);
-        wallet.Earn((long)(damageInfo.Target.essenceValue * EssenceScaling));
-        Essence.Value = wallet.Balance;
 
-    }
-
-    public bool TrySpendEssence(long amount)
-    {
-        var wallet = new EssenceWallet(Essence.Value);
-        if (wallet.TrySpend(amount))
+        int scale = Mathf.Max(0, Mathf.RoundToInt(EssenceScaling * 1000f));
+        BigInteger reward = enemy.EssenceReward * scale / 1000;
+        float discovery = hero.CombatantState.GetStat(OverlayHeroes.Combat.CombatStat.Discovery);
+        if (UnityEngine.Random.value < discovery)
         {
-            Essence.Value = wallet.Balance;
-            return true;
+            var catalog = RuntimeAssets.Catalog?.items?.BaseItems;
+            ItemBaseAsset item = catalog != null && catalog.Count > 0
+                ? catalog[UnityEngine.Random.Range(0, catalog.Count)] : null;
+            if (item != null && UnityEngine.Random.value < .5f)
+                items.Add(new FoundItem(item, enemy.currentLevel.Value));
+            else
+                reward += reward / 2;
         }
+        Essence.Value += reward;
 
-        Logging.Instance.Log("Not enough Essence to spend.", LoggingLevel.Verbose);
-        return false;
     }
 
-    public bool TryLevelUp(Hero hero) => LevelingService.TryPurchaseLevel(hero, this);
-
-    internal bool TryCommitEssenceCharge(int cost)
+    public bool TrySellItem(FoundItem item)
     {
-        if (Essence.Value < cost)
+        if (!items.Remove(item))
+            return false;
+        Essence.Value += item.SaleValue;
+        return true;
+    }
+
+    public bool TrySpendEssence(BigInteger amount)
+    {
+        if (!TryCommitEssenceCharge(amount))
+            return false;
+        Essence.NotifyCommittedValue();
+        return true;
+    }
+
+    public bool TryLevelUp(Hero hero) => TryLevelUp(hero, AttributeList.None);
+
+    public bool TryLevelUp(Hero hero, AttributeList choice) => LevelingService.TryPurchaseLevel(hero, this, choice);
+
+    internal bool TryCommitEssenceCharge(BigInteger cost)
+    {
+        if (cost.Sign < 0 || Essence.Value < cost)
             return false;
 
-        var wallet = new EssenceWallet(Essence.Value);
-        if (!wallet.TrySpend(cost))
-            return false;
-
-        Essence.SetWithoutNotify(wallet.Balance);
+        Essence.SetWithoutNotify(Essence.Value - cost);
         return true;
     }
 
@@ -85,6 +103,21 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     {
         enemyDefeatedSubscription?.Dispose();
     }
+}
+
+public sealed class FoundItem
+{
+    internal FoundItem(ItemBaseAsset definition, int level)
+    {
+        Definition = definition;
+        Level = level;
+        BigInteger baseValue = (BigInteger)Math.Max(0, definition.essenceSaleValue) * (level + 9L) / 10;
+        SaleValue = ActorProgression.ScaleReward(baseValue, level);
+    }
+
+    public ItemBaseAsset Definition { get; }
+    public int Level { get; }
+    public BigInteger SaleValue { get; }
 }
 
 public class ActionStat<T>

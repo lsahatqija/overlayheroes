@@ -46,6 +46,16 @@ MonoBehaviour:
     Willpower: 3
     Constitution: 1
     Luck: 1
+  idealAllocation:
+    Vitality: 8
+    Strength: 8
+    Dexterity: 16
+    Intelligence: 30
+    Faith: 8
+    Endurance: 8
+    Willpower: 21
+    Constitution: 8
+    Luck: 8
   PrimaryAttribute: 4
   SecondaryAttribute: 7
   TertiaryAttribute: 3

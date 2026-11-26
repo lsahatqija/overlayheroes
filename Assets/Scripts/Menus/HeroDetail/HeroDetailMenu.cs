@@ -42,40 +42,32 @@ public class HeroDetailMenu : Menu
         heroClass.text = data.HeroClass.ToString(); heroName.text = data.HeroName; heroTitle.text = data.HeroTitle;
         Sprite fallback = hero.GetComponentInChildren<SpriteRenderer>()?.sprite;
         ToolkitView.SetSprite(heroPortrait, data.detailArt != null ? data.detailArt : fallback);
-        SetHeroAttributes(hero.GetAttributes()); SetHeroStats(hero.GetCurrentStats()); SetAbilities(data.abilities);
+        if (hero.CombatantState == null)
+        {
+            var starting = LevelingService.CalculateHero(data, 1);
+            SetHeroAttributes(starting.Attributes);
+            SetHeroStats(hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(starting.Stats), starting.Stats));
+        }
+        else
+        {
+            SetHeroAttributes(hero.GetAttributes());
+            SetHeroStats(hero.GetCurrentStats());
+        }
+        SetAbilities(data.abilities);
     }
 
-    void SetHeroAttributes(Attributes value)
-    {
-        attributes.Clear();
-        Add(attributes, $"STR {value.Strength}", $"DEX {value.Dexterity}", $"INT {value.Intelligence}",
-            $"FAI {value.Faith}", $"VIT {value.Vitality}", $"END {value.Endurance}",
-            $"WIL {value.Willpower}", $"CON {value.Constitution}", $"LCK {value.Luck}");
-    }
+    void SetHeroAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
 
-    void SetHeroStats(ActorStats value)
-    {
-        stats.Clear();
-        Add(stats, $"Health: {value.s_MaximumHealth}", $"HP regen: {value.s_HealthRegeneration}/s",
-            $"Stamina: {value.s_MaximumStamina}", $"SP regen: {value.s_StaminaRegeneration}/s",
-            $"Damage: {value.s_AttackDamage * 100f}%", $"Speed: {value.s_AttackSpeed * 100f}%",
-            $"Crit: {value.s_CriticalChance * 100f}%", $"Crit X: {value.s_CriticalDamageMultiplier * 100f}%",
-            $"Dodge: {value.s_DodgeChance * 100f}%", $"Arcane: {value.s_ArcaneEfficiency * 100f}%",
-            $"Miracles: {value.s_MiracleEfficiency * 100f}%", $"Alchemy: {value.s_AlchemyEfficiency * 100f}%",
-            $"Physical DEF: {value.s_PhysicalResistance}%", $"Arcane DEF: {value.s_ArcaneResistance}%",
-            $"Miracle DEF: {value.s_MiracleResistance}%", $"Curse Resist: {value.s_ResistanceCurse}%",
-            $"Freeze Resist: {value.s_ResistanceFreeze}%", $"Poison Resist: {value.s_ResistancePoison}%",
-            $"Bleed Resist: {value.s_ResistanceBleed}%", $"Discovery: {value.s_ItemDropChance * 100f}%");
-    }
+    void SetHeroStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
 
-    void SetAbilities(List<Ability> values)
+        void SetAbilities(List<Ability> values)
     {
         abilities.Clear();
         foreach (Ability ability in values)
         {
             VisualElement row = new VisualElement(); row.AddToClassList("hero-ability");
             VisualElement icon = new VisualElement(); icon.AddToClassList("ability-icon"); ToolkitView.SetSprite(icon, ability.icon);
-            row.Add(icon); row.Add(new Label($"{ability.abilityName}\n{ability.damageType} {ability.BaseDamage}\n{ability.scalingAttribute}")); abilities.Add(row);
+            row.Add(icon); row.Add(new Label($"{ability.abilityName}\n{ability.damageType} {ability.BaseDamage}\n{ability.power} Power{(ability.scalingAttribute == AttributeList.None ? "" : $" + {ability.scalingAttribute}")}")); abilities.Add(row);
         }
     }
 

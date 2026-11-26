@@ -66,7 +66,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void PhysicalDamageUsesPercentageResistance()
+        public void PhysicalDamageUsesArmorCurve()
         {
             Component actor = CreateComponent("Actor", "Damage target");
             actor.gameObject.AddComponent<Animator>();
@@ -84,7 +84,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             Invoke(actor, "TakeDamage", damage);
 
-            Assert.That(CurrentHealth(actor), Is.EqualTo(60f).Within(0.0001f));
+            Assert.That(CurrentHealth(actor), Is.EqualTo(58.33333f).Within(0.0001f));
         }
 
         [Test]
@@ -138,7 +138,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void StatusBuildupIsReducedByTheMatchingPercentageResistance()
+        public void StatusBuildupUsesMatchingResistanceRating()
         {
             GameObject host = CreateObject("Status host", false);
             Component actor = host.AddComponent(RuntimeType("Actor"));
@@ -156,7 +156,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             Invoke(handler, "ApplyMeter", effect);
 
-            Assert.That((float)GetProperty(handler, "m_PoisonMeter"), Is.EqualTo(30f).Within(0.0001f));
+            Assert.That((float)GetProperty(handler, "m_PoisonMeter"), Is.EqualTo(32f).Within(0.0001f));
         }
 
         [Test]
@@ -164,13 +164,15 @@ namespace OverlayHeroes.Phase0.Tests
         {
             Component economy = CreateComponent("EconomyManager", "Economy manager", false);
             object essence = GetProperty(economy, "Essence");
-            SetActionStatValue(essence, 100L);
+            var initial = new System.Numerics.BigInteger(100);
+            var charge = new System.Numerics.BigInteger(40);
+            SetActionStatValue(essence, initial);
 
-            Assert.That(Invoke(economy, "TrySpendEssence", 40L), Is.True);
-            Assert.That(GetActionStatValue<long>(essence), Is.EqualTo(60L));
+            Assert.That(Invoke(economy, "TrySpendEssence", charge), Is.True);
+            Assert.That(GetActionStatValue<System.Numerics.BigInteger>(essence), Is.EqualTo(initial - charge));
 
-            Assert.That(Invoke(economy, "TrySpendEssence", 100L), Is.False);
-            Assert.That(GetActionStatValue<long>(essence), Is.EqualTo(60L));
+            Assert.That(Invoke(economy, "TrySpendEssence", initial), Is.False);
+            Assert.That(GetActionStatValue<System.Numerics.BigInteger>(essence), Is.EqualTo(initial - charge));
         }
 
         [Test]
@@ -194,7 +196,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void LegacyAndComposedDamageUseTheSameEffectiveAttackDamage()
+        public void LegacyAndComposedAbilitiesUseTheirSelectedPowerAndOptionalAttribute()
         {
             Component attacker = CreateActor("Attacker", 100f, 100f, "Hero");
             Component defender = CreateActor("Defender", 100f, 100f, "Enemy");
@@ -215,17 +217,21 @@ namespace OverlayHeroes.Phase0.Tests
                 composed.targeting.side = OverlayHeroes.Runtime.AbilityTargetSide.Enemies;
                 composed.damage.enabled = true;
                 composed.damage.amount = 10f;
-                composed.damage.scaleWithAttackDamage = true;
+                composed.power = OverlayHeroes.Runtime.AbilityPower.Arcane;
+                composed.scalingAttribute = OverlayHeroes.Runtime.AttributeList.Strength;
+                composed.scalingFactor = .5f;
                 Invoke(legacy, "Initialize", attacker, null, enemyManager);
                 Invoke(composed, "Initialize", attacker, null, enemyManager);
 
                 using ((IDisposable)Invoke(attacker, "ApplyModifier", new CombatModifier("test", CombatStat.AttackDamage,
                            ModifierOperation.Add, 2f, "test", ModifierStackingPolicy.Stack)))
+                using ((IDisposable)Invoke(attacker, "ApplyModifier", new CombatModifier("test", CombatStat.ArcanePower,
+                           ModifierOperation.Add, 4f, "test", ModifierStackingPolicy.Stack)))
                 {
                     Invoke(legacy, "ResolveEffect");
                     Assert.That(CurrentHealth(defender), Is.EqualTo(80f));
                     Invoke(composed, "ResolveEffect");
-                    Assert.That(CurrentHealth(defender), Is.EqualTo(60f));
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(5f));
                 }
             }
             finally

@@ -14,7 +14,7 @@ public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
 
-    public int requiredEssence { get; private set; }
+    public System.Numerics.BigInteger requiredEssence { get; private set; }
     internal bool LevelingInProgress { get; set; }
 
     public int currentPosition;
@@ -45,7 +45,7 @@ public class Hero : Actor
         return m_GameManager.TryLevelUp(this);
     }
 
-    internal void ApplyLevelUp(int level, Attributes attributes, ActorStats stats, int nextCost)
+    internal void ApplyLevelUp(int level, Attributes attributes, ActorStats stats, System.Numerics.BigInteger nextCost)
     {
         m_CurrentAttributes = attributes;
         requiredEssence = nextCost;

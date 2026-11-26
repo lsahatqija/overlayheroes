@@ -21,7 +21,7 @@ public class ShieldBash : Ability
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
-            enemy.ProcessStamina(BaseStaminaAmount * currentStats.s_AttackDamage * (1f + scalingFactor * scalingValue));
+            enemy.ProcessStamina(BaseStaminaAmount * PowerMultiplier() * (1f + scalingFactor * scalingValue));
         }
         ApplyParticleEffect(targets);
     }

@@ -5,6 +5,8 @@ using System.Collections.Generic;
 namespace OverlayHeroes.Runtime
 {
 
+public enum AbilityPower { Attack, Arcane, Holy, Alchemy }
+
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
 public class Ability : ScriptableObject
 {
@@ -41,7 +43,25 @@ public class Ability : ScriptableObject
     protected EnemyManager enemyManager;
     public float staminaCost;
 
+    public AbilityPower power = AbilityPower.Attack;
     public DamageType damageType;
+
+    internal float ScaleAmount(float amount) =>
+        amount * PowerMultiplier() * (1f + AttributeValue() * scalingFactor);
+
+    private int AttributeValue() => scalingAttribute == AttributeList.None ? 0 : owner.GetAttributes()[scalingAttribute];
+
+    internal float PowerMultiplier()
+    {
+        var stat = power switch
+        {
+            AbilityPower.Arcane => OverlayHeroes.Combat.CombatStat.ArcanePower,
+            AbilityPower.Holy => OverlayHeroes.Combat.CombatStat.HolyPower,
+            AbilityPower.Alchemy => OverlayHeroes.Combat.CombatStat.AlchemyEfficiency,
+            _ => OverlayHeroes.Combat.CombatStat.AttackDamage
+        };
+        return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
+    }
     public float BaseDamage = 10f;
     protected float scaledDamage;
 
@@ -52,7 +72,6 @@ public class Ability : ScriptableObject
     public float statusEffectTick = .5f;
     protected float scaledBuildup;
     protected float scaledStatusDamage;
-    protected float scalingFactorStatus = 0f;
 
     public AttributeList scalingAttribute;
     protected int scalingValue = 1; // Value of the attribute used for scaling
@@ -97,52 +116,14 @@ public class Ability : ScriptableObject
         if (!useAuthoredPipeline && owner != null)
         {
             currentStats = owner.GetCurrentStats();
-            SetScalingValue();
+            scalingValue = AttributeValue();
             ProcessScalings();
         }
 
         ApplyEffect();
     }
 
-    private void SetScalingValue()
-    {
-        Attributes attributes = owner.GetAttributes();
-        switch (scalingAttribute)
-        {
-            case AttributeList.Vitality:
-                scalingValue = attributes.Vitality;
-                break;
-            case AttributeList.Strength:
-                scalingValue = attributes.Strength;
-                break;
-            case AttributeList.Dexterity:
-                scalingValue = attributes.Dexterity;
-                break;
-            case AttributeList.Intelligence:
-                scalingValue = attributes.Intelligence;
-                break;
-            case AttributeList.Faith:
-                scalingValue = attributes.Faith;
-                break;
-            case AttributeList.Endurance:
-                scalingValue = attributes.Endurance;
-                break;
-            case AttributeList.Willpower:
-                scalingValue = attributes.Willpower;
-                break;
-            case AttributeList.Constitution:
-                scalingValue = attributes.Constitution;
-                break;
-            case AttributeList.Luck:
-                scalingValue = attributes.Luck;
-                break;
-            default:
-                scalingValue = 1;
-                break;
-        }
-    }
-
-    // Each ability will implement its own condition check and effect application
+        // Each ability will implement its own condition check and effect application
     public virtual bool CheckCondition() => useAuthoredPipeline && AuthoredAbilityExecutor.CanUse(this);
     public virtual void ApplyEffect()
     {
@@ -191,9 +172,9 @@ public class Ability : ScriptableObject
 
     private void ProcessScalings()
     {
-        scaledDamage = BaseDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactor);
-        scaledBuildup = statusEffectBuildup * currentStats.s_AlchemyEfficiency;
-        scaledStatusDamage = statusEffectDamage * currentStats.s_AttackDamage * (1f + scalingValue * scalingFactorStatus);
+        scaledDamage = BaseDamage * PowerMultiplier() * (1f + scalingValue * scalingFactor);
+        scaledBuildup = statusEffectBuildup * PowerMultiplier() * (1f + scalingValue * scalingFactor);
+        scaledStatusDamage = statusEffectDamage * PowerMultiplier() * (1f + scalingValue * scalingFactor);
     }
 }
 }

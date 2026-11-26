@@ -57,6 +57,40 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         characterSizeSubscription?.Dispose();
     }
 
+    internal RecruitList RecruitCatalog { get; set; }
+    internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
+
+    private void Update()
+    {
+        if (Leveling != LevelingMethod.Automatic || m_GameManager?.Economy == null || m_Party == null)
+            return;
+
+        Hero next = null;
+        foreach (Hero hero in m_Party)
+            if (hero.CanLevelUp && (next == null || hero.currentLevel.Value < next.currentLevel.Value))
+                next = hero;
+
+        EconomyManager economy = m_GameManager.Economy;
+        if (next != null && economy.Essence.Value - next.requiredEssence >= RecruitmentReserve())
+            economy.TryLevelUp(next);
+    }
+
+    private int RecruitmentReserve()
+    {
+        if (m_Party.Count >= MaxPartySize)
+            return 0;
+
+        var recruits = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
+        int? cheapest = null;
+        if (recruits != null)
+            foreach (GameObject prefab in recruits)
+                if (prefab != null && prefab.activeSelf && prefab.TryGetComponent(out Hero hero) &&
+                    hero.enabled && hero.GetHeroData() != null)
+                    cheapest = Mathf.Min(cheapest ?? int.MaxValue, GetRecruitmentCost(prefab));
+
+        return cheapest ?? 0;
+    }
+
     public void AddHeroToParty(object parameter) => RecruitHeroAtLevel(parameter as GameObject, 1);
 
     public void RecruitHeroAtLevel(GameObject prefab, int initialLevel)

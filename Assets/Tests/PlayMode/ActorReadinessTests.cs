@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using BigInteger = System.Numerics.BigInteger;
 using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
@@ -157,9 +158,7 @@ namespace OverlayHeroes.Phase0.Tests
             HeroData data = Asset<HeroData>();
             data.heroAttributes = new Attributes();
             data.baseStats = Stats();
-            data.PrimaryAttribute = AttributeList.Strength;
-            data.SecondaryAttribute = AttributeList.Dexterity;
-            data.TertiaryAttribute = AttributeList.Faith;
+            data.idealAllocation = new Attributes { Strength = 100 };
             data.abilities = new List<Ability> { Asset<Ability>() };
             SetField(template, "m_heroData", data);
             heroes.RecruitHeroAtLevel(template.gameObject, 4);
@@ -167,13 +166,13 @@ namespace OverlayHeroes.Phase0.Tests
             Hero hero = heroes.GetHeroParty().Single();
             var combat = hero.CombatantState;
             Assert.That(hero.currentLevel.Value, Is.EqualTo(4));
-            Assert.That(combat.Health, Is.EqualTo(104.5f));
+            Assert.That(combat.Health, Is.EqualTo(100f));
             Assert.That(combat.Stamina, Is.EqualTo(50f));
             Assert.That(hero.GetAttributes().Strength, Is.EqualTo(4));
             Assert.That(hero.LevelUp(), Is.False);
             Assert.That(hero.currentLevel.Value, Is.EqualTo(4));
 
-            int cost = hero.requiredEssence;
+            BigInteger cost = hero.requiredEssence;
             economy.Essence.Value = cost + 10;
             typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Victory);
             Assert.That(hero.LevelUp(), Is.False);
@@ -184,13 +183,13 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(economy.Essence.Value, Is.EqualTo(cost + 10));
 
             var applyDamage = typeof(CombatantState).GetMethod("ApplyDamage", BindingFlags.Instance | BindingFlags.NonPublic);
-            applyDamage.Invoke(combat, new object[] { 100f });
+            applyDamage.Invoke(combat, new object[] { 96f });
             hero.ProcessStamina(5f);
             using var modifier = hero.ApplyModifier(new CombatModifier("status", CombatStat.AttackDamage,
                 ModifierOperation.Add, 3f, "status", ModifierStackingPolicy.Stack));
 
             int publications = 0;
-            long publishedBalance = -1;
+            BigInteger publishedBalance = -1;
             int publishedLevel = 0;
             bool reentrantUpgrade = true;
             economy.Essence.OnValueChanged += balance =>
@@ -200,20 +199,21 @@ namespace OverlayHeroes.Phase0.Tests
                 reentrantUpgrade = LevelingService.TryGrantLevels(hero, 1);
             };
             using var subscription = RuntimeEvents.HeroLeveledUp.Subscribe(_ => publications++);
-            Assert.That(hero.LevelUp(), Is.True);
+            Assert.That(economy.TryLevelUp(hero, AttributeList.Vitality), Is.True);
+            Assert.That(hero.GetAttributes().Vitality, Is.EqualTo(2));
             Assert.That(publishedLevel, Is.EqualTo(5));
-            Assert.That(publishedBalance, Is.EqualTo(10));
+            Assert.That(publishedBalance, Is.EqualTo(new BigInteger(10)));
             Assert.That(reentrantUpgrade, Is.False);
-            Assert.That(combat.Health, Is.EqualTo(53f));
+            Assert.That(combat.Health, Is.EqualTo(51.5f));
             Assert.That(combat.Stamina, Is.EqualTo(50f));
 
             applyDamage.Invoke(combat, new object[] { 13f });
             Assert.That(LevelingService.TryGrantLevels(hero, 3), Is.True);
             Assert.That(hero.currentLevel.Value, Is.EqualTo(8));
-            Assert.That(economy.Essence.Value, Is.EqualTo(10));
-            Assert.That(combat.Health, Is.EqualTo(73.15f).Within(0.0001f));
+            Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger(10)));
+            Assert.That(combat.Health, Is.EqualTo(69.4f).Within(0.0001f));
             Assert.That(hero.CombatantState, Is.SameAs(combat));
-            Assert.That(combat.GetStat(CombatStat.AttackDamage), Is.EqualTo(3.77f).Within(0.0001f));
+            Assert.That(combat.GetStat(CombatStat.AttackDamage), Is.EqualTo(3.21f).Within(0.0001f));
             Assert.That(publications, Is.EqualTo(2));
 
             applyDamage.Invoke(combat, new object[] { 200f });
@@ -228,7 +228,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
-        public IEnumerator EnemiesSpawnWithCampaignScalingAndKeepLegacyStatInputs()
+        public IEnumerator EnemiesSpawnWithCampaignScalingAndSharedStatInputs()
         {
             for (int encounter = 0; encounter < 10; encounter++)
                 levels.CompleteEncounter();
@@ -240,7 +240,7 @@ namespace OverlayHeroes.Phase0.Tests
             Enemy enemy = enemies.GetEnemyList().Single();
             Assert.That(enemy.currentLevel.Value, Is.EqualTo(6));
             Assert.That(enemy.GetAttributes().Vitality, Is.EqualTo(2));
-            Assert.That(enemy.CombatantState.Health, Is.EqualTo(107.5f));
+            Assert.That(enemy.CombatantState.Health, Is.EqualTo(103f));
             yield return null;
         }
 
@@ -257,7 +257,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             heroes.AddHeroToParty(template.gameObject);
             Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
-            Assert.That(economy.Essence.Value, Is.Zero);
+            Assert.That(economy.Essence.Value.IsZero, Is.True);
             heroes.AddHeroToParty(template.gameObject);
             Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
 
@@ -265,16 +265,91 @@ namespace OverlayHeroes.Phase0.Tests
             data.abilities = null;
             LogAssert.Expect(LogType.Warning, "Cannot spawn Recruitment hero: Actor ability list is missing or contains an empty entry.");
             heroes.AddHeroToParty(template.gameObject);
-            Assert.That(economy.Essence.Value, Is.EqualTo(50));
+            Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger(50)));
             Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
 
             data.abilities = new List<Ability> { Asset<Ability>() };
-            long publishedBalance = -1;
+            BigInteger publishedBalance = -1;
             using (RuntimeEvents.HeroRecruited.Subscribe(_ => publishedBalance = economy.Essence.Value))
                 heroes.AddHeroToParty(template.gameObject);
 
             Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(2));
-            Assert.That(publishedBalance, Is.EqualTo(20));
+            Assert.That(publishedBalance, Is.EqualTo(new BigInteger(20)));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator LevelOneHundredMatchesIdealAndHigherLevelsExtendIt()
+        {
+            Hero template = Template<Hero>("Growth hero");
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.idealAllocation = new Attributes { Dexterity = 41, Luck = 60 };
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            Assert.That(hero.CombatantState.CriticalChance, Is.Zero);
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.Zero);
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(1f));
+            Assert.That(LevelingService.TryGrantLevels(hero, 99), Is.True);
+            Assert.That(hero.GetAttributes().Dexterity, Is.EqualTo(41));
+            Assert.That(hero.GetAttributes().Luck, Is.EqualTo(60));
+            Assert.That(LevelingService.TryGrantLevels(hero, 990), Is.True);
+            Assert.That(hero.GetAttributes().Dexterity, Is.EqualTo(441));
+            Assert.That(hero.GetAttributes().Luck, Is.EqualTo(650));
+            Assert.That(hero.CombatantState.CriticalChance, Is.LessThan(.8f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.LessThan(.8f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.LessThan(3f));
+            Assert.That(hero.requiredEssence > long.MaxValue / 1_000_000L, Is.True);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator AutomaticUpgradeKeepsCheapestRecruitReserveAndFavorsLowestLevel()
+        {
+            Hero template = Template<Hero>("Automatic hero");
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            data.recruitmentEssenceCost = 30;
+            SetField(template, "m_heroData", data);
+
+            Hero expensive = Template<Hero>("Expensive recruit");
+            HeroData expensiveData = Asset<HeroData>();
+            expensiveData.recruitmentEssenceCost = 80;
+            SetField(expensive, "m_heroData", expensiveData);
+            var recruits = Asset<RecruitList>();
+            recruits.AddHeroPrefab(template.gameObject);
+            recruits.AddHeroPrefab(expensive.gameObject);
+            typeof(HeroManager).GetProperty("RecruitCatalog", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(heroes, recruits);
+
+            heroes.RecruitHeroAtLevel(template.gameObject, 4);
+            Hero senior = heroes.GetHeroParty().Single();
+            var settings = (GameSettings)typeof(HeroManager).GetField("m_GameSettings",
+                BindingFlags.Instance | BindingFlags.NonPublic).GetValue(heroes);
+            settings.gameSettings.Leveling = LevelingMethod.Automatic;
+            var update = typeof(HeroManager).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+
+            economy.Essence.Value = senior.requiredEssence + 29;
+            update.Invoke(heroes, null);
+            Assert.That(senior.currentLevel.Value, Is.EqualTo(4));
+            economy.Essence.Value += 1;
+            update.Invoke(heroes, null);
+            Assert.That(senior.currentLevel.Value, Is.EqualTo(5));
+            Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger(30)));
+
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero junior = heroes.GetHeroParty().Single(hero => hero != senior);
+            economy.Essence.Value = senior.requiredEssence;
+            update.Invoke(heroes, null);
+            Assert.That(senior.currentLevel.Value, Is.EqualTo(5));
+            Assert.That(junior.currentLevel.Value, Is.EqualTo(2));
+            settings.gameSettings.Leveling = LevelingMethod.Manual;
             yield return null;
         }
 

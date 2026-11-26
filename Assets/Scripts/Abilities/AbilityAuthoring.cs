@@ -66,9 +66,6 @@ namespace OverlayHeroes.Runtime
         public bool enabled = true;
         [Min(0f)] public float amount = 10f;
         public DamageType type = DamageType.Physical;
-        public bool scaleWithAttackDamage = true;
-        public AttributeList scalingAttribute;
-        public float scalingPerAttribute = .1f;
         public bool canCritical = true;
         public bool canBeDodged = true;
     }
@@ -78,8 +75,6 @@ namespace OverlayHeroes.Runtime
     {
         public bool enabled;
         [Min(0f)] public float amount = 10f;
-        public AttributeList scalingAttribute;
-        public float scalingPerAttribute = .1f;
         public bool canCritical = true;
         public bool canBeDodged = true;
     }
@@ -142,10 +137,7 @@ namespace OverlayHeroes.Runtime
             {
                 if (ability.damage.enabled)
                 {
-                    float amount = Scale(ability.damage.amount, owner, ability.damage.scalingAttribute,
-                        ability.damage.scalingPerAttribute);
-                    if (ability.damage.scaleWithAttackDamage)
-                        amount *= ownerState.GetStat(CombatStat.AttackDamage);
+                    float amount = ability.ScaleAmount(ability.damage.amount);
                     CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged));
@@ -153,8 +145,7 @@ namespace OverlayHeroes.Runtime
 
                 if (ability.healing.enabled)
                 {
-                    float amount = Scale(ability.healing.amount, owner, ability.healing.scalingAttribute,
-                        ability.healing.scalingPerAttribute);
+                    float amount = ability.ScaleAmount(ability.healing.amount);
                     CombatEvents.ApplyHealing(new HealInfo(owner, target, amount,
                         ability.healing.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.healing.canBeDodged));
@@ -165,10 +156,10 @@ namespace OverlayHeroes.Runtime
 
                 if (ability.status.enabled && ability.status.type != StatusEffectType.None)
                 {
-                    float alchemy = ownerState.GetStat(CombatStat.AlchemyEfficiency);
+                    float power = ability.ScaleAmount(1f);
                     CombatEvents.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
-                        ability.status.tickDamage, ability.status.duration, ability.status.tickInterval,
-                        ability.status.buildup * alchemy, ability.status.diminishingDamageFactor));
+                        ability.status.tickDamage * power, ability.status.duration, ability.status.tickInterval,
+                        ability.status.buildup * power, ability.status.diminishingDamageFactor));
                 }
             }
 
@@ -302,27 +293,6 @@ namespace OverlayHeroes.Runtime
             else
             {
                 foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList()) destination.Add(enemy);
-            }
-        }
-
-        private static float Scale(float amount, Actor owner, AttributeList attribute, float factor) =>
-            amount * (1f + AttributeValue(owner.GetAttributes(), attribute) * factor);
-
-        private static int AttributeValue(Attributes attributes, AttributeList attribute)
-        {
-            if (attributes == null) return 0;
-            switch (attribute)
-            {
-                case AttributeList.Vitality: return attributes.Vitality;
-                case AttributeList.Strength: return attributes.Strength;
-                case AttributeList.Dexterity: return attributes.Dexterity;
-                case AttributeList.Intelligence: return attributes.Intelligence;
-                case AttributeList.Faith: return attributes.Faith;
-                case AttributeList.Endurance: return attributes.Endurance;
-                case AttributeList.Willpower: return attributes.Willpower;
-                case AttributeList.Constitution: return attributes.Constitution;
-                case AttributeList.Luck: return attributes.Luck;
-                default: return 0;
             }
         }
 

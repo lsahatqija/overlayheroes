@@ -14,6 +14,9 @@ public class GameSettingsSO : ScriptableObject
     public bool DialogueEnabled = true;
     public bool QuipsEnabled = true;
 
+    public LevelingMethod Leveling = LevelingMethod.Manual;
+    [Min(.01f)] public float EnemyDifficulty = 1f;
+
     public Languages Language = Languages.English;
 
     public void SaveSettings() 
@@ -26,6 +29,8 @@ public class GameSettingsSO : ScriptableObject
         // todo
     }
 }
+
+public enum LevelingMethod { Manual, SemiAutomatic, Automatic }
 
 public enum Languages
 {

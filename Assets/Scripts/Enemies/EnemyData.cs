@@ -13,6 +13,8 @@ public class EnemyData : ScriptableObject
     public EnemyRank EnemyType;
     public ActorStats baseStats;
     public Attributes enemyAttributes;
+    [Tooltip("Final attributes at level 100. The gains must total 99 points.")]
+    public Attributes idealAllocation;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector
     [FormerlySerializedAs("experienceReward")]
     public int essenceReward;

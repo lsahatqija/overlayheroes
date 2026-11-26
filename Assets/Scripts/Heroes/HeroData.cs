@@ -12,9 +12,11 @@ public class HeroData : ScriptableObject
     public string HeroTitle;
     public ActorStats baseStats;
     public Attributes heroAttributes;
-    public AttributeList PrimaryAttribute;
-    public AttributeList SecondaryAttribute;
-    public AttributeList TertiaryAttribute;
+    [Tooltip("Final attributes at level 100. The gains must total 99 points.")]
+    public Attributes idealAllocation;
+    [HideInInspector] public AttributeList PrimaryAttribute;
+    [HideInInspector] public AttributeList SecondaryAttribute;
+    [HideInInspector] public AttributeList TertiaryAttribute;
     public HeroType HeroType;
     [Min(0)] public int recruitmentEssenceCost;
     public List<Ability> abilities; // Drag abilities here in Unity Inspector

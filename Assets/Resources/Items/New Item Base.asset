@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93bda8c708a32e4468953da6960a2e58, type: 3}
   m_Name: New Item Base
   m_EditorClassIdentifier: OverlayHeroes.Runtime:OverlayHeroes.Runtime:ItemBaseAsset
-  itemId: 
-  nameKey: 
+  itemId: salvage
+  nameKey: Salvage
   sprite: {fileID: 0}
   modifiers: []
+  essenceSaleValue: 30

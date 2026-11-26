@@ -97,6 +97,10 @@ namespace OverlayHeroes.Combat
         public float AttackDamage { get; set; }
         public float AttackSpeed { get; set; }
         public float AlchemyEfficiency { get; set; }
+        public float ArcanePower { get; set; } = 1f;
+        public float HolyPower { get; set; } = 1f;
+        public float Discovery { get; set; }
+        public bool UsesProgressionRatings { get; set; }
         public float CriticalChance { get; set; }
         public float CriticalMultiplier { get; set; }
         public float DodgeChance { get; set; }
@@ -149,8 +153,8 @@ namespace OverlayHeroes.Combat
         public CombatFaction Faction { get; }
         public float MaximumHealth => stats.MaximumHealth;
         public float MaximumStamina => stats.MaximumStamina;
-        public float CriticalChance => stats.CriticalChance;
-        public float CriticalMultiplier => stats.CriticalMultiplier;
+        public float CriticalChance => GetStat(CombatStat.CriticalChance);
+        public float CriticalMultiplier => GetStat(CombatStat.CriticalDamage);
         public float Health { get; private set; }
         public float Stamina { get; private set; }
         public bool IsAlive { get; private set; }
@@ -179,14 +183,20 @@ namespace OverlayHeroes.Combat
             }
         }
 
-        public float GetStat(CombatStat stat)
+        public float GetStat(CombatStat stat, CombatStats preview = null)
         {
+            CombatStats stats = preview ?? this.stats;
             float baseValue;
             switch (stat)
             {
                 case CombatStat.HealthRegeneration: baseValue = stats.HealthRegeneration; break;
                 case CombatStat.StaminaRegeneration: baseValue = stats.StaminaRegeneration; break;
                 case CombatStat.AttackDamage: baseValue = stats.AttackDamage; break;
+                case CombatStat.ArcanePower: baseValue = stats.ArcanePower; break;
+                case CombatStat.HolyPower: baseValue = stats.HolyPower; break;
+                case CombatStat.Discovery: baseValue = stats.Discovery; break;
+                case CombatStat.CriticalChance: baseValue = stats.CriticalChance; break;
+                case CombatStat.CriticalDamage: baseValue = stats.CriticalMultiplier; break;
                 case CombatStat.AttackSpeed: baseValue = stats.AttackSpeed; break;
                 case CombatStat.AlchemyEfficiency: baseValue = stats.AlchemyEfficiency; break;
                 case CombatStat.DodgeChance: baseValue = stats.DodgeChance; break;
@@ -200,7 +210,18 @@ namespace OverlayHeroes.Combat
                 case CombatStat.BleedResistance: baseValue = stats.BleedResistance; break;
                 default: baseValue = 0f; break;
             }
-            return Modifiers.Evaluate(stat, baseValue);
+            float value = Modifiers.Evaluate(stat, baseValue);
+            if (!stats.UsesProgressionRatings) return value;
+            return stat switch
+            {
+                CombatStat.AttackSpeed => Clamp(Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier,
+                    StatCurves.Bounded(value, 1f, 3f, 25f)), .01f, 2.9999998f),
+                CombatStat.CriticalChance => StatCurves.Bounded(value, 0f, .8f, 30f),
+                CombatStat.DodgeChance => StatCurves.Bounded(value, 0f, .8f, 40f),
+                CombatStat.Discovery => StatCurves.Bounded(value, 0f, .5f, 40f),
+                CombatStat.CriticalDamage => Clamp(value, 1f, 3f),
+                _ => value
+            };
         }
 
         public float Resistance(DamageType type)
@@ -320,7 +341,7 @@ namespace OverlayHeroes.Combat
 
             bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
             float damage = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
-            damage *= 1f - Clamp(target.Resistance(request.DamageType), 0f, 100f) * .01f;
+            damage *= 1f - StatCurves.DamageReduction(target.Resistance(request.DamageType));
             damage = Math.Max(0f, damage);
 
             if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
@@ -371,8 +392,7 @@ namespace OverlayHeroes.Combat
                 return;
             float beforeHealth = target.Health;
             float beforeStamina = target.Stamina;
-            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) *
-                target.GetStat(CombatStat.HealingEfficiency) * seconds);
+            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) * seconds);
             target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) *
                 Math.Max(0f, staminaMultiplier) * seconds);
             float restored = target.Health - beforeHealth + target.Stamina - beforeStamina;

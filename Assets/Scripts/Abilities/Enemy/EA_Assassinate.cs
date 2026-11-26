@@ -29,7 +29,7 @@ public class EA_Assassinate : Ability
             Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}", LoggingLevel.Verbose);
             float damage = BaseDamage;
             ActorStats ownerStats = currentStats;
-            damage *= ownerStats.s_AttackDamage;
+            damage = scaledDamage;
 
             DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);

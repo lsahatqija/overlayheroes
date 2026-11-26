@@ -20,6 +20,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     [SerializeField] List<Transform> enemySpawnSlots;
 
     GameSettings m_GameSettings;
+    internal float Difficulty => Mathf.Max(.01f, m_GameSettings?.gameSettings?.EnemyDifficulty ?? 1f);
     GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
