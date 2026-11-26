@@ -57,7 +57,43 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         characterSizeSubscription?.Dispose();
     }
 
-    public void AddHeroToParty(object parameter)
+    internal RecruitList RecruitCatalog { get; set; }
+    internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
+
+    private void Update()
+    {
+        if (Leveling != LevelingMethod.Automatic || m_GameManager?.Economy == null || m_Party == null)
+            return;
+
+        Hero next = null;
+        foreach (Hero hero in m_Party)
+            if (hero.CanLevelUp && (next == null || hero.currentLevel.Value < next.currentLevel.Value))
+                next = hero;
+
+        EconomyManager economy = m_GameManager.Economy;
+        if (next != null && economy.Essence.Value - next.requiredEssence >= RecruitmentReserve())
+            economy.TryLevelUp(next);
+    }
+
+    private int RecruitmentReserve()
+    {
+        if (m_Party.Count >= MaxPartySize)
+            return 0;
+
+        var recruits = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
+        int? cheapest = null;
+        if (recruits != null)
+            foreach (GameObject prefab in recruits)
+                if (prefab != null && prefab.activeSelf && prefab.TryGetComponent(out Hero hero) &&
+                    hero.enabled && hero.GetHeroData() != null)
+                    cheapest = Mathf.Min(cheapest ?? int.MaxValue, GetRecruitmentCost(prefab));
+
+        return cheapest ?? 0;
+    }
+
+    public void AddHeroToParty(object parameter) => RecruitHeroAtLevel(parameter as GameObject, 1);
+
+    public void RecruitHeroAtLevel(GameObject prefab, int initialLevel)
     {
         if (m_Party == null || m_Party.Count >= MaxPartySize ||
             m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
@@ -67,14 +103,36 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             return;
         }
 
-        if (!m_GameManager.TryCreateActor(parameter as GameObject, m_HeroContainer, m_heroSlots[m_Party.Count].position,
-                m_GameSettings.gameSettings.CharacterSize, out Hero hero))
+        int cost = GetRecruitmentCost(prefab);
+        EconomyManager economy = m_GameManager.Economy;
+        if (cost > 0 && (economy == null || economy.Essence.Value < cost))
             return;
+
+        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[m_Party.Count].position,
+                m_GameSettings.gameSettings.CharacterSize, out Hero hero, initialLevel))
+            return;
+
+        if (cost > 0 && !economy.TryCommitEssenceCharge(cost))
+        {
+            GameManager.DiscardActor(hero);
+            return;
+        }
 
         m_Party.Add(hero);
         OrderHeroes();
 
+        if (cost > 0)
+            economy.Essence.NotifyCommittedValue();
         RuntimeEvents.HeroRecruited.Publish(hero);
+    }
+
+    private int GetRecruitmentCost(GameObject prefab)
+    {
+        if (m_Party.Count == 0 || prefab == null || !prefab.TryGetComponent(out Hero hero))
+            return 0;
+
+        HeroData data = hero.GetHeroData();
+        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
     }
 
     public void ResizeHeroes(float _)

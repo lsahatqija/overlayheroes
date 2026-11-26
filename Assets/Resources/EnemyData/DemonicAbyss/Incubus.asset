@@ -45,6 +45,16 @@ MonoBehaviour:
     Willpower: 1
     Constitution: 1
     Luck: 1
+  idealAllocation:
+    Vitality: 12
+    Strength: 12
+    Dexterity: 12
+    Intelligence: 12
+    Faith: 12
+    Endurance: 12
+    Willpower: 12
+    Constitution: 12
+    Luck: 12
   abilities:
   - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
   experienceReward: 125

@@ -15,7 +15,7 @@ public class TargetCurse : Ability
             return;
 
         StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledDamage, 
-            statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+            statusEffectDuration, statusEffectTick, scaledBuildup);
         CombatEvents.ApplyStatus(statusEffectInfo);
 
         List<Actor> actors = new List<Actor>();

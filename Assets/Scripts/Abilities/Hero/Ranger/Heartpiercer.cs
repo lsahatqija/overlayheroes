@@ -23,7 +23,7 @@ public class Heartpiercer : Ability
             CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+                statusEffectDuration, statusEffectTick, scaledBuildup);
             CombatEvents.ApplyStatus(statusEffectInfo);
 
             List<Actor> actors = new List<Actor>();

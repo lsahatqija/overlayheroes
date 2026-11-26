@@ -15,6 +15,7 @@ namespace OverlayHeroes.Runtime
         public string ItemId => itemId;
         public string NameKey => nameKey;
         public Sprite Sprite => sprite;
+        [Min(0)] public int essenceSaleValue = 10;
         public IReadOnlyList<CombatModifierDefinition> Modifiers => modifiers;
 
         public ItemBaseDefinition CreateDefinition() => new ItemBaseDefinition(itemId, nameKey,

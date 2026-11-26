@@ -14,28 +14,26 @@ public class Hero : Actor
 {
     [SerializeField] HeroData m_heroData;
 
-    public int requiredEssence { get; private set; }
-    int BaseEssence = 100;
-    float EssenceGrowthFactor = 1.15f;
+    public System.Numerics.BigInteger requiredEssence { get; private set; }
+    internal bool LevelingInProgress { get; set; }
 
     public int currentPosition;
 
     [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
 
-    protected override void InitializeActorData()
+    protected override void InitializeActorData(int initialLevel)
     {
-        if (m_heroData == null || m_heroData.heroAttributes == null || m_heroData.baseStats == null)
-            throw new InvalidOperationException("Hero data, attributes, or base stats are missing.");
-
-        currentLevel.Value = 1;
-        requiredEssence = (int)(BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
+        var result = LevelingService.CalculateHero(m_heroData, initialLevel);
 
         m_BaseAttributes = m_heroData.heroAttributes;
         m_BaseActorStats = m_heroData.baseStats;
 
         PreventOneShot = true;
-        UpdateStats();
+        requiredEssence = result.NextCost;
+        m_CurrentAttributes = result.Attributes;
+        ApplyBaseStats(result.Stats);
+        currentLevel.Value = initialLevel;
         InitializeAbilities(m_heroData.abilities);
         SetQuipText(m_heroData.spawnQuip);
     }
@@ -47,28 +45,35 @@ public class Hero : Actor
         return m_GameManager.TryLevelUp(this);
     }
 
-    internal void ApplyLevelUp()
+    internal void ApplyLevelUp(int level, Attributes attributes, ActorStats stats, System.Numerics.BigInteger nextCost)
     {
-        SetActorSprite(ActorSpriteState.LevelUp);
-        currentLevel.Value++;
-
-        UpdateStats();
-
-        RuntimeEvents.HeroLeveledUp.Publish(this);
-        SetQuipText(m_heroData.levelupQuip);
-
+        m_CurrentAttributes = attributes;
+        requiredEssence = nextCost;
+        ApplyLevelUpStats(stats);
+        currentLevel.SetWithoutNotify(level);
     }
 
-    public bool CanLevelUp => currentLevel.Value < int.MaxValue;
-
-    public void UpdateStats()
+    internal void NotifyLevelUp()
     {
-        requiredEssence = (int)Mathf.Min(int.MaxValue, BaseEssence * Mathf.Pow(currentLevel.Value, EssenceGrowthFactor));
-
-        Logging.Instance.Log($"Updating stats for {m_heroData.HeroClass.ToString()} to level {currentLevel.Value}", LoggingLevel.Verbose);
-        m_CurrentAttributes = LevelUtils.LevelAttributes(m_BaseAttributes, currentLevel.Value - 1, m_heroData.PrimaryAttribute, m_heroData.SecondaryAttribute, m_heroData.TertiaryAttribute);
-        ApplyBaseStats(LevelUtils.LevelActorStats(m_BaseActorStats, m_CurrentAttributes, currentLevel.Value - 1));
+        currentLevel.NotifyCommittedValue();
+        NotifyLevelUpResources();
+        try
+        {
+            RuntimeEvents.HeroLeveledUp.Publish(this);
+            if (IsAlive && isActiveAndEnabled && m_HeroManager.GetHeroParty()?.Contains(this) == true)
+            {
+                if (!m_Busy)
+                    SetActorSprite(ActorSpriteState.LevelUp);
+                SetQuipText(m_heroData.levelupQuip);
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
     }
+
+    public bool CanLevelUp => LevelingService.CanLevel(this);
     #endregion
 
     protected override void Die(DamageInfo damage)

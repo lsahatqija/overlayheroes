@@ -16,6 +16,7 @@ MonoBehaviour:
   cooldown: 4
   animationName: Attack
   staminaCost: 8
+  power: 3
   damageType: 0
   BaseDamage: 2
   statusEffectType: 4

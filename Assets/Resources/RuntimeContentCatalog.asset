@@ -27,6 +27,7 @@ MonoBehaviour:
   tarotMenu: {fileID: 9197481963319205126, guid: 4ae3b2af294f3cf45a74b49c1b08576d, type: 3}
   defaultSettings: {fileID: 11400000, guid: 4a33aa7ef8d802d4193ac7c0eb6c5ed6, type: 2}
   recruits: {fileID: 11400000, guid: 2ad868bacc451f74598030d74aecd1e1, type: 2}
+  items: {fileID: 11400000, guid: f5acafc43d60a9340b693deb0fa54376, type: 2}
   damageNumberPrefab: {fileID: 2306078033407342900, guid: c08b781c191540e4a86d1656f28cf4f7, type: 3}
   visualFxSettings: {fileID: 11400000, guid: c97090d2b7f5fb541a4e5c80a61bf314, type: 2}
   zones:

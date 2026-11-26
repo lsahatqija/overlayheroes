@@ -23,7 +23,7 @@ public class XPText : MonoBehaviour<EconomyManager>
         UpdateText(m_EconomyManager.Essence.Value);
     }
 
-    void UpdateText(long essence)
+    void UpdateText(System.Numerics.BigInteger essence)
     {
         if (m_xpText != null)
         {

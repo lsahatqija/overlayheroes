@@ -21,7 +21,7 @@ public class ScytheCleave : Ability
             CombatEvents.ApplyDamage(damageInfo);
 
             StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, enemy, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick / currentStats.s_AttackSpeed, scaledBuildup);
+                statusEffectDuration, statusEffectTick, scaledBuildup);
             CombatEvents.ApplyStatus(statusEffectInfo);
         }
         ApplyParticleEffect(targets);

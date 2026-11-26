@@ -57,6 +57,7 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
             return;
         }
 
+        m_HeroManager.RecruitCatalog = m_recruitList;
         foreach (GameObject pf in m_recruitList.HeroPrefabs)
         {
             if (!pf.TryGetComponent(out Hero hero)) continue;

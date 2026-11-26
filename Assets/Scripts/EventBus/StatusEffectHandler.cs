@@ -76,7 +76,7 @@ public class StatusEffectHandler : MonoBehaviour
 
         float resistance = self.GetCombatantState().Resistance(ToDamageType(effect.EffectType));
         int stacks = activeEffects.TryGetValue(effect.EffectType, out ActiveStatus active) ? active.Stacks : 0;
-        float buildup = effect.Buildup * Mathf.Max(0f, 100f - resistance * Mathf.Pow(1.1f, stacks)) * .01f;
+        float buildup = effect.Buildup * (1f - StatCurves.BuildupReduction(resistance * Mathf.Pow(1.1f, stacks)));
         float threshold = 100f * Mathf.Pow(1.25f, stacks);
 
         switch (effect.EffectType)
@@ -200,21 +200,21 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void PoisonTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Poison, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Poison, false));
         self.ProcessStamina(effect.Magnitude * .25f);   // deal stamina damage as well
     }
     private void ApplyFreeze(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
-        AddModifier(effect, CombatStat.AttackSpeed, .1f);
+        AddModifier(effect, CombatStat.ActionSpeedMultiplier, .1f);
         AddModifier(effect, CombatStat.DodgeChance, .1f);
         AddModifier(effect, CombatStat.PhysicalResistance, .5f);
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false));
         m_FreezeMeter = 0f; // Reset freeze meter
     }
     private void FreezeTick(StatusEffectInfo effect)
     {
-        //self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Freeze, false));
+        //self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false));
     }
     private void ApplyCurse(StatusEffectInfo effect)
     {
@@ -226,7 +226,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void CurseTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 1f, 1f, DamageType.Curse, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Curse, false));
     }
     private void ApplyBleed(StatusEffectInfo effect)
     {

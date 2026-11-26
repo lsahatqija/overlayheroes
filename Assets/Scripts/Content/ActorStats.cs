@@ -18,16 +18,17 @@ public class ActorStats
     public float s_CriticalChance;
     public float s_CriticalDamageMultiplier;
     public float s_DodgeChance;
-    public float s_ArcaneEfficiency;
+    public float s_ArcaneEfficiency = 1f;
+    public float s_HolyPower = 1f;
     public float s_MiracleEfficiency;
     public float s_AlchemyEfficiency;
-    [Range(0f, 100f)] public float s_PhysicalResistance;
-    [Range(0f, 100f)] public float s_ArcaneResistance;
-    [Range(0f, 100f)] public float s_MiracleResistance;
-    [Range(0f, 100f)] public float s_ResistanceCurse;
-    [Range(0f, 100f)] public float s_ResistanceFreeze;
-    [Range(0f, 100f)] public float s_ResistancePoison;
-    [Range(0f, 100f)] public float s_ResistanceBleed;
-    [Range(0f, 100f)] public float s_ItemDropChance;
+    [Min(0f)] public float s_PhysicalResistance;
+    [Min(0f)] public float s_ArcaneResistance;
+    [Min(0f)] public float s_MiracleResistance;
+    [Min(0f)] public float s_ResistanceCurse;
+    [Min(0f)] public float s_ResistanceFreeze;
+    [Min(0f)] public float s_ResistancePoison;
+    [Min(0f)] public float s_ResistanceBleed;
+    [Min(0f)] public float s_ItemDropChance;
 }
 }

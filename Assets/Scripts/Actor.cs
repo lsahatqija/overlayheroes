@@ -12,12 +12,11 @@ using UnityEngine.Serialization;
 namespace OverlayHeroes.Runtime
 {
 
-public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelManager>
+public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 {
     public GameManager m_GameManager { get; private set; }
     public HeroManager m_HeroManager { get; private set; }
     public EnemyManager m_EnemyManager { get; private set; }
-    public LevelManager m_LevelManager { get; private set; }
 
 
     public ActionStat<int> currentLevel { get; private set; } = new ActionStat<int>();
@@ -46,17 +45,17 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     [FormerlySerializedAs("xpValue")]
     [SerializeField] public int essenceValue = 100;
+    internal System.Numerics.BigInteger EssenceReward { get; set; }
     protected float essenceMultiplier = 1.75f;
 
     [SerializeField] ActorSprites m_actorSprites;
     Coroutine actorSpriteResetCoroutine;
 
-    protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager, LevelManager levelManager)
+    protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager)
     {
         this.m_GameManager = gameManager;
         this.m_HeroManager = heroManager;
         this.m_EnemyManager = enemyManager;
-        this.m_LevelManager = levelManager;
     }
 
     protected virtual void Update()
@@ -78,12 +77,16 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         }
     }
 
-    internal void InitializeActor()
+    internal void InitializeActor() => InitializeActorAtLevel(1);
+
+    internal void InitializeActorAtLevel(int initialLevel)
     {
         if (IsInitialized)
             return;
         if (initializationStarted)
             throw new InvalidOperationException("Actor initialization already started.");
+        if (initialLevel < 1)
+            throw new ArgumentOutOfRangeException(nameof(initialLevel));
         initializationStarted = true;
 
         if (animator == null)
@@ -106,14 +109,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             m_actorSprites.idle = m_actorSprite.sprite;
         m_actorSprite.sprite = m_actorSprites.idle;
 
-        InitializeActorData();
+        InitializeActorData(initialLevel);
         if (!IsAlive)
             throw new InvalidOperationException("Actor must start with positive health.");
         StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
         IsInitialized = true;
     }
 
-    protected virtual void InitializeActorData() { }
+    protected virtual void InitializeActorData(int initialLevel) { }
 
     protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
@@ -271,6 +274,26 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         ResourcesChanged?.Invoke();
     }
 
+    protected void ApplyLevelUpStats(ActorStats stats)
+    {
+        float health = LevelUpRestoration.Calculate(CombatantState.Health, stats.s_MaximumHealth);
+        float stamina = LevelUpRestoration.Calculate(CombatantState.Stamina, stats.s_MaximumStamina);
+        CombatantState.UpdateBaseStatsAndResources(CombatantStateFactory.ToCombatStats(stats), health, stamina);
+        m_CurrentActorStats = stats.Copy();
+    }
+
+    protected void NotifyLevelUpResources()
+    {
+        try
+        {
+            ResourcesChanged?.Invoke();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+    }
+
     private sealed class UnityRandomSource : IRandomSource
     {
         public float NextUnit() => UnityEngine.Random.value;
@@ -288,29 +311,40 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
 
     public ActorStats GetCurrentStats()
     {
-        ActorStats snapshot = m_CurrentActorStats?.Copy() ?? new ActorStats();
+        return GetStatsSnapshot(null, m_CurrentActorStats);
+    }
+
+    internal ActorStats GetStatsSnapshot(CombatStats preview, ActorStats source)
+    {
+        ActorStats snapshot = source?.Copy() ?? new ActorStats();
         CombatantState state = CombatantState;
+        if (state == null && preview != null)
+            state = new CombatantState("preview", CombatFaction.Heroes, preview);
         if (state == null)
             return snapshot;
 
-        snapshot.s_MaximumHealth = state.MaximumHealth;
-        snapshot.s_MaximumStamina = state.MaximumStamina;
-        snapshot.s_CriticalChance = state.CriticalChance;
-        snapshot.s_CriticalDamageMultiplier = state.CriticalMultiplier;
-        snapshot.s_HealthRegeneration = state.GetStat(CombatStat.HealthRegeneration);
-        snapshot.s_StaminaRegeneration = state.GetStat(CombatStat.StaminaRegeneration);
-        snapshot.s_AttackDamage = state.GetStat(CombatStat.AttackDamage);
-        snapshot.s_AttackSpeed = state.GetStat(CombatStat.AttackSpeed);
-        snapshot.s_AlchemyEfficiency = state.GetStat(CombatStat.AlchemyEfficiency);
-        snapshot.s_DodgeChance = state.GetStat(CombatStat.DodgeChance);
-        snapshot.s_MiracleEfficiency = state.GetStat(CombatStat.HealingEfficiency);
-        snapshot.s_PhysicalResistance = state.GetStat(CombatStat.PhysicalResistance);
-        snapshot.s_ArcaneResistance = state.GetStat(CombatStat.ArcaneResistance);
-        snapshot.s_MiracleResistance = state.GetStat(CombatStat.HolyResistance);
-        snapshot.s_ResistancePoison = state.GetStat(CombatStat.PoisonResistance);
-        snapshot.s_ResistanceFreeze = state.GetStat(CombatStat.FreezeResistance);
-        snapshot.s_ResistanceCurse = state.GetStat(CombatStat.CurseResistance);
-        snapshot.s_ResistanceBleed = state.GetStat(CombatStat.BleedResistance);
+        float Get(CombatStat stat) => state.GetStat(stat, preview);
+        snapshot.s_MaximumHealth = preview?.MaximumHealth ?? state.MaximumHealth;
+        snapshot.s_ArcaneEfficiency = Get(CombatStat.ArcanePower);
+        snapshot.s_HolyPower = Get(CombatStat.HolyPower);
+        snapshot.s_ItemDropChance = Get(CombatStat.Discovery);
+        snapshot.s_MaximumStamina = preview?.MaximumStamina ?? state.MaximumStamina;
+        snapshot.s_CriticalChance = Get(CombatStat.CriticalChance);
+        snapshot.s_CriticalDamageMultiplier = Get(CombatStat.CriticalDamage);
+        snapshot.s_HealthRegeneration = Get(CombatStat.HealthRegeneration);
+        snapshot.s_StaminaRegeneration = Get(CombatStat.StaminaRegeneration);
+        snapshot.s_AttackDamage = Get(CombatStat.AttackDamage);
+        snapshot.s_AttackSpeed = Get(CombatStat.AttackSpeed);
+        snapshot.s_AlchemyEfficiency = Get(CombatStat.AlchemyEfficiency);
+        snapshot.s_DodgeChance = Get(CombatStat.DodgeChance);
+        snapshot.s_MiracleEfficiency = Get(CombatStat.HealingEfficiency);
+        snapshot.s_PhysicalResistance = Get(CombatStat.PhysicalResistance);
+        snapshot.s_ArcaneResistance = Get(CombatStat.ArcaneResistance);
+        snapshot.s_MiracleResistance = Get(CombatStat.HolyResistance);
+        snapshot.s_ResistancePoison = Get(CombatStat.PoisonResistance);
+        snapshot.s_ResistanceFreeze = Get(CombatStat.FreezeResistance);
+        snapshot.s_ResistanceCurse = Get(CombatStat.CurseResistance);
+        snapshot.s_ResistanceBleed = Get(CombatStat.BleedResistance);
         return snapshot;
     }
 
@@ -380,7 +414,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             case ActorSpriteState.LevelUp: // level up
                 if (m_actorSprites.levelup != null)
                     m_actorSprite.sprite = m_actorSprites.levelup;
-                StartCoroutine(BusyCooldown(2.5f));
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;

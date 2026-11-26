@@ -18,7 +18,13 @@ namespace OverlayHeroes.Combat
         PoisonResistance,
         FreezeResistance,
         CurseResistance,
-        BleedResistance
+        BleedResistance,
+        ArcanePower,
+        HolyPower,
+        CriticalChance,
+        Discovery,
+        CriticalDamage,
+        ActionSpeedMultiplier
     }
 
     public enum ModifierOperation { Add, Multiply, Override }

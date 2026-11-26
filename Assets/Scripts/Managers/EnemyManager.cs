@@ -20,6 +20,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     [SerializeField] List<Transform> enemySpawnSlots;
 
     GameSettings m_GameSettings;
+    internal float Difficulty => Mathf.Max(.01f, m_GameSettings?.gameSettings?.EnemyDifficulty ?? 1f);
     GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
@@ -76,6 +77,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             return;
         }
 
+        var earnedEssence = m_GameManager.Economy?.EssenceEarned ?? System.Numerics.BigInteger.Zero;
+        foreach (Enemy enemy in m_Enemies)
+            earnedEssence -= LevelingService.CostThroughLevel(enemy.currentLevel.Value);
         var staged = new List<Enemy>(requested);
         for (int retry = 0; retry <= WaveSpawnRetries; retry++)
         {
@@ -112,8 +116,14 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 return;
             }
 
+            int[] levels = LevelingService.AllocateWaveLevels(earnedEssence, staged.Count);
+            for (int i = 0; i < staged.Count; i++)
+                if (levels[i] > 1)
+                    staged[i].ApplySpawnLevel(levels[i]);
+
             m_Enemies.AddRange(staged);
             OrderEnemies();
+            m_GameManager.NotifyWaveSpawned();
             RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
             return;
         }

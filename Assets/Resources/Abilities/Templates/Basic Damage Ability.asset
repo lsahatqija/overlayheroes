@@ -39,16 +39,11 @@ MonoBehaviour:
     enabled: 1
     amount: 10
     type: 0
-    scaleWithAttackDamage: 1
-    scalingAttribute: 0
-    scalingPerAttribute: 0.1
     canCritical: 1
     canBeDodged: 1
   healing:
     enabled: 0
     amount: 10
-    scalingAttribute: 0
-    scalingPerAttribute: 0.1
     canCritical: 1
     canBeDodged: 1
   staminaEffect:

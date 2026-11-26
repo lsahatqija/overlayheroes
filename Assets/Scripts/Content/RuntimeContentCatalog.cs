@@ -22,6 +22,7 @@ namespace OverlayHeroes.Runtime
         public VisualTreeAsset tarotMenu;
         public GameSettingsSO defaultSettings;
         public RecruitList recruits;
+        public ItemCatalogAsset items;
         public GameObject damageNumberPrefab;
         public VisualFXSettingsSO visualFxSettings;
         public List<ZoneSO> zones = new List<ZoneSO>();

@@ -52,6 +52,21 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         DropdownField language = m_root.Q<DropdownField>("language");
         language.choices = Enum.GetNames(typeof(Languages)).ToList();
         language.RegisterValueChangedCallback(evt => m_GameSettings.SetLanguage((Languages)Enum.Parse(typeof(Languages), evt.newValue)));
+        DropdownField leveling = m_root.Q<DropdownField>("leveling");
+        leveling.choices = new System.Collections.Generic.List<string> { "Manual", "Semi-automatic", "Automatic" };
+        leveling.index = (int)m_GameSettings.gameSettings.Leveling;
+        leveling.RegisterValueChangedCallback(_ => m_GameSettings.SetLevelingMethod((LevelingMethod)leveling.index));
+        Button sell = m_root.Q<Button>("sellLoot");
+        sell.clicked += () =>
+        {
+            var economy = m_GameManager?.Economy;
+            if (economy == null)
+                return;
+            var items = new System.Collections.Generic.List<FoundItem>(economy.Items);
+            foreach (FoundItem item in items)
+                economy.TrySellItem(item);
+            m_root.Q<Label>("lootValue").text = items.Count == 0 ? "No loot to sell" : $"Sold {items.Count} item{(items.Count == 1 ? "" : "s")}";
+        };
         InitializeValues();
     }
 

@@ -7,6 +7,7 @@ namespace OverlayHeroes.Runtime
 [Service]
 public class GameSettings : MonoBehaviour
 {
+    private const string LevelingPreference = "LevelingMethod";
     public GameSettingsSO gameSettings { get; private set; }
 
     private void Start()
@@ -20,6 +21,9 @@ public class GameSettings : MonoBehaviour
         if (gameSettings != null)
         {
             gameSettings = Instantiate(gameSettings);
+            int saved = PlayerPrefs.GetInt(LevelingPreference, (int)gameSettings.Leveling);
+            if (saved >= (int)LevelingMethod.Manual && saved <= (int)LevelingMethod.Automatic)
+                gameSettings.Leveling = (LevelingMethod)saved;
         }
 
         LoadDefaults();
@@ -68,6 +72,14 @@ public class GameSettings : MonoBehaviour
         gameSettings.DialogueEnabled = enabled;
         gameSettings.SaveSettings();
         RuntimeEvents.DialogueToggled.Publish(enabled);
+    }
+
+    public void SetLevelingMethod(LevelingMethod method)
+    {
+        if (gameSettings == null) return;
+        gameSettings.Leveling = method;
+        PlayerPrefs.SetInt(LevelingPreference, (int)method);
+        PlayerPrefs.Save();
     }
 
     public void SetLanguage(Languages language)

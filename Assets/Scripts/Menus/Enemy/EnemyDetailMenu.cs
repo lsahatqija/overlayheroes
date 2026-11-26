@@ -63,25 +63,11 @@ namespace OverlayHeroes.Runtime
 
         public void CloseMenu() => Close();
 
-        void FillAttributes(Attributes value)
-        {
-            attributes.Clear();
-            Add(attributes, $"STR {value.Strength}", $"DEX {value.Dexterity}", $"INT {value.Intelligence}",
-                $"FAI {value.Faith}", $"VIT {value.Vitality}", $"END {value.Endurance}",
-                $"WIL {value.Willpower}", $"CON {value.Constitution}", $"LCK {value.Luck}");
-        }
+        void FillAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
 
-        void FillStats(ActorStats value)
-        {
-            stats.Clear();
-            Add(stats, $"Health {value.s_MaximumHealth}", $"Stamina {value.s_MaximumStamina}",
-                $"Damage {value.s_AttackDamage * 100f}%", $"Speed {value.s_AttackSpeed * 100f}%",
-                $"Crit {value.s_CriticalChance * 100f}%", $"Dodge {value.s_DodgeChance * 100f}%",
-                $"Physical DEF {value.s_PhysicalResistance}%", $"Arcane DEF {value.s_ArcaneResistance}%",
-                $"Miracle DEF {value.s_MiracleResistance}%", $"Discovery {value.s_ItemDropChance * 100f}%");
-        }
+        void FillStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
 
-        void FillAbilities(List<Ability> values)
+                void FillAbilities(List<Ability> values)
         {
             abilities.Clear();
             foreach (Ability ability in values)

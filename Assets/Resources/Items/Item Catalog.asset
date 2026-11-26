@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01563d582155a83419c938868af5ae64, type: 3}
   m_Name: Item Catalog
   m_EditorClassIdentifier: OverlayHeroes.Runtime:OverlayHeroes.Runtime:ItemCatalogAsset
-  baseItems: []
+  baseItems:
+  - {fileID: 11400000, guid: 491b5b6a6aa894e43a1130ac43fe7782, type: 2}
   prefixes: []
   suffixes: []
