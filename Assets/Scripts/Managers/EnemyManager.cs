@@ -77,8 +77,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             return;
         }
 
-        int scalingLevel = m_GameManager.CompletedLevels;
-        int initialLevel = scalingLevel == int.MaxValue ? int.MaxValue : scalingLevel + 1;
+        var earnedEssence = m_GameManager.Economy?.EssenceEarned ?? System.Numerics.BigInteger.Zero;
+        foreach (Enemy enemy in m_Enemies)
+            earnedEssence -= LevelingService.CostThroughLevel(enemy.currentLevel.Value);
         var staged = new List<Enemy>(requested);
         for (int retry = 0; retry <= WaveSpawnRetries; retry++)
         {
@@ -90,7 +91,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                     break;
                 int slot = m_Enemies.Count + staged.Count;
                 if (m_GameManager.TryCreateActor(prefab, m_EnemyContainer, enemySpawnSlots[slot].position,
-                        m_GameSettings.gameSettings.CharacterSize, out Enemy enemy, initialLevel, scalingLevel))
+                        m_GameSettings.gameSettings.CharacterSize, out Enemy enemy))
                 {
                     staged.Add(enemy);
                 }
@@ -114,6 +115,11 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 Debug.LogWarning("Wave spawn produced no ready enemies after retries.");
                 return;
             }
+
+            int[] levels = LevelingService.AllocateWaveLevels(earnedEssence, staged.Count);
+            for (int i = 0; i < staged.Count; i++)
+                if (levels[i] > 1)
+                    staged[i].ApplySpawnLevel(levels[i]);
 
             m_Enemies.AddRange(staged);
             OrderEnemies();

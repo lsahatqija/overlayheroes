@@ -34,6 +34,44 @@ namespace OverlayHeroes.Runtime
             return (attributes, stats, reward);
         }
 
+        internal static int[] AllocateWaveLevels(BigInteger budget, int enemyCount)
+        {
+            var levels = new int[enemyCount];
+            if (enemyCount == 0)
+                return levels;
+
+            int level = 1;
+            int additionalUpgrades = 0;
+            while (level < int.MaxValue)
+            {
+                BigInteger cost = ActorProgression.Cost(level);
+                if (budget < cost)
+                    break;
+
+                BigInteger roundCost = cost * enemyCount;
+                if (budget < roundCost)
+                {
+                    additionalUpgrades = (int)(budget / cost);
+                    break;
+                }
+
+                budget -= roundCost;
+                level++;
+            }
+
+            for (int slot = 0; slot < levels.Length; slot++)
+                levels[slot] = slot < additionalUpgrades ? level + 1 : level;
+            return levels;
+        }
+
+        internal static BigInteger CostThroughLevel(int level)
+        {
+            BigInteger total = 0;
+            for (int current = 1; current < level; current++)
+                total += ActorProgression.Cost(current);
+            return total;
+        }
+
         public static bool TryGrantLevels(Hero hero, int levels) => TryApplyLevels(hero, levels, null);
 
         internal static bool TryPurchaseLevel(Hero hero, EconomyManager economy, AttributeList choice = AttributeList.None) =>

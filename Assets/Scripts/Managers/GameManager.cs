@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     internal bool IsEncounterResting => waitingForNextWave ||
         CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting;
     internal void NotifyWaveSpawned() => waitingForNextWave = false;
-    internal int CompletedLevels => m_LevelManager.GetLevelsCompleted();
+
     internal EconomyManager Economy => m_EconomyManager;
 
     protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     }
 
     internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor,
-        int initialLevel = 1, int? enemyScalingLevel = null)
+        int initialLevel = 1)
         where T : Actor
     {
         actor = null;
@@ -77,7 +77,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             actor = InstantiateExtensions.Instantiate(prototype, this, m_HeroManager, m_EnemyManager, parent);
             actor.transform.position = position;
             actor.transform.localScale = Vector3.one * scale;
-            actor.InitializeActorAtLevel(initialLevel, enemyScalingLevel);
+            actor.InitializeActorAtLevel(initialLevel);
             return true;
         }
         catch (Exception exception)

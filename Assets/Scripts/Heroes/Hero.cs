@@ -22,7 +22,7 @@ public class Hero : Actor
     [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
 
-    protected override void InitializeActorData(int initialLevel, int? enemyScalingLevel)
+    protected override void InitializeActorData(int initialLevel)
     {
         var result = LevelingService.CalculateHero(m_heroData, initialLevel);
 

@@ -15,6 +15,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
     public ActionStat<BigInteger> Essence { get; } = new ActionStat<BigInteger>();
+    public BigInteger EssenceEarned { get; private set; }
     private readonly List<FoundItem> items = new List<FoundItem>();
     public IReadOnlyList<FoundItem> Items => items.AsReadOnly();
     public float EssenceScaling { get; private set; } = 1f;
@@ -31,6 +32,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
         // Load saved gold and Essence from persistent storage.
         Gold.Value = 0;
+        EssenceEarned = 0;
         Essence.Value = 0;
         items.Clear();
 
@@ -66,7 +68,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
             else
                 reward += reward / 2;
         }
-        Essence.Value += reward;
+        CreditEssence(reward);
 
     }
 
@@ -74,8 +76,17 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     {
         if (!items.Remove(item))
             return false;
-        Essence.Value += item.SaleValue;
+        CreditEssence(item.SaleValue);
         return true;
+    }
+
+    internal void CreditEssence(BigInteger amount)
+    {
+        if (amount.Sign <= 0)
+            return;
+
+        EssenceEarned += amount;
+        Essence.Value += amount;
     }
 
     public bool TrySpendEssence(BigInteger amount)

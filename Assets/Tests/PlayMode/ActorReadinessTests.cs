@@ -228,19 +228,26 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
-        public IEnumerator EnemiesSpawnWithCampaignScalingAndSharedStatInputs()
+        public IEnumerator EnemiesShareEarnedEssenceDespiteSpendingAndCycleChanges()
         {
+            var credit = typeof(EconomyManager).GetMethod("CreditEssence", BindingFlags.Instance | BindingFlags.NonPublic);
+            credit.Invoke(economy, new object[] { new BigInteger(509) });
+            Assert.That(economy.TrySpendEssence(509), Is.True);
+
             for (int encounter = 0; encounter < 10; encounter++)
                 levels.CompleteEncounter();
             Assert.That(levels.GetLevelsCompleted(), Is.EqualTo(5));
 
-            Enemy template = EnemyTemplate("Scaled enemy", 1);
-            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { template.gameObject } });
+            Enemy first = EnemyTemplate("First enemy", 1);
+            Enemy second = EnemyTemplate("Second enemy", 2);
+            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { first.gameObject, second.gameObject } });
 
-            Enemy enemy = enemies.GetEnemyList().Single();
-            Assert.That(enemy.currentLevel.Value, Is.EqualTo(6));
-            Assert.That(enemy.GetAttributes().Vitality, Is.EqualTo(2));
-            Assert.That(enemy.CombatantState.Health, Is.EqualTo(103f));
+            var roster = enemies.GetEnemyList();
+            Assert.That(roster.Select(enemy => enemy.currentLevel.Value), Is.EqualTo(new[] { 4, 3 }));
+            Assert.That(roster[0].GetAttributes().Vitality, Is.EqualTo(2));
+            Assert.That(roster[0].CombatantState.Health, Is.EqualTo(103f));
+            Assert.That(economy.EssenceEarned, Is.EqualTo(new BigInteger(509)));
+            Assert.That(economy.Essence.Value.IsZero, Is.True);
             yield return null;
         }
 

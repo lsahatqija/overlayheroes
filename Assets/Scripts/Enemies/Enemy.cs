@@ -11,16 +11,21 @@ public class Enemy : Actor
 {
     [SerializeField] EnemyData m_enemyData;
 
-    protected override void InitializeActorData(int initialLevel, int? enemyScalingLevel)
+    protected override void InitializeActorData(int initialLevel)
     {
-        var result = LevelingService.CalculateEnemy(m_enemyData, initialLevel, m_EnemyManager.Difficulty);
+        ApplySpawnLevel(initialLevel);
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;
+        InitializeAbilities(m_enemyData.abilities);
+    }
+
+    internal void ApplySpawnLevel(int level)
+    {
+        var result = LevelingService.CalculateEnemy(m_enemyData, level, m_EnemyManager.Difficulty);
         m_CurrentAttributes = result.Attributes;
         EssenceReward = result.Reward;
         ApplyBaseStats(result.Stats);
-        currentLevel.Value = initialLevel;
-        InitializeAbilities(m_enemyData.abilities);
+        currentLevel.Value = level;
     }
 
     public override void Deinitialize(object parameter)

@@ -79,7 +79,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     internal void InitializeActor() => InitializeActorAtLevel(1);
 
-    internal void InitializeActorAtLevel(int initialLevel, int? enemyScalingLevel = null)
+    internal void InitializeActorAtLevel(int initialLevel)
     {
         if (IsInitialized)
             return;
@@ -109,14 +109,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             m_actorSprites.idle = m_actorSprite.sprite;
         m_actorSprite.sprite = m_actorSprites.idle;
 
-        InitializeActorData(initialLevel, enemyScalingLevel);
+        InitializeActorData(initialLevel);
         if (!IsAlive)
             throw new InvalidOperationException("Actor must start with positive health.");
         StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
         IsInitialized = true;
     }
 
-    protected virtual void InitializeActorData(int initialLevel, int? enemyScalingLevel) { }
+    protected virtual void InitializeActorData(int initialLevel) { }
 
     protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
