@@ -118,6 +118,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
@@ -139,6 +140,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 0
     s_DodgeChance: 0
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0

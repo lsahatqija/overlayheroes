@@ -8,6 +8,7 @@ namespace OverlayHeroes.Runtime
 
 public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 {
+    const float AllocationLiftAt1080p = 150f;
     static LevelUpButton openMenu;
     EconomyManager m_EconomyManager;
     Hero hero;
@@ -170,19 +171,25 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         allocation = new VisualElement { name = "attributeAllocation" };
         allocation.AddToClassList("rpg-panel");
         allocation.AddToClassList("attribute-allocation");
-        allocationCost = new Label();
-        allocation.Add(allocationCost);
         foreach (AttributeList attribute in Attributes.Kinds)
         {
             var row = new VisualElement();
             row.AddToClassList("allocation-row");
-            var label = new Label(attribute.ToString()) { name = attribute.ToString() };
+            var label = new Label(attribute.ToString());
+            label.AddToClassList("allocation-name");
+            var leader = new Label(new string('.', 64)) { pickingMode = PickingMode.Ignore };
+            leader.AddToClassList("allocation-leader");
+            var value = new Label { name = attribute.ToString() };
+            value.AddToClassList("allocation-value");
             var add = new Button(() => Purchase(attribute)) { text = "+" };
             add.AddToClassList("rpg-button");
             StatDisplay.AddTooltip(add, () => PreviewText(attribute));
             StatDisplay.AddTooltip(label, () => PreviewText(attribute));
+            StatDisplay.AddTooltip(value, () => PreviewText(attribute));
             allocationChoices.Add(add);
             row.Add(label);
+            row.Add(leader);
+            row.Add(value);
             row.Add(add);
             allocation.Add(row);
         }
@@ -191,7 +198,13 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         automatic.AddToClassList("rpg-button");
         StatDisplay.AddTooltip(automatic, () => $"Auto selects {LevelingService.Recommend(hero)}.\n{PreviewText(AttributeList.None)}");
         allocationChoices.Add(automatic);
-        allocation.Add(automatic);
+        var footer = new VisualElement();
+        footer.AddToClassList("allocation-footer");
+        allocationCost = new Label();
+        allocationCost.AddToClassList("allocation-cost");
+        footer.Add(allocationCost);
+        footer.Add(automatic);
+        allocation.Add(footer);
         root.Add(allocation);
     }
 
@@ -205,8 +218,8 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
         Attributes attributes = hero.GetAttributes();
         foreach (AttributeList attribute in Attributes.Kinds)
-            allocation.Q<Label>(attribute.ToString()).text = $"{attribute} {attributes[attribute]}";
-        allocationCost.text = $"{hero.requiredEssence:N0} Essence";
+            allocation.Q<Label>(attribute.ToString()).text = attributes[attribute].ToString();
+        allocationCost.text = $"Cost: {hero.requiredEssence:N0} Essence";
         bool canPurchase = CanPurchase();
         foreach (Button choice in allocationChoices)
             choice.SetEnabled(canPurchase);
@@ -215,9 +228,18 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
         Rect bounds = root.panel.visualTree.worldBound;
         Rect anchor = root.worldBound;
-        allocation.style.left = anchor.xMax + 230f < bounds.xMax ? 104f : -214f;
+        const float overlap = 6f;
+        float width = allocation.layout.width;
+        if (width > 0f)
+        {
+            float right = anchor.xMax - overlap;
+            float left = right + width <= bounds.xMax ? right : anchor.xMin - width + overlap;
+            allocation.style.left = Mathf.Clamp(left, bounds.xMin,
+                Mathf.Max(bounds.xMin, bounds.xMax - width)) - anchor.xMin;
+        }
         float height = float.IsNaN(allocation.layout.height) ? 0f : allocation.layout.height;
-        allocation.style.top = Mathf.Clamp(anchor.yMin + 24f, bounds.yMin,
+        float lift = bounds.height * (AllocationLiftAt1080p / 1080f);
+        allocation.style.top = Mathf.Clamp(anchor.yMin + 24f - lift, bounds.yMin,
             Mathf.Max(bounds.yMin, bounds.yMax - height)) - anchor.yMin;
     }
 
