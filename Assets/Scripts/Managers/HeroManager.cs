@@ -57,7 +57,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         characterSizeSubscription?.Dispose();
     }
 
-    public void AddHeroToParty(object parameter)
+    public void AddHeroToParty(object parameter) => RecruitHeroAtLevel(parameter as GameObject, 1);
+
+    public void RecruitHeroAtLevel(GameObject prefab, int initialLevel)
     {
         if (m_Party == null || m_Party.Count >= MaxPartySize ||
             m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
@@ -67,8 +69,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             return;
         }
 
-        if (!m_GameManager.TryCreateActor(parameter as GameObject, m_HeroContainer, m_heroSlots[m_Party.Count].position,
-                m_GameSettings.gameSettings.CharacterSize, out Hero hero))
+        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[m_Party.Count].position,
+                m_GameSettings.gameSettings.CharacterSize, out Hero hero, initialLevel))
             return;
 
         m_Party.Add(hero);

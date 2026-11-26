@@ -160,9 +160,18 @@ namespace OverlayHeroes.Combat
 
         public void UpdateBaseStats(CombatStats baseStats, bool refillResources = false)
         {
+            if (baseStats == null)
+                throw new ArgumentNullException(nameof(baseStats));
+
+            UpdateBaseStatsAndResources(baseStats, refillResources ? baseStats.MaximumHealth : Health,
+                refillResources ? baseStats.MaximumStamina : Stamina);
+        }
+
+        public void UpdateBaseStatsAndResources(CombatStats baseStats, float health, float stamina)
+        {
             stats = baseStats?.Copy() ?? throw new ArgumentNullException(nameof(baseStats));
-            Health = Clamp(refillResources && IsAlive ? MaximumHealth : Health, 0f, MaximumHealth);
-            Stamina = Clamp(refillResources && IsAlive ? MaximumStamina : Stamina, 0f, MaximumStamina);
+            Health = Clamp(IsAlive ? health : Health, 0f, MaximumHealth);
+            Stamina = Clamp(IsAlive ? stamina : Stamina, 0f, MaximumStamina);
             if (Health <= 0f)
             {
                 IsAlive = false;

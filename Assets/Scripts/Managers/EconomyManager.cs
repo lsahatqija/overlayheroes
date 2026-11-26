@@ -66,11 +66,18 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         return false;
     }
 
-    public bool TryLevelUp(Hero hero)
+    public bool TryLevelUp(Hero hero) => LevelingService.TryPurchaseLevel(hero, this);
+
+    internal bool TryCommitLevelUpCharge(int cost)
     {
-        if (hero == null || !hero.CanLevelUp || !TrySpendEssence(hero.requiredEssence))
+        if (Essence.Value < cost)
             return false;
-        hero.ApplyLevelUp();
+
+        var wallet = new EssenceWallet(Essence.Value);
+        if (!wallet.TrySpend(cost))
+            return false;
+
+        Essence.SetWithoutNotify(wallet.Balance);
         return true;
     }
 
@@ -93,6 +100,26 @@ public class ActionStat<T>
             OnValueChanged?.Invoke(_value);
         }
     }
+    internal void SetWithoutNotify(T value) => _value = value;
+
+    internal void NotifyCommittedValue()
+    {
+        if (OnValueChanged == null)
+            return;
+
+        foreach (Action<T> listener in OnValueChanged.GetInvocationList())
+        {
+            try
+            {
+                listener(_value);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception);
+            }
+        }
+    }
+
     public void Add(T amount)
     {
         dynamic currentValue = _value;

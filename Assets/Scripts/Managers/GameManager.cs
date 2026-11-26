@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     IDisposable heroRecruitedSubscription;
     IDisposable heroPartyWipedSubscription;
     IDisposable enemyPartyWipedSubscription;
+    bool waitingForNextWave;
 
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
@@ -26,6 +27,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     public int currentLevel = 1;
 
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
+    internal bool IsEncounterResting => waitingForNextWave ||
+        CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting;
+    internal void NotifyWaveSpawned() => waitingForNextWave = false;
+    internal int CompletedLevels => m_LevelManager.GetLevelsCompleted();
 
     protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
     {
@@ -49,13 +54,14 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         m_EconomyManager.InitializeEconomyManager();
     }
 
-    internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor)
+    internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor,
+        int initialLevel = 1, int? enemyScalingLevel = null)
         where T : Actor
     {
         actor = null;
-        if (m_HeroManager == null || m_EnemyManager == null || m_LevelManager == null)
+        if (m_HeroManager == null || m_EnemyManager == null)
         {
-            Debug.LogWarning("Cannot spawn actor: roster or level services are unavailable.");
+            Debug.LogWarning("Cannot spawn actor: roster services are unavailable.");
             return false;
         }
         if (prefab == null || !prefab.activeSelf || !prefab.TryGetComponent(out T prototype) || !prototype.enabled)
@@ -67,10 +73,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
         try
         {
-            actor = InstantiateExtensions.Instantiate(prototype, this, m_HeroManager, m_EnemyManager, m_LevelManager, parent);
+            actor = InstantiateExtensions.Instantiate(prototype, this, m_HeroManager, m_EnemyManager, parent);
             actor.transform.position = position;
             actor.transform.localScale = Vector3.one * scale;
-            actor.InitializeActor();
+            actor.InitializeActorAtLevel(initialLevel, enemyScalingLevel);
             return true;
         }
         catch (Exception exception)
@@ -157,6 +163,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void WaveCompleted(Unit _)
     {
+        waitingForNextWave = true;
         RequestGameStateChange(GameState.Victory);
         LevelSO completedLevel = m_LevelManager.GetCurrentLevel();
         ProgressionResult result = m_LevelManager.CompleteEncounter();
@@ -210,6 +217,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void ResetGame()
     {
+        waitingForNextWave = false;
         RequestGameStateChange(GameState.Menu);
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
         //m_EnemyManager.ResetEnemies();

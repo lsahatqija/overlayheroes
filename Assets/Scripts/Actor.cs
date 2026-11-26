@@ -12,12 +12,11 @@ using UnityEngine.Serialization;
 namespace OverlayHeroes.Runtime
 {
 
-public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, LevelManager>
+public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 {
     public GameManager m_GameManager { get; private set; }
     public HeroManager m_HeroManager { get; private set; }
     public EnemyManager m_EnemyManager { get; private set; }
-    public LevelManager m_LevelManager { get; private set; }
 
 
     public ActionStat<int> currentLevel { get; private set; } = new ActionStat<int>();
@@ -51,12 +50,11 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
     [SerializeField] ActorSprites m_actorSprites;
     Coroutine actorSpriteResetCoroutine;
 
-    protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager, LevelManager levelManager)
+    protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager)
     {
         this.m_GameManager = gameManager;
         this.m_HeroManager = heroManager;
         this.m_EnemyManager = enemyManager;
-        this.m_LevelManager = levelManager;
     }
 
     protected virtual void Update()
@@ -78,12 +76,16 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         }
     }
 
-    internal void InitializeActor()
+    internal void InitializeActor() => InitializeActorAtLevel(1);
+
+    internal void InitializeActorAtLevel(int initialLevel, int? enemyScalingLevel = null)
     {
         if (IsInitialized)
             return;
         if (initializationStarted)
             throw new InvalidOperationException("Actor initialization already started.");
+        if (initialLevel < 1)
+            throw new ArgumentOutOfRangeException(nameof(initialLevel));
         initializationStarted = true;
 
         if (animator == null)
@@ -106,14 +108,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             m_actorSprites.idle = m_actorSprite.sprite;
         m_actorSprite.sprite = m_actorSprites.idle;
 
-        InitializeActorData();
+        InitializeActorData(initialLevel, enemyScalingLevel);
         if (!IsAlive)
             throw new InvalidOperationException("Actor must start with positive health.");
         StartCoroutine(BusyCooldown(1f * (int)UnityEngine.Random.Range(1f, 5f)));
         IsInitialized = true;
     }
 
-    protected virtual void InitializeActorData() { }
+    protected virtual void InitializeActorData(int initialLevel, int? enemyScalingLevel) { }
 
     protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
@@ -271,6 +273,26 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
         ResourcesChanged?.Invoke();
     }
 
+    protected void ApplyLevelUpStats(ActorStats stats)
+    {
+        float health = LevelUpRestoration.Calculate(CombatantState.Health, stats.s_MaximumHealth);
+        float stamina = LevelUpRestoration.Calculate(CombatantState.Stamina, stats.s_MaximumStamina);
+        CombatantState.UpdateBaseStatsAndResources(CombatantStateFactory.ToCombatStats(stats), health, stamina);
+        m_CurrentActorStats = stats.Copy();
+    }
+
+    protected void NotifyLevelUpResources()
+    {
+        try
+        {
+            ResourcesChanged?.Invoke();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+    }
+
     private sealed class UnityRandomSource : IRandomSource
     {
         public float NextUnit() => UnityEngine.Random.value;
@@ -380,7 +402,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager, Level
             case ActorSpriteState.LevelUp: // level up
                 if (m_actorSprites.levelup != null)
                     m_actorSprite.sprite = m_actorSprites.levelup;
-                StartCoroutine(BusyCooldown(2.5f));
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;

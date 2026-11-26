@@ -10,29 +10,17 @@ namespace OverlayHeroes.Runtime
 public class Enemy : Actor
 {
     [SerializeField] EnemyData m_enemyData;
-    int m_enemyLevel;
 
-    protected override void InitializeActorData()
+    protected override void InitializeActorData(int initialLevel, int? enemyScalingLevel)
     {
-        if (m_enemyData == null || m_enemyData.enemyAttributes == null || m_enemyData.baseStats == null)
-            throw new InvalidOperationException("Enemy data, attributes, or base stats are missing.");
-
+        var result = LevelingService.CalculateEnemy(m_enemyData, enemyScalingLevel ?? (initialLevel - 1), essenceMultiplier);
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;
-
-        m_enemyLevel = m_LevelManager.GetLevelsCompleted();
-        Logging.Instance.Log($"Enemy {m_enemyData.name} initialized at level {m_enemyLevel}", LoggingLevel.Verbose);
-
-        essenceValue = (int)(m_enemyData.essenceReward + Mathf.Pow(m_enemyLevel, essenceMultiplier));
-        //m_enemyLevel = 1; // For testing purposes only, remove later
-        UpdateStats(m_enemyLevel);
+        m_CurrentAttributes = result.Attributes;
+        essenceValue = result.Reward;
+        ApplyBaseStats(result.Stats);
+        currentLevel.Value = initialLevel;
         InitializeAbilities(m_enemyData.abilities);
-    }
-
-    private void UpdateStats(int level)
-    {
-        m_CurrentAttributes = LevelUtils.LevelAttributesGeneric(m_BaseAttributes, level);
-        ApplyBaseStats(LevelUtils.LevelActorStats(m_BaseActorStats, m_BaseAttributes, level));
     }
 
     public override void Deinitialize(object parameter)

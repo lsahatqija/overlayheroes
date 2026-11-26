@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using OverlayHeroes.Combat;
 using OverlayHeroes.Progression;
 using OverlayHeroes.Runtime;
 using UnityEngine;
@@ -14,6 +15,9 @@ namespace OverlayHeroes.Phase0.Tests
     {
         readonly List<Object> owned = new List<Object>();
         Transform templates;
+        GameManager game;
+        EconomyManager economy;
+        LevelManager levels;
         HeroManager heroes;
         EnemyManager enemies;
         Transform heroSlots;
@@ -26,8 +30,9 @@ namespace OverlayHeroes.Phase0.Tests
                 Root("Logging").AddComponent<Logging>();
             templates = Root("Templates", false).transform;
             var services = Root("Services", false);
-            var game = services.AddComponent<GameManager>();
-            var levels = services.AddComponent<LevelManager>();
+            game = services.AddComponent<GameManager>();
+            economy = services.AddComponent<EconomyManager>();
+            levels = services.AddComponent<LevelManager>();
             var settings = services.AddComponent<GameSettings>();
             SetField(settings, "<gameSettings>k__BackingField", Asset<GameSettingsSO>());
             SetField(levels, "progression", new CampaignProgression(new List<IReadOnlyList<int>> { new[] { 1 } }));
@@ -51,6 +56,7 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(game, "m_HeroManager", heroes);
             SetField(game, "m_EnemyManager", enemies);
             SetField(game, "m_LevelManager", levels);
+            SetField(game, "m_EconomyManager", economy);
         }
 
         [UnityTearDown]
@@ -142,6 +148,100 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(publications, Is.EqualTo(1));
             yield return null;
             Assert.That(enemySlots.childCount, Is.EqualTo(4));
+        }
+
+        [UnityTest]
+        public IEnumerator PaidUpgradeAndFreeGrantCommitOnceAndPreserveModifiers()
+        {
+            Hero template = Template<Hero>("Leveling hero");
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.PrimaryAttribute = AttributeList.Strength;
+            data.SecondaryAttribute = AttributeList.Dexterity;
+            data.TertiaryAttribute = AttributeList.Faith;
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 4);
+
+            Hero hero = heroes.GetHeroParty().Single();
+            var combat = hero.CombatantState;
+            Assert.That(hero.currentLevel.Value, Is.EqualTo(4));
+            Assert.That(combat.Health, Is.EqualTo(104.5f));
+            Assert.That(combat.Stamina, Is.EqualTo(50f));
+            Assert.That(hero.GetAttributes().Strength, Is.EqualTo(4));
+            Assert.That(hero.LevelUp(), Is.False);
+            Assert.That(hero.currentLevel.Value, Is.EqualTo(4));
+
+            int cost = hero.requiredEssence;
+            economy.Essence.Value = cost + 10;
+            typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Victory);
+            Assert.That(hero.LevelUp(), Is.False);
+            typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Fight);
+            SetField(game, "waitingForNextWave", true);
+            Assert.That(hero.LevelUp(), Is.False);
+            SetField(game, "waitingForNextWave", false);
+            Assert.That(economy.Essence.Value, Is.EqualTo(cost + 10));
+
+            var applyDamage = typeof(CombatantState).GetMethod("ApplyDamage", BindingFlags.Instance | BindingFlags.NonPublic);
+            applyDamage.Invoke(combat, new object[] { 100f });
+            hero.ProcessStamina(5f);
+            using var modifier = hero.ApplyModifier(new CombatModifier("status", CombatStat.AttackDamage,
+                ModifierOperation.Add, 3f, "status", ModifierStackingPolicy.Stack));
+
+            int publications = 0;
+            long publishedBalance = -1;
+            int publishedLevel = 0;
+            bool reentrantUpgrade = true;
+            economy.Essence.OnValueChanged += balance =>
+            {
+                publishedBalance = balance;
+                publishedLevel = hero.currentLevel.Value;
+                reentrantUpgrade = LevelingService.TryGrantLevels(hero, 1);
+            };
+            using var subscription = RuntimeEvents.HeroLeveledUp.Subscribe(_ => publications++);
+            Assert.That(hero.LevelUp(), Is.True);
+            Assert.That(publishedLevel, Is.EqualTo(5));
+            Assert.That(publishedBalance, Is.EqualTo(10));
+            Assert.That(reentrantUpgrade, Is.False);
+            Assert.That(combat.Health, Is.EqualTo(53f));
+            Assert.That(combat.Stamina, Is.EqualTo(50f));
+
+            applyDamage.Invoke(combat, new object[] { 13f });
+            Assert.That(LevelingService.TryGrantLevels(hero, 3), Is.True);
+            Assert.That(hero.currentLevel.Value, Is.EqualTo(8));
+            Assert.That(economy.Essence.Value, Is.EqualTo(10));
+            Assert.That(combat.Health, Is.EqualTo(73.15f).Within(0.0001f));
+            Assert.That(hero.CombatantState, Is.SameAs(combat));
+            Assert.That(combat.GetStat(CombatStat.AttackDamage), Is.EqualTo(3.77f).Within(0.0001f));
+            Assert.That(publications, Is.EqualTo(2));
+
+            applyDamage.Invoke(combat, new object[] { 200f });
+            Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.False);
+            Assert.That(LevelingService.TryGrantLevels(template, 1), Is.False);
+
+            heroes.RecruitHeroAtLevel(template.gameObject, 4);
+            Hero dismissed = heroes.GetHeroParty().Single(member => member != hero);
+            heroes.DismissHeroFromParty(dismissed);
+            Assert.That(LevelingService.TryGrantLevels(dismissed, 1), Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EnemiesSpawnWithCampaignScalingAndKeepLegacyStatInputs()
+        {
+            for (int encounter = 0; encounter < 10; encounter++)
+                levels.CompleteEncounter();
+            Assert.That(levels.GetLevelsCompleted(), Is.EqualTo(5));
+
+            Enemy template = EnemyTemplate("Scaled enemy", 1);
+            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { template.gameObject } });
+
+            Enemy enemy = enemies.GetEnemyList().Single();
+            Assert.That(enemy.currentLevel.Value, Is.EqualTo(6));
+            Assert.That(enemy.GetAttributes().Vitality, Is.EqualTo(2));
+            Assert.That(enemy.CombatantState.Health, Is.EqualTo(107.5f));
+            yield return null;
         }
 
         private Enemy EnemyTemplate(string name, int preference)

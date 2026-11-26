@@ -76,6 +76,8 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             return;
         }
 
+        int scalingLevel = m_GameManager.CompletedLevels;
+        int initialLevel = scalingLevel == int.MaxValue ? int.MaxValue : scalingLevel + 1;
         var staged = new List<Enemy>(requested);
         for (int retry = 0; retry <= WaveSpawnRetries; retry++)
         {
@@ -87,7 +89,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                     break;
                 int slot = m_Enemies.Count + staged.Count;
                 if (m_GameManager.TryCreateActor(prefab, m_EnemyContainer, enemySpawnSlots[slot].position,
-                        m_GameSettings.gameSettings.CharacterSize, out Enemy enemy))
+                        m_GameSettings.gameSettings.CharacterSize, out Enemy enemy, initialLevel, scalingLevel))
                 {
                     staged.Add(enemy);
                 }
@@ -114,6 +116,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
             m_Enemies.AddRange(staged);
             OrderEnemies();
+            m_GameManager.NotifyWaveSpawned();
             RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
             return;
         }

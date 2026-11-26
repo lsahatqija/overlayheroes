@@ -9,6 +9,7 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 ## Approved gameplay
 
 - For health and stamina independently, level-up applies `clamp(previousCurrent + 0.30 * newMaximum, 0.50 * newMaximum, newMaximum)`. `previousCurrent` is the absolute resource amount before leveling. Keep the formula in `LevelUpRestoration` so tuning it does not require changing its callers.
+- A hero-requested upgrade costs Essence and grants one level. Game logic can grant multiple levels for free, applying restoration once using the final maxima. A living hero must be initialized, in the party, and outside encounter rest to receive a level. Other combat states allow leveling. Heroes and enemies can initialize above level 1. Enemy scaling retains its existing formulas until the enemy progression model is designed.
 - Cancelled casts refund half their paid cost and receive one second remaining cooldown. Apply once, clamp refund to maximum. Working interpretation: one second from cancellation, even if original remainder was shorter.
 - Regeneration continues normally during attacks, at half speed while recovering and double speed while resting. Applies to both resources with modifiers/caps.
 - Targets lock at cast acceptance. Invalid targets at execution miss and cancel; never retarget automatically.

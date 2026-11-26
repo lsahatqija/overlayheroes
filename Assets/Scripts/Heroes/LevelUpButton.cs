@@ -53,8 +53,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         RefreshAnchor();
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(_ => refreshAnchor = true);
 
-        m_EconomyManager.Essence.OnValueChanged += ToggleButton;
-        ToggleButton(m_EconomyManager.Essence.Value);
+        RefreshUpgradeButton();
     }
 
     void LateUpdate()
@@ -65,6 +64,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
             refreshAnchor = false;
         }
 
+        RefreshUpgradeButton();
         ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
         root.EnableInClassList("is-actor-hovered", IsPointerOverActor());
     }
@@ -136,9 +136,11 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         levelCost.text = $"-{hero.requiredEssence} Essence";
     }
 
-    void ToggleButton(long input)
+    void RefreshUpgradeButton()
     {
-        button.SetEnabled(hero.CanLevelUp && input >= hero.requiredEssence);
+        bool canPurchase = hero.CanLevelUp && m_EconomyManager.Essence.Value >= hero.requiredEssence;
+        if (button.enabledSelf != canPurchase)
+            button.SetEnabled(canPurchase);
     }
 
     protected override void Init(EconomyManager economyManager, Hero hero)
@@ -151,7 +153,6 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
     {
         if (openMenu == this) openMenu = null;
         characterSizeSubscription?.Dispose();
-        if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= ToggleButton;
     }
 }
 }

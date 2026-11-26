@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -179,8 +178,6 @@ public class LevelUtils
         curAtts.Willpower += level / 10;
         curAtts.Constitution += level / 10;
         curAtts.Luck += level / 10;
-
-        Logging.Instance.Log($"Final attributes at level {level}: VIT {curAtts.Vitality}, STR {curAtts.Strength}, DEX {curAtts.Dexterity}, INT {curAtts.Intelligence}, FAI {curAtts.Faith}, END {curAtts.Endurance}, WIL {curAtts.Willpower}, CON {curAtts.Constitution}, LCK {curAtts.Luck}");
 
         return curAtts;
     }
