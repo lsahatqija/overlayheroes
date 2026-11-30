@@ -18,6 +18,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public List<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
+    internal DialogueCoordinatorService DialogueCoordinator { get; set; }
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
@@ -66,7 +67,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         Hero next = null;
         foreach (Hero hero in m_Party)
-            if (hero.CanLevelUp && (next == null || hero.currentLevel.Value < next.currentLevel.Value))
+            if (hero.CanLevelUp && !hero.IsAscending &&
+                (next == null || hero.currentLevel.Value < next.currentLevel.Value))
                 next = hero;
 
         EconomyManager economy = m_GameManager.Economy;

@@ -5,6 +5,7 @@ using BigInteger = System.Numerics.BigInteger;
 using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
+using OverlayHeroes.Dialogue;
 using OverlayHeroes.Progression;
 using OverlayHeroes.Runtime;
 using UnityEngine;
@@ -226,6 +227,84 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator AscendingKeepsItsSpriteWhileAnAcceptedCastResolves()
+        {
+            Hero template = Template<Hero>("Ascending hero");
+            template.gameObject.AddComponent<StatusEffectHandler>();
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            var authored = Asset<AscendingCastProbe>();
+            authored.cooldown = 10f;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+
+            var texture = new Texture2D(2, 1);
+            owned.Add(texture);
+            Sprite idle = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.zero);
+            Sprite ascending = Sprite.Create(texture, new Rect(1, 0, 1, 1), Vector2.zero);
+            owned.Add(idle);
+            owned.Add(ascending);
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(Actor).GetField("m_actorSprites", fields).SetValue(template,
+                new ActorSprites { idle = idle, attack = idle, levelup = ascending });
+            typeof(Actor).GetField("ascendingDuration", fields).SetValue(template, .3f);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            var sprite = hero.GetComponent<SpriteRenderer>();
+            var ability = (AscendingCastProbe)OwnedAbility(hero);
+            var dialogue = Root("Dialogue", false).AddComponent<DialogueCoordinatorService>();
+            ((Sisus.Init.IInitializable<HeroManager>)dialogue).Init(heroes);
+            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
+                new LocalizedText("test.line"), null, false));
+            var statuses = hero.GetComponent<StatusEffectHandler>();
+            statuses.ApplyMeter(new StatusEffectInfo(hero, hero, StatusEffectType.Poison, 5f, .1f, .05f, 200f));
+            Assert.That(statuses.HasAnyActiveStatus, Is.True);
+
+            typeof(Actor).GetField("m_Busy", fields).SetValue(hero, false);
+            hero.CastAbility();
+            Assert.That(ability.isUseable, Is.False);
+            Assert.That(ability.Effects, Is.Zero);
+            Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
+            Assert.That(hero.IsAscending, Is.True);
+            Assert.That(ability.isUseable, Is.True);
+            float health = hero.CombatantState.Health;
+            float stamina = hero.CombatantState.Stamina;
+            hero.TakeDamage(new DamageInfo(hero, hero, 10000f, 0f, 1f, DamageType.Physical, false));
+            hero.ProcessStamina(10f);
+            statuses.ApplyMeter(new StatusEffectInfo(hero, hero, StatusEffectType.Freeze, 5f, 1f, .1f, 200f));
+            hero.SetActorSprite(ActorSpriteState.Idle);
+            hero.SetActorSprite(ActorSpriteState.Attack);
+            Assert.That(sprite.sprite, Is.SameAs(ascending));
+            Assert.That(statuses.HasActiveStatus(StatusEffectType.Freeze), Is.False);
+
+            yield return new WaitForSeconds(.45f);
+            Assert.That(hero.IsAscending, Is.True);
+            Assert.That(ability.Effects, Is.EqualTo(1));
+            Assert.That(sprite.sprite, Is.SameAs(ascending));
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(health));
+            Assert.That(hero.CombatantState.Stamina, Is.EqualTo(stamina));
+            Assert.That(statuses.HasAnyActiveStatus, Is.False);
+
+            Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
+            dialogue.Queue.Skip();
+            yield return new WaitForSeconds(.4f);
+            Assert.That(hero.IsAscending, Is.False);
+            Assert.That(sprite.sprite, Is.SameAs(idle));
+        }
+
+        public sealed class AscendingCastProbe : Ability
+        {
+            public int Effects { get; private set; }
+            public override bool CheckCondition() => true;
+            public override void ApplyEffect()
+            {
+                Effects++;
+                Owner.SetActorSprite(ActorSpriteState.Ability);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator PaidUpgradeAndFreeGrantCommitOnceAndPreserveModifiers()
         {
             Hero template = Template<Hero>("Leveling hero");
@@ -425,6 +504,13 @@ namespace OverlayHeroes.Phase0.Tests
             update.Invoke(heroes, null);
             Assert.That(senior.currentLevel.Value, Is.EqualTo(5));
             Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger(30)));
+
+            Assert.That(senior.IsAscending, Is.True);
+            BigInteger affordableBalance = senior.requiredEssence + 30;
+            economy.Essence.Value = affordableBalance;
+            update.Invoke(heroes, null);
+            Assert.That(senior.currentLevel.Value, Is.EqualTo(5));
+            Assert.That(economy.Essence.Value, Is.EqualTo(affordableBalance));
 
             heroes.RecruitHeroAtLevel(template.gameObject, 1);
             Hero junior = heroes.GetHeroParty().Single(hero => hero != senior);

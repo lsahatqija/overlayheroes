@@ -15,7 +15,7 @@ namespace OverlayHeroes.Runtime
 
         public static void ApplyHealing(HealInfo healing)
         {
-            if (healing?.Target == null || !healing.Target.IsAlive)
+            if (healing?.Target == null || !healing.Target.CanReceiveAbilityEffects)
                 return;
 
             healing.Target.Heal(healing);
@@ -30,7 +30,8 @@ namespace OverlayHeroes.Runtime
 
         public static void ApplyBuff(BuffInfo buff)
         {
-            if (buff?.Target != null && buff.Target.IsAlive && buff.Target.TryGetComponent(out HeroBuffHandler handler))
+            if (buff?.Target != null && buff.Target.CanReceiveAbilityEffects &&
+                buff.Target.TryGetComponent(out HeroBuffHandler handler))
                 handler.ReceiveBuff(buff);
         }
     }

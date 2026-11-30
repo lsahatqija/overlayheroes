@@ -162,6 +162,7 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   PreventOneShot: 0
+  ascendingDuration: 3
   essenceValue: 100
   m_actorSprites:
     idle: {fileID: 21300000, guid: 437415e3d1fa592449e872126ba0bd9b, type: 3}

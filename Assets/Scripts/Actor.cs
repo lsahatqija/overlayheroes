@@ -23,6 +23,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     public ActionStat<int> currentLevel { get; private set; } = new ActionStat<int>();
     public event Action ResourcesChanged;
     public bool IsAlive => CombatantState?.IsAlive == true;
+    public bool IsAscending => ascendingRemaining > 0f;
+    internal bool CanReceiveAbilityEffects => IsAlive && !IsAscending;
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
     [SerializeField] private ActorStats m_CurrentActorStats;
@@ -35,6 +37,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     CombatResolver m_CombatResolver;
 
     private List<Ability> m_Abilities;
+    private readonly Dictionary<Ability, Coroutine> abilityCooldowns = new Dictionary<Ability, Coroutine>();
+    [SerializeField, Min(.01f)] private float ascendingDuration = 3f;
+    private float ascendingRemaining;
     private bool initializationStarted;
     private bool retired;
     internal bool IsInitialized { get; private set; }
@@ -51,7 +56,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     protected float essenceMultiplier = 1.75f;
 
     [SerializeField] ActorSprites m_actorSprites;
-    Coroutine actorSpriteResetCoroutine;
 
     protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager)
     {
@@ -62,10 +66,26 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     protected virtual void Update()
     {
-        if (!IsInitialized || !IsAlive || m_Busy)
+        if (!IsInitialized || !IsAlive)
+            return;
+
+        if (IsAscending)
         {
+            if (m_HeroManager != null && m_HeroManager.DialogueCoordinator != null &&
+                m_HeroManager.DialogueCoordinator.Queue.IsActive)
+                return;
+
+            float elapsed = Mathf.Min(ascendingRemaining, Time.deltaTime);
+            m_CombatResolver.Regenerate(CombatantState, elapsed);
+            ascendingRemaining -= elapsed;
+            if (!IsAscending)
+                SetActorSprite(ActorSpriteState.Idle);
+            ResourcesChanged?.Invoke();
             return;
         }
+
+        if (m_Busy)
+            return;
 
         // cast abilities
         if (!m_Resting)
@@ -156,7 +176,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         retired = true;
         CombatantState?.Retire();
         StopAllCoroutines();
-        actorSpriteResetCoroutine = null;
+        abilityCooldowns.Clear();
+        ascendingRemaining = 0f;
         m_Busy = false;
         m_Resting = false;
         if (TryGetComponent(out StatusEffectHandler statuses))
@@ -166,7 +187,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public virtual void CastAbility()
     {
-        if (!IsInitialized || !IsAlive || m_Busy || m_Abilities.Count == 0)
+        if (!IsInitialized || !IsAlive || IsAscending || m_Busy || m_Abilities.Count == 0)
             return;
 
         foreach (var ability in m_Abilities)
@@ -175,7 +196,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             {
                 float attackSpeed = Mathf.Max(.01f, GetCombatantState().GetStat(CombatStat.AttackSpeed));
                 StartCoroutine(BusyCooldown(1f * (1f / attackSpeed) + 1f));
-                StartCoroutine(AbilityCooldown(ability, ability.CooldownSeconds * (1f / attackSpeed) + 1f));
+                abilityCooldowns[ability] =
+                    StartCoroutine(AbilityCooldown(ability, ability.CooldownSeconds * (1f / attackSpeed) + 1f));
                 ability.Use();
                 Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}", LoggingLevel.Verbose);
                 ProcessStamina(ability.StaminaCost);
@@ -199,11 +221,30 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         a.isUseable = false;
         yield return new WaitForSeconds(cooldown);
         a.isUseable = true;
+        abilityCooldowns.Remove(a);
+    }
+
+    protected void BeginAscending()
+    {
+        ascendingRemaining = Mathf.Max(.01f, ascendingDuration);
+        foreach (Coroutine cooldown in abilityCooldowns.Values)
+            StopCoroutine(cooldown);
+        abilityCooldowns.Clear();
+        foreach (Ability ability in m_Abilities)
+            ability.isUseable = true;
+
+        m_Resting = false;
+        if (animator != null && animator.runtimeAnimatorController != null)
+        {
+            animator.SetBool("Recovery", false);
+            animator.Play("Idle");
+        }
+        SetActorSprite(ActorSpriteState.LevelUp);
     }
 
     public void TakeDamage(DamageInfo damage)
     {
-        if (IsAlive && damage != null && damage.Target == this)
+        if (CanReceiveAbilityEffects && damage != null && damage.Target == this)
         {
             Actor attacker = damage.Attacker;
             DamageResult result = m_CombatResolver.Damage(new DamageRequest(
@@ -231,7 +272,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void Heal(HealInfo healInfo)
     {
-        if (IsAlive && healInfo != null && healInfo.Target == this)
+        if (CanReceiveAbilityEffects && healInfo != null && healInfo.Target == this)
         {
             m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
                 healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier, healInfo.CanBeDodged));
@@ -241,13 +282,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void ProcessStamina(float delta)
     {
-        if (!IsAlive)
+        if (!CanReceiveAbilityEffects)
             return;
 
         if (m_CombatResolver.SpendStamina(CombatantState, delta))
         {
             m_Resting = true;
-            animator?.SetBool("Recovery", true);
+            if (animator != null && animator.runtimeAnimatorController != null)
+                animator.SetBool("Recovery", true);
         }
         ResourcesChanged?.Invoke();
     }
@@ -256,7 +298,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void TriggerAbilityAnimation(string triggerName, Ability ability)
     {
-        if (IsAlive && ability != null)
+        if (IsAlive && !IsAscending && ability != null)
             StartCoroutine(WaitForAnimationFrame("Attack", ability));
     }
 
@@ -419,6 +461,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             return;
         }
 
+        if (IsAscending && state != ActorSpriteState.Death)
+            state = ActorSpriteState.LevelUp;
+
         Logging.Instance.Log($"Setting actor sprite to state: {state}", LoggingLevel.Verbose);
         switch (state)
         {
@@ -442,30 +487,13 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                     m_actorSprite.sprite = m_actorSprites.death;
                 break;
             case ActorSpriteState.LevelUp: // level up
-                if (m_actorSprites.levelup != null)
-                    m_actorSprite.sprite = m_actorSprites.levelup;
+                m_actorSprite.sprite = m_actorSprites.levelup != null ? m_actorSprites.levelup : m_actorSprites.idle;
                 break;
             default:
                 m_actorSprite.sprite = m_actorSprites.idle;
                 Logging.Instance.Log($"Unknown actor sprite state: {state}. Defaulting to idle sprite.", LoggingLevel.Warning);
                 break;
         }
-
-        if (actorSpriteResetCoroutine != null)
-        {
-            StopCoroutine(actorSpriteResetCoroutine);
-            actorSpriteResetCoroutine = null;
-        }
-        
-        if (state == ActorSpriteState.LevelUp)
-            actorSpriteResetCoroutine = StartCoroutine(ResetActorSpriteToIdle(4f));
-    }
-
-    IEnumerator ResetActorSpriteToIdle(float time)
-    {
-        yield return new WaitForSeconds(time); // wait for 1 second before resetting to idle
-
-        SetActorSprite(ActorSpriteState.Idle);
     }
 }
 

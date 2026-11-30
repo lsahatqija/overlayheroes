@@ -51,6 +51,7 @@ public class Hero : Actor
         requiredEssence = nextCost;
         ApplyLevelUpStats(stats);
         currentLevel.SetWithoutNotify(level);
+        BeginAscending();
     }
 
     internal void NotifyLevelUp()
@@ -62,8 +63,6 @@ public class Hero : Actor
             RuntimeEvents.HeroLeveledUp.Publish(this);
             if (IsAlive && isActiveAndEnabled && m_HeroManager.GetHeroParty()?.Contains(this) == true)
             {
-                if (!m_Busy)
-                    SetActorSprite(ActorSpriteState.LevelUp);
                 SetQuipText(m_heroData.levelupQuip);
             }
         }

@@ -76,7 +76,7 @@ public class StatusEffectHandler : MonoBehaviour
         if (effect == null)
             return;
 
-        if (self == null || effect.Target != self || !self.IsAlive)
+        if (self == null || effect.Target != self || !self.CanReceiveAbilityEffects)
             return;
 
         if (effect.EffectType == StatusEffectType.None)
