@@ -19,7 +19,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 05.5 | [Ascending on level-up](05.5-ascending.md) | 04, 05 | complete | Focused PlayMode and Windows scripts build passed. Full suites reproduced the existing authored-content failures. |
 | [x] | 06 | [Owned casts and locked targeting](06-cast-runtime.md) | 02, 05 | complete | Focused regressions and Windows x64 scripts build passed. Isolated suites reproduced the authored-content baseline failures. |
 | [x] | 07 | [Explicit activity and regeneration](07-regeneration.md) | 02, 06 | complete | EditMode 67/67, focused PlayMode 17/17, and full Windows x64 build passed. |
-| [ ] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | planned | Pending |
+| [x] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | complete | User confirmed the implementation works in Play Mode and accepted Step 08. Formal verification remains unrecorded. |
 | [ ] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | planned | Pending |
 | [ ] | 10 | [Transactional encounter progression](10-progression.md) | 09 | planned | Pending |
 | [ ] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | planned | Pending |

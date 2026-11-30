@@ -415,14 +415,20 @@ namespace OverlayHeroes.Combat
                 return;
             float beforeHealth = target.Health;
             float beforeStamina = target.Stamina;
-            float activitySeconds = seconds * (activity switch
+            float healthMultiplier = activity switch
             {
                 CombatActivity.Recovering => .5f,
                 CombatActivity.Resting => 2f,
                 _ => 1f
-            });
-            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) * activitySeconds);
-            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) * activitySeconds);
+            };
+            float staminaMultiplier = activity switch
+            {
+                CombatActivity.Normal => .5f,
+                CombatActivity.Resting => 2f,
+                _ => 1f
+            };
+            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) * (seconds * healthMultiplier));
+            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) * (seconds * staminaMultiplier));
             float restored = target.Health - beforeHealth + target.Stamina - beforeStamina;
             if (restored > 0f)
                 Record(CombatTraceKind.Regeneration, target, target, restored);
@@ -435,7 +441,7 @@ namespace OverlayHeroes.Combat
         private static float Clamp(float value, float minimum, float maximum) => Math.Max(minimum, Math.Min(maximum, value));
     }
 
-    public enum CombatActivity { Normal, Recovering, Resting }
+    public enum CombatActivity { Normal, Recovering, Resting, Ascending }
 
     public sealed class BattleSimulator
     {

@@ -69,7 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Back Stab
-  animationName: Attack
+  animation: 0
   scalingAttribute: 3
   scalingFactor: 0.3
   icon: {fileID: 0}

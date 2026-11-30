@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1368876998676000288}
   - component: {fileID: 591357521915241487}
+  - component: {fileID: 3912685644719395411}
   - component: {fileID: 2217034310296959267}
   - component: {fileID: 6297591404690980859}
   - component: {fileID: 339546779350396203}
@@ -49,7 +50,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c32e919434ebd0b45adf74124bedc8ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 1244967495923731522}
   m_BaseActorStats:
     s_MaximumHealth: 200
     s_HealthRegeneration: 1
@@ -104,14 +104,29 @@ MonoBehaviour:
   m_HealthBar: {fileID: 1124659219089953210}
   m_StaminaBar: {fileID: 8526813338802942539}
   xpValue: 100
-  m_actorSprites:
+  m_enemyData: {fileID: 11400000, guid: 75ba1130951b8814c927582ab114174a, type: 2}
+--- !u!114 &3912685644719395411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14898160758735826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3912a6f999b944fbb160bd6cf86a51bf, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  animator: {fileID: 1244967495923731522}
+  sprites:
     idle: {fileID: 21300000, guid: 2a238aa7c71ae1d449aa15ee79e50659, type: 3}
     death: {fileID: 21300000, guid: cb0fbc8c5df748842bdc5736629a3a49, type: 3}
     attack: {fileID: 21300000, guid: 10e038e5643843649861491f02d385f6, type: 3}
     ability: {fileID: 0}
     ultimate: {fileID: 0}
     levelup: {fileID: 0}
-  m_enemyData: {fileID: 11400000, guid: 75ba1130951b8814c927582ab114174a, type: 2}
+    recovery: {fileID: 0}
+    resting: {fileID: 0}
 --- !u!114 &2217034310296959267
 MonoBehaviour:
   m_ObjectHideFlags: 0

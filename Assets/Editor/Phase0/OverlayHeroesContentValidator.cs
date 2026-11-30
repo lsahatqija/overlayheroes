@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEngine;
 using OverlayHeroes.Runtime;
 
@@ -66,6 +67,7 @@ namespace OverlayHeroes.Phase0
             ValidateAuthoredContentExists(issues);
             ValidateHeroClasses(issues);
             ValidateAuthoredAbilities(issues);
+            ValidateActorAnimationStates(issues);
             ValidateResourceLoads(issues);
             ValidateMissingScripts(issues);
             return issues;
@@ -213,6 +215,36 @@ namespace OverlayHeroes.Phase0
                     continue;
                 foreach (string error in ability.ValidateAuthoredDefinition())
                     issues.Add(new ValidationIssue(ValidationSeverity.Error, path, error));
+            }
+        }
+
+        private static void ValidateActorAnimationStates(ICollection<ValidationIssue> issues)
+        {
+            var checkedControllers = new HashSet<RuntimeAnimatorController>();
+            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Resources/Prefabs" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (prefab == null || !prefab.TryGetComponent(out ActorPresentation presentation))
+                    continue;
+
+                Animator animator = presentation.AnimationDriver;
+                RuntimeAnimatorController controller = animator != null ? animator.runtimeAnimatorController : null;
+                while (controller is AnimatorOverrideController overrides)
+                    controller = overrides.runtimeAnimatorController;
+                if (controller is not AnimatorController authored || !checkedControllers.Add(controller))
+                    continue;
+
+                AnimatorControllerLayer[] layers = authored.layers;
+                foreach (AbilityAnimation slot in Enum.GetValues(typeof(AbilityAnimation)))
+                {
+                    if (layers.Length > 0 && layers[0].name == "Base Layer" &&
+                        layers[0].stateMachine.states.Any(state => state.state != null && state.state.name == slot.ToString()))
+                        continue;
+
+                    issues.Add(new ValidationIssue(ValidationSeverity.Error, AssetDatabase.GetAssetPath(authored),
+                        $"Missing ability animation state 'Base Layer.{slot}'."));
+                }
             }
         }
 

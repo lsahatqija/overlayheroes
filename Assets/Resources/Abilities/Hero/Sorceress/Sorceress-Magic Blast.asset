@@ -69,7 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Starfall
-  animationName: Attack
+  animation: 0
   power: 1
   scalingAttribute: 4
   scalingFactor: 0.18

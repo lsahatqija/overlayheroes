@@ -20,7 +20,7 @@ namespace OverlayHeroes.EditorTools
             serializedObject.Update();
             Draw("abilityName");
             Draw("icon");
-            Draw("animationName");
+            Draw("animation");
             Draw("power");
             Draw("scalingAttribute");
             Draw("scalingFactor");

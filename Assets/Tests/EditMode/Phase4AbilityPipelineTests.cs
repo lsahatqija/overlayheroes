@@ -8,6 +8,29 @@ namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class Phase4AbilityPipelineTests
     {
+        [TestCase("r", "HitRed")]
+        [TestCase("g", "HitGreenBlue")]
+        [TestCase("b", "HitGreenBlue")]
+        public void CodeHitFlashMatchesAuthoredRgbCurve(string channel, string field)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(
+                "Assets/Resources/Animations/Characters/Damaged-Red.anim");
+            Assert.That(clip, Is.Not.Null);
+            var binding = EditorCurveBinding.FloatCurve("Sprite", typeof(SpriteRenderer), $"m_Color.{channel}");
+            AnimationCurve authored = AnimationUtility.GetEditorCurve(clip, binding);
+            Assert.That(authored, Is.Not.Null);
+
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+            var code = (AnimationCurve)typeof(ActorPresentation).GetField(field, flags).GetValue(null);
+            for (int sample = 0; sample <= 100; sample++)
+            {
+                float time = clip.length * sample / 100;
+                Assert.That(code.Evaluate(time), Is.EqualTo(authored.Evaluate(time)).Within(.00001f),
+                    $"Channel {channel} at {time:F4}s");
+            }
+        }
+
         [TestCase(.901f, ActorHealthState.Healthy)]
         [TestCase(.90f, ActorHealthState.Normal)]
         [TestCase(.50f, ActorHealthState.Normal)]
@@ -52,6 +75,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(ability, Is.Not.Null);
             Assert.That(ability, Is.TypeOf<Ability>());
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
+            Assert.That(ability.animation, Is.EqualTo(AbilityAnimation.Attack));
             Assert.That(ability.targeting.side, Is.EqualTo(side));
             Assert.That(ability.targeting.maximumTargets, Is.EqualTo(maximumTargets));
             Assert.That(ability.conditions.minimumValidTargets, Is.EqualTo(minimumTargets));
@@ -94,6 +118,8 @@ namespace OverlayHeroes.Phase0.Tests
             ability.status.tickInterval = 1f;
 
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
+            ability.animation = (AbilityAnimation)99;
+            Assert.That(ability.ValidateAuthoredDefinition(), Does.Contain("Unknown ability animation slot 99."));
             Object.DestroyImmediate(ability);
         }
 
