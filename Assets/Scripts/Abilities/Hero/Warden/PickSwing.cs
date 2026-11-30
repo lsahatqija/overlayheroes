@@ -7,26 +7,22 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "PickSwing", menuName = "Ability/Warden/PickSwing")]
 public class PickSwing : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Actor target = null;
+        var party = owner.m_EnemyManager.GetEnemyList();
+        int index = party.Count > 1 && Random.value < .3f ? 1 : 0;
+        return new List<Actor> { party[index] };
+    }
 
-        // find nearest enemy
-        target = owner.m_EnemyManager.GetEnemyAtPosition(0);
-        if (owner.m_EnemyManager.GetEnemyAtPosition(1) != null && Random.Range(0f, 1f) < .3f)
-            target = owner.m_EnemyManager.GetEnemyAtPosition(1);
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
 
-        if (target != null)
-        {
-            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
-
-            List<Actor> actors = new List<Actor>();
-            actors.Add(target);
-            ApplyParticleEffect(actors);
-        }
-        else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike", LoggingLevel.Verbose);
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

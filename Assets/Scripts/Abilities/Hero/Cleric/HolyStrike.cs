@@ -8,13 +8,18 @@ namespace OverlayHeroes.Runtime
 public class HolyStrike : Ability
 {
     public float BaseStaminaAmount = 25f;
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Actor target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
+        var enemies = owner.m_EnemyManager.GetEnemyList();
+        if (enemies.Count == 0)
+            return new List<Actor>();
 
-        if (target == null || !target.IsAlive)
-            return;
-        
+        return new List<Actor> { enemies[Random.Range(0, enemies.Count)] };
+    }
+
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
         DamageInfo dmgInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
         CombatEvents.ApplyDamage(dmgInfo);
 

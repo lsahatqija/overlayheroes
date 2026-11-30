@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace OverlayHeroes.Runtime
 {
@@ -8,26 +9,20 @@ namespace OverlayHeroes.Runtime
 [Tooltip("Hits 2 adjacent random targets in the hero party")]
 public class EA_AreaHit : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        var party = owner.m_HeroManager.GetHeroParty();
+        int first = Random.Range(0, party.Count - 1);
+        return party.Skip(first).Take(2).Cast<Actor>().ToList();
+    }
 
-        // find random target
-        int r = Random.Range(0, owner.m_HeroManager.GetHeroParty().Count - 1);
-        List<Actor> targets = new List<Actor>();
-        targets.Add(owner.m_HeroManager.GetHeroParty()[r]);
-        if (owner.m_HeroManager.GetHeroParty().Count > 1 && owner.m_HeroManager.GetHeroParty()[r + 1] != null)
-            targets.Add(owner.m_HeroManager.GetHeroParty()[r + 1]);
-
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor target in targets)
         {
             Logging.Instance.Log($"Enemy {owner.name} uses Area Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage,
+                currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);

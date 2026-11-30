@@ -7,54 +7,25 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Magic Arrow", menuName = "Ability/Sorceress/Magic Arrow")]
 public class MagicArrow : Ability
 {
-    int targetIndex = -1;
+    public override bool CheckCondition() => true;
 
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Enemy target = owner.m_EnemyManager.GetEnemyAtPosition(targetIndex) as Enemy;
-        if (target == null)
-            return;
-
-        if (target.HealthPercentage() < .25f)
-            scaledDamage *= 2f;
-
-        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier,  damageType);
-        CombatEvents.ApplyDamage(damageInfo);
-
-        List<Actor> actors = new List<Actor>();
-        actors.Add(target);
-
-        // but also pierce the target and hit the enemy right behind them
-        if (targetIndex >= owner.m_EnemyManager.GetEnemyList().Count)
-            return;
-        Enemy target2 = owner.m_EnemyManager.GetEnemyAtPosition(targetIndex + 1) as Enemy;
-        if (target2 != null)
-        {
-            DamageInfo damageInfo2 = new DamageInfo(owner, target2, scaledDamage / 2f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo2);
-            actors.Add(target2);
-        }
-
-        ApplyParticleEffect(actors);
+        var party = owner.m_EnemyManager.GetEnemyList();
+        for (int i = 0; i < party.Count - 1; i++)
+            if (IsValidTarget(party[i]) && party[i].HealthPercentage() < .6f)
+                return new List<Actor> { party[i], party[i + 1] };
+        return new List<Actor>();
     }
 
-    public override bool CheckCondition()
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
     {
-        if (owner.m_EnemyManager.GetEnemyList().Count < 1)
-            return false;
-
-        for (int i = 0; i < owner.m_EnemyManager.GetEnemyList().Count - 1; i++)
-        {
-            Enemy enemy = owner.m_EnemyManager.GetEnemyAtPosition(i) as Enemy;
-            // get lowest health hero
-            if (enemy.HealthPercentage() < .6f)
-            {
-                targetIndex = i;
-                return true;
-            }
-        }
-
-        return false;
+        Actor primary = lockedTargets[0];
+        float damage = scaledDamage * (targets.Contains(primary) && primary.HealthPercentage() < .25f ? 2f : 1f);
+        foreach (Actor target in targets)
+            CombatEvents.ApplyDamage(new DamageInfo(owner, target, target == primary ? damage : damage / 2f,
+                currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType));
+        ApplyParticleEffect(targets);
     }
 }
 }

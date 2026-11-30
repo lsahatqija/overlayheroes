@@ -108,7 +108,7 @@ namespace OverlayHeroes.Runtime
 
     public static class AuthoredAbilityExecutor
     {
-        public static bool CanUse(Ability ability)
+        internal static bool MeetsOwnerConditions(Ability ability)
         {
             if (ability == null || ability.Owner == null || !ability.Owner.IsAlive)
                 return false;
@@ -120,15 +120,11 @@ namespace OverlayHeroes.Runtime
             if (stamina < condition.minimumOwnerStaminaPercent ||
                 ability.Owner.GetCombatantState().Stamina < ability.cost.stamina)
                 return false;
-            return SelectTargets(ability).Count >= condition.minimumValidTargets;
+            return true;
         }
 
-        public static void Execute(Ability ability)
+        internal static void Execute(Ability ability, List<Actor> targets)
         {
-            List<Actor> targets = SelectTargets(ability);
-            if (targets.Count < ability.conditions.minimumValidTargets)
-                return;
-
             Actor owner = ability.Owner;
             CombatantState ownerState = owner.GetCombatantState();
             if (ownerState == null)
@@ -267,16 +263,9 @@ namespace OverlayHeroes.Runtime
 
         private static bool IsAllowed(Ability ability, Actor candidate)
         {
-            if (candidate == null ||
+            if (!Ability.IsValidTarget(candidate) ||
                 ability.targeting.side != AbilityTargetSide.Self &&
                 ability.targeting.excludeOwner && candidate == ability.Owner)
-                return false;
-            CombatantState state = candidate.GetCombatantState();
-            if (state == null)
-                return false;
-            if (ability.targeting.requireAlive && !state.IsAlive)
-                return false;
-            if (ability.targeting.requireTargetable && !state.IsTargetable)
                 return false;
             float health = candidate.HealthPercentage();
             return health >= ability.targeting.minimumHealthPercent && health <= ability.targeting.maximumHealthPercent;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -7,13 +8,18 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Back Stab", menuName = "Ability/Rogue/Back Stab")]
 public class BackStab : Ability
 {
-    Actor target = null;
+    public override bool CheckCondition() => true;
 
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        if (target == null)
-            return;
-        
+        return owner.m_EnemyManager.GetEnemyList().Where(enemy => IsValidTarget(enemy) && enemy.HealthPercentage() < .5f)
+            .Take(1).Cast<Actor>().ToList();
+    }
+
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+
         if (target.HealthPercentage() < .25f)
             scaledDamage *= 3f;
 
@@ -27,21 +33,6 @@ public class BackStab : Ability
         List<Actor> actors = new List<Actor>();
         actors.Add(target);
         ApplyParticleEffect(actors);
-    }
-
-    public override bool CheckCondition()
-    {
-        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
-        {
-            // get lowest health hero
-            if (enemy.HealthPercentage() < .5f)
-            {
-                target = enemy;
-                return true;
-            }
-        }
-
-        return false;
     }
 }
 }

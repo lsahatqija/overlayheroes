@@ -7,13 +7,14 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Target Curse", menuName = "Ability/Sorceress/Curse Target")]
 public class TargetCurse : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        int enemyCount = owner.m_EnemyManager.GetEnemyList().Count;
-        Enemy target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, enemyCount)) as Enemy;
-        if (target == null)
-            return;
+        return new List<Actor> { owner.m_EnemyManager.GetEnemyList()[Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count)] };
+    }
 
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
         StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledDamage, 
             statusEffectDuration, statusEffectTick, scaledBuildup);
         CombatEvents.ApplyStatus(statusEffectInfo);

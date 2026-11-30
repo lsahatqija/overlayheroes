@@ -157,6 +157,7 @@ namespace OverlayHeroes.Phase0.Tests
         {
             Enemy casterTemplate = EnemyTemplate("Caster", 1);
             Enemy targetTemplate = EnemyTemplate("Target", 2);
+            casterTemplate.GetEnemyData().abilities = new List<Ability> { Asset<BootstrapSmokeTests.EffectProbe>() };
             var texture = new Texture2D(1, 1);
             owned.Add(texture);
             Sprite deathSprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.zero);
@@ -171,8 +172,7 @@ namespace OverlayHeroes.Phase0.Tests
             });
             Enemy caster = enemies.m_Enemies[0];
             Enemy target = enemies.m_Enemies[1];
-            Ability clone = OwnedAbility(caster);
-            var probe = Asset<BootstrapSmokeTests.EffectProbe>();
+            var probe = (BootstrapSmokeTests.EffectProbe)OwnedAbility(caster);
             var casterStatus = caster.GetComponent<StatusEffectHandler>();
             var targetStatus = target.GetComponent<StatusEffectHandler>();
             targetStatus.ApplyMeter(new StatusEffectInfo(caster, target, StatusEffectType.Poison, 1f, 1f, .05f, 200f));
@@ -181,7 +181,9 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(targetStatus.HasAnyActiveStatus, Is.True);
             float health = target.CombatantState.Health;
             float stamina = caster.CombatantState.Stamina;
-            caster.TriggerAbilityAnimation("Attack", probe);
+            typeof(Actor).GetField("m_Busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(caster, false);
+            caster.CastAbility();
+            Assert.That(probe.isUseable, Is.False);
             Assert.That(probe.Applied, Is.False);
 
             int defeats = 0;
@@ -199,7 +201,6 @@ namespace OverlayHeroes.Phase0.Tests
             caster.Heal(new HealInfo(target, caster, 100f, 0f, 1f, false));
             caster.ProcessStamina(10f);
             caster.CastAbility();
-            caster.TriggerAbilityAnimation("Attack", probe);
             caster.SetActorSprite(ActorSpriteState.Idle);
             Assert.That(caster.IsAlive, Is.False);
             Assert.That(caster.CombatantState.IsTargetable, Is.False);
@@ -215,7 +216,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             yield return new WaitForSeconds(.15f);
             Assert.That(probe.Applied, Is.False);
-            Assert.That(clone == null, Is.True);
+            Assert.That(probe == null, Is.True);
             Assert.That(target.CombatantState.Health, Is.LessThan(health));
 
             enemies.ResetEnemies();
@@ -255,8 +256,6 @@ namespace OverlayHeroes.Phase0.Tests
             var ability = (AscendingCastProbe)OwnedAbility(hero);
             var dialogue = Root("Dialogue", false).AddComponent<DialogueCoordinatorService>();
             ((Sisus.Init.IInitializable<HeroManager>)dialogue).Init(heroes);
-            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
-                new LocalizedText("test.line"), null, false));
             var statuses = hero.GetComponent<StatusEffectHandler>();
             statuses.ApplyMeter(new StatusEffectInfo(hero, hero, StatusEffectType.Poison, 5f, .1f, .05f, 200f));
             Assert.That(statuses.HasAnyActiveStatus, Is.True);
@@ -278,9 +277,11 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(sprite.sprite, Is.SameAs(ascending));
             Assert.That(statuses.HasActiveStatus(StatusEffectType.Freeze), Is.False);
 
+            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
+                new LocalizedText("test.line"), null, false));
             yield return new WaitForSeconds(.45f);
             Assert.That(hero.IsAscending, Is.True);
-            Assert.That(ability.Effects, Is.EqualTo(1));
+            Assert.That(ability.Effects, Is.Zero);
             Assert.That(sprite.sprite, Is.SameAs(ascending));
             Assert.That(hero.CombatantState.Health, Is.EqualTo(health));
             Assert.That(hero.CombatantState.Stamina, Is.EqualTo(stamina));
@@ -288,7 +289,10 @@ namespace OverlayHeroes.Phase0.Tests
 
             Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
             dialogue.Queue.Skip();
-            yield return new WaitForSeconds(.4f);
+            yield return new WaitUntil(() => ability.Effects == 1);
+            Assert.That(hero.IsAscending, Is.True);
+            Assert.That(sprite.sprite, Is.SameAs(ascending));
+            yield return new WaitForSeconds(.35f);
             Assert.That(hero.IsAscending, Is.False);
             Assert.That(sprite.sprite, Is.SameAs(idle));
         }
@@ -297,11 +301,134 @@ namespace OverlayHeroes.Phase0.Tests
         {
             public int Effects { get; private set; }
             public override bool CheckCondition() => true;
-            public override void ApplyEffect()
+            protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
             {
                 Effects++;
                 Owner.SetActorSprite(ActorSpriteState.Ability);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator HolyStrikeDoesNotStartWhenTheEnemyRosterIsEmpty()
+        {
+            Hero template = Template<Hero>("Cleric");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            var holyStrike = Asset<HolyStrike>();
+            holyStrike.staminaCost = 10f;
+            data.abilities = new List<Ability> { holyStrike };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            typeof(Actor).GetField("m_Busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(hero, false);
+            float stamina = hero.CombatantState.Stamina;
+
+            Assert.That(enemies.GetEnemyList(), Is.Empty);
+            Assert.That(hero.StaminaPercentage(), Is.GreaterThan(.5f));
+            Assert.DoesNotThrow(hero.CastAbility);
+            Assert.That(OwnedAbility(hero).isUseable, Is.True);
+            Assert.That(hero.CombatantState.Stamina, Is.EqualTo(stamina));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator LegacyCastCancelsWithoutRetargetingAndRefundsActualSpend()
+        {
+            var template = Template<Hero>("Legacy caster");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            var authored = Asset<MeleeStrike>();
+            authored.staminaCost = 20f;
+            authored.cooldown = 5f;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            var first = EnemyTemplate("First", 1);
+            var second = EnemyTemplate("Second", 2);
+            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { first.gameObject, second.gameObject } });
+            Enemy locked = enemies.m_Enemies[0];
+            Enemy replacement = enemies.m_Enemies[1];
+            float originalHealth = replacement.CombatantState.Health;
+            Ability ability = OwnedAbility(hero);
+            hero.ProcessStamina(hero.CombatantState.Stamina - 5f);
+            typeof(Actor).GetField("m_Busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(hero, false);
+            hero.CastAbility();
+            Assert.That(hero.CombatantState.Stamina, Is.Zero);
+
+            int misses = 0;
+            float refunded = 0f;
+            using var resolved = CombatEvents.DamageResolved.Subscribe(result =>
+            {
+                if (result.Miss && result.Target == locked)
+                {
+                    misses++;
+                    refunded = hero.CombatantState.Stamina;
+                }
+            });
+            locked.TakeDamage(new DamageInfo(hero, locked, 10000f, 0f, 1f, DamageType.Physical, false));
+            yield return new WaitForSeconds(.3f);
+
+            Assert.That(misses, Is.EqualTo(1));
+            Assert.That(refunded, Is.EqualTo(2.5f).Within(.001f));
+            Assert.That(replacement.CombatantState.Health, Is.EqualTo(originalHealth));
+            Assert.That(ability.isUseable, Is.False);
+            yield return new WaitForSeconds(1f);
+            Assert.That(ability.isUseable, Is.True);
+            Assert.That(misses, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator AuthoredCastResolvesSurvivingLockedTargetsAndReportsActualHealing()
+        {
+            var template = Template<Hero>("Authored caster");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.baseStats.s_AttackDamage = 1f;
+            var authored = Asset<Ability>();
+            authored.targeting.position2 = true;
+            authored.targeting.maximumTargets = 2;
+            authored.conditions.minimumValidTargets = 2;
+            authored.damage.canCritical = false;
+            authored.damage.canBeDodged = false;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            var first = EnemyTemplate("First", 1);
+            var second = EnemyTemplate("Second", 2);
+            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { first.gameObject, second.gameObject } });
+            Enemy locked = enemies.m_Enemies[0];
+            Enemy survivor = enemies.m_Enemies[1];
+            using var healingEfficiency = survivor.ApplyModifier(new CombatModifier("test-healing",
+                CombatStat.HealingEfficiency, ModifierOperation.Add, 1f, "test-healing", ModifierStackingPolicy.Stack));
+            float originalHealth = survivor.CombatantState.Health;
+            typeof(Actor).GetField("m_Busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(hero, false);
+            hero.CastAbility();
+            Assert.That(OwnedAbility(hero).isUseable, Is.False);
+
+            float damage = 0f;
+            using var damaged = CombatEvents.DamageResolved.Subscribe(result =>
+            {
+                if (result.Target == survivor)
+                    damage += result.DamageAmount;
+            });
+            locked.TakeDamage(new DamageInfo(hero, locked, 10000f, 0f, 1f, DamageType.Physical, false));
+            yield return new WaitForSeconds(.3f);
+
+            Assert.That(damage, Is.GreaterThan(0f));
+            Assert.That(survivor.CombatantState.Health, Is.LessThan(originalHealth));
+            float missing = survivor.CombatantState.MaximumHealth - survivor.CombatantState.Health;
+            var healing = new List<float>();
+            using var healed = CombatEvents.HealingResolved.Subscribe(result => healing.Add(result.HealAmount));
+            var request = new HealInfo(hero, survivor, 10000f, 0f, 1f, false);
+            CombatEvents.ApplyHealing(request);
+            CombatEvents.ApplyHealing(request);
+            Assert.That(healing, Is.EqualTo(new[] { missing }));
+            Assert.That(request.HealAmount, Is.EqualTo(10000f));
         }
 
         [UnityTest]

@@ -7,31 +7,24 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Heartpiercer", menuName = "Ability/Ranger/Heartpiercer")]
 public class Heartpiercer : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Actor target = null;
+        return new List<Actor> { owner.m_EnemyManager.GetEnemyList()[Random.value < .5f ? Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count) : owner.m_EnemyManager.GetEnemyList().Count - 1] };
+    }
 
-        // find furthest enemy
-        target = owner.m_EnemyManager.GetEnemyAtPosition(owner.m_EnemyManager.GetEnemyList().Count - 1);
-        // randomize the target half the time
-        if (Random.Range(0f, 1f) < 0.5f)
-            target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
 
-        if (target != null)
-        {
-            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+            statusEffectDuration, statusEffectTick, scaledBuildup);
+        CombatEvents.ApplyStatus(statusEffectInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick, scaledBuildup);
-            CombatEvents.ApplyStatus(statusEffectInfo);
-
-            List<Actor> actors = new List<Actor>();
-            actors.Add(target);
-            ApplyParticleEffect(actors);
-        }
-        else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Melee Strike", LoggingLevel.Verbose);
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

@@ -7,31 +7,25 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Quillshot", menuName = "Ability/Bard/Quillshot")]
 public class Quillshot : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Actor target = null;
+        var party = enemyManager.GetEnemyList();
+        return new List<Actor> { party[Random.Range(0, party.Count)] };
+    }
 
-        // target random enemy
-        target = enemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
 
-        if (target != null)
-        {
-            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+            statusEffectDuration, statusEffectTick, scaledBuildup);
+        CombatEvents.ApplyStatus(statusEffectInfo);
 
-            float buildup = statusEffectBuildup;
-            buildup *= PowerMultiplier();
-
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick, scaledBuildup);
-            CombatEvents.ApplyStatus(statusEffectInfo);
-
-            List<Actor> actors = new List<Actor>();
-            actors.Add(target);
-            ApplyParticleEffect(actors);
-        }
-        else
-            Logging.Instance.Log($"No valid target found by {owner.name} for Quillshot", LoggingLevel.Verbose);
+        List<Actor> actors = new List<Actor>();
+        actors.Add(target);
+        ApplyParticleEffect(actors);
     }
 
     public override bool CheckCondition()

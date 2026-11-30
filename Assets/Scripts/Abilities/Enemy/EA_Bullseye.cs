@@ -9,27 +9,18 @@ using System.Collections.Generic;
 [Tooltip("Deal damage to furthest hero.")]
 public class EA_Bullseye : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        return new List<Actor> { owner.m_HeroManager.GetHeroParty()[owner.m_HeroManager.GetHeroParty().Count - 1] };
+    }
 
-        // find random target
-        int r = owner.m_HeroManager.GetHeroParty().Count;
-        Actor target = owner.m_HeroManager.GetHeroParty()[r - 1];
-
-        if (target != null)
-        {
-            Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
-        }
-        List<Actor> targets = new List<Actor>();
-        targets.Add(target);
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        Logging.Instance.Log($"Enemy {owner.name} uses Bullsete {abilityName} on {target.name}", LoggingLevel.Verbose);
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage,
+            currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
         ApplyParticleEffect(targets);
     }
 

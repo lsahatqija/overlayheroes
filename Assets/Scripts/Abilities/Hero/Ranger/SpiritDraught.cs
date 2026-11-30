@@ -9,18 +9,18 @@ public class SpiritDraught : Ability
 {
     public float BaseHealAmount = 10f;
 
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
         Actor target = owner;
-
         foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
-        {
-            if (!hero.IsAlive) continue;
-            // get lowest health hero including self
-            if (hero.HealthPercentage() < target.HealthPercentage())
+            if (IsValidTarget(hero) && hero.HealthPercentage() < target.HealthPercentage())
                 target = hero;
-        }
+        return new List<Actor> { target };
+    }
 
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
         float healAmount = BaseHealAmount;
         healAmount *= PowerMultiplier() * (1f + scalingFactor * scalingValue);
 

@@ -7,25 +7,24 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "SoulClaim", menuName = "Ability/Herald/SoulClaim")]
 public class SoulClaim : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        Actor target = null;
-        // target one random enemy
-        target = owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count));
+        return new List<Actor> { owner.m_EnemyManager.GetEnemyList()[Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count)] };
+    }
 
-        if (target != null)
-        {
-            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
 
-            StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
-                statusEffectDuration, statusEffectTick, scaledBuildup);
-            CombatEvents.ApplyStatus(statusEffectInfo);
+        StatusEffectInfo statusEffectInfo = new StatusEffectInfo(owner, target, statusEffectType, scaledStatusDamage,
+            statusEffectDuration, statusEffectTick, scaledBuildup);
+        CombatEvents.ApplyStatus(statusEffectInfo);
 
-            // also heal owner for quarter the amount
-            HealInfo selfHealInfo = new HealInfo(owner, owner, scaledDamage * .25f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
-            CombatEvents.ApplyHealing(selfHealInfo);
-        }
+        // also heal owner for quarter the amount
+        HealInfo selfHealInfo = new HealInfo(owner, owner, scaledDamage * .25f, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
+        CombatEvents.ApplyHealing(selfHealInfo);
 
         List<Actor> actors = new List<Actor>();
         actors.Add(target);

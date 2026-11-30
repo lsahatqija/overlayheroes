@@ -37,7 +37,6 @@ public class Ability : ScriptableObject
     public float cooldown;
     public string animationName = "Attack"; // Animation state to play
 
-    protected float lastUsedTime;
     protected Actor owner;
     protected HeroManager heroManager;
     protected EnemyManager enemyManager;
@@ -90,46 +89,54 @@ public class Ability : ScriptableObject
         this.owner = owner;
         this.heroManager = heroManager;
         this.enemyManager = enemyManager;
-        lastUsedTime = 0;
         isUseable = true;
     }
 
-    public bool CanUse()
+    internal List<Actor> LockTargets()
     {
-        return isUseable && (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition());
+        if (!isUseable || !(useAuthoredPipeline ? AuthoredAbilityExecutor.MeetsOwnerConditions(this) : CheckCondition()))
+            return null;
+
+        List<Actor> targets = useAuthoredPipeline
+            ? AuthoredAbilityExecutor.SelectTargets(this)
+            : SelectCastTargets();
+        targets.RemoveAll(target => !IsValidTarget(target));
+        int minimum = useAuthoredPipeline ? Mathf.Max(1, conditions.minimumValidTargets) : 1;
+        return targets.Count >= minimum ? targets : null;
     }
 
-    public void Use()
+    protected virtual List<Actor> SelectCastTargets() => new List<Actor> { owner };
+
+    internal static bool IsValidTarget(Actor target)
     {
-        if (useAuthoredPipeline ? AuthoredAbilityExecutor.CanUse(this) : CheckCondition())
+        if (target == null || !target.isActiveAndEnabled ||
+            !target.IsAlive || !target.CombatantState.IsTargetable)
+            return false;
+
+        return target switch
         {
-            lastUsedTime = Time.time;
-            owner.TriggerAbilityAnimation(animationName, this);
-            //ApplyEffect();
-        }
-        else
-            return;
+            Hero hero => hero.m_HeroManager != null && hero.m_HeroManager.GetHeroParty()?.Contains(hero) == true,
+            Enemy enemy => enemy.m_EnemyManager != null && enemy.m_EnemyManager.GetEnemyList()?.Contains(enemy) == true,
+            _ => true
+        };
     }
 
-    internal void ResolveEffect()
-    {
-        if (!useAuthoredPipeline && owner != null)
-        {
-            currentStats = owner.GetCurrentStats();
-            scalingValue = AttributeValue();
-            ProcessScalings();
-        }
-
-        ApplyEffect();
-    }
-
-        // Each ability will implement its own condition check and effect application
-    public virtual bool CheckCondition() => useAuthoredPipeline && AuthoredAbilityExecutor.CanUse(this);
-    public virtual void ApplyEffect()
+    internal void ResolveEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
     {
         if (useAuthoredPipeline)
-            AuthoredAbilityExecutor.Execute(this);
+        {
+            AuthoredAbilityExecutor.Execute(this, targets);
+            return;
+        }
+
+        currentStats = owner.GetCurrentStats();
+        scalingValue = AttributeValue();
+        ProcessScalings();
+        ApplyEffect(targets, lockedTargets);
     }
+
+    public virtual bool CheckCondition() => useAuthoredPipeline && AuthoredAbilityExecutor.MeetsOwnerConditions(this);
+    protected virtual void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets) { }
 
     public IReadOnlyList<string> ValidateAuthoredDefinition()
     {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -8,27 +9,18 @@ namespace OverlayHeroes.Runtime
 [Tooltip("Deal damage to two closest heroes.")]
 public class EA_MeleeCleave : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        // find nearest enemy
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        return owner.m_HeroManager.GetHeroParty().Take(2).Cast<Actor>().ToList();
+    }
 
-        List<Actor> targets = new List<Actor>();
-
-        // target two closest heroes
-        targets.Add(owner.m_HeroManager.GetHeroParty()[0]);
-        if (owner.m_HeroManager.GetHeroParty().Count > 1)
-            targets.Add(owner.m_HeroManager.GetHeroParty()[1]);
-
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor target in targets)
         {
             Logging.Instance.Log($"Enemy {owner.name} uses Melee Cleave {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage,
+                currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);

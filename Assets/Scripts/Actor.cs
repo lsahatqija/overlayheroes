@@ -37,7 +37,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     CombatResolver m_CombatResolver;
 
     private List<Ability> m_Abilities;
-    private readonly Dictionary<Ability, Coroutine> abilityCooldowns = new Dictionary<Ability, Coroutine>();
+    private readonly Dictionary<Ability, double> abilityCooldowns = new Dictionary<Ability, double>();
+    private double castTime;
+    private double recoveryUntil;
+    private PendingCast pendingCast;
+    private const float BaseWindupSeconds = .15f;
+    private const float CancelledCooldownSeconds = 1f;
     [SerializeField, Min(.01f)] private float ascendingDuration = 3f;
     private float ascendingRemaining;
     private bool initializationStarted;
@@ -57,6 +62,25 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     [SerializeField] ActorSprites m_actorSprites;
 
+    private bool IsDialogueActive => m_HeroManager != null && m_HeroManager.DialogueCoordinator != null &&
+        m_HeroManager.DialogueCoordinator.Queue.IsActive;
+
+    private sealed class PendingCast
+    {
+        internal readonly Ability Ability;
+        internal readonly List<Actor> Targets;
+        internal readonly double ResolveAt;
+        internal readonly float PaidStamina;
+
+        internal PendingCast(Ability ability, List<Actor> targets, double resolveAt, float paidStamina)
+        {
+            Ability = ability;
+            Targets = targets;
+            ResolveAt = resolveAt;
+            PaidStamina = paidStamina;
+        }
+    }
+
     protected override void Init(GameManager gameManager, HeroManager heroManager, EnemyManager enemyManager)
     {
         this.m_GameManager = gameManager;
@@ -69,12 +93,29 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         if (!IsInitialized || !IsAlive)
             return;
 
+        if (IsDialogueActive)
+            return;
+
+        bool wasRecovering = castTime < recoveryUntil;
+        castTime += Time.deltaTime;
+        if (wasRecovering && castTime >= recoveryUntil)
+            SetActorSprite(ActorSpriteState.Idle);
+        foreach (Ability ability in m_Abilities)
+            if (abilityCooldowns.TryGetValue(ability, out double readyAt) && castTime >= readyAt)
+            {
+                abilityCooldowns.Remove(ability);
+                ability.isUseable = true;
+            }
+
+        if (pendingCast != null && castTime >= pendingCast.ResolveAt)
+        {
+            ResolvePendingCast();
+            if (!IsAlive)
+                return;
+        }
+
         if (IsAscending)
         {
-            if (m_HeroManager != null && m_HeroManager.DialogueCoordinator != null &&
-                m_HeroManager.DialogueCoordinator.Queue.IsActive)
-                return;
-
             float elapsed = Mathf.Min(ascendingRemaining, Time.deltaTime);
             m_CombatResolver.Regenerate(CombatantState, elapsed);
             ascendingRemaining -= elapsed;
@@ -84,7 +125,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             return;
         }
 
-        if (m_Busy)
+        if (m_Busy || castTime < recoveryUntil)
             return;
 
         // cast abilities
@@ -177,6 +218,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         CombatantState?.Retire();
         StopAllCoroutines();
         abilityCooldowns.Clear();
+        pendingCast = null;
+        recoveryUntil = 0;
         ascendingRemaining = 0f;
         m_Busy = false;
         m_Resting = false;
@@ -187,24 +230,57 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public virtual void CastAbility()
     {
-        if (!IsInitialized || !IsAlive || IsAscending || m_Busy || m_Abilities.Count == 0)
+        if (!IsInitialized || !IsAlive || IsAscending || IsDialogueActive ||
+            m_Busy || pendingCast != null || castTime < recoveryUntil)
             return;
 
         foreach (var ability in m_Abilities)
         {
-            if (ability != null && ability.CanUse())
-            {
-                float attackSpeed = Mathf.Max(.01f, GetCombatantState().GetStat(CombatStat.AttackSpeed));
-                StartCoroutine(BusyCooldown(1f * (1f / attackSpeed) + 1f));
-                abilityCooldowns[ability] =
-                    StartCoroutine(AbilityCooldown(ability, ability.CooldownSeconds * (1f / attackSpeed) + 1f));
-                ability.Use();
-                Logging.Instance.Log($"{this.name} is casting ability {ability.abilityName}", LoggingLevel.Verbose);
-                ProcessStamina(ability.StaminaCost);
-                SetActorSprite(ActorSpriteState.Attack);
-                break;
-            }
+            List<Actor> targets = ability.LockTargets();
+            if (targets == null)
+                continue;
+
+            float actionTime = 1f / Mathf.Max(.01f, CombatantState.GetStat(CombatStat.AttackSpeed));
+            float staminaBefore = CombatantState.Stamina;
+            SpendStamina(ability.StaminaCost);
+            pendingCast = new PendingCast(ability, targets, castTime + BaseWindupSeconds * actionTime,
+                staminaBefore - CombatantState.Stamina);
+            recoveryUntil = castTime + actionTime + 1f;
+            SetCooldown(ability, ability.CooldownSeconds * actionTime + 1f);
+            if (animator != null && animator.runtimeAnimatorController != null)
+                animator.Play("Attack");
+            SetActorSprite(ActorSpriteState.Attack);
+            ResourcesChanged?.Invoke();
+            return;
         }
+    }
+
+    private void ResolvePendingCast()
+    {
+        PendingCast cast = pendingCast;
+        pendingCast = null;
+        List<Actor> surviving = cast.Targets.FindAll(Ability.IsValidTarget);
+        if (surviving.Count == 0)
+        {
+            recoveryUntil = castTime;
+            SetCooldown(cast.Ability, CancelledCooldownSeconds);
+            m_CombatResolver.RestoreStamina(CombatantState, cast.PaidStamina * .5f);
+            SetActorSprite(ActorSpriteState.Idle);
+            ResourcesChanged?.Invoke();
+        }
+
+        foreach (Actor target in cast.Targets)
+            if (target != null && !surviving.Contains(target))
+            {
+                DamageType damageType = cast.Ability.UsesAuthoredPipeline
+                    ? cast.Ability.damage.type
+                    : cast.Ability.damageType;
+                CombatEvents.DamageResolved.PublishSafely(
+                    new DamageObject(this, target, 0f, false, true, damageType), Debug.LogException);
+            }
+
+        if (IsAlive && surviving.Count > 0)
+            cast.Ability.ResolveEffect(surviving, cast.Targets);
     }
 
     IEnumerator BusyCooldown(float cooldown = 1f)
@@ -216,19 +292,15 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         m_Busy = false;
     }
 
-    IEnumerator AbilityCooldown(Ability a, float cooldown = 1f)
+    private void SetCooldown(Ability ability, float seconds)
     {
-        a.isUseable = false;
-        yield return new WaitForSeconds(cooldown);
-        a.isUseable = true;
-        abilityCooldowns.Remove(a);
+        ability.isUseable = false;
+        abilityCooldowns[ability] = castTime + seconds;
     }
 
     protected void BeginAscending()
     {
         ascendingRemaining = Mathf.Max(.01f, ascendingDuration);
-        foreach (Coroutine cooldown in abilityCooldowns.Values)
-            StopCoroutine(cooldown);
         abilityCooldowns.Clear();
         foreach (Ability ability in m_Abilities)
             ability.isUseable = true;
@@ -270,14 +342,16 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         }
     }
 
-    public void Heal(HealInfo healInfo)
+    public float Heal(HealInfo healInfo)
     {
         if (CanReceiveAbilityEffects && healInfo != null && healInfo.Target == this)
         {
-            m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
+            float applied = m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
                 healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier, healInfo.CanBeDodged));
             ResourcesChanged?.Invoke();
+            return applied;
         }
+        return 0f;
     }
 
     public void ProcessStamina(float delta)
@@ -285,37 +359,21 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         if (!CanReceiveAbilityEffects)
             return;
 
+        SpendStamina(delta);
+        ResourcesChanged?.Invoke();
+    }
+
+    private void SpendStamina(float delta)
+    {
         if (m_CombatResolver.SpendStamina(CombatantState, delta))
         {
             m_Resting = true;
             if (animator != null && animator.runtimeAnimatorController != null)
                 animator.SetBool("Recovery", true);
         }
-        ResourcesChanged?.Invoke();
     }
 
     protected virtual void Die(DamageInfo damage) { }
-
-    public void TriggerAbilityAnimation(string triggerName, Ability ability)
-    {
-        if (IsAlive && !IsAscending && ability != null)
-            StartCoroutine(WaitForAnimationFrame("Attack", ability));
-    }
-
-    private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
-    {
-        float abilityActivationTime = 0f;
-        if (animator != null && animator.runtimeAnimatorController != null)
-        {
-            animator.Play(animationName);
-            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            abilityActivationTime = stateInfo.length * 0.15f;
-        }
-        yield return new WaitForSeconds(abilityActivationTime);
-
-        if (IsAlive && ability != null)
-            ability.ResolveEffect();
-    }
 
     public float HealthPercentage() =>
         CombatantState != null && CombatantState.MaximumHealth > 0f

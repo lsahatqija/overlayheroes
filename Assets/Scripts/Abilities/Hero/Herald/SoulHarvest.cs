@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -7,14 +8,14 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "SoulHarvest", menuName = "Ability/Herald/SoulHarvest")]
 public class SoulHarvest : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        List<Actor> actors = new List<Actor>();
-        // target all enemies
-        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
-            actors.Add(enemy);
+        return owner.m_EnemyManager.GetEnemyList().Cast<Actor>().ToList();
+    }
 
-        foreach (Actor target in actors)
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        foreach (Actor target in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
@@ -25,7 +26,7 @@ public class SoulHarvest : Ability
         }
 
         // also buff an ally
-        ApplyParticleEffect(actors);
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

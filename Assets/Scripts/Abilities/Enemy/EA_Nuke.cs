@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -8,23 +9,21 @@ namespace OverlayHeroes.Runtime
 [Tooltip("Deal damage to all heroes.")]
 public class EA_Nuke : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        return owner.m_HeroManager.GetHeroParty().Cast<Actor>().ToList();
+    }
 
-        List<Actor> targets = new List<Actor>();
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor H in owner.m_HeroManager.GetHeroParty())
             targets.Add(H);
 
         foreach (Actor target in targets)
         {
             Logging.Instance.Log($"Enemy {owner.name} uses Nuke {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
+            DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage,
+                currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
         }
         ApplyParticleEffect(targets);

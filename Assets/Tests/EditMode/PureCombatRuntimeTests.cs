@@ -8,6 +8,25 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class PureCombatRuntimeTests
     {
         [Test]
+        public void StaminaRefundClampsAndRetiredResourcesStayFrozen()
+        {
+            var stats = Stats(100f, 10f);
+            stats.MaximumStamina = 50f;
+            var state = new CombatantState("caster", CombatFaction.Heroes, stats, 100f, 48f);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+
+            resolver.RestoreStamina(state, 0f);
+            Assert.That(state.Stamina, Is.EqualTo(48f));
+            resolver.RestoreStamina(state, 10f);
+            Assert.That(state.Stamina, Is.EqualTo(50f));
+
+            resolver.SpendStamina(state, 10f);
+            state.Retire();
+            resolver.RestoreStamina(state, 10f);
+            Assert.That(state.Stamina, Is.EqualTo(40f));
+        }
+
+        [Test]
         public void SeededHeadlessBattleProducesTheSameTrace()
         {
             string[] first = RunTrace(12345);

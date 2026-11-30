@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -9,14 +10,13 @@ public class ShieldBash : Ability
 {
     public float BaseStaminaAmount = 25f;
 
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        // target two random enemies. if only 2 enemies, target 1 and double the damage
-        List<Actor> targets = new List<Actor>();
-        targets.Add(owner.m_EnemyManager.GetEnemyList()[0]);
-        if (owner.m_EnemyManager.GetEnemyList().Count > 1)
-            targets.Add(owner.m_EnemyManager.GetEnemyList()[1]);
+        return owner.m_EnemyManager.GetEnemyList().Take(2).Cast<Actor>().ToList();
+    }
 
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);

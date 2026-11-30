@@ -7,21 +7,18 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "Magic Blast", menuName = "Ability/Sorceress/Magic Blast")]
 public class MagicBlast : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        // target two random enemies. if only 2 enemies, target 1 and double the damage
-        List<Actor> targets = new List<Actor>();
+        var party = owner.m_EnemyManager.GetEnemyList();
+        return party.Count > 2
+            ? new List<Actor> { party[Random.Range(0, 2)], party[Random.Range(2, party.Count)] }
+            : new List<Actor> { party[Random.Range(0, party.Count)] };
+    }
 
-        if (owner.m_EnemyManager.GetEnemyList().Count > 2)
-        {
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, 2)));
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(2, owner.m_EnemyManager.GetEnemyList().Count)));
-        }
-        else
-        {
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(Random.Range(0, owner.m_EnemyManager.GetEnemyList().Count)));
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        if (lockedTargets.Count == 1)
             scaledDamage *= 2f;
-        }
 
         foreach (Actor enemy in targets)
         {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -9,26 +10,23 @@ public class AriaOfValor : Ability
 {
     public float BaseHealAmount = 10f;
 
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        List<Actor> actors = new List<Actor>();
+        return owner.m_HeroManager.GetHeroParty().Cast<Actor>().ToList();
+    }
 
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         float healAmount = BaseHealAmount;
         healAmount *= PowerMultiplier() * (1f + scalingFactor * scalingValue);
 
-        foreach (Hero hero in owner.m_HeroManager.GetHeroParty())
-        {
-            if (!hero.IsAlive) continue;
-            actors.Add(hero);
-        }
-
-        foreach (Actor target in actors)
+        foreach (Actor target in targets)
         {
             HealInfo healInfo = new HealInfo(owner, target, healAmount, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier);
             CombatEvents.ApplyHealing(healInfo);
         }
 
-        ApplyParticleEffect(actors, 0f);
+        ApplyParticleEffect(targets, 0f);
     }
 
     public override bool CheckCondition()

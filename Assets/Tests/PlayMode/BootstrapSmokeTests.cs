@@ -128,9 +128,16 @@ namespace OverlayHeroes.Phase0.Tests
 
             Hero hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
             var ability = ScriptableObject.CreateInstance<EffectProbe>();
+            const System.Reflection.BindingFlags fields =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var abilities = (List<Ability>)typeof(Actor).GetField("m_Abilities", fields).GetValue(hero);
+            ability.Initialize(hero, hero.m_HeroManager, hero.m_EnemyManager);
+            abilities.Insert(0, ability);
             try
             {
-                hero.TriggerAbilityAnimation("Attack", ability);
+                typeof(Actor).GetField("m_Busy", fields).SetValue(hero, false);
+                hero.CastAbility();
+                Assert.That(ability.isUseable, Is.False);
                 Assert.That(ability.Applied, Is.False, "The effect must still be pending before death.");
                 var lethalDamage = new DamageInfo(hero, hero, 1000000f, 0f, 1f, DamageType.Physical, false);
                 hero.TakeDamage(lethalDamage);
@@ -142,6 +149,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
+                abilities.Remove(ability);
                 UnityEngine.Object.Destroy(ability);
             }
         }
@@ -150,7 +158,8 @@ namespace OverlayHeroes.Phase0.Tests
         {
             public bool Applied { get; private set; }
 
-            public override void ApplyEffect() => Applied = true;
+            public override bool CheckCondition() => true;
+            protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets) => Applied = true;
         }
 
         private static IEnumerator LoadMainScene()

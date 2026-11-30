@@ -228,9 +228,13 @@ namespace OverlayHeroes.Phase0.Tests
                 using ((IDisposable)Invoke(attacker, "ApplyModifier", new CombatModifier("test", CombatStat.ArcanePower,
                            ModifierOperation.Add, 4f, "test", ModifierStackingPolicy.Stack)))
                 {
-                    Invoke(legacy, "ResolveEffect");
+                    object legacyTargets = Invoke(legacy, "LockTargets");
+                    Assert.That(legacyTargets, Is.Not.Null);
+                    Invoke(legacy, "ResolveEffect", legacyTargets, legacyTargets);
                     Assert.That(CurrentHealth(defender), Is.EqualTo(80f));
-                    Invoke(composed, "ResolveEffect");
+                    object composedTargets = Invoke(composed, "LockTargets");
+                    Assert.That(composedTargets, Is.Not.Null);
+                    Invoke(composed, "ResolveEffect", composedTargets, composedTargets);
                     Assert.That(CurrentHealth(defender), Is.EqualTo(5f));
                 }
             }

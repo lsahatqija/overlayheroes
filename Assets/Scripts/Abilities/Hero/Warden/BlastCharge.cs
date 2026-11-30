@@ -7,22 +7,17 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "BlastCharge", menuName = "Ability/Warden/BlastCharge")]
 public class BlastCharge : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        // target two random enemies. if only 2 enemies, target 1 and double the damage
-        List<Actor> targets = new List<Actor>();
+        var party = owner.m_EnemyManager.GetEnemyList();
+        if (party.Count == 1)
+            return new List<Actor> { party[0] };
+        int first = Random.Range(1, party.Count);
+        return new List<Actor> { party[first], party[first - 1] };
+    }
 
-        if (owner.m_EnemyManager.GetEnemyList().Count == 1)
-        {
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(0));
-        }
-        else
-        {
-            int firstTargetIndex = Random.Range(1, owner.m_EnemyManager.GetEnemyList().Count);
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(firstTargetIndex));
-            targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(firstTargetIndex - 1));
-        }
-
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);

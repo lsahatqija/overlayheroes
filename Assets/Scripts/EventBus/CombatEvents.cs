@@ -18,8 +18,10 @@ namespace OverlayHeroes.Runtime
             if (healing?.Target == null || !healing.Target.CanReceiveAbilityEffects)
                 return;
 
-            healing.Target.Heal(healing);
-            HealingResolved.Publish(healing);
+            float applied = healing.Target.Heal(healing);
+            if (applied > 0f)
+                HealingResolved.Publish(new HealInfo(healing.Healer, healing.Target, applied,
+                    healing.CritChance, healing.CritMultiplier, healing.CanBeDodged));
         }
 
         public static void ApplyStatus(StatusEffectInfo effect)

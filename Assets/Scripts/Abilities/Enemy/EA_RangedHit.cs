@@ -8,27 +8,18 @@ namespace OverlayHeroes.Runtime
 [Tooltip("Deal damage to random hero.")]
 public class EA_RangedHit : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        return new List<Actor> { owner.m_HeroManager.GetHeroParty()[Random.Range(0, owner.m_HeroManager.GetHeroParty().Count)] };
+    }
 
-        // find random target
-        int r = Random.Range(0, owner.m_HeroManager.GetHeroParty().Count);
-        Actor target = owner.m_HeroManager.GetHeroParty()[r];
-
-        if (target != null)
-        {
-            Logging.Instance.Log($"Enemy {owner.name} uses Ranged Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
-        }
-        List<Actor> targets = new List<Actor>();
-        targets.Add(target);
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        Logging.Instance.Log($"Enemy {owner.name} uses Ranged Hit {abilityName} on {target.name}", LoggingLevel.Verbose);
+        DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage,
+            currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
+        CombatEvents.ApplyDamage(damageInfo);
         ApplyParticleEffect(targets);
     }
 

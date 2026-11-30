@@ -8,34 +8,20 @@ namespace OverlayHeroes.Runtime
 [Tooltip("Assassinate the enemy with the lowest health percentage.")]
 public class EA_Assassinate : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        // find nearest enemy
-        if (owner.m_HeroManager.GetHeroParty().Count == 0)
-            return;
+        var party = owner.m_HeroManager.GetHeroParty();
+        Actor target = party[Random.Range(0, party.Count)];
+        foreach (Hero hero in party)
+            if (hero.HealthPercentage() < target.HealthPercentage())
+                target = hero;
+        return new List<Actor> { target };
+    }
 
-        int r = Random.Range(0, owner.m_HeroManager.GetHeroParty().Count);
-        Actor target = owner.m_HeroManager.GetHeroParty()[r];
-
-        // target the hero with the lowest health percentage
-        foreach (Hero H in owner.m_HeroManager.GetHeroParty())
-        {
-            if (H.HealthPercentage() < target.HealthPercentage())
-                target = H;
-        }
-
-        if (target != null)
-        {
-            Logging.Instance.Log($"Enemy {owner.name} uses Assassinate {abilityName} on {target.name}", LoggingLevel.Verbose);
-            float damage = BaseDamage;
-            ActorStats ownerStats = currentStats;
-            damage = scaledDamage;
-
-            DamageInfo damageInfo = new DamageInfo(owner, target, damage, ownerStats.s_CriticalChance, ownerStats.s_CriticalDamageMultiplier, damageType);
-            CombatEvents.ApplyDamage(damageInfo);
-        }
-        List<Actor> targets = new List<Actor>();
-        targets.Add(target);
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        Actor target = targets[0];
+        CombatEvents.ApplyDamage(new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType));
         ApplyParticleEffect(targets);
     }
 

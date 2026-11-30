@@ -350,7 +350,9 @@ namespace OverlayHeroes.Combat
             if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
                 damage = Math.Max(0f, target.Health - 1f);
 
+            float before = target.Health;
             target.ApplyDamage(damage);
+            damage = before - target.Health;
             Record(CombatTraceKind.Damage, request.Source, target, damage);
             if (!target.IsAlive)
                 Record(CombatTraceKind.Death, request.Source, target, 0f);
@@ -387,6 +389,12 @@ namespace OverlayHeroes.Combat
             target.ApplyStamina(-amount);
             Record(CombatTraceKind.Stamina, target, target, before - target.Stamina);
             return amount > before;
+        }
+
+        public void RestoreStamina(CombatantState target, float amount)
+        {
+            if (target != null && target.IsAlive && amount > 0f)
+                target.ApplyStamina(amount);
         }
 
         public void Regenerate(CombatantState target, float seconds, float staminaMultiplier = 1f)

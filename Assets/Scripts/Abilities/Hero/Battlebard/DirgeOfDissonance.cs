@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -7,17 +8,14 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "DirgeOfDissonance", menuName = "Ability/Bard/DirgeOfDissonance")]
 public class DirgeOfDissonance : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
-        List<Actor> actors = new List<Actor>();
+        return owner.m_EnemyManager.GetEnemyList().Cast<Actor>().ToList();
+    }
 
-        foreach (Enemy enemy in owner.m_EnemyManager.GetEnemyList())
-        {
-            if (!enemy.IsAlive) continue;
-            actors.Add(enemy);
-        }
-
-        foreach (Actor target in actors)
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
+        foreach (Actor target in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, target, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
             CombatEvents.ApplyDamage(damageInfo);
@@ -27,7 +25,7 @@ public class DirgeOfDissonance : Ability
             CombatEvents.ApplyStatus(statusEffectInfo);
         }
 
-        ApplyParticleEffect(actors);
+        ApplyParticleEffect(targets);
     }
 
     public override bool CheckCondition()

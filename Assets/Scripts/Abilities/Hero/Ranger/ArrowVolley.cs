@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
@@ -7,15 +8,13 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "ArrowVolley", menuName = "Ability/Ranger/ArrowVolley")]
 public class ArrowVolley : Ability
 {
-    public override void ApplyEffect()
+    protected override List<Actor> SelectCastTargets()
     {
+        return owner.m_EnemyManager.GetEnemyList().Take(3).Cast<Actor>().ToList();
+    }
 
-        // target two random enemies. if only 2 enemies, target 1 and double the damage
-        List<Actor> targets = new List<Actor>();
-        targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(0));
-        if (owner.m_EnemyManager.GetEnemyAtPosition(1) != null) targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(1));
-        if (owner.m_EnemyManager.GetEnemyAtPosition(2) != null) targets.Add(owner.m_EnemyManager.GetEnemyAtPosition(2));
-
+    protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    {
         foreach (Actor enemy in targets)
         {
             DamageInfo damageInfo = new DamageInfo(owner, enemy, scaledDamage, currentStats.s_CriticalChance, currentStats.s_CriticalDamageMultiplier, damageType);
