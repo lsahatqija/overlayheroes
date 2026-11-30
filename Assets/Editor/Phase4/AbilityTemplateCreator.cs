@@ -32,9 +32,6 @@ namespace OverlayHeroes.EditorTools
             ability.healing.enabled = false;
             ability.status.enabled = false;
 
-            var serialized = new SerializedObject(ability);
-            serialized.FindProperty("useAuthoredPipeline").boolValue = true;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.CreateAsset(ability, Path);
             AssetDatabase.SaveAssets();
             return Path;

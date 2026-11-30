@@ -23,22 +23,32 @@ public class StatusEffectHandler : MonoBehaviour
 
     private Actor self;
 
-    private void Start()
+    private void Awake()
     {
         TryGetComponent(out self);
     }
 
     private void OnEnable()
     {
-        GetComponentInChildren<StatusCanvas>().InitializeCanvas(this);
+        GetComponentInChildren<StatusCanvas>()?.InitializeCanvas(this);
     }
 
-    private void OnDisable()
+    private void OnDestroy() => ClearStatuses();
+
+    internal void ClearStatuses()
     {
+        StopAllCoroutines();
+        foreach (ActiveStatus status in activeEffects.Values)
+            status.Dispose();
+        activeEffects.Clear();
+        m_PoisonMeter = m_FreezeMeter = m_CurseMeter = m_BleedMeter = 0f;
     }
 
     private void Update()
     {
+        if (self == null || !self.IsAlive)
+            return;
+
         float poison = m_PoisonMeter;
         float freeze = m_FreezeMeter;
         float curse = m_CurseMeter;
@@ -66,7 +76,7 @@ public class StatusEffectHandler : MonoBehaviour
         if (effect == null)
             return;
 
-        if (effect.Target != self || self.GetCombatantState() == null)
+        if (self == null || effect.Target != self || !self.CanReceiveAbilityEffects)
             return;
 
         if (effect.EffectType == StatusEffectType.None)
@@ -124,6 +134,8 @@ public class StatusEffectHandler : MonoBehaviour
 
             effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
             CombatEvents.StatusActivated.Publish(effect);
+            if (!self.IsAlive)
+                return;
             var status = new ActiveStatus(stacks);
             activeEffects[effect.EffectType] = status;
             status.Routine = StartCoroutine(HandleEffect(effect, status));
@@ -135,10 +147,14 @@ public class StatusEffectHandler : MonoBehaviour
         float elapsedTime = 0f;
 
         ProcessEffect(effect);
+        if (!self.IsAlive)
+            yield break;
         while (elapsedTime < effect.Duration)
         {
             yield return new WaitForSeconds(effect.TickInterval);
             ProcessEffectTick(effect);
+            if (!self.IsAlive)
+                yield break;
             elapsedTime += effect.TickInterval;
         }
 
@@ -243,7 +259,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {
-        if (!activeEffects.TryGetValue(effect.EffectType, out ActiveStatus status)) return;
+        if (!self.IsAlive || !activeEffects.TryGetValue(effect.EffectType, out ActiveStatus status)) return;
         string group = "status:" + effect.EffectType;
         status.Handles.Add(self.ApplyModifier(new CombatModifier(group, stat, ModifierOperation.Multiply,
             multiplier, group, ModifierStackingPolicy.Replace)));

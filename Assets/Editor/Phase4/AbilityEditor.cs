@@ -3,7 +3,7 @@ using OverlayHeroes.Runtime;
 
 namespace OverlayHeroes.EditorTools
 {
-    [CustomEditor(typeof(Ability), true)]
+    [CustomEditor(typeof(Ability))]
     public sealed class AbilityEditor : UnityEditor.Editor
     {
         private static readonly string[] PositionProperties = { "position1", "position2", "position3", "position4" };
@@ -17,16 +17,13 @@ namespace OverlayHeroes.EditorTools
 
         public override void OnInspectorGUI()
         {
-            if (target.GetType() != typeof(Ability))
-            {
-                DrawDefaultInspector();
-                return;
-            }
-
             serializedObject.Update();
             Draw("abilityName");
             Draw("icon");
             Draw("animationName");
+            Draw("power");
+            Draw("scalingAttribute");
+            Draw("scalingFactor");
             EditorGUILayout.Space();
             DrawTargeting();
             Draw("conditions");
@@ -37,6 +34,7 @@ namespace OverlayHeroes.EditorTools
             Draw("healing");
             Draw("staminaEffect");
             Draw("status");
+            Draw("casterRestoration");
             Draw("vfx");
             serializedObject.ApplyModifiedProperties();
         }
@@ -55,6 +53,8 @@ namespace OverlayHeroes.EditorTools
             EditorGUILayout.PropertyField(targeting.FindPropertyRelative("statePreference"),
                 new UnityEngine.GUIContent("State Preference"));
             DrawRelative(targeting, "maximumTargets");
+            DrawRelative(targeting, "affectedNeighbors");
+            DrawRelative(targeting, "piercing");
             DrawRelative(targeting, "requireAlive");
             DrawRelative(targeting, "requireTargetable");
             DrawRelative(targeting, "excludeOwner");

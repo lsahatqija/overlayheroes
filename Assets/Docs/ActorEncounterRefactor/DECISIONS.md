@@ -11,8 +11,10 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - For health and stamina independently, level-up applies `clamp(previousCurrent + 0.30 * newMaximum, 0.50 * newMaximum, newMaximum)`. `previousCurrent` is the absolute resource amount before leveling. Keep the formula in `LevelUpRestoration` so tuning it does not require changing its callers.
 - A hero-requested upgrade costs Essence and grants one level. Game logic can grant multiple levels for free, applying restoration once using the final maxima. A living hero must be initialized, in the party, and outside encounter rest to receive a level. Other combat states allow leveling. Heroes and enemies can initialize above level 1. Enemy scaling retains its existing formulas until the enemy progression model is designed.
 - Cancelled casts refund half their paid cost and receive one second remaining cooldown. Apply once, clamp refund to maximum. Working interpretation: one second from cancellation, even if original remainder was shorter.
+- Retirement freezes resources and cancels the actor's pending casts without a refund. Applied statuses belong to their affected actors and continue after the caster retires. The death sprite overrides other sprite requests.
+- Successful level-ups enter or restart [Ascending](05.5-ascending.md).
 - Regeneration continues normally during attacks, at half speed while recovering and double speed while resting. Applies to both resources with modifiers/caps.
-- Targets lock at cast acceptance. Invalid targets at execution miss and cancel; never retarget automatically.
+- Targets lock at cast acceptance. At execution, skip invalid targets and affect surviving valid targets. Cancel the cast if no valid targets remain. Never retarget automatically.
 - Dialogue blocks combat and advances automatically after a constant delay stored in Constants. Numerical value is not yet specified. Preserve manual advance/skip unless separately changed.
 - Empty waves are filtered before runtime spawning/selection. Prepare a runtime view rather than rewriting authored assets.
 - When an enemy fails initialization, roll back the staged wave while retries remain. After finite retries, proceed with enemies that initialized successfully.
@@ -20,10 +22,9 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 
 ## Open decisions and implementation gates
 
-1. Multi-target invalidation: user has not accepted the recommendation that valid locked targets resolve and cancellation/refund occurs only when none remain valid. Confirm whether any invalid target cancels the entire cast. Whole-cast cancellation requires validating all targets before applying effects. Do not silently choose or partially apply then refund.
-2. If all ordinary waves are empty or final/boss wave is empty, skipping the entire level/boss is not authorized. Reject unusable content with diagnostics pending a fallback policy.
-3. Encounter delay values: choose desired pacing explicitly when removing the extra spawn delay; the currently configured delay and actual combined delay differ.
-4. Checkpoint retention, NG+ curves and future cross-mode state transfer are deferred; retain existing rules.
+1. If all ordinary waves are empty or final/boss wave is empty, skipping the entire level/boss is not authorized. Reject unusable content with diagnostics pending a fallback policy.
+2. Encounter delay values: choose desired pacing explicitly when removing the extra spawn delay; the currently configured delay and actual combined delay differ.
+3. Checkpoint retention, NG+ curves and future cross-mode state transfer are deferred; retain existing rules.
 
 ## Proposed technical contracts
 

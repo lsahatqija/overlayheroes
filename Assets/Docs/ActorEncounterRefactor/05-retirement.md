@@ -14,9 +14,22 @@ Disable participation, cancel owned combat work, synchronize state and remove me
 
 No posthumous attacks, duplicate kill rewards or repeated wipe facts; corpses remain visible without combat membership.
 
+## Implementation
+
+- Lethal damage closes combat participation immediately. It cancels pending casts and cooldowns, freezes resources, clears statuses on the dead actor, and releases its runtime ability instances. Statuses on surviving actors continue ticking after their caster dies.
+- Death removes the actor from the combat roster before publishing defeat or wipe events. The death sprite takes priority and the existing five-second presentation timer handles corpse removal.
+- Dismissal and enemy reset use the same combat cleanup and remove discarded actors immediately without defeat or wipe events.
+
 ## Verification and boundaries
 
 Death during windup, repeated damage, dismissal/reset, status expiry and destruction. Never grant kill rewards for dismissal/reset.
+
+### Unity 6000.3.26f1
+
+- PlayMode passed nine tests, including `RetirementCancelsWindupAndPreservesPoisonOnSurvivors`. The two authored-scene smoke failures reproduced and four opt-in tests were skipped.
+- EditMode passed 27 of 28. The content validator reported the same missing bindings as Step 04.5 in the isolated project.
+- The Windows x64 build succeeded.
+- The isolated results are in `%TEMP%/oh-step05` as `Verified-PlayMode.xml`, `Verified-EditMode.xml`, `Verified-Build.log`, and `Player/OverlayHeroes.exe`.
 
 ## Migration notes
 

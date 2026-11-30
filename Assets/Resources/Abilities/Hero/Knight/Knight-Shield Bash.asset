@@ -9,23 +9,53 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3cc656fe50b9434f807d4f4fa9a0398, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Knight-Shield Bash
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 2
+    position1: 1
+    position2: 1
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 2
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 2
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+  cost:
+    stamina: 12.5
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 10
+  damage:
+    enabled: 1
+    amount: 3
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+  staminaEffect:
+    enabled: 1
+    amount: 20
+    scaleWithAbility: 1
+  status:
+    enabled: 0
+  vfx:
+    prefab: {fileID: 3286184312766171272, guid: ad535ba57db640e48a6dc1c468875df7, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Shield Bash
-  cooldown: 10
   animationName: Attack
-  staminaCost: 12.5
-  damageType: 0
-  BaseDamage: 3
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 1
   scalingFactor: 0.3
-  effectPrefab: {fileID: 3286184312766171272, guid: ad535ba57db640e48a6dc1c468875df7, type: 3}
-  isUseable: 0
   icon: {fileID: 0}
-  BaseStaminaAmount: 20

@@ -12,18 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Basic Damage Ability
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
-    position1: 0
-    position2: 0
-    position3: 0
-    position4: 0
-    statePreference: 0
+    position1: 1
+    position2: 1
+    position3: 1
+    position4: 1
+    statePreference: 3
     maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 0
     requireAlive: 1
     requireTargetable: 1
-    excludeOwner: 1
+    excludeOwner: 0
     minimumHealthPercent: 0
     maximumHealthPercent: 1
   conditions:
@@ -31,8 +32,12 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
   cost:
     stamina: 10
+    requireFullStamina: 1
   cooldownDefinition:
     seconds: 5
   damage:
@@ -41,6 +46,8 @@ MonoBehaviour:
     type: 0
     canCritical: 1
     canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
   healing:
     enabled: 0
     amount: 10
@@ -49,6 +56,7 @@ MonoBehaviour:
   staminaEffect:
     enabled: 0
     amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 0
     type: 0
@@ -57,23 +65,18 @@ MonoBehaviour:
     tickInterval: 1
     duration: 5
     diminishingDamageFactor: 0.5
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 0}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Basic Damage Ability
-  cooldown: 0
   animationName: Attack
-  staminaCost: 0
-  damageType: 0
-  BaseDamage: 10
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
+  power: 0
   scalingAttribute: 0
   scalingFactor: 0.1
-  effectPrefab: {fileID: 0}
-  isUseable: 0
   icon: {fileID: 0}

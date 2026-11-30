@@ -11,15 +11,19 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<StatusEffectInfo> StatusExpired = new Signal<StatusEffectInfo>();
         public static readonly Signal<DamageInfo> EnemyDefeated = new Signal<DamageInfo>();
 
-        public static void ApplyDamage(DamageInfo damage) => damage?.Target?.TakeDamage(damage);
+        public static float ApplyDamage(DamageInfo damage) =>
+            damage?.Target != null ? damage.Target.TakeDamage(damage) : 0f;
 
-        public static void ApplyHealing(HealInfo healing)
+        public static float ApplyHealing(HealInfo healing)
         {
-            if (healing?.Target == null)
-                return;
+            if (healing?.Target == null || !healing.Target.CanReceiveAbilityEffects)
+                return 0f;
 
-            healing.Target.Heal(healing);
-            HealingResolved.Publish(healing);
+            float applied = healing.Target.Heal(healing);
+            if (applied > 0f)
+                HealingResolved.Publish(new HealInfo(healing.Healer, healing.Target, applied,
+                    healing.CritChance, healing.CritMultiplier, healing.CanBeDodged));
+            return applied;
         }
 
         public static void ApplyStatus(StatusEffectInfo effect)
@@ -30,7 +34,8 @@ namespace OverlayHeroes.Runtime
 
         public static void ApplyBuff(BuffInfo buff)
         {
-            if (buff?.Target != null && buff.Target.TryGetComponent(out HeroBuffHandler handler))
+            if (buff?.Target != null && buff.Target.CanReceiveAbilityEffects &&
+                buff.Target.TryGetComponent(out HeroBuffHandler handler))
                 handler.ReceiveBuff(buff);
         }
     }

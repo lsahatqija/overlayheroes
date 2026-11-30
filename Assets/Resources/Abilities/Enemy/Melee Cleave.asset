@@ -9,22 +9,60 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da095077af0976245801cc9e2e79508e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Melee Cleave
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 2
+    position1: 1
+    position2: 1
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 2
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+  cost:
+    stamina: 20
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 13
+  damage:
+    enabled: 1
+    amount: 5
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    tickDamage: 0
+    tickInterval: 0.5
+    duration: 10
+    diminishingDamageFactor: 0.5
+  vfx:
+    prefab: {fileID: 2868740758732539259, guid: 8b019e72cf61878429cc361f183cebdd, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Cleave
-  cooldown: 13
   animationName: Attack
-  staminaCost: 20
-  damageType: 0
-  BaseDamage: 5
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 0
   scalingFactor: 0.1
-  effectPrefab: {fileID: 2868740758732539259, guid: 8b019e72cf61878429cc361f183cebdd, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

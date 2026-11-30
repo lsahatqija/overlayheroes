@@ -1,13 +1,65 @@
-using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Runtime;
+using UnityEditor;
 using UnityEngine;
 
 namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class Phase4AbilityPipelineTests
     {
+        [TestCase(.901f, ActorHealthState.Healthy)]
+        [TestCase(.90f, ActorHealthState.Normal)]
+        [TestCase(.50f, ActorHealthState.Normal)]
+        [TestCase(.499f, ActorHealthState.Unhealthy)]
+        [TestCase(.10f, ActorHealthState.Unhealthy)]
+        [TestCase(.099f, ActorHealthState.Critical)]
+        public void ActorHealthStateUsesStrictThresholds(float health, ActorHealthState expected) =>
+            Assert.That(AuthoredAbilityExecutor.ClassifyHealth(health), Is.EqualTo(expected));
+
+        [TestCase("Enemy/Area Hit", 1, 1)]
+        [TestCase("Enemy/Assassinate", 1, 1)]
+        [TestCase("Enemy/Bullseye", 1, 1)]
+        [TestCase("Enemy/Melee Cleave", 2, 1)]
+        [TestCase("Enemy/Melee Strike", 1, 1)]
+        [TestCase("Enemy/Nuke", 4, 1)]
+        [TestCase("Enemy/Ranged Hit", 1, 1)]
+        [TestCase("Hero/Bard/Bard-DirgeOfDissonance", 4, 2)]
+        [TestCase("Hero/Bard/Bard-AriaOfValor", 4, 1, AbilityTargetSide.Allies)]
+        [TestCase("Hero/Bard/Bard-Quillshot", 1, 1)]
+        [TestCase("Hero/Herald/Herald-ScytheCleave", 2, 1)]
+        [TestCase("Hero/Herald/Herald-SoulHarvest", 4, 2)]
+        [TestCase("Hero/Herald/Herald-SoulClaim", 1, 1)]
+        [TestCase("Hero/Knight/Knight-MeleeStrike", 1, 1)]
+        [TestCase("Hero/Knight/Knight-Shield Bash", 2, 2)]
+        [TestCase("Hero/Cleric/Cleric-Holy Strike", 1, 1)]
+        [TestCase("Hero/Cleric/Cleric-Healing Spell", 1, 1, AbilityTargetSide.Allies)]
+        [TestCase("Hero/Ranger/Ranger-ArrowVolley", 3, 1)]
+        [TestCase("Hero/Ranger/Ranger-Heartpiercer", 1, 1)]
+        [TestCase("Hero/Ranger/Ranger-SpiritDraught", 1, 1, AbilityTargetSide.Allies)]
+        [TestCase("Hero/Rogue/Rogue-Back Stab", 1, 1)]
+        [TestCase("Hero/Rogue/Rogue-Knife Throw", 1, 1)]
+        [TestCase("Hero/Sorceress/Sorceress-Magic Arrow", 1, 1)]
+        [TestCase("Hero/Sorceress/Sorceress-Magic Blast", 1, 1)]
+        [TestCase("Hero/Sorceress/Sorceress-Target Curse", 1, 1)]
+        [TestCase("Hero/Warden/Warden-BlastCharge", 1, 1)]
+        [TestCase("Hero/Warden/Warden-PickSwing", 1, 1)]
+        public void MigratedAssetLoadsAsAuthoredAbility(string path, int maximumTargets, int minimumTargets,
+            AbilityTargetSide side = AbilityTargetSide.Enemies)
+        {
+            var ability = AssetDatabase.LoadAssetAtPath<Ability>($"Assets/Resources/Abilities/{path}.asset");
+
+            Assert.That(ability, Is.Not.Null);
+            Assert.That(ability, Is.TypeOf<Ability>());
+            Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
+            Assert.That(ability.targeting.side, Is.EqualTo(side));
+            Assert.That(ability.targeting.maximumTargets, Is.EqualTo(maximumTargets));
+            Assert.That(ability.conditions.minimumValidTargets, Is.EqualTo(minimumTargets));
+            Assert.That(ability.cost.requireFullStamina, Is.False);
+            Assert.That(ability.StaminaCost, Is.Positive);
+            Assert.That(ability.CooldownSeconds, Is.Positive);
+        }
+
         [Test]
         public void ModifierHandlesRestoreExactValuesAndReplaceByStackingGroup()
         {
@@ -28,8 +80,6 @@ namespace OverlayHeroes.Phase0.Tests
         public void ConventionalAbilityCanBeDefinedWithoutSubclassing()
         {
             Ability ability = ScriptableObject.CreateInstance<Ability>();
-            typeof(Ability).GetField("useAuthoredPipeline", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(ability, true);
             ability.abilityName = "Test Strike";
             ability.targeting.side = AbilityTargetSide.Enemies;
             ability.targeting.position1 = true;

@@ -35,11 +35,7 @@ public class Enemy : Actor
 
     protected override void Die(DamageInfo damage)
     {
-        CombatEvents.EnemyDefeated.Publish(damage);
-
-        m_EnemyManager.RemoveEnemyFromParty(this as object);
-
-        base.Die(damage);
+        m_EnemyManager.EnemyDied(this, damage);
     }
 
     public int GetPreferredPosition()

@@ -26,8 +26,11 @@ public class HeroDetailAbility : MonoBehaviour
 
     string SetDamageTypeText(Ability ability)
     {
+        if (!ability.damage.enabled)
+            return ability.healing.enabled ? $"Heal\n{ability.healing.amount}" : "";
+
         string damageType = "";
-        switch (ability.damageType)
+        switch (ability.damage.type)
         {
             case DamageType.Physical:
                 damageType = "PHY";
@@ -55,17 +58,17 @@ public class HeroDetailAbility : MonoBehaviour
                 break;
         }
 
-        return $"{damageType}\n{ability.BaseDamage}";
+        return $"{damageType}\n{ability.damage.amount}";
     }
 
     string SetStatusEffectText(Ability ability)
     {
-        if (ability.statusEffectType == StatusEffectType.None)
+        if (!ability.status.enabled || ability.status.type == StatusEffectType.None)
             return " ";
 
         string statusEffect = "";
 
-        switch (ability.statusEffectType)
+        switch (ability.status.type)
         {
             case StatusEffectType.Poison:
                 statusEffect = "PSN";
@@ -84,7 +87,7 @@ public class HeroDetailAbility : MonoBehaviour
                 break;
         }
 
-        return $"{statusEffect}\n{ability.statusEffectBuildup}%";
+        return $"{statusEffect}\n{ability.status.buildup}%";
     }
 
     string SetScalingText(Ability ability)

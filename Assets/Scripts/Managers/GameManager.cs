@@ -19,6 +19,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     IDisposable heroPartyWipedSubscription;
     IDisposable enemyPartyWipedSubscription;
     bool waitingForNextWave;
+    bool waveScheduled;
+    EnemyWave pendingWave;
+    float waveSecondsRemaining;
+    private const float WaveLeadInSeconds = 5f;
 
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
@@ -29,7 +33,13 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
     internal bool IsEncounterResting => waitingForNextWave ||
         CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting;
-    internal void NotifyWaveSpawned() => waitingForNextWave = false;
+    internal void NotifyWaveSpawned()
+    {
+        bool wasResting = waitingForNextWave;
+        CancelWaveCountdown();
+        if (wasResting && (CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting))
+            RequestGameStateChange(GameState.Fight);
+    }
 
     internal EconomyManager Economy => m_EconomyManager;
 
@@ -46,6 +56,56 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         InitializeGameManager();
         //InitializeManagers();
     }
+
+    private void LateUpdate() => AdvanceWaveCountdown(Time.deltaTime);
+
+    private void AdvanceWaveCountdown(float elapsed)
+    {
+        if (!waveScheduled || m_HeroManager.IsDialogueActive)
+            return;
+
+        waveSecondsRemaining -= elapsed;
+        if (waveSecondsRemaining > 0f)
+            return;
+
+        EnemyWave wave = pendingWave;
+        pendingWave = null;
+        waveScheduled = false;
+        m_EnemyManager.SpawnWave(wave);
+    }
+
+    private void ScheduleWave(EnemyWave wave, float additionalDelay)
+    {
+        pendingWave = wave;
+        waveSecondsRemaining = WaveLeadInSeconds + Mathf.Max(0f, additionalDelay);
+        waveScheduled = true;
+    }
+
+    private void SetPartyResting(bool resting)
+    {
+        waitingForNextWave = resting;
+        List<Hero> party = m_HeroManager != null ? m_HeroManager.GetHeroParty() : null;
+        if (party == null)
+            return;
+
+        foreach (Hero hero in party.ToArray())
+            if (hero != null)
+            {
+                try { hero.SetEncounterResting(resting); }
+                catch (Exception exception) { Debug.LogException(exception, hero); }
+            }
+    }
+
+    private void CancelWaveCountdown()
+    {
+        pendingWave = null;
+        waveScheduled = false;
+        waveSecondsRemaining = 0f;
+        if (waitingForNextWave)
+            SetPartyResting(false);
+    }
+
+    private void OnDisable() => CancelWaveCountdown();
 
     private void InitializeManagers()
     {
@@ -92,6 +152,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     internal static void DiscardActor(Actor actor)
     {
+        actor.RetireCombat();
         actor.gameObject.SetActive(false);
         Destroy(actor.gameObject);
     }
@@ -123,7 +184,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             m_EnemyManager.ResetEnemies();
 
             EnemyWave enemyWave = m_LevelManager.InitializeLevel();
-            m_EnemyManager.InitializeWave(enemyWave);
+            ScheduleWave(enemyWave, 0f);
 
             RequestGameStateChange(GameState.Fight);
 
@@ -142,6 +203,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void GameOver(Unit _)
     {
+        CancelWaveCountdown();
         RequestGameStateChange(GameState.Defeat);
         heroPartyWipedSubscription?.Dispose();
         heroPartyWipedSubscription = null;
@@ -152,32 +214,30 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         ResetGame();
     }
 
-    public void ProgressLevel()
-    {
-        RequestGameStateChange(GameState.Fight);
-
-        EnemyWave enemyWave = m_LevelManager.GetCurrentWave();
-        m_EnemyManager.InitializeWave(enemyWave);
-    }
-
     public bool TryLevelUp(Hero hero) => m_EconomyManager.TryLevelUp(hero);
 
     public void WaveCompleted(Unit _)
     {
-        waitingForNextWave = true;
+        if (CurrentGameState != GameState.Fight || waitingForNextWave)
+            return;
+
+        SetPartyResting(true);
         RequestGameStateChange(GameState.Victory);
+        if (!waitingForNextWave)
+            return;
         LevelSO completedLevel = m_LevelManager.GetCurrentLevel();
         ProgressionResult result = m_LevelManager.CompleteEncounter();
         switch (result.Step)
         {
             case ProgressionStep.OrdinaryWave:
+                ScheduleWave(m_LevelManager.GetCurrentWave(), progressionDelays.betweenWaves);
                 RuntimeEvents.WaveCompleted.Publish(completedLevel);
-                Invoke(nameof(ProgressLevel), progressionDelays.betweenWaves);
                 break;
             case ProgressionStep.BossWave:
+                ScheduleWave(m_LevelManager.GetCurrentWave(), progressionDelays.beforeBoss);
                 RuntimeEvents.WaveCompleted.Publish(completedLevel);
-                RuntimeEvents.BossSpawned.Publish(completedLevel);
-                Invoke(nameof(ProgressLevel), progressionDelays.beforeBoss);
+                if (waitingForNextWave)
+                    RuntimeEvents.BossSpawned.Publish(completedLevel);
                 break;
             case ProgressionStep.LevelCompleted:
                 CompleteLevel(completedLevel, false);
@@ -186,24 +246,26 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 CompleteLevel(completedLevel, true);
                 break;
             case ProgressionStep.CycleCompleted:
+                ScheduleWave(m_LevelManager.GetCurrentWave(), progressionDelays.betweenZones);
                 RuntimeEvents.BossDefeated.Publish(completedLevel);
                 RuntimeEvents.LevelCompleted.Publish(completedLevel);
                 RuntimeEvents.ZoneCompleted.Publish(Unit.Value);
                 Logging.Instance.Log($"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
-                RequestGameStateChange(GameState.Resting);
-                Invoke(nameof(ProgressLevel), progressionDelays.betweenZones);
+                if (waitingForNextWave)
+                    RequestGameStateChange(GameState.Resting);
                 break;
         }
     }
 
     void CompleteLevel(LevelSO completedLevel, bool zoneCompleted)
     {
+        ScheduleWave(m_LevelManager.GetCurrentWave(), zoneCompleted ? progressionDelays.betweenZones : progressionDelays.betweenLevels);
         RuntimeEvents.BossDefeated.Publish(completedLevel);
         RuntimeEvents.LevelCompleted.Publish(completedLevel);
         if (zoneCompleted)
             RuntimeEvents.ZoneCompleted.Publish(Unit.Value);
-        RequestGameStateChange(GameState.Resting);
-        Invoke(nameof(ProgressLevel), zoneCompleted ? progressionDelays.betweenZones : progressionDelays.betweenLevels);
+        if (waitingForNextWave)
+            RequestGameStateChange(GameState.Resting);
     }
 
     public void LevelCompleted(object parameter)
@@ -218,10 +280,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void ResetGame()
     {
-        waitingForNextWave = false;
+        CancelWaveCountdown();
         RequestGameStateChange(GameState.Menu);
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
-        //m_EnemyManager.ResetEnemies();
+        m_EnemyManager.ResetEnemies();
         SubscribeForGameStart();
     }
 
@@ -260,9 +322,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             case GameState.Defeat:
                 return newState == GameState.Menu || newState == GameState.Resting;
             case GameState.Victory:
-                return newState == GameState.Menu || newState == GameState.Fight || newState == GameState.Resting;
+                return newState == GameState.Menu || newState == GameState.Fight ||
+                    newState == GameState.Resting || newState == GameState.Defeat;
             case GameState.Resting:
-                return newState == GameState.Menu || newState == GameState.Fight;
+                return newState == GameState.Menu || newState == GameState.Fight || newState == GameState.Defeat;
         }
 
         return false;

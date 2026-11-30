@@ -9,23 +9,68 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36903a4e402680747b63cf7aa63fa273, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Rogue-Knife Throw
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 1
+    maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 0
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 8
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 4
+  damage:
+    enabled: 1
+    amount: 2
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+  status:
+    enabled: 1
+    type: 4
+    buildup: 12.5
+    tickDamage: 1
+    tickInterval: 1
+    duration: 20
+    diminishingDamageFactor: 0.5
+  casterRestoration:
+    healthFromDamage: 0
+  vfx:
+    prefab: {fileID: 8658603761447935921, guid: 7ca6d9121bfbc6c4f8ed01385bdbb1e9, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Knife Throw
-  cooldown: 4
   animationName: Attack
-  staminaCost: 8
   power: 3
-  damageType: 0
-  BaseDamage: 2
-  statusEffectType: 4
-  statusEffectDamage: 1
-  statusEffectBuildup: 12.5
-  statusEffectDuration: 20
-  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.15
-  effectPrefab: {fileID: 8658603761447935921, guid: 7ca6d9121bfbc6c4f8ed01385bdbb1e9, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

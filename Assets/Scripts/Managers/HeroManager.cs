@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using TMPro;
 using Sisus.Init;
 using IDisposable = System.IDisposable;
-using OverlayHeroes.Platform;
 using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
@@ -19,6 +18,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public List<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
+    internal DialogueCoordinatorService DialogueCoordinator { get; set; }
+    internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.Queue?.IsActive == true;
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
@@ -67,7 +68,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         Hero next = null;
         foreach (Hero hero in m_Party)
-            if (hero.CanLevelUp && (next == null || hero.currentLevel.Value < next.currentLevel.Value))
+            if (hero.CanLevelUp && !hero.IsAscending &&
+                (next == null || hero.currentLevel.Value < next.currentLevel.Value))
                 next = hero;
 
         EconomyManager economy = m_GameManager.Economy;
@@ -119,6 +121,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
 
         m_Party.Add(hero);
+        if (m_GameManager.IsEncounterResting)
+            hero.SetEncounterResting(true);
         OrderHeroes();
 
         if (cost > 0)
@@ -143,35 +147,17 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
     }
 
-    public void HeroDied(object parameter)
-    {
-        Hero hero = parameter as Hero;
-        RetireHero(hero);
-        hero.Deinitialize(hero);
-    }
-
-    public void RemoveHeroFromParty(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-        Hero _hero = damageInfo.Target as Hero;
-        
-        RetireHero(_hero);
-    }
-
-    void RetireHero(Hero hero)
+    internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(m_Party, hero)) return;
-        hero.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
-        if (m_Party.Count == 0) RuntimeEvents.HeroPartyWiped.Publish(Unit.Value);
+        if (m_Party.Count == 0)
+            RuntimeEvents.HeroPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
     }
 
     public void DismissHeroFromParty(Hero hero)
     {
-        if (m_Party.Contains(hero))
-        {
-            m_Party.Remove(hero);
-            Destroy(hero.gameObject);
-        }
+        if (hero == null || !PartyRetirement.Retire(m_Party, hero)) return;
+        GameManager.DiscardActor(hero);
     }
 
     public List<Hero> GetHeroParty()
@@ -247,8 +233,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         if (damageInfo == null)
             return;
-        damageInfo.Attacker.TryGetComponent(out Hero hero);
-        if (hero != null && m_Party.Contains(hero))
+        if (damageInfo.Attacker is Hero hero && hero != null && m_Party.Contains(hero))
         {
             hero.SetQuipText(hero.GetHeroData().killQuip);
         }

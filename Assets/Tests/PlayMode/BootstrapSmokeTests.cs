@@ -127,30 +127,38 @@ namespace OverlayHeroes.Phase0.Tests
             yield return null;
 
             Hero hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
-            var ability = ScriptableObject.CreateInstance<EffectProbe>();
+            var ability = ScriptableObject.CreateInstance<Ability>();
+            ability.targeting.side = AbilityTargetSide.Self;
+            int hits = 0;
+            using var damaged = CombatEvents.DamageResolved.Subscribe(result =>
+            {
+                if (result.Attacker == hero && result.Target == hero)
+                    hits++;
+            });
+            const System.Reflection.BindingFlags fields =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var abilities = (List<Ability>)typeof(Actor).GetField("m_Abilities", fields).GetValue(hero);
+            ability.Initialize(hero);
+            abilities.Insert(0, ability);
             try
             {
-                hero.TriggerAbilityAnimation("Attack", ability);
-                Assert.That(ability.Applied, Is.False, "The effect must still be pending before death.");
-                var lethalDamage = new DamageInfo(hero, hero, 1000000f, 0f, 1f, DamageType.Physical, false);
+                typeof(Actor).GetField("m_Busy", fields).SetValue(hero, false);
+                hero.CastAbility();
+                Assert.That(ability.isUseable, Is.False);
+                Assert.That(hits, Is.Zero, "The effect must still be pending before death.");
+                var lethalDamage = new DamageInfo(null, hero, 1000000f, 0f, 1f, DamageType.Physical, false);
                 hero.TakeDamage(lethalDamage);
                 hero.TakeDamage(lethalDamage);
                 Assert.That(hero.GetCombatantState().IsAlive, Is.False);
                 yield return new WaitForSeconds(1f);
 
-                Assert.That(ability.Applied, Is.False);
+                Assert.That(hits, Is.Zero);
             }
             finally
             {
+                abilities.Remove(ability);
                 UnityEngine.Object.Destroy(ability);
             }
-        }
-
-        public sealed class EffectProbe : Ability
-        {
-            public bool Applied { get; private set; }
-
-            public override void ApplyEffect() => Applied = true;
         }
 
         private static IEnumerator LoadMainScene()

@@ -7,6 +7,66 @@ namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class PureCombatRuntimeTests
     {
+        [TestCase(0f, 10f, DamageOutcome.Hit)]
+        [TestCase(1f, 10f, DamageOutcome.Dodge)]
+        [TestCase(1f, 0f, DamageOutcome.Miss)]
+        public void DamageIdentifiesDodgesSeparatelyFromMisses(float dodgeChance, float damage, DamageOutcome expected)
+        {
+            var stats = Stats(100f, 10f);
+            stats.DodgeChance = dodgeChance;
+            var target = new CombatantState("target", CombatFaction.Enemies, stats);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+
+            var result = resolver.Damage(new DamageRequest(null, target, damage, 0f, 1f, DamageType.Physical));
+
+            Assert.That(result.Outcome, Is.EqualTo(expected));
+        }
+
+        [TestCase(CombatActivity.Normal, 1f)]
+        [TestCase(CombatActivity.Recovering, .5f)]
+        [TestCase(CombatActivity.Resting, 2f)]
+        public void ActivityScalesBothResourcesAndRespectsModifiersAndCaps(CombatActivity activity, float rate)
+        {
+            var stats = Stats(100f, 10f);
+            stats.HealthRegeneration = 4f;
+            stats.StaminaRegeneration = 6f;
+            var state = new CombatantState("actor", CombatFaction.Heroes, stats, 50f, 50f);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+            using var modifier = state.Modifiers.Apply(new CombatModifier("status", CombatStat.StaminaRegeneration,
+                ModifierOperation.Multiply, .5f, "status", ModifierStackingPolicy.Stack));
+
+            resolver.Regenerate(state, 2f, activity);
+            Assert.That(state.Health, Is.EqualTo(50f + 8f * rate));
+            Assert.That(state.Stamina, Is.EqualTo(50f + 6f * rate));
+
+            resolver.Regenerate(state, 100f, activity);
+            Assert.That(state.Health, Is.EqualTo(100f));
+            Assert.That(state.Stamina, Is.EqualTo(100f));
+            resolver.SpendStamina(state, 30f);
+            state.Retire();
+            resolver.Regenerate(state, 100f, activity);
+            Assert.That(state.Stamina, Is.EqualTo(70f));
+        }
+
+        [Test]
+        public void StaminaRefundClampsAndRetiredResourcesStayFrozen()
+        {
+            var stats = Stats(100f, 10f);
+            stats.MaximumStamina = 50f;
+            var state = new CombatantState("caster", CombatFaction.Heroes, stats, 100f, 48f);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+
+            resolver.RestoreStamina(state, 0f);
+            Assert.That(state.Stamina, Is.EqualTo(48f));
+            resolver.RestoreStamina(state, 10f);
+            Assert.That(state.Stamina, Is.EqualTo(50f));
+
+            resolver.SpendStamina(state, 10f);
+            state.Retire();
+            resolver.RestoreStamina(state, 10f);
+            Assert.That(state.Stamina, Is.EqualTo(40f));
+        }
+
         [Test]
         public void SeededHeadlessBattleProducesTheSameTrace()
         {

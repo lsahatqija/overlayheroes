@@ -209,7 +209,7 @@ namespace OverlayHeroes.Phase0
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 Ability ability = AssetDatabase.LoadAssetAtPath<Ability>(path);
-                if (ability == null || !ability.UsesAuthoredPipeline)
+                if (ability == null)
                     continue;
                 foreach (string error in ability.ValidateAuthoredDefinition())
                     issues.Add(new ValidationIssue(ValidationSeverity.Error, path, error));

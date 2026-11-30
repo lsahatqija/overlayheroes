@@ -9,22 +9,67 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 029e403fb6108d1499247983ba80ea91, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Rogue-Back Stab
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 0
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    targetHealthStates: 12
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 15
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 8
+  damage:
+    enabled: 1
+    amount: 3
+    type: 6
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0.25
+    lowHealthMultiplier: 3
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+  status:
+    enabled: 1
+    type: 4
+    buildup: 35
+    tickDamage: 1
+    tickInterval: 1
+    duration: 20
+    diminishingDamageFactor: 0.5
+  casterRestoration:
+    healthFromDamage: 0
+  vfx:
+    prefab: {fileID: 6729948598702482665, guid: 7093a571714081b4c966eba7f3bc80d5, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Back Stab
-  cooldown: 8
   animationName: Attack
-  staminaCost: 15
-  damageType: 6
-  BaseDamage: 3
-  statusEffectType: 4
-  statusEffectDamage: 1
-  statusEffectBuildup: 35
-  statusEffectDuration: 20
-  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.3
-  effectPrefab: {fileID: 6729948598702482665, guid: 7093a571714081b4c966eba7f3bc80d5, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

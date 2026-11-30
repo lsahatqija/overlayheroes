@@ -19,6 +19,7 @@ namespace OverlayHeroes.Runtime
         {
             this.heroManager = heroManager;
             Queue = new DialogueCoordinator<Sprite>(_ => { });
+            heroManager.DialogueCoordinator = this;
         }
 
         void Start()

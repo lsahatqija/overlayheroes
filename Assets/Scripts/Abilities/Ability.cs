@@ -1,0 +1,116 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+namespace OverlayHeroes.Runtime
+{
+
+public enum AbilityPower { Attack, Arcane, Holy, Alchemy }
+
+[CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
+public sealed class Ability : ScriptableObject
+{
+    public AbilityTargetingDefinition targeting = new AbilityTargetingDefinition();
+    public AbilityConditionDefinition conditions = new AbilityConditionDefinition();
+    public AbilityCostDefinition cost = new AbilityCostDefinition();
+    public AbilityCooldownDefinition cooldownDefinition = new AbilityCooldownDefinition();
+    public AbilityDamageDefinition damage = new AbilityDamageDefinition();
+    public AbilityHealingDefinition healing = new AbilityHealingDefinition();
+    public AbilityStaminaEffectDefinition staminaEffect = new AbilityStaminaEffectDefinition();
+    public AbilityStatusDefinition status = new AbilityStatusDefinition();
+    public AbilityCasterRestorationDefinition casterRestoration = new AbilityCasterRestorationDefinition();
+    public AbilityVfxDefinition vfx = new AbilityVfxDefinition();
+
+    public Actor Owner => owner;
+    public float StaminaCost => cost.stamina;
+    public float CooldownSeconds => cooldownDefinition.seconds;
+
+    public string abilityName;
+    public string animationName = "Attack"; // Animation state to play
+
+    private Actor owner;
+
+    public AbilityPower power = AbilityPower.Attack;
+
+    internal float ScaleAmount(float amount) =>
+        amount * PowerMultiplier() * (1f + AttributeValue() * scalingFactor);
+
+    private int AttributeValue() => scalingAttribute == AttributeList.None ? 0 : owner.GetAttributes()[scalingAttribute];
+
+    internal float PowerMultiplier()
+    {
+        var stat = power switch
+        {
+            AbilityPower.Arcane => OverlayHeroes.Combat.CombatStat.ArcanePower,
+            AbilityPower.Holy => OverlayHeroes.Combat.CombatStat.HolyPower,
+            AbilityPower.Alchemy => OverlayHeroes.Combat.CombatStat.AlchemyEfficiency,
+            _ => OverlayHeroes.Combat.CombatStat.AttackDamage
+        };
+        return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
+    }
+    public AttributeList scalingAttribute;
+    public float scalingFactor = .1f;
+
+    public bool isUseable;
+
+    public Sprite icon; // Icon for UI representation
+
+    public void Initialize(Actor owner)
+    {
+        this.owner = owner;
+        isUseable = true;
+    }
+
+    internal List<Actor> LockTargets(out Dictionary<Actor, Actor> piercingSources)
+    {
+        piercingSources = null;
+        if (!isUseable || !AuthoredAbilityExecutor.MeetsOwnerConditions(this))
+            return null;
+
+        if (targeting.piercing)
+            piercingSources = new Dictionary<Actor, Actor>();
+        List<Actor> targets = AuthoredAbilityExecutor.SelectTargets(this, piercingSources);
+        targets.RemoveAll(target => !IsValidTarget(target));
+        int minimum = Mathf.Max(1, conditions.minimumValidTargets);
+        return targets.Count >= minimum ? targets : null;
+    }
+
+    internal static bool IsValidTarget(Actor target)
+    {
+        if (target == null || !target.isActiveAndEnabled ||
+            !target.IsAlive || !target.CombatantState.IsTargetable)
+            return false;
+
+        return target switch
+        {
+            Hero hero => hero.m_HeroManager != null && hero.m_HeroManager.GetHeroParty()?.Contains(hero) == true,
+            Enemy enemy => enemy.m_EnemyManager != null && enemy.m_EnemyManager.GetEnemyList()?.Contains(enemy) == true,
+            _ => true
+        };
+    }
+
+    internal void ResolveEffect(List<Actor> targets, Dictionary<Actor, Actor> piercingSources) =>
+        AuthoredAbilityExecutor.Execute(this, targets, piercingSources);
+
+    public IReadOnlyList<string> ValidateAuthoredDefinition()
+    {
+        var errors = new List<string>();
+        if (string.IsNullOrWhiteSpace(abilityName)) errors.Add("Ability name is required.");
+        if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
+        if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)
+            errors.Add("Target health restriction minimum exceeds maximum.");
+        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled && !casterRestoration.HasEffect)
+            errors.Add("At least one effect must be enabled.");
+        if (!damage.enabled && !healing.enabled &&
+            (casterRestoration.healthFromDamage > 0f || casterRestoration.staminaFromDamage > 0f))
+            errors.Add("Percentage-based caster restoration requires damage or healing.");
+        if (damage.enabled && damage.amount <= 0f) errors.Add("Damage amount must be positive.");
+        if (healing.enabled && healing.amount <= 0f) errors.Add("Healing amount must be positive.");
+        if (status.enabled && status.type == StatusEffectType.None) errors.Add("Enabled status requires a type.");
+        if (status.enabled && status.buildup <= 0f) errors.Add("Enabled status requires positive buildup.");
+        if (status.enabled && (status.duration <= 0f || status.tickInterval <= 0f))
+            errors.Add("Status duration and tick interval must be positive.");
+        return errors;
+    }
+
+}
+}

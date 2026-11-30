@@ -243,10 +243,13 @@ namespace OverlayHeroes.Combat
         {
             Health = Clamp(Health - amount, 0f, MaximumHealth);
             if (Health <= 0f)
-            {
-                IsAlive = false;
-                IsTargetable = false;
-            }
+                Retire();
+        }
+
+        public void Retire()
+        {
+            IsAlive = false;
+            IsTargetable = false;
         }
 
         internal void ApplyHealing(float amount) => Health = Clamp(Health + amount, 0f, MaximumHealth);
@@ -279,18 +282,20 @@ namespace OverlayHeroes.Combat
         public bool CanBeDodged { get; }
     }
 
+    public enum DamageOutcome { Hit, Miss, Dodge }
+
     public readonly struct DamageResult
     {
-        public DamageResult(float amount, bool critical, bool missed, bool killed)
+        public DamageResult(float amount, bool critical, DamageOutcome outcome, bool killed)
         {
             Amount = amount;
             Critical = critical;
-            Missed = missed;
+            Outcome = outcome;
             Killed = killed;
         }
         public float Amount { get; }
         public bool Critical { get; }
-        public bool Missed { get; }
+        public DamageOutcome Outcome { get; }
         public bool Killed { get; }
     }
 
@@ -331,12 +336,12 @@ namespace OverlayHeroes.Combat
         {
             CombatantState target = request.Target;
             if (target == null || !target.IsAlive || !target.IsTargetable || request.Amount <= 0f)
-                return new DamageResult(0f, false, true, false);
+                return new DamageResult(0f, false, DamageOutcome.Miss, false);
 
             if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
             {
                 Record(CombatTraceKind.Miss, request.Source, target, 0f);
-                return new DamageResult(0f, false, true, false);
+                return new DamageResult(0f, false, DamageOutcome.Dodge, false);
             }
 
             bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
@@ -347,11 +352,13 @@ namespace OverlayHeroes.Combat
             if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
                 damage = Math.Max(0f, target.Health - 1f);
 
+            float before = target.Health;
             target.ApplyDamage(damage);
+            damage = before - target.Health;
             Record(CombatTraceKind.Damage, request.Source, target, damage);
             if (!target.IsAlive)
                 Record(CombatTraceKind.Death, request.Source, target, 0f);
-            return new DamageResult(damage, critical, false, !target.IsAlive);
+            return new DamageResult(damage, critical, DamageOutcome.Hit, !target.IsAlive);
         }
 
         public float Heal(HealingRequest request)
@@ -378,7 +385,7 @@ namespace OverlayHeroes.Combat
 
         public bool SpendStamina(CombatantState target, float amount)
         {
-            if (target == null || amount <= 0f)
+            if (target == null || !target.IsAlive || amount <= 0f)
                 return false;
             float before = target.Stamina;
             target.ApplyStamina(-amount);
@@ -386,15 +393,36 @@ namespace OverlayHeroes.Combat
             return amount > before;
         }
 
-        public void Regenerate(CombatantState target, float seconds, float staminaMultiplier = 1f)
+        public void RestoreStamina(CombatantState target, float amount)
+        {
+            if (target != null && target.IsAlive && amount > 0f)
+                target.ApplyStamina(amount);
+        }
+
+        public float RestoreHealth(CombatantState target, float amount)
+        {
+            if (target == null || !target.IsAlive || amount <= 0f)
+                return 0f;
+
+            float before = target.Health;
+            target.ApplyHealing(amount);
+            return target.Health - before;
+        }
+
+        public void Regenerate(CombatantState target, float seconds, CombatActivity activity = CombatActivity.Normal)
         {
             if (target == null || !target.IsAlive || seconds <= 0f)
                 return;
             float beforeHealth = target.Health;
             float beforeStamina = target.Stamina;
-            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) * seconds);
-            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) *
-                Math.Max(0f, staminaMultiplier) * seconds);
+            float activitySeconds = seconds * (activity switch
+            {
+                CombatActivity.Recovering => .5f,
+                CombatActivity.Resting => 2f,
+                _ => 1f
+            });
+            target.ApplyHealing(target.GetStat(CombatStat.HealthRegeneration) * activitySeconds);
+            target.ApplyStamina(target.GetStat(CombatStat.StaminaRegeneration) * activitySeconds);
             float restored = target.Health - beforeHealth + target.Stamina - beforeStamina;
             if (restored > 0f)
                 Record(CombatTraceKind.Regeneration, target, target, restored);
@@ -406,6 +434,8 @@ namespace OverlayHeroes.Combat
         private static float Clamp01(float value) => Clamp(value, 0f, 1f);
         private static float Clamp(float value, float minimum, float maximum) => Math.Max(minimum, Math.Min(maximum, value));
     }
+
+    public enum CombatActivity { Normal, Recovering, Resting }
 
     public sealed class BattleSimulator
     {

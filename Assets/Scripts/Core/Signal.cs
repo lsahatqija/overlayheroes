@@ -19,6 +19,17 @@ namespace OverlayHeroes.Core
 
         public void Publish(T value) => listeners?.Invoke(value);
 
+        public void PublishSafely(T value, Action<Exception> onError)
+        {
+            if (listeners == null)
+                return;
+            foreach (Action<T> listener in listeners.GetInvocationList())
+            {
+                try { listener(value); }
+                catch (Exception exception) { onError(exception); }
+            }
+        }
+
         private sealed class Subscription : IDisposable
         {
             private Signal<T> owner;

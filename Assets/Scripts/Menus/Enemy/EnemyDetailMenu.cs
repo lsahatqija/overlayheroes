@@ -78,7 +78,9 @@ namespace OverlayHeroes.Runtime
                 icon.AddToClassList("ability-icon");
                 ToolkitView.SetSprite(icon, ability.icon);
                 row.Add(icon);
-                row.Add(new Label($"{ability.abilityName}  ·  {ability.damageType} {ability.BaseDamage}"));
+                string effect = ability.damage.enabled ? $"{ability.damage.type} {ability.damage.amount}"
+                    : ability.healing.enabled ? $"Heal {ability.healing.amount}" : ability.status.type.ToString();
+                row.Add(new Label($"{ability.abilityName}  ·  {effect}"));
                 abilities.Add(row);
             }
         }
