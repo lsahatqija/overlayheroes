@@ -16,9 +16,6 @@ public class EA_Nuke : Ability
 
     protected override void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
     {
-        foreach (Actor H in owner.m_HeroManager.GetHeroParty())
-            targets.Add(H);
-
         foreach (Actor target in targets)
         {
             Logging.Instance.Log($"Enemy {owner.name} uses Nuke {abilityName} on {target.name}", LoggingLevel.Verbose);

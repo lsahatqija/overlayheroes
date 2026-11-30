@@ -9,9 +9,59 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0271f3642d2b34e408bcd34e74339061, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Bullseye
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 10
+    maximumTargets: 1
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+  cost:
+    stamina: 20
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 8
+  damage:
+    enabled: 1
+    amount: 5
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    tickDamage: 0
+    tickInterval: 0.5
+    duration: 10
+    diminishingDamageFactor: 0.5
+  vfx:
+    prefab: {fileID: 3681003105057097295, guid: 3ae2075bc1bc13649bf7c905b08fd68d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Bullseye
   cooldown: 8
   animationName: Attack

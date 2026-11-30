@@ -9,9 +9,52 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cdea274f3e11b74cb9542c0e2d2ffb6, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Cleric-Holy Strike
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 1
+    maximumTargets: 1
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0.5
+    requireAboveMinimumOwnerStamina: 1
+  cost:
+    stamina: 15
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 6
+  damage:
+    enabled: 1
+    amount: 4
+    type: 2
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+  staminaEffect:
+    enabled: 1
+    amount: 25
+    scaleWithAbility: 1
+  status:
+    enabled: 0
+  vfx:
+    prefab: {fileID: 2174375014773410936, guid: b5e978ab7b74ee141a19744f4d9b860a, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Righteous Strike
   cooldown: 6
   animationName: Attack

@@ -9,9 +9,59 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45120c72d5ba5064b8248534f47ef308, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Herald-SoulHarvest
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 4
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 2
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+  cost:
+    stamina: 18
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 20
+  damage:
+    enabled: 1
+    amount: 4
+    type: 1
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+  status:
+    enabled: 1
+    type: 3
+    buildup: 50
+    tickDamage: 5
+    tickInterval: 1
+    duration: 10
+    diminishingDamageFactor: 0.5
+  vfx:
+    prefab: {fileID: 5824670795371433373, guid: 160a23095029d734bb3eeae2743b456f, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Soul Harvest
   cooldown: 20
   animationName: Attack

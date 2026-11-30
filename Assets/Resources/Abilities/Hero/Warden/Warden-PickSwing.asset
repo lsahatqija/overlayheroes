@@ -9,9 +9,66 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9170557343c679b409bca89a17c7dbca, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Warden-PickSwing
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 1
+    position2: 1
+    position3: 0
+    position4: 0
+    statePreference: 1
+    maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 0
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 8
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 8
+  damage:
+    enabled: 1
+    amount: 6
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    tickDamage: 0
+    tickInterval: 0.5
+    duration: 10
+    diminishingDamageFactor: 0.5
+  casterRestoration:
+    healthFromDamage: 0
+  vfx:
+    prefab: {fileID: 2360655870356088562, guid: 57a776ff377f3c44e8403e2067a4d41f, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Pickaxe Strike
   cooldown: 8
   animationName: Attack

@@ -9,9 +9,66 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c74fa1f50e6e1c14898f67c3c7527760, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Sorceress-Magic Arrow
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 1
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 0.6
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 8
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 6
+  damage:
+    enabled: 1
+    amount: 3
+    type: 1
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0.25
+    lowHealthMultiplier: 2
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    tickDamage: 0
+    tickInterval: 1
+    duration: 10
+    diminishingDamageFactor: 0.5
+  casterRestoration:
+    healthFromDamage: 0
+  vfx:
+    prefab: {fileID: 8945275103013059745, guid: 75305d7c58ad1494cb2db86e614cccd0, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Arcane Arrow
   cooldown: 6
   animationName: Attack

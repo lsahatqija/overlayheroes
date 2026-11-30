@@ -228,13 +228,13 @@ namespace OverlayHeroes.Phase0.Tests
                 using ((IDisposable)Invoke(attacker, "ApplyModifier", new CombatModifier("test", CombatStat.ArcanePower,
                            ModifierOperation.Add, 4f, "test", ModifierStackingPolicy.Stack)))
                 {
-                    object legacyTargets = Invoke(legacy, "LockTargets");
+                    object legacyTargets = Invoke(legacy, "LockTargets", new object[] { null });
                     Assert.That(legacyTargets, Is.Not.Null);
-                    Invoke(legacy, "ResolveEffect", legacyTargets, legacyTargets);
+                    Invoke(legacy, "ResolveEffect", legacyTargets, legacyTargets, null);
                     Assert.That(CurrentHealth(defender), Is.EqualTo(80f));
-                    object composedTargets = Invoke(composed, "LockTargets");
+                    object composedTargets = Invoke(composed, "LockTargets", new object[] { null });
                     Assert.That(composedTargets, Is.Not.Null);
-                    Invoke(composed, "ResolveEffect", composedTargets, composedTargets);
+                    Invoke(composed, "ResolveEffect", composedTargets, composedTargets, null);
                     Assert.That(CurrentHealth(defender), Is.EqualTo(5f));
                 }
             }
@@ -242,6 +242,76 @@ namespace OverlayHeroes.Phase0.Tests
             {
                 UnityEngine.Object.DestroyImmediate(legacy);
                 UnityEngine.Object.DestroyImmediate(composed);
+            }
+        }
+
+        [Test]
+        public void AuthoredCasterRestorationUsesActualDamageAndCapsResources()
+        {
+            Component caster = CreateActor("Caster", 60f, 100f);
+            Component first = CreateActor("First target", 5f, 100f);
+            Component second = CreateActor("Second target", 10f, 100f);
+            var casterState = (CombatantState)Invoke(caster, "GetCombatantState");
+            casterState.UpdateBaseStatsAndResources(
+                new CombatStats { MaximumHealth = 100f, MaximumStamina = 50f, AttackDamage = 1f }, 60f, 45f);
+            var ability = ScriptableObject.CreateInstance<OverlayHeroes.Runtime.Ability>();
+            try
+            {
+                Invoke(ability, "Initialize", caster, null, null);
+                ability.damage.amount = 100f;
+                ability.damage.canCritical = false;
+                ability.damage.canBeDodged = false;
+                ability.casterRestoration.health = 2f;
+                ability.casterRestoration.healthFromDamage = .5f;
+                ability.casterRestoration.staminaFromDamage = .5f;
+                var targets = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(RuntimeType("Actor")));
+                targets.Add(first);
+                targets.Add(second);
+
+                Invoke(ability, "ResolveEffect", targets, targets, null);
+
+                Assert.That(CurrentHealth(first), Is.Zero);
+                Assert.That(CurrentHealth(second), Is.Zero);
+                Assert.That(casterState.Health, Is.EqualTo(69.5f));
+                Assert.That(casterState.Stamina, Is.EqualTo(50f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(ability);
+            }
+        }
+
+        [Test]
+        public void AuthoredCasterRestorationCountsEffectiveHealing()
+        {
+            Component caster = CreateActor("Caster", 60f, 100f);
+            Component recipient = CreateActor("Recipient", 92f, 100f);
+            var casterState = (CombatantState)Invoke(caster, "GetCombatantState");
+            casterState.UpdateBaseStatsAndResources(
+                new CombatStats { MaximumHealth = 100f, MaximumStamina = 50f, AttackDamage = 1f }, 60f, 20f);
+            var ability = ScriptableObject.CreateInstance<OverlayHeroes.Runtime.Ability>();
+            try
+            {
+                Invoke(ability, "Initialize", caster, null, null);
+                ability.damage.enabled = false;
+                ability.healing.enabled = true;
+                ability.healing.amount = 20f;
+                ability.healing.canCritical = false;
+                ability.healing.canBeDodged = false;
+                ability.casterRestoration.healthFromDamage = .5f;
+                ability.casterRestoration.staminaFromDamage = .25f;
+                var targets = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(RuntimeType("Actor")));
+                targets.Add(recipient);
+
+                Invoke(ability, "ResolveEffect", targets, targets, null);
+
+                Assert.That(CurrentHealth(recipient), Is.EqualTo(100f));
+                Assert.That(casterState.Health, Is.EqualTo(64f));
+                Assert.That(casterState.Stamina, Is.EqualTo(22f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(ability);
             }
         }
 

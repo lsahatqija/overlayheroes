@@ -9,9 +9,59 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b02812c1c2b5eb4bbccec9927f943f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Herald-ScytheCleave
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 1
+    position2: 1
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 2
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+  cost:
+    stamina: 12
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 8
+  damage:
+    enabled: 1
+    amount: 3
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+  status:
+    enabled: 1
+    type: 4
+    buildup: 22.5
+    tickDamage: 3
+    tickInterval: 1
+    duration: 10
+    diminishingDamageFactor: 0.5
+  vfx:
+    prefab: {fileID: 6670931810461596011, guid: ff12eb31b0bc02440b2d60366a8a384d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Scythe Cleave
   cooldown: 8
   animationName: Attack

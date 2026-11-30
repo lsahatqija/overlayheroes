@@ -432,6 +432,54 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator PiercingLocksTheNextEnemyAtHalfStrength() => VerifyTargetExpansion(true);
+
+        [UnityTest]
+        public IEnumerator ConsecutiveTargetingIncludesAFrontNeighborFromTheLastSlot() => VerifyTargetExpansion(false);
+
+        private IEnumerator VerifyTargetExpansion(bool piercing)
+        {
+            var template = Template<Hero>("Caster");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.baseStats.s_AttackDamage = 1f;
+            var authored = Asset<Ability>();
+            authored.targeting.position1 = piercing;
+            authored.targeting.position2 = !piercing;
+            authored.targeting.piercing = piercing;
+            authored.targeting.affectedNeighbors = piercing ? 0 : 1;
+            authored.damage.canCritical = false;
+            authored.damage.canBeDodged = false;
+            authored.staminaEffect.enabled = true;
+            authored.staminaEffect.amount = 10f;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+
+            var first = EnemyTemplate("Front", 1);
+            var second = EnemyTemplate("Back", 2);
+            enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { first.gameObject, second.gameObject } });
+            Enemy front = enemies.m_Enemies[0];
+            Enemy back = enemies.m_Enemies[1];
+            float frontHealth = front.CombatantState.Health;
+            float backHealth = back.CombatantState.Health;
+            float backStamina = back.CombatantState.Stamina;
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(Actor).GetField("m_Busy", flags).SetValue(hero, false);
+            hero.CastAbility();
+            Assert.That(OwnedAbility(hero).isUseable, Is.False);
+            typeof(Actor).GetMethod("ResolvePendingCast", flags).Invoke(hero, null);
+
+            float primaryDamage = frontHealth - front.CombatantState.Health;
+            Assert.That(primaryDamage, Is.GreaterThan(0f));
+            Assert.That(backHealth - back.CombatantState.Health, Is.EqualTo(primaryDamage * (piercing ? .5f : 1f)).Within(.001f));
+            Assert.That(backStamina - back.CombatantState.Stamina, Is.EqualTo(piercing ? 5f : 10f).Within(.001f));
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator PaidUpgradeAndFreeGrantCommitOnceAndPreserveModifiers()
         {
             Hero template = Template<Hero>("Leveling hero");

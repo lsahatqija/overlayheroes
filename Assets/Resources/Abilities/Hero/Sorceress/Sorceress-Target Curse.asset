@@ -9,9 +9,59 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efed735670909fa4588b2191dcf621dd, type: 3}
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Sorceress-Target Curse
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  useAuthoredPipeline: 1
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 1
+    maximumTargets: 1
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+  cost:
+    stamina: 18
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 20
+  damage:
+    enabled: 0
+    amount: 2
+    type: 1
+    canCritical: 1
+    canBeDodged: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+  status:
+    enabled: 1
+    type: 3
+    buildup: 30
+    tickDamage: 2
+    tickInterval: 1
+    duration: 30
+    diminishingDamageFactor: 0.5
+  vfx:
+    prefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
   abilityName: Lunar Curse
   cooldown: 20
   animationName: Attack

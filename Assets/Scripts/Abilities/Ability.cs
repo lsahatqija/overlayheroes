@@ -1,5 +1,4 @@
 using UnityEngine;
-using System;
 using System.Collections.Generic;
 
 namespace OverlayHeroes.Runtime
@@ -20,6 +19,7 @@ public class Ability : ScriptableObject
     public AbilityHealingDefinition healing = new AbilityHealingDefinition();
     public AbilityStaminaEffectDefinition staminaEffect = new AbilityStaminaEffectDefinition();
     public AbilityStatusDefinition status = new AbilityStatusDefinition();
+    public AbilityCasterRestorationDefinition casterRestoration = new AbilityCasterRestorationDefinition();
     public AbilityVfxDefinition vfx = new AbilityVfxDefinition();
 
     public bool UsesAuthoredPipeline => useAuthoredPipeline;
@@ -92,13 +92,16 @@ public class Ability : ScriptableObject
         isUseable = true;
     }
 
-    internal List<Actor> LockTargets()
+    internal List<Actor> LockTargets(out Dictionary<Actor, Actor> piercingSources)
     {
+        piercingSources = null;
         if (!isUseable || !(useAuthoredPipeline ? AuthoredAbilityExecutor.MeetsOwnerConditions(this) : CheckCondition()))
             return null;
 
+        if (useAuthoredPipeline && targeting.piercing)
+            piercingSources = new Dictionary<Actor, Actor>();
         List<Actor> targets = useAuthoredPipeline
-            ? AuthoredAbilityExecutor.SelectTargets(this)
+            ? AuthoredAbilityExecutor.SelectTargets(this, piercingSources)
             : SelectCastTargets();
         targets.RemoveAll(target => !IsValidTarget(target));
         int minimum = useAuthoredPipeline ? Mathf.Max(1, conditions.minimumValidTargets) : 1;
@@ -121,11 +124,12 @@ public class Ability : ScriptableObject
         };
     }
 
-    internal void ResolveEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets)
+    internal void ResolveEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets,
+        Dictionary<Actor, Actor> piercingSources)
     {
         if (useAuthoredPipeline)
         {
-            AuthoredAbilityExecutor.Execute(this, targets);
+            AuthoredAbilityExecutor.Execute(this, targets, piercingSources);
             return;
         }
 
@@ -146,8 +150,11 @@ public class Ability : ScriptableObject
         if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
         if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)
             errors.Add("Target health restriction minimum exceeds maximum.");
-        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled)
+        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled && !casterRestoration.HasEffect)
             errors.Add("At least one effect must be enabled.");
+        if (!damage.enabled && !healing.enabled &&
+            (casterRestoration.healthFromDamage > 0f || casterRestoration.staminaFromDamage > 0f))
+            errors.Add("Percentage-based caster restoration requires damage or healing.");
         if (damage.enabled && damage.amount <= 0f) errors.Add("Damage amount must be positive.");
         if (healing.enabled && healing.amount <= 0f) errors.Add("Healing amount must be positive.");
         if (status.enabled && status.type == StatusEffectType.None) errors.Add("Enabled status requires a type.");

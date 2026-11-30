@@ -24,6 +24,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     public event Action ResourcesChanged;
     public bool IsAlive => CombatantState?.IsAlive == true;
     public bool IsAscending => ascendingRemaining > 0f;
+    public ActorHealthState HealthState => AuthoredAbilityExecutor.ClassifyHealth(HealthPercentage());
     internal bool CanReceiveAbilityEffects => IsAlive && !IsAscending;
     [SerializeField] protected Animator animator;
     [SerializeField] protected ActorStats m_BaseActorStats;
@@ -69,13 +70,16 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     {
         internal readonly Ability Ability;
         internal readonly List<Actor> Targets;
+        internal readonly Dictionary<Actor, Actor> PiercingSources;
         internal readonly double ResolveAt;
         internal readonly float PaidStamina;
 
-        internal PendingCast(Ability ability, List<Actor> targets, double resolveAt, float paidStamina)
+        internal PendingCast(Ability ability, List<Actor> targets, Dictionary<Actor, Actor> piercingSources,
+            double resolveAt, float paidStamina)
         {
             Ability = ability;
             Targets = targets;
+            PiercingSources = piercingSources;
             ResolveAt = resolveAt;
             PaidStamina = paidStamina;
         }
@@ -236,14 +240,14 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
         foreach (var ability in m_Abilities)
         {
-            List<Actor> targets = ability.LockTargets();
+            List<Actor> targets = ability.LockTargets(out var piercingSources);
             if (targets == null)
                 continue;
 
             float actionTime = 1f / Mathf.Max(.01f, CombatantState.GetStat(CombatStat.AttackSpeed));
             float staminaBefore = CombatantState.Stamina;
             SpendStamina(ability.StaminaCost);
-            pendingCast = new PendingCast(ability, targets, castTime + BaseWindupSeconds * actionTime,
+            pendingCast = new PendingCast(ability, targets, piercingSources, castTime + BaseWindupSeconds * actionTime,
                 staminaBefore - CombatantState.Stamina);
             recoveryUntil = castTime + actionTime + 1f;
             SetCooldown(ability, ability.CooldownSeconds * actionTime + 1f);
@@ -280,7 +284,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             }
 
         if (IsAlive && surviving.Count > 0)
-            cast.Ability.ResolveEffect(surviving, cast.Targets);
+            cast.Ability.ResolveEffect(surviving, cast.Targets, cast.PiercingSources);
     }
 
     IEnumerator BusyCooldown(float cooldown = 1f)
@@ -314,7 +318,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         SetActorSprite(ActorSpriteState.LevelUp);
     }
 
-    public void TakeDamage(DamageInfo damage)
+    public float TakeDamage(DamageInfo damage)
     {
         if (CanReceiveAbilityEffects && damage != null && damage.Target == this)
         {
@@ -339,7 +343,23 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             ResourcesChanged?.Invoke();
 
             CombatEvents.DamageResolved.Publish(damageObject);
+            return result.Amount;
         }
+        return 0f;
+    }
+
+    internal void RestoreCastResources(float health, float stamina)
+    {
+        if (!CanReceiveAbilityEffects)
+            return;
+
+        float staminaBefore = CombatantState.Stamina;
+        float appliedHealing = m_CombatResolver.RestoreHealth(CombatantState, health);
+        m_CombatResolver.RestoreStamina(CombatantState, stamina);
+        if (appliedHealing > 0f || CombatantState.Stamina != staminaBefore)
+            ResourcesChanged?.Invoke();
+        if (appliedHealing > 0f)
+            CombatEvents.HealingResolved.Publish(new HealInfo(this, this, appliedHealing, 0f, 1f, false));
     }
 
     public float Heal(HealInfo healInfo)

@@ -397,6 +397,16 @@ namespace OverlayHeroes.Combat
                 target.ApplyStamina(amount);
         }
 
+        public float RestoreHealth(CombatantState target, float amount)
+        {
+            if (target == null || !target.IsAlive || amount <= 0f)
+                return 0f;
+
+            float before = target.Health;
+            target.ApplyHealing(amount);
+            return target.Health - before;
+        }
+
         public void Regenerate(CombatantState target, float seconds, float staminaMultiplier = 1f)
         {
             if (target == null || !target.IsAlive || seconds <= 0f)

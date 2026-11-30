@@ -7,6 +7,16 @@ using OverlayHeroes.Combat;
 namespace OverlayHeroes.Runtime
 {
     public enum AbilityTargetSide { Self, Allies, Enemies, Any }
+    [Flags]
+    public enum ActorHealthState
+    {
+        None = 0,
+        Healthy = 1,
+        Normal = 2,
+        Unhealthy = 4,
+        Critical = 8
+    }
+
     public enum AbilityTargetStatePreference
     {
         None,
@@ -19,7 +29,8 @@ namespace OverlayHeroes.Runtime
         Poisoned,
         Frozen,
         Cursed,
-        Bleeding
+        Bleeding,
+        LastInRoster
     }
 
     [Serializable]
@@ -32,6 +43,10 @@ namespace OverlayHeroes.Runtime
         public bool position4;
         public AbilityTargetStatePreference statePreference;
         [Min(1)] public int maximumTargets = 1;
+        [Min(0), Tooltip("Additional consecutive allies of each selected target. Starts behind the target and fills toward the front at the end of a roster.")]
+        public int affectedNeighbors;
+        [Tooltip("Also affects the actor immediately behind each selected target at half strength.")]
+        public bool piercing;
         public bool requireAlive = true;
         public bool requireTargetable = true;
         public bool excludeOwner = true;
@@ -46,12 +61,19 @@ namespace OverlayHeroes.Runtime
         [Range(0f, 1f)] public float minimumOwnerHealthPercent;
         [Range(0f, 1f)] public float maximumOwnerHealthPercent = 1f;
         [Range(0f, 1f)] public float minimumOwnerStaminaPercent;
+        public bool requireAboveMinimumOwnerStamina;
+        [Tooltip("Allowed health states for primary targets. Use None to allow any state.")]
+        public ActorHealthState targetHealthStates;
+        [Tooltip("At least one living ally, including the caster, must match. Use None to skip this condition.")]
+        public ActorHealthState requiredAllyHealthStates;
     }
 
     [Serializable]
     public sealed class AbilityCostDefinition
     {
         [Min(0f)] public float stamina;
+        [Tooltip("Require the full cost before casting. Otherwise a cast may spend the remaining stamina and trigger recovery.")]
+        public bool requireFullStamina = true;
     }
 
     [Serializable]
@@ -68,6 +90,8 @@ namespace OverlayHeroes.Runtime
         public DamageType type = DamageType.Physical;
         public bool canCritical = true;
         public bool canBeDodged = true;
+        [Range(0f, 1f)] public float bonusBelowTargetHealthPercent;
+        [Min(1f)] public float lowHealthMultiplier = 1f;
     }
 
     [Serializable]
@@ -84,6 +108,20 @@ namespace OverlayHeroes.Runtime
     {
         public bool enabled;
         public float amount;
+        public bool scaleWithAbility;
+    }
+
+    [Serializable]
+    public sealed class AbilityCasterRestorationDefinition
+    {
+        [Min(0f)] public float health;
+        [Min(0f)] public float stamina;
+        [Range(0f, 1f), Tooltip("Fraction of actual damage and healing applied by this cast that restores caster health.")]
+        public float healthFromDamage;
+        [Range(0f, 1f), Tooltip("Fraction of actual damage and healing applied by this cast that restores caster stamina.")]
+        public float staminaFromDamage;
+
+        internal bool HasEffect => health > 0f || stamina > 0f || healthFromDamage > 0f || staminaFromDamage > 0f;
     }
 
     [Serializable]
@@ -108,6 +146,13 @@ namespace OverlayHeroes.Runtime
 
     public static class AuthoredAbilityExecutor
     {
+        public static ActorHealthState ClassifyHealth(float health)
+        {
+            if (health < .10f) return ActorHealthState.Critical;
+            if (health < .50f) return ActorHealthState.Unhealthy;
+            return health > .90f ? ActorHealthState.Healthy : ActorHealthState.Normal;
+        }
+
         internal static bool MeetsOwnerConditions(Ability ability)
         {
             if (ability == null || ability.Owner == null || !ability.Owner.IsAlive)
@@ -118,51 +163,77 @@ namespace OverlayHeroes.Runtime
             if (health < condition.minimumOwnerHealthPercent || health > condition.maximumOwnerHealthPercent)
                 return false;
             if (stamina < condition.minimumOwnerStaminaPercent ||
-                ability.Owner.GetCombatantState().Stamina < ability.cost.stamina)
+                (condition.requireAboveMinimumOwnerStamina && stamina <= condition.minimumOwnerStaminaPercent) ||
+                (ability.cost.requireFullStamina && ability.Owner.GetCombatantState().Stamina < ability.cost.stamina))
                 return false;
-            return true;
+            if (condition.requiredAllyHealthStates == ActorHealthState.None)
+                return true;
+
+            var allies = new List<Actor>();
+            AddParty(ability.Owner, true, allies);
+            return allies.Any(ally => Ability.IsValidTarget(ally) &&
+                (condition.requiredAllyHealthStates & ally.HealthState) != 0);
         }
 
-        internal static void Execute(Ability ability, List<Actor> targets)
+        internal static void Execute(Ability ability, List<Actor> targets, Dictionary<Actor, Actor> piercingSources)
         {
             Actor owner = ability.Owner;
             CombatantState ownerState = owner.GetCombatantState();
             if (ownerState == null)
                 return;
+            float appliedHealthEffects = 0f;
+            var damageMultipliers = new Dictionary<Actor, float>();
+            if (ability.damage.enabled && ability.damage.bonusBelowTargetHealthPercent > 0f)
+                foreach (Actor target in targets)
+                    if (target.HealthPercentage() < ability.damage.bonusBelowTargetHealthPercent)
+                        damageMultipliers[target] = ability.damage.lowHealthMultiplier;
+
             foreach (Actor target in targets)
             {
+                Actor source = null;
+                bool pierced = piercingSources != null && piercingSources.TryGetValue(target, out source);
+                float strength = pierced ? .5f : 1f;
                 if (ability.damage.enabled)
                 {
-                    float amount = ability.ScaleAmount(ability.damage.amount);
-                    CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
+                    float multiplier = damageMultipliers.TryGetValue(pierced ? source : target, out float bonus) ? bonus : 1f;
+                    float amount = ability.ScaleAmount(ability.damage.amount) * strength * multiplier;
+                    appliedHealthEffects += CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged));
                 }
 
                 if (ability.healing.enabled)
                 {
-                    float amount = ability.ScaleAmount(ability.healing.amount);
-                    CombatEvents.ApplyHealing(new HealInfo(owner, target, amount,
+                    float amount = ability.ScaleAmount(ability.healing.amount) * strength;
+                    appliedHealthEffects += CombatEvents.ApplyHealing(new HealInfo(owner, target, amount,
                         ability.healing.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.healing.canBeDodged));
                 }
 
                 if (ability.staminaEffect.enabled)
-                    target.ProcessStamina(ability.staminaEffect.amount);
+                    target.ProcessStamina(strength * (ability.staminaEffect.scaleWithAbility
+                        ? ability.ScaleAmount(ability.staminaEffect.amount)
+                        : ability.staminaEffect.amount));
 
                 if (ability.status.enabled && ability.status.type != StatusEffectType.None)
                 {
-                    float power = ability.ScaleAmount(1f);
+                    float power = ability.ScaleAmount(1f) * strength;
                     CombatEvents.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
-                        ability.status.tickDamage * power, ability.status.duration, ability.status.tickInterval,
+                        ability.status.tickDamage * power, ability.status.duration * strength,
+                        ability.status.tickInterval * strength,
                         ability.status.buildup * power, ability.status.diminishingDamageFactor));
                 }
             }
 
+            AbilityCasterRestorationDefinition restoration = ability.casterRestoration;
+            if (restoration.HasEffect)
+                owner.RestoreCastResources(restoration.health + appliedHealthEffects * restoration.healthFromDamage,
+                    restoration.stamina + appliedHealthEffects * restoration.staminaFromDamage);
+
             PlayCue(ability, targets);
         }
 
-        public static List<Actor> SelectTargets(Ability ability)
+        internal static List<Actor> SelectTargets(Ability ability, Dictionary<Actor, Actor> piercingSources)
         {
             Actor owner = ability.Owner;
             var candidates = new List<Actor>();
@@ -187,6 +258,9 @@ namespace OverlayHeroes.Runtime
                 .Distinct().ToList();
             switch (ability.targeting.statePreference)
             {
+                case AbilityTargetStatePreference.LastInRoster:
+                    candidates.Reverse();
+                    break;
                 case AbilityTargetStatePreference.Random:
                     for (int i = candidates.Count - 1; i > 0; i--)
                     {
@@ -225,7 +299,46 @@ namespace OverlayHeroes.Runtime
 
             if (candidates.Count > ability.targeting.maximumTargets)
                 candidates.RemoveRange(ability.targeting.maximumTargets, candidates.Count - ability.targeting.maximumTargets);
+
+            if (ability.targeting.affectedNeighbors > 0 || ability.targeting.piercing)
+                ExpandTargets(ability, candidates, piercingSources);
             return candidates;
+        }
+
+        private static void ExpandTargets(Ability ability, List<Actor> targets, Dictionary<Actor, Actor> piercingSources)
+        {
+            Actor[] primaryTargets = targets.ToArray();
+            foreach (Actor primary in primaryTargets)
+            {
+                var roster = new List<Actor>();
+                AddParty(ability.Owner, (primary is Hero) == (ability.Owner is Hero), roster);
+                int index = roster.IndexOf(primary);
+                if (index < 0)
+                    continue;
+
+                int count = Mathf.Min(ability.targeting.affectedNeighbors, roster.Count - 1);
+                int start = Mathf.Min(index, roster.Count - count - 1);
+                for (int i = start; i <= start + count; i++)
+                {
+                    Actor neighbor = roster[i];
+                    if (CanInclude(ability, neighbor) && !targets.Contains(neighbor))
+                        targets.Add(neighbor);
+                }
+
+                if (ability.targeting.piercing && index + 1 < roster.Count)
+                {
+                    Actor neighbor = roster[index + 1];
+                    if (CanInclude(ability, neighbor))
+                        piercingSources.TryAdd(neighbor, primary);
+                }
+            }
+
+            if (piercingSources == null)
+                return;
+
+            foreach (Actor primaryOrNeighbor in targets)
+                piercingSources.Remove(primaryOrNeighbor);
+            targets.AddRange(piercingSources.Keys);
         }
 
         public static bool IsPositionSelected(AbilityTargetingDefinition targeting, int position)
@@ -263,13 +376,18 @@ namespace OverlayHeroes.Runtime
 
         private static bool IsAllowed(Ability ability, Actor candidate)
         {
-            if (!Ability.IsValidTarget(candidate) ||
-                ability.targeting.side != AbilityTargetSide.Self &&
-                ability.targeting.excludeOwner && candidate == ability.Owner)
+            if (!CanInclude(ability, candidate))
+                return false;
+            ActorHealthState allowed = ability.conditions.targetHealthStates;
+            if (allowed != ActorHealthState.None && (allowed & candidate.HealthState) == 0)
                 return false;
             float health = candidate.HealthPercentage();
             return health >= ability.targeting.minimumHealthPercent && health <= ability.targeting.maximumHealthPercent;
         }
+
+        private static bool CanInclude(Ability ability, Actor candidate) =>
+            Ability.IsValidTarget(candidate) && (ability.targeting.side == AbilityTargetSide.Self ||
+                !ability.targeting.excludeOwner || candidate != ability.Owner);
 
         private static void AddParty(Actor owner, bool allies, ICollection<Actor> destination)
         {

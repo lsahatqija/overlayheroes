@@ -27,6 +27,9 @@ namespace OverlayHeroes.EditorTools
             Draw("abilityName");
             Draw("icon");
             Draw("animationName");
+            Draw("power");
+            Draw("scalingAttribute");
+            Draw("scalingFactor");
             EditorGUILayout.Space();
             DrawTargeting();
             Draw("conditions");
@@ -37,6 +40,7 @@ namespace OverlayHeroes.EditorTools
             Draw("healing");
             Draw("staminaEffect");
             Draw("status");
+            Draw("casterRestoration");
             Draw("vfx");
             serializedObject.ApplyModifiedProperties();
         }
@@ -55,6 +59,8 @@ namespace OverlayHeroes.EditorTools
             EditorGUILayout.PropertyField(targeting.FindPropertyRelative("statePreference"),
                 new UnityEngine.GUIContent("State Preference"));
             DrawRelative(targeting, "maximumTargets");
+            DrawRelative(targeting, "affectedNeighbors");
+            DrawRelative(targeting, "piercing");
             DrawRelative(targeting, "requireAlive");
             DrawRelative(targeting, "requireTargetable");
             DrawRelative(targeting, "excludeOwner");
