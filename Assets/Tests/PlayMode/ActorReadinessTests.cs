@@ -364,6 +364,9 @@ namespace OverlayHeroes.Phase0.Tests
             Enemy replacement = enemies.m_Enemies[1];
             float originalHealth = replacement.CombatantState.Health;
             Ability ability = OwnedAbility(hero);
+            using var noRegeneration = hero.ApplyModifier(new CombatModifier("test-regeneration",
+                CombatStat.StaminaRegeneration, ModifierOperation.Multiply, 0f,
+                "test-regeneration", ModifierStackingPolicy.Stack));
             hero.ProcessStamina(hero.CombatantState.Stamina - 5f);
             typeof(Actor).GetField("m_Busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(hero, false);
             hero.CastAbility();
@@ -487,6 +490,120 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(primaryDamage, Is.GreaterThan(0f));
             Assert.That(backHealth - back.CombatantState.Health, Is.EqualTo(primaryDamage * (piercing ? .5f : 1f)).Within(.001f));
             Assert.That(backStamina - back.CombatantState.Stamina, Is.EqualTo(piercing ? 5f : 10f).Within(.001f));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator BusyActorsRegenerateAndRecoverAtTheirActivityRate()
+        {
+            Hero template = Template<Hero>("Recovering hero");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            var state = hero.CombatantState;
+            var stats = new CombatStats
+            {
+                MaximumHealth = 100f, MaximumStamina = 50f, HealthRegeneration = 4f, StaminaRegeneration = 8f
+            };
+            state.UpdateBaseStatsAndResources(stats, 20f, 20f);
+            var advance = typeof(Actor).GetMethod("AdvanceCombat", BindingFlags.Instance | BindingFlags.NonPublic);
+
+            advance.Invoke(hero, new object[] { 2f });
+            Assert.That(state.Health, Is.EqualTo(28f));
+            Assert.That(state.Stamina, Is.EqualTo(36f));
+
+            hero.ProcessStamina(100f);
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Recovering));
+            advance.Invoke(hero, new object[] { 2f });
+            Assert.That(state.Health, Is.EqualTo(32f));
+            Assert.That(state.Stamina, Is.EqualTo(8f));
+
+            state.UpdateBaseStatsAndResources(stats, 32f, 48f);
+            advance.Invoke(hero, new object[] { 1f });
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Normal));
+            Assert.That(state.Health, Is.EqualTo(35f));
+            Assert.That(state.Stamina, Is.EqualTo(50f));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator WaveRestWaitsThroughDialogueAndFullResourcesUntilTheNextSpawn()
+        {
+            Hero template = Template<Hero>("Resting hero");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            var authored = Asset<Ability>();
+            authored.targeting.side = AbilityTargetSide.Self;
+            authored.cost.stamina = 10f;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty()[0];
+            Hero retired = heroes.GetHeroParty()[1];
+            var retiredState = retired.CombatantState;
+            var state = hero.CombatantState;
+            var stats = new CombatStats
+            {
+                MaximumHealth = 100f, MaximumStamina = 50f, HealthRegeneration = 40f, StaminaRegeneration = 20f
+            };
+            state.UpdateBaseStatsAndResources(stats, 20f, 10f);
+
+            var enemy = EnemyTemplate("Next wave", 1);
+            var wave = new EnemyWave { m_Enemies = new List<GameObject> { enemy.gameObject } };
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 2;
+            level.Waves = new List<EnemyWave> { wave, wave };
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            levels.zones.Add(zone);
+            SetField(levels, "progression", new CampaignProgression(new List<IReadOnlyList<int>> { new[] { 2 } }));
+            typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Fight);
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var tickActor = typeof(Actor).GetMethod("AdvanceCombat", flags);
+            var tickWave = typeof(GameManager).GetMethod("AdvanceWaveCountdown", flags);
+            typeof(Actor).GetField("m_Busy", flags).SetValue(hero, false);
+
+            game.WaveCompleted(OverlayHeroes.Core.Unit.Value);
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Resting));
+            Assert.That(retired.Activity, Is.EqualTo(CombatActivity.Resting));
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Victory));
+            float retiredStamina = retiredState.Stamina;
+            heroes.DismissHeroFromParty(retired);
+            tickActor.Invoke(retired, new object[] { 5f });
+            Assert.That(retiredState.Stamina, Is.EqualTo(retiredStamina));
+            Assert.That(retired.IsAlive, Is.False);
+
+            var dialogue = Root("Dialogue", false).AddComponent<DialogueCoordinatorService>();
+            ((Sisus.Init.IInitializable<HeroManager>)dialogue).Init(heroes);
+            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
+                new LocalizedText("test.line"), null, false));
+            tickActor.Invoke(hero, new object[] { 10f });
+            tickWave.Invoke(game, new object[] { 10f });
+            Assert.That(state.Health, Is.EqualTo(20f));
+            Assert.That(state.Stamina, Is.EqualTo(10f));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            dialogue.Queue.Skip();
+
+            tickActor.Invoke(hero, new object[] { 1f });
+            tickWave.Invoke(game, new object[] { 1f });
+            Assert.That(state.Health, Is.EqualTo(100f));
+            Assert.That(state.Stamina, Is.EqualTo(50f));
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Resting));
+            hero.CastAbility();
+            Assert.That(OwnedAbility(hero).isUseable, Is.True);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+
+            tickWave.Invoke(game, new object[] { 6f });
+            Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Normal));
             yield return null;
         }
 

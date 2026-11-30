@@ -24,6 +24,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     public event Action ResourcesChanged;
     public bool IsAlive => CombatantState?.IsAlive == true;
     public bool IsAscending => ascendingRemaining > 0f;
+    public CombatActivity Activity { get; private set; }
     public ActorHealthState HealthState => AuthoredAbilityExecutor.ClassifyHealth(HealthPercentage());
     internal bool CanReceiveAbilityEffects => IsAlive && !IsAscending;
     [SerializeField] protected Animator animator;
@@ -50,9 +51,6 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     private bool retired;
     internal bool IsInitialized { get; private set; }
 
-    private bool m_Resting;
-    private float m_RestStaminaBonus = 5f;
-
     SpriteRenderer m_actorSprite;
     List<SpriteRenderer> m_SpriteRenderers;
 
@@ -63,8 +61,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     [SerializeField] ActorSprites m_actorSprites;
 
-    private bool IsDialogueActive => m_HeroManager != null && m_HeroManager.DialogueCoordinator != null &&
-        m_HeroManager.DialogueCoordinator.Queue.IsActive;
+    private bool IsDialogueActive => m_HeroManager != null && m_HeroManager.IsDialogueActive;
 
     private sealed class PendingCast
     {
@@ -92,16 +89,15 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         this.m_EnemyManager = enemyManager;
     }
 
-    protected virtual void Update()
-    {
-        if (!IsInitialized || !IsAlive)
-            return;
+    protected virtual void Update() => AdvanceCombat(Time.deltaTime);
 
-        if (IsDialogueActive)
+    private void AdvanceCombat(float seconds)
+    {
+        if (!IsInitialized || !IsAlive || IsDialogueActive)
             return;
 
         bool wasRecovering = castTime < recoveryUntil;
-        castTime += Time.deltaTime;
+        castTime += seconds;
         if (wasRecovering && castTime >= recoveryUntil)
             SetActorSprite(ActorSpriteState.Idle);
         foreach (Ability ability in m_Abilities)
@@ -118,30 +114,64 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 return;
         }
 
+        RegenerateResources(seconds);
+        CastAbility();
+    }
+
+    private void RegenerateResources(float seconds)
+    {
+        float healthBefore = CombatantState.Health;
+        float staminaBefore = CombatantState.Stamina;
         if (IsAscending)
         {
-            float elapsed = Mathf.Min(ascendingRemaining, Time.deltaTime);
+            float elapsed = Mathf.Min(ascendingRemaining, seconds);
             m_CombatResolver.Regenerate(CombatantState, elapsed);
             ascendingRemaining -= elapsed;
+            seconds -= elapsed;
             if (!IsAscending)
                 SetActorSprite(ActorSpriteState.Idle);
-            ResourcesChanged?.Invoke();
-            return;
         }
 
-        if (m_Busy || castTime < recoveryUntil)
-            return;
-
-        // cast abilities
-        if (!m_Resting)
-            CastAbility();
-        m_CombatResolver.Regenerate(CombatantState, Time.deltaTime, m_Resting ? m_RestStaminaBonus : 1f);
-        ResourcesChanged?.Invoke();
-        if (m_Resting && CombatantState.Stamina >= CombatantState.MaximumStamina)
+        if (Activity == CombatActivity.Recovering)
         {
-            m_Resting = false;
-            animator.SetBool("Recovery", false);
+            float missing = CombatantState.MaximumStamina - CombatantState.Stamina;
+            float rate = CombatantState.GetStat(CombatStat.StaminaRegeneration) * .5f;
+            float recoverySeconds = missing <= 0f ? 0f : rate > 0f ? Mathf.Min(missing / rate, seconds) : seconds;
+            m_CombatResolver.Regenerate(CombatantState, recoverySeconds, CombatActivity.Recovering);
+            seconds -= recoverySeconds;
+            if (CombatantState.Stamina >= CombatantState.MaximumStamina)
+                SetActivity(CombatActivity.Normal);
         }
+        m_CombatResolver.Regenerate(CombatantState, seconds, Activity);
+
+        if (CombatantState.Health != healthBefore || CombatantState.Stamina != staminaBefore)
+            ResourcesChanged?.Invoke();
+    }
+
+    internal void SetEncounterResting(bool resting)
+    {
+        if (!IsAlive || (!resting && Activity != CombatActivity.Resting))
+            return;
+
+        SetActivity(resting ? CombatActivity.Resting : CombatActivity.Normal);
+        if (resting && pendingCast != null)
+        {
+            PendingCast cast = pendingCast;
+            pendingCast = null;
+            CancelCast(cast);
+        }
+    }
+
+    private void SetActivity(CombatActivity activity)
+    {
+        if (Activity == activity)
+            return;
+
+        bool wasRecovering = Activity == CombatActivity.Recovering;
+        Activity = activity;
+        bool recovering = activity == CombatActivity.Recovering;
+        if (wasRecovering != recovering && animator != null && animator.runtimeAnimatorController != null)
+            animator.SetBool("Recovery", recovering);
     }
 
     internal void InitializeActor() => InitializeActorAtLevel(1);
@@ -226,7 +256,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         recoveryUntil = 0;
         ascendingRemaining = 0f;
         m_Busy = false;
-        m_Resting = false;
+        Activity = CombatActivity.Normal;
         if (TryGetComponent(out StatusEffectHandler statuses))
             statuses.ClearStatuses();
         ReleaseAbilities();
@@ -234,7 +264,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public virtual void CastAbility()
     {
-        if (!IsInitialized || !IsAlive || IsAscending || IsDialogueActive ||
+        if (!IsInitialized || !IsAlive || Activity != CombatActivity.Normal || IsAscending || IsDialogueActive ||
             m_Busy || pendingCast != null || castTime < recoveryUntil)
             return;
 
@@ -265,13 +295,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         pendingCast = null;
         List<Actor> surviving = cast.Targets.FindAll(Ability.IsValidTarget);
         if (surviving.Count == 0)
-        {
-            recoveryUntil = castTime;
-            SetCooldown(cast.Ability, CancelledCooldownSeconds);
-            m_CombatResolver.RestoreStamina(CombatantState, cast.PaidStamina * .5f);
-            SetActorSprite(ActorSpriteState.Idle);
-            ResourcesChanged?.Invoke();
-        }
+            CancelCast(cast);
 
         foreach (Actor target in cast.Targets)
             if (target != null && !surviving.Contains(target))
@@ -283,6 +307,15 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
         if (IsAlive && surviving.Count > 0)
             cast.Ability.ResolveEffect(surviving, cast.PiercingSources);
+    }
+
+    private void CancelCast(PendingCast cast)
+    {
+        recoveryUntil = castTime;
+        SetCooldown(cast.Ability, CancelledCooldownSeconds);
+        m_CombatResolver.RestoreStamina(CombatantState, cast.PaidStamina * .5f);
+        SetActorSprite(ActorSpriteState.Idle);
+        ResourcesChanged?.Invoke();
     }
 
     IEnumerator BusyCooldown(float cooldown = 1f)
@@ -307,10 +340,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         foreach (Ability ability in m_Abilities)
             ability.isUseable = true;
 
-        m_Resting = false;
+        SetActivity(CombatActivity.Normal);
         if (animator != null && animator.runtimeAnimatorController != null)
         {
-            animator.SetBool("Recovery", false);
             animator.Play("Idle");
         }
         SetActorSprite(ActorSpriteState.LevelUp);
@@ -383,12 +415,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void SpendStamina(float delta)
     {
-        if (m_CombatResolver.SpendStamina(CombatantState, delta))
-        {
-            m_Resting = true;
-            if (animator != null && animator.runtimeAnimatorController != null)
-                animator.SetBool("Recovery", true);
-        }
+        if (m_CombatResolver.SpendStamina(CombatantState, delta) && Activity == CombatActivity.Normal)
+            SetActivity(CombatActivity.Recovering);
     }
 
     protected virtual void Die(DamageInfo damage) { }

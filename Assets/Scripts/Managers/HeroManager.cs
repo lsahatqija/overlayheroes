@@ -19,6 +19,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public List<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
     internal DialogueCoordinatorService DialogueCoordinator { get; set; }
+    internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.Queue?.IsActive == true;
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
 
@@ -120,6 +121,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
 
         m_Party.Add(hero);
+        if (m_GameManager.IsEncounterResting)
+            hero.SetEncounterResting(true);
         OrderHeroes();
 
         if (cost > 0)

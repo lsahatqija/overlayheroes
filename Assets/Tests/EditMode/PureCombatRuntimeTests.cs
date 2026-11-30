@@ -7,6 +7,32 @@ namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class PureCombatRuntimeTests
     {
+        [TestCase(CombatActivity.Normal, 1f)]
+        [TestCase(CombatActivity.Recovering, .5f)]
+        [TestCase(CombatActivity.Resting, 2f)]
+        public void ActivityScalesBothResourcesAndRespectsModifiersAndCaps(CombatActivity activity, float rate)
+        {
+            var stats = Stats(100f, 10f);
+            stats.HealthRegeneration = 4f;
+            stats.StaminaRegeneration = 6f;
+            var state = new CombatantState("actor", CombatFaction.Heroes, stats, 50f, 50f);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+            using var modifier = state.Modifiers.Apply(new CombatModifier("status", CombatStat.StaminaRegeneration,
+                ModifierOperation.Multiply, .5f, "status", ModifierStackingPolicy.Stack));
+
+            resolver.Regenerate(state, 2f, activity);
+            Assert.That(state.Health, Is.EqualTo(50f + 8f * rate));
+            Assert.That(state.Stamina, Is.EqualTo(50f + 6f * rate));
+
+            resolver.Regenerate(state, 100f, activity);
+            Assert.That(state.Health, Is.EqualTo(100f));
+            Assert.That(state.Stamina, Is.EqualTo(100f));
+            resolver.SpendStamina(state, 30f);
+            state.Retire();
+            resolver.Regenerate(state, 100f, activity);
+            Assert.That(state.Stamina, Is.EqualTo(70f));
+        }
+
         [Test]
         public void StaminaRefundClampsAndRetiredResourcesStayFrozen()
         {

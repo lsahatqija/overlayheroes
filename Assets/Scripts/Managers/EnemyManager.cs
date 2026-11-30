@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 using Sisus.Init;
 using OverlayHeroes.Core;
@@ -43,20 +42,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             ? enemySpawnSlots[0].parent : null;
     }
 
-    public void InitializeWave(EnemyWave wave)
-    {
-        StartCoroutine(LevelProgressCountdown(wave));
-    }
-
     private void OnDestroy()
     {
         characterSizeSubscription?.Dispose();
-    }
-
-    IEnumerator LevelProgressCountdown(EnemyWave wave)
-    {
-        yield return new WaitForSeconds(5f);
-        SpawnWave(wave);
     }
 
     public void SpawnWave(EnemyWave wave)
