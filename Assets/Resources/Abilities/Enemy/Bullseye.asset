@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Bullseye
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -63,18 +62,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Bullseye
-  cooldown: 8
   animationName: Attack
-  staminaCost: 20
-  damageType: 0
-  BaseDamage: 5
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 0
   scalingFactor: 0.1
-  effectPrefab: {fileID: 3681003105057097295, guid: 3ae2075bc1bc13649bf7c905b08fd68d, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

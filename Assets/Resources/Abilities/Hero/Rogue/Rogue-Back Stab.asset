@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Rogue-Back Stab
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -70,18 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Back Stab
-  cooldown: 8
   animationName: Attack
-  staminaCost: 15
-  damageType: 6
-  BaseDamage: 3
-  statusEffectType: 4
-  statusEffectDamage: 1
-  statusEffectBuildup: 35
-  statusEffectDuration: 20
-  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.3
-  effectPrefab: {fileID: 6729948598702482665, guid: 7093a571714081b4c966eba7f3bc80d5, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

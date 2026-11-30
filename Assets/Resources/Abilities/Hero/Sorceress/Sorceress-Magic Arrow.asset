@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Sorceress-Magic Arrow
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -70,19 +69,8 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Arcane Arrow
-  cooldown: 6
   animationName: Attack
-  staminaCost: 8
   power: 1
-  damageType: 1
-  BaseDamage: 3
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 1
   scalingAttribute: 4
   scalingFactor: 0.25
-  effectPrefab: {fileID: 8945275103013059745, guid: 75305d7c58ad1494cb2db86e614cccd0, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

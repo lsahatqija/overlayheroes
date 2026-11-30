@@ -195,7 +195,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         {
             Ability ability = Instantiate(authoredAbility);
             m_Abilities.Add(ability);
-            ability.Initialize(this, m_HeroManager, m_EnemyManager);
+            ability.Initialize(this);
         }
     }
 
@@ -276,15 +276,13 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         foreach (Actor target in cast.Targets)
             if (target != null && !surviving.Contains(target))
             {
-                DamageType damageType = cast.Ability.UsesAuthoredPipeline
-                    ? cast.Ability.damage.type
-                    : cast.Ability.damageType;
+                DamageType damageType = cast.Ability.damage.type;
                 CombatEvents.DamageResolved.PublishSafely(
                     new DamageObject(this, target, 0f, false, true, damageType), Debug.LogException);
             }
 
         if (IsAlive && surviving.Count > 0)
-            cast.Ability.ResolveEffect(surviving, cast.Targets, cast.PiercingSources);
+            cast.Ability.ResolveEffect(surviving, cast.PiercingSources);
     }
 
     IEnumerator BusyCooldown(float cooldown = 1f)

@@ -7,10 +7,8 @@ namespace OverlayHeroes.Runtime
 public enum AbilityPower { Attack, Arcane, Holy, Alchemy }
 
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
-public class Ability : ScriptableObject
+public sealed class Ability : ScriptableObject
 {
-    [Header("Authored Pipeline")]
-    [SerializeField] bool useAuthoredPipeline;
     public AbilityTargetingDefinition targeting = new AbilityTargetingDefinition();
     public AbilityConditionDefinition conditions = new AbilityConditionDefinition();
     public AbilityCostDefinition cost = new AbilityCostDefinition();
@@ -22,28 +20,16 @@ public class Ability : ScriptableObject
     public AbilityCasterRestorationDefinition casterRestoration = new AbilityCasterRestorationDefinition();
     public AbilityVfxDefinition vfx = new AbilityVfxDefinition();
 
-    public bool UsesAuthoredPipeline => useAuthoredPipeline;
     public Actor Owner => owner;
-    public float StaminaCost => useAuthoredPipeline ? cost.stamina : staminaCost;
-    public float CooldownSeconds => useAuthoredPipeline ? cooldownDefinition.seconds : cooldown;
-
-    private void OnEnable()
-    {
-        if (GetType() == typeof(Ability))
-            useAuthoredPipeline = true;
-    }
+    public float StaminaCost => cost.stamina;
+    public float CooldownSeconds => cooldownDefinition.seconds;
 
     public string abilityName;
-    public float cooldown;
     public string animationName = "Attack"; // Animation state to play
 
-    protected Actor owner;
-    protected HeroManager heroManager;
-    protected EnemyManager enemyManager;
-    public float staminaCost;
+    private Actor owner;
 
     public AbilityPower power = AbilityPower.Attack;
-    public DamageType damageType;
 
     internal float ScaleAmount(float amount) =>
         amount * PowerMultiplier() * (1f + AttributeValue() * scalingFactor);
@@ -61,54 +47,32 @@ public class Ability : ScriptableObject
         };
         return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
     }
-    public float BaseDamage = 10f;
-    protected float scaledDamage;
-
-    public StatusEffectType statusEffectType; // Type of status effect to apply
-    public float statusEffectDamage; // Damage per tick of the status effect
-    public float statusEffectBuildup; // Amount of status effect buildup to apply
-    public float statusEffectDuration = 10;
-    public float statusEffectTick = .5f;
-    protected float scaledBuildup;
-    protected float scaledStatusDamage;
-
     public AttributeList scalingAttribute;
-    protected int scalingValue = 1; // Value of the attribute used for scaling
     public float scalingFactor = .1f;
-
-    protected ActorStats currentStats;
-
-    public GameObject effectPrefab; // Prefab to instantiate for visual effects
 
     public bool isUseable;
 
     public Sprite icon; // Icon for UI representation
 
-    public void Initialize(Actor owner, HeroManager heroManager, EnemyManager enemyManager)
+    public void Initialize(Actor owner)
     {
         this.owner = owner;
-        this.heroManager = heroManager;
-        this.enemyManager = enemyManager;
         isUseable = true;
     }
 
     internal List<Actor> LockTargets(out Dictionary<Actor, Actor> piercingSources)
     {
         piercingSources = null;
-        if (!isUseable || !(useAuthoredPipeline ? AuthoredAbilityExecutor.MeetsOwnerConditions(this) : CheckCondition()))
+        if (!isUseable || !AuthoredAbilityExecutor.MeetsOwnerConditions(this))
             return null;
 
-        if (useAuthoredPipeline && targeting.piercing)
+        if (targeting.piercing)
             piercingSources = new Dictionary<Actor, Actor>();
-        List<Actor> targets = useAuthoredPipeline
-            ? AuthoredAbilityExecutor.SelectTargets(this, piercingSources)
-            : SelectCastTargets();
+        List<Actor> targets = AuthoredAbilityExecutor.SelectTargets(this, piercingSources);
         targets.RemoveAll(target => !IsValidTarget(target));
-        int minimum = useAuthoredPipeline ? Mathf.Max(1, conditions.minimumValidTargets) : 1;
+        int minimum = Mathf.Max(1, conditions.minimumValidTargets);
         return targets.Count >= minimum ? targets : null;
     }
-
-    protected virtual List<Actor> SelectCastTargets() => new List<Actor> { owner };
 
     internal static bool IsValidTarget(Actor target)
     {
@@ -124,28 +88,12 @@ public class Ability : ScriptableObject
         };
     }
 
-    internal void ResolveEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets,
-        Dictionary<Actor, Actor> piercingSources)
-    {
-        if (useAuthoredPipeline)
-        {
-            AuthoredAbilityExecutor.Execute(this, targets, piercingSources);
-            return;
-        }
-
-        currentStats = owner.GetCurrentStats();
-        scalingValue = AttributeValue();
-        ProcessScalings();
-        ApplyEffect(targets, lockedTargets);
-    }
-
-    public virtual bool CheckCondition() => useAuthoredPipeline && AuthoredAbilityExecutor.MeetsOwnerConditions(this);
-    protected virtual void ApplyEffect(List<Actor> targets, IReadOnlyList<Actor> lockedTargets) { }
+    internal void ResolveEffect(List<Actor> targets, Dictionary<Actor, Actor> piercingSources) =>
+        AuthoredAbilityExecutor.Execute(this, targets, piercingSources);
 
     public IReadOnlyList<string> ValidateAuthoredDefinition()
     {
         var errors = new List<string>();
-        if (!useAuthoredPipeline) return errors;
         if (string.IsNullOrWhiteSpace(abilityName)) errors.Add("Ability name is required.");
         if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
         if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)
@@ -164,31 +112,5 @@ public class Ability : ScriptableObject
         return errors;
     }
 
-    public virtual void ApplyParticleEffect(List<Actor> targets = null, float yOffset = 1f)
-    {
-        if (targets == null || targets.Count == 0)
-        {
-            Logging.Instance.Log($"No targets specified for ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
-            return;
-        }
-        Logging.Instance.Log($"Applying particle effect of ability {abilityName} cast by {owner.name}", LoggingLevel.Verbose);
-        if (effectPrefab == null)
-            return;
-
-        foreach (Actor T in targets)
-        {
-            if (T == null)
-                continue;
-            GameObject effect = Instantiate(effectPrefab, T.transform.position + Vector3.up * yOffset, Quaternion.identity);
-            Destroy(effect, 2f); // Destroy the effect after 2 seconds
-        }
-    }
-
-    private void ProcessScalings()
-    {
-        scaledDamage = BaseDamage * PowerMultiplier() * (1f + scalingValue * scalingFactor);
-        scaledBuildup = statusEffectBuildup * PowerMultiplier() * (1f + scalingValue * scalingFactor);
-        scaledStatusDamage = statusEffectDamage * PowerMultiplier() * (1f + scalingValue * scalingFactor);
-    }
 }
 }

@@ -1,4 +1,3 @@
-using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Runtime;
@@ -52,15 +51,13 @@ namespace OverlayHeroes.Phase0.Tests
 
             Assert.That(ability, Is.Not.Null);
             Assert.That(ability, Is.TypeOf<Ability>());
-            Assert.That(ability.UsesAuthoredPipeline, Is.True);
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
             Assert.That(ability.targeting.side, Is.EqualTo(side));
             Assert.That(ability.targeting.maximumTargets, Is.EqualTo(maximumTargets));
             Assert.That(ability.conditions.minimumValidTargets, Is.EqualTo(minimumTargets));
             Assert.That(ability.cost.requireFullStamina, Is.False);
-            Assert.That(ability.StaminaCost, Is.EqualTo(ability.staminaCost));
-            Assert.That(ability.CooldownSeconds, Is.EqualTo(ability.cooldown));
-            Assert.That(ability.vfx.prefab, Is.EqualTo(ability.effectPrefab));
+            Assert.That(ability.StaminaCost, Is.Positive);
+            Assert.That(ability.CooldownSeconds, Is.Positive);
         }
 
         [Test]
@@ -83,8 +80,6 @@ namespace OverlayHeroes.Phase0.Tests
         public void ConventionalAbilityCanBeDefinedWithoutSubclassing()
         {
             Ability ability = ScriptableObject.CreateInstance<Ability>();
-            typeof(Ability).GetField("useAuthoredPipeline", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(ability, true);
             ability.abilityName = "Test Strike";
             ability.targeting.side = AbilityTargetSide.Enemies;
             ability.targeting.position1 = true;

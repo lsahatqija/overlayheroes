@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Herald-ScytheCleave
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 1
@@ -63,19 +62,8 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Scythe Cleave
-  cooldown: 8
   animationName: Attack
-  staminaCost: 12
   power: 2
-  damageType: 0
-  BaseDamage: 3
-  statusEffectType: 4
-  statusEffectDamage: 3
-  statusEffectBuildup: 22.5
-  statusEffectDuration: 10
-  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.125
-  effectPrefab: {fileID: 6670931810461596011, guid: ff12eb31b0bc02440b2d60366a8a384d, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

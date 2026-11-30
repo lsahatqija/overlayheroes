@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Area Hit
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -70,18 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Area Hit
-  cooldown: 10
   animationName: Attack
-  staminaCost: 12.5
-  damageType: 0
-  BaseDamage: 3
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 0
   scalingFactor: 0.1
-  effectPrefab: {fileID: 1995381589776712739, guid: 219726b2131c6f8499b86da523e3e2e1, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

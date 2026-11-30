@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Ranger-Heartpiercer
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -70,18 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Heartpierce
-  cooldown: 6
   animationName: Attack
-  staminaCost: 8
-  damageType: 0
-  BaseDamage: 4
-  statusEffectType: 4
-  statusEffectDamage: 2
-  statusEffectBuildup: 20
-  statusEffectDuration: 15
-  statusEffectTick: 1
   scalingAttribute: 3
   scalingFactor: 0.1
-  effectPrefab: {fileID: 3440437423129685215, guid: f73ef999ae2ab8a4aaaa6008b3173df4, type: 3}
-  isUseable: 0
   icon: {fileID: 0}

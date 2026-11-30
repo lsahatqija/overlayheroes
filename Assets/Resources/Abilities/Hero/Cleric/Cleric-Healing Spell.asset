@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Cleric-Healing Spell
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 1
     position1: 0
@@ -70,20 +69,8 @@ MonoBehaviour:
     offset: {x: 0, y: 0, z: 0}
     lifetime: 2
   abilityName: Sacred Mending
-  cooldown: 6
   animationName: Attack
-  staminaCost: 15
   power: 2
-  damageType: 2
-  BaseDamage: 0
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 5
   scalingFactor: 0.25
-  effectPrefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
-  isUseable: 0
   icon: {fileID: 0}
-  BaseHealAmount: 8

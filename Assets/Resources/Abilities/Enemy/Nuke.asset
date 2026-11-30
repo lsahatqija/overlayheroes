@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
   m_Name: Nuke
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
-  useAuthoredPipeline: 1
   targeting:
     side: 2
     position1: 0
@@ -63,19 +62,8 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Nuke
-  cooldown: 15
   animationName: Attack
-  staminaCost: 25
   power: 1
-  damageType: 0
-  BaseDamage: 5
-  statusEffectType: 0
-  statusEffectDamage: 0
-  statusEffectBuildup: 0
-  statusEffectDuration: 10
-  statusEffectTick: 0.5
   scalingAttribute: 0
   scalingFactor: 0.1
-  effectPrefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}
-  isUseable: 0
   icon: {fileID: 0}
