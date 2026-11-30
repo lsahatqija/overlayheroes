@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using Sisus.Init;
+using OverlayHeroes.Combat;
 
 namespace OverlayHeroes.Runtime
 {
@@ -54,7 +55,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
             return;
 
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
-        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Miss = damageObject.Miss, numberType = damageObject.DamageType }));
+        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = damageObject.DamageAmount, Crit = damageObject.Crit, Outcome = damageObject.Outcome, numberType = damageObject.DamageType }));
     }
 
     void ShowHealingNumber(HealInfo healInfo)
@@ -62,7 +63,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         if (healInfo == null || !CanShowNumbers)
             return;
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
-        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
+        StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, numberType = DamageType.Holy }));
     }
 
     IEnumerator NumberFXAndFade(GameObject _damageNumber, NumberInfo numberInfo)
@@ -105,9 +106,9 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
                 break;
         }
 
-        if (numberInfo.Miss)
+        if (numberInfo.Outcome != DamageOutcome.Hit)
         {
-            textMesh.SetText("Dodge");
+            textMesh.SetText(numberInfo.Outcome == DamageOutcome.Dodge ? "DODGE" : "MISS");
             numberColor = visualFXSettings.MissColor;
         }
         else if (numberInfo.Crit)
@@ -224,7 +225,7 @@ class NumberInfo
 {
     public float Number;
     public bool Crit;
-    public bool Miss;
+    public DamageOutcome Outcome;
     public DamageType numberType;
 }
 

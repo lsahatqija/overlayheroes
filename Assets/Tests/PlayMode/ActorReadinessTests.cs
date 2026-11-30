@@ -376,7 +376,7 @@ namespace OverlayHeroes.Phase0.Tests
             float refunded = 0f;
             using var resolved = CombatEvents.DamageResolved.Subscribe(result =>
             {
-                if (result.Miss && result.Target == locked)
+                if (result.Outcome == DamageOutcome.Miss && result.Target == locked)
                 {
                     misses++;
                     refunded = hero.CombatantState.Stamina;

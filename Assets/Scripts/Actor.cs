@@ -302,7 +302,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             {
                 DamageType damageType = cast.Ability.damage.type;
                 CombatEvents.DamageResolved.PublishSafely(
-                    new DamageObject(this, target, 0f, false, true, damageType), Debug.LogException);
+                    new DamageObject(this, target, 0f, false, DamageOutcome.Miss, damageType), Debug.LogException);
             }
 
         if (IsAlive && surviving.Count > 0)
@@ -358,7 +358,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged));
 
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
-                result.Critical, result.Missed, damage.DamageType);
+                result.Critical, result.Outcome, damage.DamageType);
             if (result.Killed)
             {
                 RetireCombat();
@@ -368,7 +368,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
                 Die(damage);
             }
-            else if (!result.Missed && animator != null && animator.runtimeAnimatorController != null)
+            else if (result.Outcome == DamageOutcome.Hit && animator != null && animator.runtimeAnimatorController != null)
                 animator.Play("Damaged");
             ResourcesChanged?.Invoke();
 

@@ -7,6 +7,21 @@ namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class PureCombatRuntimeTests
     {
+        [TestCase(0f, 10f, DamageOutcome.Hit)]
+        [TestCase(1f, 10f, DamageOutcome.Dodge)]
+        [TestCase(1f, 0f, DamageOutcome.Miss)]
+        public void DamageIdentifiesDodgesSeparatelyFromMisses(float dodgeChance, float damage, DamageOutcome expected)
+        {
+            var stats = Stats(100f, 10f);
+            stats.DodgeChance = dodgeChance;
+            var target = new CombatantState("target", CombatFaction.Enemies, stats);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+
+            var result = resolver.Damage(new DamageRequest(null, target, damage, 0f, 1f, DamageType.Physical));
+
+            Assert.That(result.Outcome, Is.EqualTo(expected));
+        }
+
         [TestCase(CombatActivity.Normal, 1f)]
         [TestCase(CombatActivity.Recovering, .5f)]
         [TestCase(CombatActivity.Resting, 2f)]

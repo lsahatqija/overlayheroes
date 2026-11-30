@@ -282,18 +282,20 @@ namespace OverlayHeroes.Combat
         public bool CanBeDodged { get; }
     }
 
+    public enum DamageOutcome { Hit, Miss, Dodge }
+
     public readonly struct DamageResult
     {
-        public DamageResult(float amount, bool critical, bool missed, bool killed)
+        public DamageResult(float amount, bool critical, DamageOutcome outcome, bool killed)
         {
             Amount = amount;
             Critical = critical;
-            Missed = missed;
+            Outcome = outcome;
             Killed = killed;
         }
         public float Amount { get; }
         public bool Critical { get; }
-        public bool Missed { get; }
+        public DamageOutcome Outcome { get; }
         public bool Killed { get; }
     }
 
@@ -334,12 +336,12 @@ namespace OverlayHeroes.Combat
         {
             CombatantState target = request.Target;
             if (target == null || !target.IsAlive || !target.IsTargetable || request.Amount <= 0f)
-                return new DamageResult(0f, false, true, false);
+                return new DamageResult(0f, false, DamageOutcome.Miss, false);
 
             if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
             {
                 Record(CombatTraceKind.Miss, request.Source, target, 0f);
-                return new DamageResult(0f, false, true, false);
+                return new DamageResult(0f, false, DamageOutcome.Dodge, false);
             }
 
             bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
@@ -356,7 +358,7 @@ namespace OverlayHeroes.Combat
             Record(CombatTraceKind.Damage, request.Source, target, damage);
             if (!target.IsAlive)
                 Record(CombatTraceKind.Death, request.Source, target, 0f);
-            return new DamageResult(damage, critical, false, !target.IsAlive);
+            return new DamageResult(damage, critical, DamageOutcome.Hit, !target.IsAlive);
         }
 
         public float Heal(HealingRequest request)
