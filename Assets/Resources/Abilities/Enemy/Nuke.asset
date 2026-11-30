@@ -62,7 +62,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Nuke
-  animationName: Attack
+  animation: 0
   power: 1
   scalingAttribute: 0
   scalingFactor: 0.1

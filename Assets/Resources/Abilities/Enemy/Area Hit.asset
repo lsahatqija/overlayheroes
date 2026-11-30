@@ -69,7 +69,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Area Hit
-  animationName: Attack
+  animation: 0
   scalingAttribute: 0
   scalingFactor: 0.1
   icon: {fileID: 0}

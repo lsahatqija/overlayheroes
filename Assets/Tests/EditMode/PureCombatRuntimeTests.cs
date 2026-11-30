@@ -22,10 +22,12 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(result.Outcome, Is.EqualTo(expected));
         }
 
-        [TestCase(CombatActivity.Normal, 1f)]
-        [TestCase(CombatActivity.Recovering, .5f)]
-        [TestCase(CombatActivity.Resting, 2f)]
-        public void ActivityScalesBothResourcesAndRespectsModifiersAndCaps(CombatActivity activity, float rate)
+        [TestCase(CombatActivity.Normal, 1f, .5f)]
+        [TestCase(CombatActivity.Recovering, .5f, 1f)]
+        [TestCase(CombatActivity.Resting, 2f, 2f)]
+        [TestCase(CombatActivity.Ascending, 1f, 1f)]
+        public void ActivityScalesBothResourcesAndRespectsModifiersAndCaps(
+            CombatActivity activity, float healthMultiplier, float staminaMultiplier)
         {
             var stats = Stats(100f, 10f);
             stats.HealthRegeneration = 4f;
@@ -36,8 +38,8 @@ namespace OverlayHeroes.Phase0.Tests
                 ModifierOperation.Multiply, .5f, "status", ModifierStackingPolicy.Stack));
 
             resolver.Regenerate(state, 2f, activity);
-            Assert.That(state.Health, Is.EqualTo(50f + 8f * rate));
-            Assert.That(state.Stamina, Is.EqualTo(50f + 6f * rate));
+            Assert.That(state.Health, Is.EqualTo(50f + 8f * healthMultiplier));
+            Assert.That(state.Stamina, Is.EqualTo(50f + 6f * staminaMultiplier));
 
             resolver.Regenerate(state, 100f, activity);
             Assert.That(state.Health, Is.EqualTo(100f));
@@ -93,7 +95,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(resolver.SpendStamina(target, 15f), Is.True);
             resolver.Regenerate(target, 2f);
             Assert.That(target.Health, Is.EqualTo(60f));
-            Assert.That(target.Stamina, Is.EqualTo(20f));
+            Assert.That(target.Stamina, Is.EqualTo(10f));
 
             DamageResult result = resolver.Damage(new DamageRequest(
                 source, target, 100f, 0f, 1f, DamageType.Physical, false));

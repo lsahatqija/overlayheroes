@@ -55,7 +55,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Righteous Strike
-  animationName: Attack
+  animation: 0
   power: 2
   scalingAttribute: 7
   scalingFactor: 0.25

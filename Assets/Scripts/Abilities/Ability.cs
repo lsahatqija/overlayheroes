@@ -5,6 +5,7 @@ namespace OverlayHeroes.Runtime
 {
 
 public enum AbilityPower { Attack, Arcane, Holy, Alchemy }
+public enum AbilityAnimation { Attack = 0, Ability = 1, Ultimate = 2 }
 
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
 public sealed class Ability : ScriptableObject
@@ -25,7 +26,7 @@ public sealed class Ability : ScriptableObject
     public float CooldownSeconds => cooldownDefinition.seconds;
 
     public string abilityName;
-    public string animationName = "Attack"; // Animation state to play
+    public AbilityAnimation animation = AbilityAnimation.Attack;
 
     private Actor owner;
 
@@ -77,7 +78,7 @@ public sealed class Ability : ScriptableObject
     internal static bool IsValidTarget(Actor target)
     {
         if (target == null || !target.isActiveAndEnabled ||
-            !target.IsAlive || !target.CombatantState.IsTargetable)
+            !target.IsTargetable)
             return false;
 
         return target switch
@@ -94,6 +95,8 @@ public sealed class Ability : ScriptableObject
     public IReadOnlyList<string> ValidateAuthoredDefinition()
     {
         var errors = new List<string>();
+        if (!System.Enum.IsDefined(typeof(AbilityAnimation), animation))
+            errors.Add($"Unknown ability animation slot {(int)animation}.");
         if (string.IsNullOrWhiteSpace(abilityName)) errors.Add("Ability name is required.");
         if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
         if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)

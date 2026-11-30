@@ -124,7 +124,7 @@ namespace OverlayHeroes.Phase0.Tests
         {
             yield return LoadMainScene();
             RecruitFirstHero();
-            yield return null;
+            yield return new WaitForSeconds(1.5f);
 
             Hero hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
             var ability = ScriptableObject.CreateInstance<Ability>();

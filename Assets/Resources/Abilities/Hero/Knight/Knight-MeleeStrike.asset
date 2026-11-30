@@ -62,7 +62,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Sword Strike
-  animationName: Attack
+  animation: 0
   scalingAttribute: 2
   scalingFactor: 0.25
   icon: {fileID: 0}
