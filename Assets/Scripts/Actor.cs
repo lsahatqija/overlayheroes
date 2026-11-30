@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
 using OverlayHeroes.Combat;
+using OverlayHeroes.Platform;
 using UnityEngine.Serialization;
 
 namespace OverlayHeroes.Runtime
@@ -35,6 +36,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private List<Ability> m_Abilities;
     private bool initializationStarted;
+    private bool retired;
     internal bool IsInitialized { get; private set; }
 
     private bool m_Resting;
@@ -134,10 +136,32 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void OnDestroy()
     {
+        RetireCombat();
+    }
+
+    private void ReleaseAbilities()
+    {
         if (m_Abilities == null)
             return;
         foreach (Ability ability in m_Abilities)
             Destroy(ability);
+        m_Abilities = null;
+    }
+
+    internal void RetireCombat()
+    {
+        if (retired)
+            return;
+
+        retired = true;
+        CombatantState?.Retire();
+        StopAllCoroutines();
+        actorSpriteResetCoroutine = null;
+        m_Busy = false;
+        m_Resting = false;
+        if (TryGetComponent(out StatusEffectHandler statuses))
+            statuses.ClearStatuses();
+        ReleaseAbilities();
     }
 
     public virtual void CastAbility()
@@ -179,21 +203,26 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void TakeDamage(DamageInfo damage)
     {
-        if (CombatantState != null && damage != null && damage.Target == this)
+        if (IsAlive && damage != null && damage.Target == this)
         {
+            Actor attacker = damage.Attacker;
             DamageResult result = m_CombatResolver.Damage(new DamageRequest(
-                damage.Attacker?.GetCombatantState(), CombatantState, damage.DamageAmount,
+                attacker != null ? attacker.GetCombatantState() : null, CombatantState, damage.DamageAmount,
                 damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged));
 
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
                 result.Critical, result.Missed, damage.DamageType);
             if (result.Killed)
             {
+                RetireCombat();
+                SetActorSprite(ActorSpriteState.Death);
+                if (animator != null && animator.runtimeAnimatorController != null)
+                    animator.SetBool("Death", true);
+                gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
                 Die(damage);
-                animator?.SetBool("Death", true);
             }
-            else if (!result.Missed)
-                animator?.Play("Damaged");
+            else if (!result.Missed && animator != null && animator.runtimeAnimatorController != null)
+                animator.Play("Damaged");
             ResourcesChanged?.Invoke();
 
             CombatEvents.DamageResolved.Publish(damageObject);
@@ -202,7 +231,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void Heal(HealInfo healInfo)
     {
-        if (CombatantState != null && healInfo != null && healInfo.Target == this)
+        if (IsAlive && healInfo != null && healInfo.Target == this)
         {
             m_CombatResolver.Heal(new HealingRequest(healInfo.Healer?.GetCombatantState(), CombatantState,
                 healInfo.HealAmount, healInfo.CritChance, healInfo.CritMultiplier, healInfo.CanBeDodged));
@@ -212,7 +241,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public void ProcessStamina(float delta)
     {
-        if (CombatantState == null)
+        if (!IsAlive)
             return;
 
         if (m_CombatResolver.SpendStamina(CombatantState, delta))
@@ -223,29 +252,27 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         ResourcesChanged?.Invoke();
     }
 
-    protected virtual void Die(DamageInfo damage)
-    {
-        Logging.Instance.Log($"{damage.Target.name} was killed by {damage.Attacker?.name}", LoggingLevel.Verbose);
-        SetActorSprite(ActorSpriteState.Death);
-    }
+    protected virtual void Die(DamageInfo damage) { }
 
     public void TriggerAbilityAnimation(string triggerName, Ability ability)
     {
-        //animator.Play("Attack");
-        triggerName = "Attack";
-        if (ability != null)
-            StartCoroutine(WaitForAnimationFrame(triggerName, ability));
+        if (IsAlive && ability != null)
+            StartCoroutine(WaitForAnimationFrame("Attack", ability));
     }
 
     private IEnumerator WaitForAnimationFrame(string animationName, Ability ability)
     {
-        animator.Play(animationName);
-
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float abilityActivationTime = stateInfo.length * 0.15f; // Activate at 15% of the animation
+        float abilityActivationTime = 0f;
+        if (animator != null && animator.runtimeAnimatorController != null)
+        {
+            animator.Play(animationName);
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            abilityActivationTime = stateInfo.length * 0.15f;
+        }
         yield return new WaitForSeconds(abilityActivationTime);
 
-        ability.ResolveEffect();
+        if (IsAlive && ability != null)
+            ability.ResolveEffect();
     }
 
     public float HealthPercentage() =>
@@ -255,7 +282,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     public CombatantState GetCombatantState() => CombatantState;
 
-    public IDisposable ApplyModifier(CombatModifier modifier) => CombatantState.Modifiers.Apply(modifier);
+    public IDisposable ApplyModifier(CombatModifier modifier) =>
+        IsAlive ? CombatantState.Modifiers.Apply(modifier) : null;
 
     protected void ApplyBaseStats(ActorStats stats)
     {
@@ -379,7 +407,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     {
         if (m_actorSprite == null)
         {
-            m_actorSprite = animator.GetComponentInChildren<SpriteRenderer>();
+            m_actorSprite = animator != null ? animator.GetComponentInChildren<SpriteRenderer>() : null;
+            if (m_actorSprite == null)
+                return;
         }
 
         if (!IsAlive)

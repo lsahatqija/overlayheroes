@@ -50,7 +50,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
     void ShowDamageNumber(DamageObject damageObject)
     {
-        if (damageObject == null)
+        if (damageObject == null || !CanShowNumbers)
             return;
 
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, damageObject.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
@@ -59,7 +59,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
     void ShowHealingNumber(HealInfo healInfo)
     {
-        if (healInfo == null)
+        if (healInfo == null || !CanShowNumbers)
             return;
         GameObject _damageNumber = Instantiate(_damageNumberPrefab, healInfo.Target.transform.position + Vector3.up * visualFXSettings.HeightOffset * m_GameSettings.gameSettings.CharacterSize, Quaternion.identity, transform);
         StartCoroutine(NumberFXAndFade(_damageNumber, new NumberInfo { Number = healInfo.HealAmount, Crit = false, Miss = false, numberType = DamageType.Holy }));
@@ -156,10 +156,13 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
     void ShowStatusEffect(StatusEffectInfo statusEffectInfo)
     {
-        if (statusEffectInfo == null)
+        if (statusEffectInfo == null || !CanShowNumbers)
             return;
         StartCoroutine(StatusFXAndFade(new StatusTextInfo { effectType = statusEffectInfo.EffectType}, statusEffectInfo.Target.transform.position));
     }
+
+    private bool CanShowNumbers => _damageNumberPrefab != null && visualFXSettings != null &&
+        m_GameSettings != null && m_GameSettings.gameSettings != null;
 
     IEnumerator StatusFXAndFade(StatusTextInfo statusTextInfo, Vector3 position)
     {

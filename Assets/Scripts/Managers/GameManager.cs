@@ -92,6 +92,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     internal static void DiscardActor(Actor actor)
     {
+        actor.RetireCombat();
         actor.gameObject.SetActive(false);
         Destroy(actor.gameObject);
     }
@@ -221,7 +222,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         waitingForNextWave = false;
         RequestGameStateChange(GameState.Menu);
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
-        //m_EnemyManager.ResetEnemies();
+        m_EnemyManager.ResetEnemies();
         SubscribeForGameStart();
     }
 

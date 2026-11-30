@@ -15,7 +15,8 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 03 | [Actor initialization and registration](03-actor-readiness.md) | 02 | complete | Three focused PlayMode tests passed and Windows x64 build succeeded. Existing isolated-project failures matched the baseline. [Verification evidence](03-actor-readiness.md#verification-on-unity-6000326f1). |
 | [x] | 04 | [Extract leveling calculations and transaction](04-leveling-service.md) | 02, 03 | complete | EditMode 28/28 including content validation. PlayMode 7 passed, 4 opt-in skipped. Windows x64 build succeeded. [Verification evidence](04-leveling-service.md#verification-on-unity-6000326f1). |
 | [ ] | 04.5 | [Attribute, stat, and leveling system](04.5-leveling-system.md) | 04 | in progress | Feature tests and Windows build passed. Baseline asset bindings blocked authored-scene and end-to-end UI verification. |
-| [ ] | 05 | [Atomic death and retirement](05-retirement.md) | 02, 03 | planned | Pending |
+| [x] | 05 | [Atomic death and retirement](05-retirement.md) | 02, 03 | complete | Retirement regression and Windows x64 build passed. Isolated suites reproduced the Step 04.5 baseline failures. [Verification evidence](05-retirement.md#unity-6000326f1). |
+| [ ] | 05.5 | [Ascending on level-up](05.5-ascending.md) | 04, 05 | planned | Rules confirmed |
 | [ ] | 06 | [Owned casts and locked targeting](06-cast-runtime.md) | 02, 05 | planned | Pending |
 | [ ] | 07 | [Explicit activity and regeneration](07-regeneration.md) | 02, 06 | planned | Pending |
 | [ ] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | planned | Pending |

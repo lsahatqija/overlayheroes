@@ -152,6 +152,80 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator RetirementCancelsWindupAndPreservesPoisonOnSurvivors()
+        {
+            Enemy casterTemplate = EnemyTemplate("Caster", 1);
+            Enemy targetTemplate = EnemyTemplate("Target", 2);
+            var texture = new Texture2D(1, 1);
+            owned.Add(texture);
+            Sprite deathSprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.zero);
+            owned.Add(deathSprite);
+            typeof(Actor).GetField("m_actorSprites", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(casterTemplate, new ActorSprites { death = deathSprite });
+            casterTemplate.gameObject.AddComponent<StatusEffectHandler>();
+            targetTemplate.gameObject.AddComponent<StatusEffectHandler>();
+            enemies.SpawnWave(new EnemyWave
+            {
+                m_Enemies = new List<GameObject> { casterTemplate.gameObject, targetTemplate.gameObject }
+            });
+            Enemy caster = enemies.m_Enemies[0];
+            Enemy target = enemies.m_Enemies[1];
+            Ability clone = OwnedAbility(caster);
+            var probe = Asset<BootstrapSmokeTests.EffectProbe>();
+            var casterStatus = caster.GetComponent<StatusEffectHandler>();
+            var targetStatus = target.GetComponent<StatusEffectHandler>();
+            targetStatus.ApplyMeter(new StatusEffectInfo(caster, target, StatusEffectType.Poison, 1f, 1f, .05f, 200f));
+            casterStatus.ApplyMeter(new StatusEffectInfo(target, caster, StatusEffectType.Poison, 1f, 1f, .05f, 200f));
+            Assert.That(casterStatus.HasAnyActiveStatus, Is.True);
+            Assert.That(targetStatus.HasAnyActiveStatus, Is.True);
+            float health = target.CombatantState.Health;
+            float stamina = caster.CombatantState.Stamina;
+            caster.TriggerAbilityAnimation("Attack", probe);
+            Assert.That(probe.Applied, Is.False);
+
+            int defeats = 0;
+            int wipes = 0;
+            bool wasInRosterAtDefeat = true;
+            using var defeated = CombatEvents.EnemyDefeated.Subscribe(_ =>
+            {
+                defeats++;
+                wasInRosterAtDefeat = enemies.m_Enemies.Contains(caster);
+            });
+            using var wiped = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => wipes++);
+            var lethal = new DamageInfo(target, caster, 10000f, 0f, 1f, DamageType.Physical, false);
+            caster.TakeDamage(lethal);
+            caster.TakeDamage(lethal);
+            caster.Heal(new HealInfo(target, caster, 100f, 0f, 1f, false));
+            caster.ProcessStamina(10f);
+            caster.CastAbility();
+            caster.TriggerAbilityAnimation("Attack", probe);
+            caster.SetActorSprite(ActorSpriteState.Idle);
+            Assert.That(caster.IsAlive, Is.False);
+            Assert.That(caster.CombatantState.IsTargetable, Is.False);
+            Assert.That(caster.CombatantState.Health, Is.Zero);
+            Assert.That(caster.CombatantState.Stamina, Is.EqualTo(stamina));
+            Assert.That(casterStatus.HasAnyActiveStatus, Is.False);
+            Assert.That(caster.gameObject.activeInHierarchy, Is.True);
+            Assert.That(caster.GetComponent<SpriteRenderer>().sprite, Is.SameAs(deathSprite));
+            Assert.That(caster.GetComponent<OverlayHeroes.Platform.PresentationExpiry>(), Is.Not.Null);
+            Assert.That(enemies.m_Enemies, Is.EqualTo(new[] { target }));
+            Assert.That(defeats, Is.EqualTo(1));
+            Assert.That(wasInRosterAtDefeat, Is.False);
+
+            yield return new WaitForSeconds(.15f);
+            Assert.That(probe.Applied, Is.False);
+            Assert.That(clone == null, Is.True);
+            Assert.That(target.CombatantState.Health, Is.LessThan(health));
+
+            enemies.ResetEnemies();
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Assert.That(target.IsAlive, Is.False);
+            Assert.That(targetStatus.HasAnyActiveStatus, Is.False);
+            Assert.That(defeats, Is.EqualTo(1));
+            Assert.That(wipes, Is.Zero);
+        }
+
+        [UnityTest]
         public IEnumerator PaidUpgradeAndFreeGrantCommitOnceAndPreserveModifiers()
         {
             Hero template = Template<Hero>("Leveling hero");
@@ -223,6 +297,8 @@ namespace OverlayHeroes.Phase0.Tests
             heroes.RecruitHeroAtLevel(template.gameObject, 4);
             Hero dismissed = heroes.GetHeroParty().Single(member => member != hero);
             heroes.DismissHeroFromParty(dismissed);
+            Assert.That(dismissed.IsAlive, Is.False);
+            Assert.That(dismissed.CombatantState.IsTargetable, Is.False);
             Assert.That(LevelingService.TryGrantLevels(dismissed, 1), Is.False);
             yield return null;
         }

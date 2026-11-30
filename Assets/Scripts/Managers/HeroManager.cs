@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using TMPro;
 using Sisus.Init;
 using IDisposable = System.IDisposable;
-using OverlayHeroes.Platform;
 using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
@@ -143,35 +142,17 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
     }
 
-    public void HeroDied(object parameter)
-    {
-        Hero hero = parameter as Hero;
-        RetireHero(hero);
-        hero.Deinitialize(hero);
-    }
-
-    public void RemoveHeroFromParty(object parameter)
-    {
-        DamageInfo damageInfo = parameter as DamageInfo;
-        Hero _hero = damageInfo.Target as Hero;
-        
-        RetireHero(_hero);
-    }
-
-    void RetireHero(Hero hero)
+    internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(m_Party, hero)) return;
-        hero.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
-        if (m_Party.Count == 0) RuntimeEvents.HeroPartyWiped.Publish(Unit.Value);
+        if (m_Party.Count == 0)
+            RuntimeEvents.HeroPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
     }
 
     public void DismissHeroFromParty(Hero hero)
     {
-        if (m_Party.Contains(hero))
-        {
-            m_Party.Remove(hero);
-            Destroy(hero.gameObject);
-        }
+        if (hero == null || !PartyRetirement.Retire(m_Party, hero)) return;
+        GameManager.DiscardActor(hero);
     }
 
     public List<Hero> GetHeroParty()
@@ -247,8 +228,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         if (damageInfo == null)
             return;
-        damageInfo.Attacker.TryGetComponent(out Hero hero);
-        if (hero != null && m_Party.Contains(hero))
+        if (damageInfo.Attacker is Hero hero && hero != null && m_Party.Contains(hero))
         {
             hero.SetQuipText(hero.GetHeroData().killQuip);
         }

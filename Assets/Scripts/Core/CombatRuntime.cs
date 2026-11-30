@@ -243,10 +243,13 @@ namespace OverlayHeroes.Combat
         {
             Health = Clamp(Health - amount, 0f, MaximumHealth);
             if (Health <= 0f)
-            {
-                IsAlive = false;
-                IsTargetable = false;
-            }
+                Retire();
+        }
+
+        public void Retire()
+        {
+            IsAlive = false;
+            IsTargetable = false;
         }
 
         internal void ApplyHealing(float amount) => Health = Clamp(Health + amount, 0f, MaximumHealth);
@@ -378,7 +381,7 @@ namespace OverlayHeroes.Combat
 
         public bool SpendStamina(CombatantState target, float amount)
         {
-            if (target == null || amount <= 0f)
+            if (target == null || !target.IsAlive || amount <= 0f)
                 return false;
             float before = target.Stamina;
             target.ApplyStamina(-amount);

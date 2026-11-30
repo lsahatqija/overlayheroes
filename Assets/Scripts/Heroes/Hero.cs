@@ -78,8 +78,6 @@ public class Hero : Actor
 
     protected override void Die(DamageInfo damage)
     {
-        base.Die(damage);
-
         m_HeroManager.HeroDied(this);
 
         SetQuipText(m_heroData.deathQuip);

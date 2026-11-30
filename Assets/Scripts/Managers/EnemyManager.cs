@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using Sisus.Init;
-using OverlayHeroes.Platform;
 using OverlayHeroes.Core;
 using System;
 
@@ -137,12 +136,13 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         }
     }
 
-    public void RemoveEnemyFromParty(object parameter)
+    internal void EnemyDied(Enemy enemy, DamageInfo damage)
     {
-        Enemy _enemy = parameter as Enemy;
-        if (!PartyRetirement.Retire(m_Enemies, _enemy)) return;
-        _enemy.gameObject.AddComponent<PresentationExpiry>().Schedule(5f);
-        if (m_Enemies.Count == 0) RuntimeEvents.EnemyPartyWiped.Publish(Unit.Value);
+        if (!PartyRetirement.Retire(m_Enemies, enemy)) return;
+        bool wiped = m_Enemies.Count == 0;
+        CombatEvents.EnemyDefeated.PublishSafely(damage, Debug.LogException);
+        if (wiped)
+            RuntimeEvents.EnemyPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
     }
 
     public List<Enemy> GetEnemyList()
@@ -188,11 +188,14 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void ResetEnemies()
     {
-        foreach (Enemy enemy in m_Enemies)
+        while (m_Enemies.Count > 0)
         {
-            Destroy(enemy.gameObject);
+            int last = m_Enemies.Count - 1;
+            Enemy enemy = m_Enemies[last];
+            m_Enemies.RemoveAt(last);
+            if (enemy != null)
+                GameManager.DiscardActor(enemy);
         }
-        m_Enemies.Clear();
     }
 }
 }
