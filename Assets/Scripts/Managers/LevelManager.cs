@@ -61,7 +61,7 @@ namespace OverlayHeroes.Runtime
         }
 
         public EnemyWave InitializeLevel() => preparedWaves[CurrentLevel].Ordinary[0];
-        public ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
+        internal ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
 
         public EnemyWave GetCurrentWave()
         {

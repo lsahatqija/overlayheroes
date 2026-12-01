@@ -14,17 +14,48 @@ namespace OverlayHeroes.Phase0.Tests
                 new List<int> { 2, 1 }, new List<int> { 1 }
             });
 
-            Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.OrdinaryWave));
+            ProgressionResult opening = progression.CompleteEncounter();
+            Assert.That(opening.Step, Is.EqualTo(ProgressionStep.OrdinaryWave));
             Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.BossWave));
             Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.LevelCompleted));
             Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.BossWave));
             Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.ZoneCompleted));
             Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.BossWave));
-            Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.CycleCompleted));
+            ProgressionResult cycle = progression.CompleteEncounter();
+            Assert.That(cycle.Step, Is.EqualTo(ProgressionStep.CycleCompleted));
             Assert.That(progression.Campaign.Cycle, Is.EqualTo(1));
             Assert.That(progression.Campaign.CompletedLevels, Is.EqualTo(3));
             Assert.That(progression.Encounter.Zone, Is.Zero);
             Assert.That(progression.Encounter.Phase, Is.EqualTo(EncounterPhase.OrdinaryWave));
+            progression.ResetEncounterToZoneCheckpoint();
+            Assert.That(opening.CompletedEncounter.Wave, Is.Zero);
+            Assert.That(opening.NextEncounter.Wave, Is.EqualTo(1));
+            Assert.That(opening.NextEncounter.Phase, Is.EqualTo(EncounterPhase.OrdinaryWave));
+            Assert.That(cycle.CompletedEncounter.Zone, Is.EqualTo(1));
+            Assert.That(cycle.CompletedEncounter.Phase, Is.EqualTo(EncounterPhase.BossWave));
+            Assert.That(cycle.NextEncounter.Zone, Is.Zero);
+        }
+
+        [Test]
+        public void CheckpointResetsWithinZoneAndPreservesCampaignTotals()
+        {
+            var progression = new CampaignProgression(new List<IReadOnlyList<int>>
+            {
+                new[] { 1 }, new[] { 1, 2 }
+            });
+            for (int i = 0; i < 5; i++)
+                progression.CompleteEncounter();
+            EncounterState beforeReset = progression.Encounter;
+
+            progression.ResetEncounterToZoneCheckpoint();
+
+            Assert.That(beforeReset.Level, Is.EqualTo(1));
+            Assert.That(beforeReset.Wave, Is.EqualTo(1));
+            Assert.That(progression.Encounter.Zone, Is.EqualTo(1));
+            Assert.That(progression.Encounter.Level, Is.Zero);
+            Assert.That(progression.Encounter.Wave, Is.Zero);
+            Assert.That(progression.Encounter.Phase, Is.EqualTo(EncounterPhase.OrdinaryWave));
+            Assert.That(progression.Campaign.CompletedLevels, Is.EqualTo(2));
         }
 
         [Test]

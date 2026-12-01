@@ -22,6 +22,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
+    Guid rosterEncounter;
 
     protected override void Init(GameSettings gameSettings, EnemySpawnPositionService spawnPositionService)
     {
@@ -57,7 +58,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         characterSizeSubscription?.Dispose();
     }
 
-    public void SpawnWave(EnemyWave wave)
+    public void SpawnWave(EnemyWave wave) => SpawnWave(wave, Guid.Empty);
+
+    internal void SpawnWave(EnemyWave wave, Guid encounter)
     {
         if (wave?.m_Enemies == null || wave.m_Enemies.Count == 0 || m_Enemies == null)
         {
@@ -118,10 +121,19 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 if (levels[i] > 1)
                     staged[i].ApplySpawnLevel(levels[i]);
 
+            if (encounter != Guid.Empty && !m_GameManager.CanCommitWave(encounter))
+            {
+                foreach (Enemy enemy in staged)
+                    GameManager.DiscardActor(enemy);
+                return;
+            }
+
+            if (encounter != Guid.Empty)
+                rosterEncounter = encounter;
             m_Enemies.AddRange(staged);
             OrderEnemies();
-            m_GameManager.NotifyWaveSpawned();
-            RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
+            if (encounter == Guid.Empty || m_GameManager.NotifyWaveSpawned(encounter))
+                RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
             return;
         }
     }
@@ -138,9 +150,12 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     {
         if (!PartyRetirement.Retire(m_Enemies, enemy)) return;
         bool wiped = m_Enemies.Count == 0;
+        Guid encounter = rosterEncounter;
+        if (wiped)
+            rosterEncounter = Guid.Empty;
         CombatEvents.EnemyDefeated.PublishSafely(damage, Debug.LogException);
         if (wiped)
-            RuntimeEvents.EnemyPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
+            RuntimeEvents.EnemyPartyWiped.PublishSafely(encounter, Debug.LogException);
     }
 
     public List<Enemy> GetEnemyList()
@@ -186,6 +201,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void ResetEnemies()
     {
+        rosterEncounter = Guid.Empty;
         while (m_Enemies.Count > 0)
         {
             int last = m_Enemies.Count - 1;

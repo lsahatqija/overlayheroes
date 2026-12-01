@@ -22,6 +22,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.Queue?.IsActive == true;
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
+    IEnumerator partyMovement;
 
     private bool m_AbilityTokenAvailable;
 
@@ -56,6 +57,13 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         enemyDefeatedSubscription?.Dispose();
         characterSizeSubscription?.Dispose();
+    }
+
+    private void OnDisable()
+    {
+        if (partyMovement != null)
+            StopCoroutine(partyMovement);
+        partyMovement = null;
     }
 
     internal RecruitList RecruitCatalog { get; set; }
@@ -192,23 +200,46 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             }
         }
 
-        // set hero positions
+        // Assign every slot before the movement coroutine reads them.
         for (int i = 0; i < m_Party.Count; i++)
-        {
-            //m_Party[i].transform.position = m_heroSlots[i].position;
-            StartCoroutine(MoveHeroToPosition(m_Party[i], m_heroSlots[i].position));
             m_Party[i].currentPosition = i;
+
+        if (partyMovement == null)
+        {
+            partyMovement = MovePartyIntoPosition();
+            StartCoroutine(partyMovement);
         }
     }
 
-    IEnumerator MoveHeroToPosition(Hero H, Vector3 pos)
+    IEnumerator MovePartyIntoPosition()
     {
-        while (Vector3.Distance(H.transform.position, pos) > .1f)
+        while (true)
         {
-            H.transform.position = Vector3.Lerp(H.transform.position, pos, Time.deltaTime * 5f);
+            bool moving = false;
+            foreach (Hero hero in m_Party)
+            {
+                if (hero == null || !hero.IsAlive)
+                    continue;
+
+                Transform heroTransform = hero.transform;
+                Vector3 position = heroTransform.position;
+                Vector3 destination = m_heroSlots[hero.currentPosition].position;
+                if (Vector3.Distance(position, destination) <= .1f)
+                {
+                    heroTransform.position = destination;
+                    continue;
+                }
+
+                heroTransform.position = Vector3.Lerp(position, destination, Time.deltaTime * 5f);
+                moving = true;
+            }
+
+            if (!moving)
+                break;
             yield return null;
         }
-        H.transform.position = pos;
+
+        partyMovement = null;
     }
 
     public bool RequestAbilityUse()
