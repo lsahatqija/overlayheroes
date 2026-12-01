@@ -9,6 +9,8 @@ public class HeroData : ScriptableObject
 {
     public HeroClass HeroClass;
     public string HeroName;
+    [Tooltip("Transparent uses the Encounter Log text color.")]
+    public Color logColor = Color.clear;
     public string HeroTitle;
     public ActorStats baseStats;
     public Attributes heroAttributes;

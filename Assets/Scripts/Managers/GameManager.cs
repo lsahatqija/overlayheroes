@@ -54,7 +54,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (activeEncounter == encounter && (CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting))
             RequestGameStateChange(GameState.Fight);
         if (activeEncounter == encounter && CurrentGameState == GameState.Fight)
+        {
+            EncounterLog.Spawn(m_LevelManager, m_EnemyManager.GetEnemyList());
             m_EnemyManager.PublishSpawned();
+        }
     }
 
     internal EconomyManager Economy => m_EconomyManager;
@@ -152,6 +155,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         DisposeSubscriptions();
         if (hadEncounter)
         {
+            EncounterLog.End("The run ended.");
             if (m_LevelManager != null)
                 m_LevelManager.ResetToCheckpoint();
             if (m_EnemyManager != null && m_EnemyManager.m_Enemies != null)
@@ -229,6 +233,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (CurrentGameState != GameState.Intro || !InitializeManagers())
             return;
 
+        EncounterLog.Begin();
         RequestGameStateChange(GameState.Menu);
         // wait for first recruit to start game
         SubscribeForGameStart();
@@ -239,6 +244,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     {
         if (CurrentGameState == GameState.Menu && encounterLifetime == EncounterLifetime.Cancelled)
         {
+            if (!EncounterLog.Active)
+                EncounterLog.Begin();
             m_EnemyManager.ResetEnemies();
 
             EnemyWave enemyWave = m_LevelManager.InitializeLevel();
@@ -268,6 +275,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         RequestGameStateChange(GameState.Defeat);
         if (CurrentGameState == GameState.Defeat)
         {
+            EncounterLog.End("The party was defeated.");
             RuntimeEvents.GameOver.PublishSafely(Unit.Value, Debug.LogException);
             if (CurrentGameState == GameState.Defeat)
                 ResetGame();
@@ -291,6 +299,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
         activeEncounter = Guid.Empty;
         encounterLifetime = EncounterLifetime.Completed;
+        EncounterLog.Add(EncounterEvent.Progress, m_LevelManager.inBossWave
+            ? "Boss encounter cleared." : $"Wave {m_LevelManager.curWaveInLevel + 1} cleared.");
+        EncounterLog.Add(EncounterEvent.Progress, "The party is resting.");
         ProgressionResult result = m_LevelManager.CompleteEncounter();
         ScheduleFollowingWave(result, true);
     }
@@ -336,7 +347,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 break;
             case ProgressionStep.CycleCompleted:
                 if (defeated)
+                {
+                    EncounterLog.Add(EncounterEvent.Progress, $"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
                     Logging.Instance.Log($"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
+                }
                 ScheduleNextLevel(completedLevel, true, defeated);
                 break;
         }
@@ -348,6 +362,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             zoneCompleted ? progressionDelays.betweenZones : progressionDelays.betweenLevels);
         if (defeated)
         {
+            EncounterLog.Add(EncounterEvent.Progress, $"{EncounterLogEntry.Safe(completedLevel.LevelName)} cleared.");
+            if (zoneCompleted)
+                EncounterLog.Add(EncounterEvent.Progress, "Zone cleared.");
             RuntimeEvents.BossDefeated.PublishSafely(completedLevel, Debug.LogException);
             RuntimeEvents.LevelCompleted.PublishSafely(completedLevel, Debug.LogException);
             if (zoneCompleted)
@@ -380,6 +397,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (!resettingPendingWave && !IsValidTransition(CurrentGameState, GameState.Menu))
             return;
         DisposeSubscriptions();
+        if (EncounterLog.Active)
+            EncounterLog.Begin();
         m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
         m_EnemyManager.ResetEnemies();
         PublishGameState(GameState.Menu);

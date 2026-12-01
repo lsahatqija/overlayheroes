@@ -3,19 +3,32 @@
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="side-drawer drawer-right rpg-panel">
       <ui:Button name="toggleButton" tooltip="Enemies" class="drawer-tab icon-tab enemy-icon" />
-      <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
-      <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />
-      <ui:Label text="LEVEL PROGRESS" class="rpg-subtitle" />
-      <ui:VisualElement name="levelProgress" class="enemy-progress">
-        <ui:VisualElement name="levelProgressFill" class="enemy-progress-fill" />
-        <ui:Label name="levelProgressText" class="enemy-progress-text" />
+      <ui:Button name="logToggle" tooltip="Encounter Log" class="drawer-tab icon-tab encounter-log-icon" />
+      <ui:VisualElement name="enemyContent" class="drawer-content">
+        <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
+        <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />
+        <ui:Label text="LEVEL PROGRESS" class="rpg-subtitle" />
+        <ui:VisualElement name="levelProgress" class="enemy-progress">
+          <ui:VisualElement name="levelProgressFill" class="enemy-progress-fill" />
+          <ui:Label name="levelProgressText" class="enemy-progress-text" />
+        </ui:VisualElement>
+        <ui:Label text="ZONE PROGRESS" class="rpg-subtitle" />
+        <ui:VisualElement name="zoneProgress" class="enemy-progress">
+          <ui:VisualElement name="zoneProgressFill" class="enemy-progress-fill" />
+          <ui:Label name="zoneProgressText" class="enemy-progress-text" />
+        </ui:VisualElement>
+        <ui:ScrollView name="enemyCards" class="enemy-list" />
       </ui:VisualElement>
-      <ui:Label text="ZONE PROGRESS" class="rpg-subtitle" />
-      <ui:VisualElement name="zoneProgress" class="enemy-progress">
-        <ui:VisualElement name="zoneProgressFill" class="enemy-progress-fill" />
-        <ui:Label name="zoneProgressText" class="enemy-progress-text" />
+      <ui:VisualElement name="logContent" class="drawer-content encounter-log is-hidden">
+        <ui:Label text="Encounter Log" class="rpg-title" />
+        <ui:VisualElement class="row">
+          <ui:Button name="logSummary" text="Summary" class="rpg-button grow" />
+          <ui:Button name="logAll" text="All Events" class="rpg-button grow" />
+        </ui:VisualElement>
+        <ui:Label name="logNotice" class="log-notice" />
+        <ui:ScrollView name="logRows" class="log-scroll" horizontal-scroller-visibility="Hidden" />
+        <ui:Button name="logJump" text="Jump to latest" class="rpg-button is-hidden" />
       </ui:VisualElement>
-      <ui:ScrollView name="enemyCards" class="enemy-list" />
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

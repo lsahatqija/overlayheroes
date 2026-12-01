@@ -21,9 +21,15 @@ namespace OverlayHeroes.Runtime
 
             float applied = healing.Target.Heal(healing);
             if (applied > 0f)
-                HealingResolved.Publish(new HealInfo(healing.Healer, healing.Target, applied,
+                PublishHealing(new HealInfo(healing.Healer, healing.Target, applied,
                     healing.CritChance, healing.CritMultiplier, healing.CanBeDodged));
             return applied;
+        }
+
+        internal static void PublishHealing(HealInfo applied)
+        {
+            EncounterLog.Heal(applied);
+            HealingResolved.Publish(applied);
         }
 
         public static void ApplyStatus(StatusEffectInfo effect)

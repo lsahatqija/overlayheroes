@@ -257,6 +257,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             float staminaBefore = CombatantState.Stamina;
             CastAnimation = ability.animation;
             recoveryUntil = castTime + actionTime + 1f;
+            EncounterLog.Cast(this, ability, targets.Count == 1 ? targets[0] : null);
             SpendStamina(ability.StaminaCost);
             pendingCast = new PendingCast(ability, targets, piercingSources, castTime + BaseWindupSeconds * actionTime,
                 staminaBefore - CombatantState.Stamina);
@@ -279,8 +280,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             if (target != null && !surviving.Contains(target))
             {
                 DamageType damageType = cast.Ability.damage.type;
-                CombatEvents.DamageResolved.PublishSafely(
-                    new DamageObject(this, target, 0f, false, DamageOutcome.Miss, damageType), Debug.LogException);
+                var miss = new DamageObject(this, target, 0f, false, DamageOutcome.Miss, damageType);
+                EncounterLog.Damage(miss, cast.Ability);
+                CombatEvents.DamageResolved.PublishSafely(miss, Debug.LogException);
             }
 
         if (IsAlive && surviving.Count > 0)
@@ -289,6 +291,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void CancelCast(PendingCast cast)
     {
+        EncounterLog.Cast(this, cast.Ability, null, interrupted: true);
         recoveryUntil = castTime;
         SetCooldown(cast.Ability, CancelledCooldownSeconds);
         m_CombatResolver.RestoreStamina(CombatantState, cast.PaidStamina * .5f);
@@ -331,6 +334,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
                 result.Critical, result.Outcome, damage.DamageType);
+            if (result.Killed && pendingCast != null)
+                EncounterLog.Cast(this, pendingCast.Ability, null, interrupted: true);
+            EncounterLog.Damage(damageObject, damage.Ability, result.Killed, damage.StatusEffect);
             if (result.Killed)
             {
                 RetireCombat();
@@ -359,7 +365,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         if (appliedHealing > 0f || CombatantState.Stamina != staminaBefore)
             ResourcesChanged?.Invoke();
         if (appliedHealing > 0f)
-            CombatEvents.HealingResolved.Publish(new HealInfo(this, this, appliedHealing, 0f, 1f, false));
+            CombatEvents.PublishHealing(new HealInfo(this, this, appliedHealing, 0f, 1f, false));
     }
 
     public float Heal(HealInfo healInfo)
@@ -386,7 +392,10 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     private void SpendStamina(float delta)
     {
         if (m_CombatResolver.SpendStamina(CombatantState, delta) && Activity == CombatActivity.Normal)
+        {
             SetActivity(CombatActivity.Recovering);
+            EncounterLog.Add(EncounterEvent.Recovery, null, this);
+        }
     }
 
     protected virtual void Die(DamageInfo damage) { }

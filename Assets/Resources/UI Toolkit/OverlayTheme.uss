@@ -79,6 +79,35 @@
 .bottom-drawer > .hide-tab { left: 55%; }
 .icon-tab { min-width: 42px; width: 42px; padding: 0; font-size: 22px; }
 .recruit-icon { background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_guild.png"); -unity-background-scale-mode: scale-to-fit; }
+.drawer-right > .encounter-log-icon {
+    top: 40px;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Icons/Quest.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.drawer-content { flex-grow: 1; flex-shrink: 1; min-height: 0; }
+.encounter-log { overflow: hidden; }
+.encounter-log .rpg-title { font-size: 25px; }
+.encounter-log .rpg-button { height: 30px; padding-left: 5px; padding-right: 5px; font-size: 13px; flex-shrink: 0; }
+.encounter-log .log-selected { -unity-background-image-tint-color: #f2c879; }
+.log-notice { font-size: 13px; -unity-text-align: middle-center; }
+.log-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #211815;
+    border-width: 2px;
+    border-color: #523723;
+}
+.log-scroll .unity-scroll-view__content-viewport { overflow: hidden; }
+.log-scroll .unity-scroller--vertical { width: 14px; background-color: #36251d; }
+.log-scroll .unity-base-slider__dragger {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/long_button.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    background-color: #835e36;
+}
+.log-entry { color: var(--ivory); font-size: 15px; white-space: normal; flex-shrink: 0; padding: 3px 5px; }
 .enemy-icon { background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_guild_t.png"); -unity-background-scale-mode: scale-to-fit; }
 .tarot-icon { background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_arrow_top2.png"); -unity-background-scale-mode: scale-to-fit; }
 .settings-icon { background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_help.png"); -unity-background-scale-mode: scale-to-fit; }

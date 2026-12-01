@@ -60,6 +60,7 @@ public class Hero : Actor
         NotifyLevelUpResources();
         try
         {
+            EncounterLog.Add(EncounterEvent.Level, currentLevel.Value.ToString(), this);
             RuntimeEvents.HeroLeveledUp.Publish(this);
             if (IsAlive && isActiveAndEnabled && m_HeroManager.GetHeroParty()?.Contains(this) == true)
             {

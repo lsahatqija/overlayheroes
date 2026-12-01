@@ -80,31 +80,7 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 
         string displayText = ProcessNumber(numberInfo.Number);
         textMesh.SetText(displayText);
-        Color numberColor = Color.white;
-        switch (numberInfo.numberType)
-        {
-            case DamageType.Physical:
-                numberColor = visualFXSettings.PhysicalDamageColor;
-                break;
-            case DamageType.Arcane:
-                numberColor = visualFXSettings.MagicDamageColor;
-                break;
-            case DamageType.Poison:
-                numberColor = visualFXSettings.PoisonDamageColor;
-                break;
-            case DamageType.Freeze:
-                numberColor = visualFXSettings.FreezeDamageColor;
-                break;
-            case DamageType.Curse:
-                numberColor = visualFXSettings.CurseDamageColor;
-                break;
-            case DamageType.Bleed:
-                numberColor = visualFXSettings.BleedDamageColor;
-                break;
-            default:
-                numberColor = visualFXSettings.HealColor;
-                break;
-        }
+        Color numberColor = GetNumberColor(numberInfo.numberType, visualFXSettings);
 
         if (numberInfo.Outcome != DamageOutcome.Hit)
         {
@@ -133,6 +109,24 @@ public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
         }
 
         Destroy(_damageNumber);
+    }
+
+    internal static Color GetNumberColor(DamageType type, VisualFXSettingsSO settings = null)
+    {
+        if (settings == null)
+            settings = RuntimeAssets.Catalog?.visualFxSettings;
+        if (settings == null)
+            return Color.white;
+        return type switch
+        {
+            DamageType.Physical => settings.PhysicalDamageColor,
+            DamageType.Arcane => settings.MagicDamageColor,
+            DamageType.Poison => settings.PoisonDamageColor,
+            DamageType.Freeze => settings.FreezeDamageColor,
+            DamageType.Curse => settings.CurseDamageColor,
+            DamageType.Bleed => settings.BleedDamageColor,
+            _ => settings.HealColor
+        };
     }
 
     private string ProcessNumber(float number)
