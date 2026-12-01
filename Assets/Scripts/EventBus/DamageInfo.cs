@@ -12,6 +12,8 @@ public class DamageInfo
     public float CritMultiplier;
     public DamageType DamageType; // Physical, Fire, Poison, etc.
     public bool CanBeDodged;
+    internal Ability Ability;
+    internal StatusEffectInfo StatusEffect;
 
     public DamageInfo(Actor attacker, Actor target, float damage, float critChance, float critMult, DamageType damageType, bool canBeDodged = true)
     {

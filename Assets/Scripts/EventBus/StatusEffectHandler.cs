@@ -95,21 +95,29 @@ public class StatusEffectHandler : MonoBehaviour
                 m_PoisonMeter += buildup;
                 if (m_PoisonMeter >= threshold)
                     ApplyEffect(effect);
+                else
+                    EncounterLog.StatusBuildup(effect, m_PoisonMeter / threshold, buildup);
                 break;
             case StatusEffectType.Freeze:
                 m_FreezeMeter += buildup;
                 if (m_FreezeMeter >= threshold)
                     ApplyEffect(effect);
+                else
+                    EncounterLog.StatusBuildup(effect, m_FreezeMeter / threshold, buildup);
                 break;
             case StatusEffectType.Curse:
                 m_CurseMeter += buildup;
                 if (m_CurseMeter >= threshold)
                     ApplyEffect(effect);
+                else
+                    EncounterLog.StatusBuildup(effect, m_CurseMeter / threshold, buildup);
                 break;
             case StatusEffectType.Bleed:
                 m_BleedMeter += buildup;
                 if (m_BleedMeter >= threshold)
                     ApplyEffect(effect);
+                else
+                    EncounterLog.StatusBuildup(effect, m_BleedMeter / threshold, buildup);
                 break;
         }
         MetersChanged?.Invoke();
@@ -133,6 +141,7 @@ public class StatusEffectHandler : MonoBehaviour
             }
 
             effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
+            effect.AppliedStacks = stacks;
             CombatEvents.StatusActivated.Publish(effect);
             if (!self.IsAlive)
                 return;
@@ -160,6 +169,7 @@ public class StatusEffectHandler : MonoBehaviour
 
         EndEffect(effect, status);
         Logging.Instance.Log($"{gameObject.name} is no longer affected by {effect.EffectType}.", LoggingLevel.Verbose);
+        EncounterLog.Status(effect, expired: true);
         CombatEvents.StatusExpired.Publish(effect);
         if (activeEffects.TryGetValue(effect.EffectType, out ActiveStatus current) && ReferenceEquals(current, status))
             activeEffects.Remove(effect.EffectType);
@@ -216,7 +226,7 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void PoisonTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Poison, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Poison, false) { StatusEffect = effect });
         self.ProcessStamina(effect.Magnitude * .25f);   // deal stamina damage as well
     }
     private void ApplyFreeze(StatusEffectInfo effect)
@@ -225,7 +235,7 @@ public class StatusEffectHandler : MonoBehaviour
         AddModifier(effect, CombatStat.ActionSpeedMultiplier, .1f);
         AddModifier(effect, CombatStat.DodgeChance, .1f);
         AddModifier(effect, CombatStat.PhysicalResistance, .5f);
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false) { StatusEffect = effect });
         m_FreezeMeter = 0f; // Reset freeze meter
     }
     private void FreezeTick(StatusEffectInfo effect)
@@ -242,12 +252,12 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void CurseTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Curse, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Curse, false) { StatusEffect = effect });
     }
     private void ApplyBleed(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Bleeding", LoggingLevel.Verbose);
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
         AddModifier(effect, CombatStat.HealingEfficiency, .5f);
         AddModifier(effect, CombatStat.HealthRegeneration, .5f);
         m_BleedMeter = 0f; // Reset bleed meter
@@ -255,7 +265,7 @@ public class StatusEffectHandler : MonoBehaviour
     private void BleedTick(StatusEffectInfo effect)
     {
         // damage is percentage based, so Magnitude is a percentage of max health per tick
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false));
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
     }
     private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {

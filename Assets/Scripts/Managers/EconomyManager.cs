@@ -64,12 +64,16 @@ public class EconomyManager : MonoBehaviour<GameSettings>
             ItemBaseAsset item = catalog != null && catalog.Count > 0
                 ? catalog[UnityEngine.Random.Range(0, catalog.Count)] : null;
             if (item != null && UnityEngine.Random.value < .5f)
+            {
                 items.Add(new FoundItem(item, enemy.currentLevel.Value));
+                EncounterLog.Add(EncounterEvent.Reward, $"The party found {EncounterLogEntry.Bold(item.name)}.");
+            }
             else
                 reward += reward / 2;
         }
         CreditEssence(reward);
-
+        if (reward.Sign > 0)
+            EncounterLog.Add(EncounterEvent.Reward, $"The party earned {reward} Essence.", detail: enemy.GetEnemyData()?.EnemyType != EnemyRank.Boss);
     }
 
     public bool TrySellItem(FoundItem item)

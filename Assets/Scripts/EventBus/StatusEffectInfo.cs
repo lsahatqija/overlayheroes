@@ -13,6 +13,9 @@ public class StatusEffectInfo
     public float Magnitude;        // How strong the effect is
     public float Buildup;
     public float DiminishingDamageFactor;
+    internal int AppliedStacks = 1;
+    internal LogAbility LogAbility;
+    internal LogActor LogSource;
 
     public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration,
         float tickInterval, float buildup)
@@ -24,6 +27,7 @@ public class StatusEffectInfo
         float tickInterval, float buildup, float diminishingDamageFactor)
     {
         Caster = caster;
+        LogSource = new LogActor(caster);
         Target = target;
         EffectType = effectType;
         Magnitude = magnitude;

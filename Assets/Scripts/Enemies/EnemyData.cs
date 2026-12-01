@@ -10,6 +10,8 @@ namespace OverlayHeroes.Runtime
 public class EnemyData : ScriptableObject
 {
     public string EnemyClass;
+    [Tooltip("Transparent uses the Encounter Log text color.")]
+    public Color logColor = Color.clear;
     public EnemyRank EnemyType;
     public ActorStats baseStats;
     public Attributes enemyAttributes;

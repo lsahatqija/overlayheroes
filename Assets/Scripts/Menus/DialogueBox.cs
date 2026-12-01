@@ -66,6 +66,7 @@ namespace OverlayHeroes.Runtime
             ToolkitView.SetSprite(leftDialoguePortrait, value.Portrait);
             dialogueText.text = Resolve(value.Text);
             talkerName.text = Resolve(value.Speaker);
+            EncounterLog.Dialogue(talkerName.text, dialogueText.text);
             autoAdvance = StartCoroutine(AutoAdvance());
         }
 

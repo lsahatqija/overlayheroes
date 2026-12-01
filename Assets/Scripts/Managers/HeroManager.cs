@@ -135,6 +135,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         if (cost > 0)
             economy.Essence.NotifyCommittedValue();
+        if (!EncounterLog.Active)
+            EncounterLog.Begin();
+        EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
         RuntimeEvents.HeroRecruited.Publish(hero);
     }
 
@@ -165,6 +168,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public void DismissHeroFromParty(Hero hero)
     {
         if (hero == null || !PartyRetirement.Retire(m_Party, hero)) return;
+        EncounterLog.Add(EncounterEvent.Roster, "left the party.", hero);
         GameManager.DiscardActor(hero);
     }
 

@@ -199,7 +199,7 @@ namespace OverlayHeroes.Runtime
                     float amount = ability.ScaleAmount(ability.damage.amount) * strength * multiplier;
                     appliedHealthEffects += CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
-                        ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged));
+                        ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged) { Ability = ability });
                 }
 
                 if (ability.healing.enabled)
@@ -221,7 +221,7 @@ namespace OverlayHeroes.Runtime
                     CombatEvents.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
                         ability.status.tickDamage * power, ability.status.duration * strength,
                         ability.status.tickInterval * strength,
-                        ability.status.buildup * power, ability.status.diminishingDamageFactor));
+                        ability.status.buildup * power, ability.status.diminishingDamageFactor) { LogAbility = new LogAbility(ability) });
                 }
             }
 

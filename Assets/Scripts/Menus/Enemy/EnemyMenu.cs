@@ -19,6 +19,10 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     protected override bool Init(Context context) => InitArgs.TryGet<EnemyMenu, GameManager, LevelManager>(this);
 
     VisualElement cardHolder;
+    VisualElement enemyContent;
+    VisualElement logContent;
+    EncounterLogView logView;
+    bool showingLog;
     Label zoneNameText;
     Label levelNameText;
     VisualElement levelProgressFill;
@@ -32,7 +36,11 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         base.Start();
         m_root = ToolkitView.Mount(this, "EnemyMenu").Q("root");
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
-        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
+        m_root.Q<Button>("toggleButton").clicked += ToggleEnemies;
+        m_root.Q<Button>("logToggle").clicked += ToggleLog;
+        enemyContent = m_root.Q("enemyContent");
+        logContent = m_root.Q("logContent");
+        logView = new EncounterLogView(logContent);
         cardHolder = m_root.Q("enemyCards");
         zoneNameText = m_root.Q<Label>("zoneName");
         levelNameText = m_root.Q<Label>("levelName");
@@ -44,6 +52,46 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         detailObject.transform.SetParent(transform, false);
         detailObject.AddComponent<EnemyDetailMenu>();
         InitializeMenu();
+    }
+
+    void ToggleEnemies()
+    {
+        if (m_menuOpen && showingLog)
+            ShowLog(false);
+        else
+        {
+            if (!m_menuOpen)
+                ShowLog(false);
+            base.ToggleMenu();
+        }
+    }
+
+    void ToggleLog()
+    {
+        if (m_menuOpen && showingLog)
+        {
+            base.ToggleMenu();
+            return;
+        }
+
+        ShowLog(true);
+        if (!m_menuOpen)
+            base.ToggleMenu();
+    }
+
+    void ShowLog(bool visible)
+    {
+        showingLog = visible;
+        ToolkitView.SetVisible(enemyContent, !visible);
+        ToolkitView.SetVisible(logContent, visible);
+        if (visible)
+            logView.Refresh();
+    }
+
+    void LateUpdate()
+    {
+        if (m_menuOpen && showingLog)
+            logView.Refresh();
     }
 
     void InitializeMenu()
