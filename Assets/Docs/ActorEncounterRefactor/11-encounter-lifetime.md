@@ -16,9 +16,22 @@ On wave completion, place living participating heroes in timed rest before the n
 
 Defeat during any delay cannot spawn old work; one active encounter; failed transitions cannot spawn; pacing has one owner.
 
+## Implementation
+
+GameManager owns preparation, spawning, active combat, completion, and cancellation. EnemyManager reports whether it committed a ready roster. The opening delay is five seconds, ordinary and pre-boss rest lasts seven seconds, and inter-level and inter-zone rest lasts ten seconds. Blocking dialogue pauses the active countdown.
+
+A wave with no ready enemies logs a warning using the authored level asset as its Unity Console context. The warning also identifies the authored wave. The failed wave is excluded for the current run, and campaign traversal continues without victory events or boss completion credit. Resetting the checkpoint lets the next run try those wave definitions again.
+
 ## Verification and boundaries
 
-Reset before spawn, defeat between waves, duplicate callbacks and repeated start/stop. Confirm desired delay values rather than silently changing combined current pacing.
+Reset before spawn, defeat between waves, duplicate callbacks, repeated start and stop, and zero-enemy ordinary or boss spawns.
+
+## Verification on Unity 6000.3.26f1
+
+- Compilation succeeded. Authored content validation reported zero errors and two duplicate zone-order warnings.
+- PlayMode passed 25 of 26 tests. The new regressions passed, including ordinary and boss skips, 5/7/10-second countdowns, reset, defeat, and stop. The existing dialogue and full-resource rest regression passed. The known Init Args initialization error reproduced during the hero-retargeting test.
+- EditMode passed 68 of 75 tests. The same seven legacy combat characterization failures reproduced.
+- The full Windows x64 player build succeeded at `Builds/Phase11/OverlayHeroes.exe` with zero build errors or warnings.
 
 ## Migration notes
 

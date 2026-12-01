@@ -164,6 +164,112 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void FailedWavesAreSkippedWithoutVictoryAndKeepPacing()
+        {
+            Enemy broken = EnemyTemplate("Broken enemy", 1);
+            Enemy ready = EnemyTemplate("Ready enemy", 1);
+            var brokenWave = new EnemyWave { m_Enemies = new List<GameObject> { broken.gameObject } };
+            var readyWave = new EnemyWave { m_Enemies = new List<GameObject> { ready.gameObject } };
+            var first = Asset<LevelSO>();
+            first.name = "First level";
+            first.preBossWaveCount = 2;
+            first.Waves = new List<EnemyWave> { brokenWave, readyWave };
+            first.bossWave = brokenWave;
+            var next = Asset<LevelSO>();
+            next.preBossWaveCount = 1;
+            next.Waves = new List<EnemyWave> { readyWave };
+            next.bossWave = readyWave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { first, next };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            broken.enabled = false;
+
+            int victories = 0;
+            int completedWaves = 0;
+            int defeatedBosses = 0;
+            using var states = RuntimeEvents.GameStateChanged.Subscribe(state =>
+            {
+                if (state == GameState.Victory)
+                    victories++;
+            });
+            using var waves = RuntimeEvents.WaveCompleted.Subscribe(_ => completedWaves++);
+            using var bosses = RuntimeEvents.BossDefeated.Subscribe(_ => defeatedBosses++);
+            var tick = typeof(GameManager).GetMethod("AdvanceWaveCountdown", BindingFlags.Instance | BindingFlags.NonPublic);
+            void Tick(float seconds) => tick.Invoke(game, new object[] { seconds });
+
+            game.RequestGameStateChange(GameState.Menu);
+            game.StartGame(null);
+            Tick(4f);
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            LogAssert.Expect(LogType.Warning, "First level: Ordinary wave 1 failed to spawn any ready enemies and was skipped.");
+            Tick(1f);
+            Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
+            Assert.That(victories, Is.Zero);
+            Assert.That(completedWaves, Is.Zero);
+            Tick(6f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            DefeatWaveEnemy();
+            Assert.That(victories, Is.EqualTo(1));
+            Assert.That(completedWaves, Is.EqualTo(1));
+
+            LogAssert.Expect(LogType.Warning, "First level: Boss wave failed to spawn any ready enemies and was skipped.");
+            Tick(7f);
+            Assert.That(levels.currentLevelInZone, Is.EqualTo(1));
+            Assert.That(levels.GetLevelsCompleted(), Is.Zero);
+            Assert.That(defeatedBosses, Is.Zero);
+            Assert.That(victories, Is.EqualTo(1));
+            Tick(9f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+            DefeatWaveEnemy();
+            game.GameOver(OverlayHeroes.Core.Unit.Value);
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+        }
+
+        [Test]
+        public void ResetAndStopCancelPendingWavesBeforeRestart()
+        {
+            Enemy template = EnemyTemplate("Campaign enemy", 1);
+            var wave = new EnemyWave { m_Enemies = new List<GameObject> { template.gameObject } };
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 1;
+            level.Waves = new List<EnemyWave> { wave };
+            level.bossWave = wave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            game.RequestGameStateChange(GameState.Menu);
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var tick = typeof(GameManager).GetMethod("AdvanceWaveCountdown", flags);
+            void Tick(float seconds) => tick.Invoke(game, new object[] { seconds });
+            game.StartGame(null);
+            Tick(2f);
+            game.ResetGame();
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+
+            game.StartGame(null);
+            Tick(5f);
+            DefeatWaveEnemy();
+            typeof(GameManager).GetMethod("OnDisable", flags).Invoke(game, null);
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+
+            game.StartGame(null);
+            Tick(4f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+        }
+
+        [Test]
         public void InvalidEncounterContentReturnsFailureAndReportsAsset()
         {
             var zone = Asset<ZoneSO>();

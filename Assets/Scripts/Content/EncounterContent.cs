@@ -47,7 +47,8 @@ namespace OverlayHeroes.Runtime
                 return new EnemyWave
                 {
                     IsBossWave = wave.IsBossWave,
-                    m_Enemies = new List<GameObject>(wave.m_Enemies)
+                    m_Enemies = new List<GameObject>(wave.m_Enemies),
+                    AuthoredLabel = label
                 };
             }
 

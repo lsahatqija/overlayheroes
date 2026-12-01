@@ -10,6 +10,7 @@ namespace OverlayHeroes.Runtime
     {
         CampaignProgression progression;
         Dictionary<LevelSO, (List<EnemyWave> Ordinary, EnemyWave Boss)> preparedWaves;
+        readonly HashSet<EnemyWave> failedWaves = new HashSet<EnemyWave>();
 
         public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
         public int currentZone => progression?.Encounter.Zone ?? 0;
@@ -34,6 +35,7 @@ namespace OverlayHeroes.Runtime
             zones = new List<ZoneSO>(catalogZones);
             zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
             preparedWaves = waves;
+            failedWaves.Clear();
             progression = new CampaignProgression(BuildDefinition(), encounter: new EncounterState(startingZone));
             return true;
         }
@@ -63,17 +65,40 @@ namespace OverlayHeroes.Runtime
         public EnemyWave InitializeLevel() => preparedWaves[CurrentLevel].Ordinary[0];
         internal ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
 
+        internal ProgressionResult SkipFailedWave(EnemyWave wave)
+        {
+            if (wave != null)
+                failedWaves.Add(wave);
+            return progression.SkipEncounter();
+        }
+
         public EnemyWave GetCurrentWave()
         {
             var waves = preparedWaves[CurrentLevel];
             if (inBossWave)
-                return waves.Boss;
+                return failedWaves.Contains(waves.Boss) ? null : waves.Boss;
+            if (failedWaves.Count != 0)
+            {
+                if (curWaveInLevel == 0 && !failedWaves.Contains(waves.Ordinary[0]))
+                    return waves.Ordinary[0];
+                var candidates = new List<EnemyWave>();
+                for (int i = 1; i < waves.Ordinary.Count; i++)
+                    if (!failedWaves.Contains(waves.Ordinary[i]))
+                        candidates.Add(waves.Ordinary[i]);
+                if (candidates.Count > 0)
+                    return candidates[Random.Range(0, candidates.Count)];
+                return failedWaves.Contains(waves.Ordinary[0]) ? null : waves.Ordinary[0];
+            }
             if (curWaveInLevel == 0 || waves.Ordinary.Count == 1)
                 return waves.Ordinary[0];
             return waves.Ordinary[Random.Range(1, waves.Ordinary.Count)];
         }
 
-        public void ResetToCheckpoint() => progression.ResetEncounterToZoneCheckpoint();
+        public void ResetToCheckpoint()
+        {
+            failedWaves.Clear();
+            progression.ResetEncounterToZoneCheckpoint();
+        }
         public int GetLevelsCompleted() => progression.Campaign.CompletedLevels >= int.MaxValue
             ? int.MaxValue : (int)progression.Campaign.CompletedLevels;
         public ZoneSO GetCurrentZone() => zones[currentZone];

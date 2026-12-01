@@ -22,7 +22,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | complete | User confirmed the implementation works in Play Mode and accepted Step 08. Formal verification remains unrecorded. |
 | [ ] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | in progress | Implemented. Focused regressions, scene smoke tests, authored content validation, and the Windows x64 build passed. Full suites have failures outside the content checks. [Verification evidence](09-content-validation.md#verification-on-unity-6000326f1). |
 | [ ] | 10 | [Transactional encounter progression](10-progression.md) | 09 | in progress | Implemented. Progression regressions, scene smoke tests, authored content validation, and the incremental Windows x64 build passed. The broader suites reproduce the failures recorded in Step 09. [Verification evidence](10-progression.md#verification-on-unity-6000326f1). |
-| [ ] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | planned | Pending |
+| [ ] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | in progress | Implemented. Pacing, failed-wave skips, cancellation, authored validation, and the full Windows x64 build passed. The broader suites reproduce known failures. [Verification evidence](11-encounter-lifetime.md#verification-on-unity-6000326f1). |
 | [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | planned | Pending |
 | [ ] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | planned | Pending |
 | [ ] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | planned | Pending |

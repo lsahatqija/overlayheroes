@@ -70,7 +70,11 @@ namespace OverlayHeroes.Progression
         public CampaignState Campaign { get; }
         public EncounterState Encounter { get; private set; }
 
-        public ProgressionResult CompleteEncounter()
+        public ProgressionResult CompleteEncounter() => AdvanceEncounter(true);
+
+        public ProgressionResult SkipEncounter() => AdvanceEncounter(false);
+
+        private ProgressionResult AdvanceEncounter(bool completedSuccessfully)
         {
             EncounterState completed = Encounter;
             int zone = completed.Zone;
@@ -83,7 +87,8 @@ namespace OverlayHeroes.Progression
                 return Advance(ProgressionStep.BossWave, new EncounterState(zone, level, completed.Wave, EncounterPhase.BossWave));
             }
 
-            Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
+            if (completedSuccessfully)
+                Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
             if (level + 1 < ordinaryWaves[zone].Count)
                 return Advance(ProgressionStep.LevelCompleted, new EncounterState(zone, level + 1));
 
