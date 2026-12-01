@@ -71,6 +71,69 @@ namespace OverlayHeroes.Phase0.Tests
             yield return null;
         }
 
+        [Test]
+        public void EncounterSelectsOnlyPreparedWavesAndPreservesAuthoredPool()
+        {
+            var opening = EnemyTemplate("Opening enemy", 1).gameObject;
+            var later = EnemyTemplate("Later enemy", 1).gameObject;
+            var level = Asset<LevelSO>();
+            var empty = new EnemyWave { m_Enemies = new List<GameObject>() };
+            level.Waves = new List<EnemyWave>
+            {
+                null, new EnemyWave { m_Enemies = new List<GameObject> { opening } },
+                empty, new EnemyWave { m_Enemies = new List<GameObject> { later } }
+            };
+            level.preBossWaveCount = 2;
+            level.bossWave = new EnemyWave { IsBossWave = true, m_Enemies = new List<GameObject> { opening } };
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            Assert.That(levels.InitializeLevel().m_Enemies, Is.EqualTo(new[] { opening }));
+            Assert.That(level.Waves.Count, Is.EqualTo(4));
+            Assert.That(level.Waves[0], Is.Null);
+            Assert.That(level.Waves[2], Is.SameAs(empty));
+            level.Waves[3].m_Enemies.Clear();
+            levels.CompleteEncounter();
+            Assert.That(levels.GetCurrentWave().m_Enemies, Is.EqualTo(new[] { later }));
+            levels.CompleteEncounter();
+            Assert.That(levels.GetCurrentWave().IsBossWave, Is.True);
+        }
+
+        [Test]
+        public void InvalidEncounterContentReturnsFailureAndReportsAsset()
+        {
+            var zone = Asset<ZoneSO>();
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 1;
+            level.Waves = new List<EnemyWave> { null, new EnemyWave() };
+            zone.levels = new List<LevelSO> { null, level };
+            var errors = new List<string>();
+            void Report(Object asset, bool error, string message)
+            {
+                if (error)
+                    errors.Add(message);
+            }
+
+            Assert.That(EncounterContent.TryPrepare(new[] { zone, null }, 1, Report, out var prepared), Is.False);
+            Assert.That(prepared, Is.Null);
+            Assert.That(errors, Has.Some.Contains("Zone reference 2"));
+            Assert.That(errors, Has.Some.Contains("Level reference 1"));
+            Assert.That(errors, Has.Some.Contains("no usable ordinary waves"));
+            Assert.That(errors, Has.Some.Contains("Boss wave contains no enemies"));
+
+            errors.Clear();
+            zone.levels.RemoveAt(0);
+            var malformed = Root("Missing enemy component");
+            level.Waves[0] = new EnemyWave { m_Enemies = new List<GameObject> { malformed, null } };
+            level.bossWave = new EnemyWave { m_Enemies = new List<GameObject> { EnemyTemplate("Boss", 1).gameObject } };
+            Assert.That(EncounterContent.TryPrepare(new[] { zone }, 1, Report, out prepared), Is.False);
+            Assert.That(prepared, Is.Null);
+            Assert.That(errors, Has.Some.Contains("capacity is 1"));
+            Assert.That(errors, Has.Some.Contains("Missing enemy component"));
+            Assert.That(errors, Has.Some.Contains("missing prefab"));
+        }
+
         [UnityTest]
         public IEnumerator RecruitmentPublishesReadyHeroAndRepeatedInitializationKeepsState()
         {
@@ -573,10 +636,10 @@ namespace OverlayHeroes.Phase0.Tests
             var level = Asset<LevelSO>();
             level.preBossWaveCount = 2;
             level.Waves = new List<EnemyWave> { wave, wave };
+            level.bossWave = wave;
             var zone = Asset<ZoneSO>();
             zone.levels = new List<LevelSO> { level };
-            levels.zones.Add(zone);
-            SetField(levels, "progression", new CampaignProgression(new List<IReadOnlyList<int>> { new[] { 2 } }));
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
             typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Fight);
 
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;

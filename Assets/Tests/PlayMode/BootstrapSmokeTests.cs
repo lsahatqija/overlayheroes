@@ -47,14 +47,18 @@ namespace OverlayHeroes.Phase0.Tests
         [UnityTest]
         public IEnumerator AuthoredZoneAndWaveContentIsReachableAtRuntime()
         {
-            Type zoneType = RuntimeType("ZoneSO");
-            UnityEngine.Object[] zones = Resources.LoadAll("Levels/Zones", zoneType);
-            Assert.That(zones, Is.Not.Empty);
-
-            object levels = zoneType.GetField("levels").GetValue(zones[0]);
-            Assert.That(levels, Is.InstanceOf<IList>());
-            Assert.That(((IList)levels).Count, Is.GreaterThan(0));
-            yield return null;
+            yield return LoadMainScene();
+            var spawnPositions = UnityEngine.Object.FindFirstObjectByType<EnemySpawnPositionService>();
+            Assert.That(spawnPositions, Is.Not.Null);
+            var errors = new List<string>();
+            bool valid = EncounterContent.TryPrepare(RuntimeAssets.Catalog?.zones, spawnPositions.spawnSlots.Count,
+                (asset, error, message) =>
+                {
+                    if (error)
+                        errors.Add($"{asset?.name}: {message}");
+                }, out var prepared);
+            Assert.That(valid, Is.True, string.Join("\n", errors));
+            Assert.That(prepared, Is.Not.Empty);
         }
 
         [UnityTest, Explicit("Actor Encounter Refactor Step 03")]

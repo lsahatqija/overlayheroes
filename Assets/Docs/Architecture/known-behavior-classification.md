@@ -50,6 +50,7 @@ Source audit at `60979bb`. PlayMode reproduction is pending.
 | Level-up fills both resources. | Approved behavior change to `LevelUpRestoration` | Actor encounter 04 |
 | Death leaves the animation-timed effect coroutine pending on the corpse object. | Defect | Actor encounter 05–06 |
 | Defeat/reset leaves delayed spawn work scheduled. | Defect | Actor encounter 11 |
+| An empty ordinary wave could be selected and leave combat waiting for enemies. | Defect addressed by filtering the runtime pool and rejecting unusable levels and bosses | Actor encounter 09 |
 
 ## Intentionally undefined until its owning phase
 

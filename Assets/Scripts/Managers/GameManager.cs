@@ -107,12 +107,16 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     private void OnDisable() => CancelWaveCountdown();
 
-    private void InitializeManagers()
+    private bool InitializeManagers()
     {
-        m_LevelManager.InitializeLevelManager(0);   // Start from zone 0 by default, replace with saved value later
+        int enemyCapacity = m_EnemyManager.GetWaveCapacity(maxEnemiesInParty);
+        if (!m_LevelManager.TryInitializeLevelManager(RuntimeAssets.Catalog?.zones, enemyCapacity))
+            return false;
+
         m_HeroManager.InitializeHeroManager(maxHeroesInParty, this);
         m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty, this);
         m_EconomyManager.InitializeEconomyManager();
+        return true;
     }
 
     internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor,
@@ -169,7 +173,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void InitializeGameManager()
     {
-        InitializeManagers();
+        if (CurrentGameState != GameState.Intro || !InitializeManagers())
+            return;
 
         RequestGameStateChange(GameState.Menu);
         // wait for first recruit to start game
