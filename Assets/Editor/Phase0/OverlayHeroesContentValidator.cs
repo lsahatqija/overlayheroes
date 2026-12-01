@@ -64,6 +64,10 @@ namespace OverlayHeroes.Phase0
             var issues = new List<ValidationIssue>();
             ValidateBuildScenes(issues);
             ValidateZonesAndLevels(issues);
+            RuntimeContentCatalog catalog = RuntimeAssets.Catalog;
+            EncounterContent.TryPrepare(catalog?.zones, int.MaxValue, (asset, error, message) =>
+                issues.Add(new ValidationIssue(error ? ValidationSeverity.Error : ValidationSeverity.Warning,
+                    asset != null ? AssetDatabase.GetAssetPath(asset) : "Resources/RuntimeContentCatalog", message)), out _);
             ValidateAuthoredContentExists(issues);
             ValidateHeroClasses(issues);
             ValidateAuthoredAbilities(issues);

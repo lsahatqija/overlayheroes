@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using BigInteger = System.Numerics.BigInteger;
+using Guid = System.Guid;
 using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
@@ -64,11 +65,242 @@ namespace OverlayHeroes.Phase0.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (game != null)
+                typeof(GameManager).GetMethod("OnDestroy", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(game, null);
             foreach (Object item in owned)
                 if (item != null)
                     Object.Destroy(item);
             owned.Clear();
             yield return null;
+        }
+
+        [Test]
+        public void EncounterSelectsOnlyPreparedWavesAndPreservesAuthoredPool()
+        {
+            var opening = EnemyTemplate("Opening enemy", 1).gameObject;
+            var later = EnemyTemplate("Later enemy", 1).gameObject;
+            var level = Asset<LevelSO>();
+            var empty = new EnemyWave { m_Enemies = new List<GameObject>() };
+            level.Waves = new List<EnemyWave>
+            {
+                null, new EnemyWave { m_Enemies = new List<GameObject> { opening } },
+                empty, new EnemyWave { m_Enemies = new List<GameObject> { later } }
+            };
+            level.preBossWaveCount = 2;
+            level.bossWave = new EnemyWave { IsBossWave = true, m_Enemies = new List<GameObject> { opening } };
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            Assert.That(levels.InitializeLevel().m_Enemies, Is.EqualTo(new[] { opening }));
+            Assert.That(level.Waves.Count, Is.EqualTo(4));
+            Assert.That(level.Waves[0], Is.Null);
+            Assert.That(level.Waves[2], Is.SameAs(empty));
+            level.Waves[3].m_Enemies.Clear();
+            AdvanceFixtureProgression();
+            Assert.That(levels.GetCurrentWave().m_Enemies, Is.EqualTo(new[] { later }));
+            AdvanceFixtureProgression();
+            Assert.That(levels.GetCurrentWave().IsBossWave, Is.True);
+        }
+
+        [Test]
+        public void OnlyActiveSpawnedEncounterCanAdvanceCampaign()
+        {
+            var prefab = EnemyTemplate("Campaign enemy", 1).gameObject;
+            var wave = new EnemyWave { m_Enemies = new List<GameObject> { prefab } };
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 2;
+            level.Waves = new List<EnemyWave> { wave };
+            level.bossWave = wave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            game.RequestGameStateChange(GameState.Menu);
+            game.StartGame(null);
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var tick = typeof(GameManager).GetMethod("AdvanceWaveCountdown", flags);
+            var pending = typeof(GameManager).GetField("pendingEncounter", flags);
+            Guid wipedEncounter = Guid.Empty;
+            using var wiped = RuntimeEvents.EnemyPartyWiped.Subscribe(encounter => wipedEncounter = encounter);
+            int waveCompletions = 0;
+            using var completed = RuntimeEvents.WaveCompleted.Subscribe(_ => waveCompletions++);
+
+            RuntimeEvents.EnemyPartyWiped.Publish((Guid)pending.GetValue(game));
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            wipedEncounter = Guid.Empty;
+            tick.Invoke(game, new object[] { 5f });
+            DefeatWaveEnemy();
+            Guid first = wipedEncounter;
+            Assert.That(first, Is.Not.EqualTo(Guid.Empty));
+            Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
+
+            RuntimeEvents.EnemyPartyWiped.Publish(first);
+            tick.Invoke(game, new object[] { 7f });
+            RuntimeEvents.EnemyPartyWiped.Publish(first);
+            game.ResetGame();
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+            Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
+            Assert.That(waveCompletions, Is.EqualTo(1));
+
+            game.GameOver(OverlayHeroes.Core.Unit.Value);
+            game.StartGame(null);
+            tick.Invoke(game, new object[] { 5f });
+            RuntimeEvents.EnemyPartyWiped.Publish(first);
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            Assert.That(waveCompletions, Is.EqualTo(1));
+
+            using var resetOnVictory = RuntimeEvents.GameStateChanged.Subscribe(state =>
+            {
+                if (state == GameState.Victory)
+                    game.ResetGame();
+            });
+            DefeatWaveEnemy();
+            tick.Invoke(game, new object[] { 30f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            Assert.That(waveCompletions, Is.EqualTo(1));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+        }
+
+        [Test]
+        public void FailedWavesAreSkippedWithoutVictoryAndKeepPacing()
+        {
+            Enemy broken = EnemyTemplate("Broken enemy", 1);
+            Enemy ready = EnemyTemplate("Ready enemy", 1);
+            var brokenWave = new EnemyWave { m_Enemies = new List<GameObject> { broken.gameObject } };
+            var readyWave = new EnemyWave { m_Enemies = new List<GameObject> { ready.gameObject } };
+            var first = Asset<LevelSO>();
+            first.name = "First level";
+            first.preBossWaveCount = 2;
+            first.Waves = new List<EnemyWave> { brokenWave, readyWave };
+            first.bossWave = brokenWave;
+            var next = Asset<LevelSO>();
+            next.preBossWaveCount = 1;
+            next.Waves = new List<EnemyWave> { readyWave };
+            next.bossWave = readyWave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { first, next };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            broken.enabled = false;
+
+            int victories = 0;
+            int completedWaves = 0;
+            int defeatedBosses = 0;
+            using var states = RuntimeEvents.GameStateChanged.Subscribe(state =>
+            {
+                if (state == GameState.Victory)
+                    victories++;
+            });
+            using var waves = RuntimeEvents.WaveCompleted.Subscribe(_ => completedWaves++);
+            using var bosses = RuntimeEvents.BossDefeated.Subscribe(_ => defeatedBosses++);
+            var tick = typeof(GameManager).GetMethod("AdvanceWaveCountdown", BindingFlags.Instance | BindingFlags.NonPublic);
+            void Tick(float seconds) => tick.Invoke(game, new object[] { seconds });
+
+            game.RequestGameStateChange(GameState.Menu);
+            game.StartGame(null);
+            Tick(4f);
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            LogAssert.Expect(LogType.Warning, "First level: Ordinary wave 1 failed to spawn any ready enemies and was skipped.");
+            Tick(1f);
+            Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
+            Assert.That(victories, Is.Zero);
+            Assert.That(completedWaves, Is.Zero);
+            Tick(6f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            DefeatWaveEnemy();
+            Assert.That(victories, Is.EqualTo(1));
+            Assert.That(completedWaves, Is.EqualTo(1));
+
+            LogAssert.Expect(LogType.Warning, "First level: Boss wave failed to spawn any ready enemies and was skipped.");
+            Tick(7f);
+            Assert.That(levels.currentLevelInZone, Is.EqualTo(1));
+            Assert.That(levels.GetLevelsCompleted(), Is.Zero);
+            Assert.That(defeatedBosses, Is.Zero);
+            Assert.That(victories, Is.EqualTo(1));
+            Tick(9f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+            DefeatWaveEnemy();
+            game.GameOver(OverlayHeroes.Core.Unit.Value);
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+        }
+
+        [Test]
+        public void ResetAndStopCancelPendingWavesBeforeRestart()
+        {
+            Enemy template = EnemyTemplate("Campaign enemy", 1);
+            var wave = new EnemyWave { m_Enemies = new List<GameObject> { template.gameObject } };
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 1;
+            level.Waves = new List<EnemyWave> { wave };
+            level.bossWave = wave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            game.RequestGameStateChange(GameState.Menu);
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var tick = typeof(GameManager).GetMethod("AdvanceWaveCountdown", flags);
+            void Tick(float seconds) => tick.Invoke(game, new object[] { seconds });
+            game.StartGame(null);
+            Tick(2f);
+            game.ResetGame();
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+
+            game.StartGame(null);
+            Tick(5f);
+            DefeatWaveEnemy();
+            typeof(GameManager).GetMethod("OnDisable", flags).Invoke(game, null);
+            Tick(20f);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
+
+            game.StartGame(null);
+            Tick(4f);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Tick(1f);
+            Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void InvalidEncounterContentReturnsFailureAndReportsAsset()
+        {
+            var zone = Asset<ZoneSO>();
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 1;
+            level.Waves = new List<EnemyWave> { null, new EnemyWave() };
+            zone.levels = new List<LevelSO> { null, level };
+            var errors = new List<string>();
+            void Report(Object asset, bool error, string message)
+            {
+                if (error)
+                    errors.Add(message);
+            }
+
+            Assert.That(EncounterContent.TryPrepare(new[] { zone, null }, 1, Report, out var prepared), Is.False);
+            Assert.That(prepared, Is.Null);
+            Assert.That(errors, Has.Some.Contains("Zone reference 2"));
+            Assert.That(errors, Has.Some.Contains("Level reference 1"));
+            Assert.That(errors, Has.Some.Contains("no usable ordinary waves"));
+            Assert.That(errors, Has.Some.Contains("Boss wave contains no enemies"));
+
+            errors.Clear();
+            zone.levels.RemoveAt(0);
+            var malformed = Root("Missing enemy component");
+            level.Waves[0] = new EnemyWave { m_Enemies = new List<GameObject> { malformed, null } };
+            level.bossWave = new EnemyWave { m_Enemies = new List<GameObject> { EnemyTemplate("Boss", 1).gameObject } };
+            Assert.That(EncounterContent.TryPrepare(new[] { zone }, 1, Report, out prepared), Is.False);
+            Assert.That(prepared, Is.Null);
+            Assert.That(errors, Has.Some.Contains("capacity is 1"));
+            Assert.That(errors, Has.Some.Contains("Missing enemy component"));
+            Assert.That(errors, Has.Some.Contains("missing prefab"));
         }
 
         [UnityTest]
@@ -573,18 +805,20 @@ namespace OverlayHeroes.Phase0.Tests
             var level = Asset<LevelSO>();
             level.preBossWaveCount = 2;
             level.Waves = new List<EnemyWave> { wave, wave };
+            level.bossWave = wave;
             var zone = Asset<ZoneSO>();
             zone.levels = new List<LevelSO> { level };
-            levels.zones.Add(zone);
-            SetField(levels, "progression", new CampaignProgression(new List<IReadOnlyList<int>> { new[] { 2 } }));
-            typeof(GameManager).GetProperty(nameof(GameManager.CurrentGameState)).SetValue(game, GameState.Fight);
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            game.RequestGameStateChange(GameState.Menu);
+            game.StartGame(hero);
 
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             var tickActor = typeof(Actor).GetMethod("AdvanceCombat", flags);
             var tickWave = typeof(GameManager).GetMethod("AdvanceWaveCountdown", flags);
             typeof(Actor).GetField("m_Busy", flags).SetValue(hero, false);
 
-            game.WaveCompleted(OverlayHeroes.Core.Unit.Value);
+            tickWave.Invoke(game, new object[] { 5f });
+            DefeatWaveEnemy();
             Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Resting));
             Assert.That(retired.Activity, Is.EqualTo(CombatActivity.Resting));
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Victory));
@@ -708,7 +942,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(economy.TrySpendEssence(509), Is.True);
 
             for (int encounter = 0; encounter < 10; encounter++)
-                levels.CompleteEncounter();
+                AdvanceFixtureProgression();
             Assert.That(levels.GetLevelsCompleted(), Is.EqualTo(5));
 
             Enemy first = EnemyTemplate("First enemy", 1);
@@ -722,6 +956,77 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(economy.EssenceEarned, Is.EqualTo(new BigInteger(509)));
             Assert.That(economy.Essence.Value.IsZero, Is.True);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RecruitingAgainRetargetsAHeroAlreadyMoving()
+        {
+            Hero Recruit(string name, int positionPreference)
+            {
+                var template = Template<Hero>(name);
+                var data = Asset<HeroData>();
+                data.heroAttributes = new Attributes();
+                data.baseStats = Stats();
+                data.abilities = new List<Ability> { Asset<Ability>() };
+                data.positionPreference = positionPreference;
+                SetField(template, "m_heroData", data);
+                heroes.RecruitHeroAtLevel(template.gameObject, 1);
+                return heroes.GetHeroParty().Single(hero => hero.GetHeroData() == data);
+            }
+
+            Vector3 frontSlot = heroSlots.GetChild(0).position;
+            Vector3 rearSlot = heroSlots.GetChild(1).position;
+            Hero moving = Recruit("Moving hero", 2);
+            Hero firstRecruit = Recruit("Front recruit", 1);
+            Assert.That(heroes.GetHeroParty()[1], Is.SameAs(moving));
+            moving.transform.position = Vector3.Lerp(frontSlot, rearSlot, .5f);
+
+            heroes.DismissHeroFromParty(firstRecruit);
+            Hero secondRecruit = Recruit("Rear recruit", 3);
+            Assert.That(heroes.GetHeroParty()[0], Is.SameAs(moving));
+
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while ((moving.transform.position != frontSlot || secondRecruit.transform.position != rearSlot) &&
+                   Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            Assert.That(moving.transform.position, Is.EqualTo(frontSlot));
+            Assert.That(secondRecruit.transform.position, Is.EqualTo(rearSlot));
+            yield return null;
+            Assert.That(moving.transform.position, Is.EqualTo(frontSlot));
+        }
+
+        [UnityTest]
+        public IEnumerator DismissingMovingHeroStopsPartyMovementCoroutine()
+        {
+            var template = Template<Hero>("Moving hero");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            data.positionPreference = 2;
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero dismissed = heroes.GetHeroParty().Single();
+            Assert.That(Vector3.Distance(dismissed.transform.position, heroSlots.GetChild(1).position), Is.GreaterThan(.1f));
+
+            var frontTemplate = Template<Hero>("Front hero");
+            var frontData = Asset<HeroData>();
+            frontData.heroAttributes = data.heroAttributes;
+            frontData.baseStats = data.baseStats;
+            frontData.abilities = data.abilities;
+            frontData.positionPreference = 1;
+            SetField(frontTemplate, "m_heroData", frontData);
+            heroes.RecruitHeroAtLevel(frontTemplate.gameObject, 1);
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(2));
+            Assert.That(heroes.GetHeroParty()[1], Is.SameAs(dismissed));
+
+            heroes.DismissHeroFromParty(dismissed);
+            yield return null;
+            yield return null;
+
+            Assert.That(dismissed == null, Is.True);
+            Assert.That(heroes.GetHeroParty(), Has.Count.EqualTo(1));
         }
 
         [UnityTest]
@@ -838,6 +1143,19 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(junior.currentLevel.Value, Is.EqualTo(2));
             settings.gameSettings.Leveling = LevelingMethod.Manual;
             yield return null;
+        }
+
+        private void AdvanceFixtureProgression()
+        {
+            var field = typeof(LevelManager).GetField("progression", BindingFlags.Instance | BindingFlags.NonPublic);
+            ((CampaignProgression)field.GetValue(levels)).CompleteEncounter();
+        }
+
+        private void DefeatWaveEnemy()
+        {
+            var enemy = enemies.m_Enemies.Single();
+            FinishIntro(enemy);
+            enemy.TakeDamage(new DamageInfo(enemy, enemy, 10000f, 0f, 1f, DamageType.Physical, false));
         }
 
         private Enemy EnemyTemplate(string name, int preference)

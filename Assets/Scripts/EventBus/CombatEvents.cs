@@ -47,7 +47,7 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<Unit> HeroPartyWiped = new Signal<Unit>();
         public static readonly Signal<Hero> HeroInspect = new Signal<Hero>();
         public static readonly Signal<List<Enemy>> EnemyPartySpawned = new Signal<List<Enemy>>();
-        public static readonly Signal<Unit> EnemyPartyWiped = new Signal<Unit>();
+        public static readonly Signal<System.Guid> EnemyPartyWiped = new Signal<System.Guid>();
         public static readonly Signal<Enemy> EnemyInspect = new Signal<Enemy>();
         public static readonly Signal<Unit> GameStarted = new Signal<Unit>();
         public static readonly Signal<Unit> GameOver = new Signal<Unit>();

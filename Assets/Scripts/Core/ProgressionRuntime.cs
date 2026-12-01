@@ -23,22 +23,24 @@ namespace OverlayHeroes.Progression
             Phase = phase;
         }
 
-        public int Zone { get; internal set; }
-        public int Level { get; internal set; }
-        public int Wave { get; internal set; }
-        public EncounterPhase Phase { get; internal set; }
+        public int Zone { get; }
+        public int Level { get; }
+        public int Wave { get; }
+        public EncounterPhase Phase { get; }
     }
 
     public readonly struct ProgressionResult
     {
-        public ProgressionResult(ProgressionStep step, EncounterState encounter)
+        public ProgressionResult(ProgressionStep step, EncounterState completedEncounter, EncounterState nextEncounter)
         {
             Step = step;
-            Encounter = encounter;
+            CompletedEncounter = completedEncounter;
+            NextEncounter = nextEncounter;
         }
 
         public ProgressionStep Step { get; }
-        public EncounterState Encounter { get; }
+        public EncounterState CompletedEncounter { get; }
+        public EncounterState NextEncounter { get; }
     }
 
     public sealed class CampaignProgression
@@ -66,51 +68,45 @@ namespace OverlayHeroes.Progression
         }
 
         public CampaignState Campaign { get; }
-        public EncounterState Encounter { get; }
+        public EncounterState Encounter { get; private set; }
 
-        public ProgressionResult CompleteEncounter()
+        public ProgressionResult CompleteEncounter() => AdvanceEncounter(true);
+
+        public ProgressionResult SkipEncounter() => AdvanceEncounter(false);
+
+        private ProgressionResult AdvanceEncounter(bool completedSuccessfully)
         {
-            if (Encounter.Phase == EncounterPhase.OrdinaryWave)
+            EncounterState completed = Encounter;
+            int zone = completed.Zone;
+            int level = completed.Level;
+            if (completed.Phase == EncounterPhase.OrdinaryWave)
             {
-                if (Encounter.Wave + 1 < ordinaryWaves[Encounter.Zone][Encounter.Level])
-                {
-                    Encounter.Wave++;
-                    return Result(ProgressionStep.OrdinaryWave);
-                }
+                if (completed.Wave + 1 < ordinaryWaves[zone][level])
+                    return Advance(ProgressionStep.OrdinaryWave, new EncounterState(zone, level, completed.Wave + 1));
 
-                Encounter.Phase = EncounterPhase.BossWave;
-                return Result(ProgressionStep.BossWave);
+                return Advance(ProgressionStep.BossWave, new EncounterState(zone, level, completed.Wave, EncounterPhase.BossWave));
             }
 
-            Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
-            Encounter.Wave = 0;
-            Encounter.Phase = EncounterPhase.OrdinaryWave;
-            if (Encounter.Level + 1 < ordinaryWaves[Encounter.Zone].Count)
-            {
-                Encounter.Level++;
-                return Result(ProgressionStep.LevelCompleted);
-            }
+            if (completedSuccessfully)
+                Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
+            if (level + 1 < ordinaryWaves[zone].Count)
+                return Advance(ProgressionStep.LevelCompleted, new EncounterState(zone, level + 1));
 
-            Encounter.Level = 0;
-            if (Encounter.Zone + 1 < ordinaryWaves.Count)
-            {
-                Encounter.Zone++;
-                return Result(ProgressionStep.ZoneCompleted);
-            }
+            if (zone + 1 < ordinaryWaves.Count)
+                return Advance(ProgressionStep.ZoneCompleted, new EncounterState(zone + 1));
 
-            Encounter.Zone = 0;
             Campaign.Cycle = Saturating.Add(Campaign.Cycle, 1);
-            return Result(ProgressionStep.CycleCompleted);
+            return Advance(ProgressionStep.CycleCompleted, new EncounterState());
         }
 
-        public void ResetEncounterToZoneCheckpoint()
+        public void ResetEncounterToZoneCheckpoint() => Encounter = new EncounterState(Encounter.Zone);
+
+        private ProgressionResult Advance(ProgressionStep step, EncounterState next)
         {
-            Encounter.Level = 0;
-            Encounter.Wave = 0;
-            Encounter.Phase = EncounterPhase.OrdinaryWave;
+            var result = new ProgressionResult(step, Encounter, next);
+            Encounter = next;
+            return result;
         }
-
-        private ProgressionResult Result(ProgressionStep step) => new ProgressionResult(step, Encounter);
 
         private void ValidateState()
         {

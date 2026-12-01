@@ -18,12 +18,14 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - Dialogue blocks combat and advances automatically after a constant delay stored in Constants. Numerical value is not yet specified. Preserve manual advance/skip unless separately changed.
 - Empty waves are filtered before runtime spawning/selection. Prepare a runtime view rather than rewriting authored assets.
 - When an enemy fails initialization, roll back the staged wave while retries remain. After finite retries, proceed with enemies that initialized successfully.
+- Keep the effective encounter pacing at five seconds before the opening wave, seven seconds between waves or before a boss, and ten seconds between levels or zones.
+- If a validated wave produces no ready enemies, warn with its authored level asset and drop that wave from the current run. Advance without victory events or credit for a defeated boss.
 - Persistence implementation is deferred. Leave existing save helpers as they are.
 
 ## Open decisions and implementation gates
 
 1. If all ordinary waves are empty or final/boss wave is empty, skipping the entire level/boss is not authorized. Reject unusable content with diagnostics pending a fallback policy.
-2. Encounter delay values: choose desired pacing explicitly when removing the extra spawn delay; the currently configured delay and actual combined delay differ.
+2. Unusable authored levels or boss waves fail content validation before startup. Runtime spawn failures follow the approved skip rule above.
 3. Checkpoint retention, NG+ curves and future cross-mode state transfer are deferred; retain existing rules.
 
 ## Proposed technical contracts
@@ -32,7 +34,7 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 
 Resting is a coordinated downtime state for the living hero party between encounters, distinct from stamina-exhaustion recovery. On wave completion, the encounter coordinator places participating heroes into rest for a short duration. Between levels the rest duration is longer and may contain optional dialogue between heroes. Rest has its own animation state and sprite, selected by presentation from actor state, and applies the approved 2x health/stamina regeneration. Heroes do not cast during rest. Reaching full resources does not end rest early; the coordinator owns its duration and transition into the next encounter.
 
-Exact inter-wave/inter-level durations and hero conversation content/selection rules are not specified. Optional dialogue support does not imply a required conversation after every level. Defeat/reset/mode stop cancels pending rest transitions. Rest must not be implemented as an extra unrelated timer layered on top of spawn delays.
+Hero conversation content and selection rules remain open. Optional dialogue support does not imply a required conversation after every level. Defeat, reset, and mode stop cancel pending rest transitions. Rest is the pacing interval before the next spawn.
 
 Confirmed: rest dialogue pauses gameplay exactly like boss dialogue. Pause attacks, cast timers, cooldowns, status timers, regeneration and the rest countdown. Dialogue auto-advance continues on its independent clock. On completion or skip, resume the remaining rest duration without gameplay catch-up; dialogue therefore extends wall-clock downtime. The next encounter cannot activate while dialogue is active. Presentation may continue displaying the resting sprite; this is not a request to freeze the dialogue UI or its timer.
 

@@ -22,11 +22,22 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
+    Guid rosterEncounter;
 
     protected override void Init(GameSettings gameSettings, EnemySpawnPositionService spawnPositionService)
     {
         this.m_GameSettings = gameSettings;
         this.m_SpawnPositionService = spawnPositionService;
+    }
+
+    internal int GetWaveCapacity(int partyCapacity)
+    {
+        List<Transform> slots = m_SpawnPositionService?.spawnSlots;
+        Transform parent = slots != null && slots.Count > 0 && slots[0] != null ? slots[0].parent : null;
+        int capacity = 0;
+        while (capacity < partyCapacity && GameManager.HasSpawnSlots(slots, parent, capacity + 1))
+            capacity++;
+        return capacity;
     }
 
     public void InitializeEnemyManager(int maxEnemiesInParty, GameManager gameManager)
@@ -49,10 +60,18 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void SpawnWave(EnemyWave wave)
     {
+        if (TrySpawnWave(wave, Guid.Empty))
+            PublishSpawned();
+    }
+
+    internal void PublishSpawned() => RuntimeEvents.EnemyPartySpawned.PublishSafely(m_Enemies, Debug.LogException);
+
+    internal bool TrySpawnWave(EnemyWave wave, Guid encounter)
+    {
         if (wave?.m_Enemies == null || wave.m_Enemies.Count == 0 || m_Enemies == null)
         {
             Debug.LogWarning("Cannot spawn wave: no enemy prefabs or roster are available.");
-            return;
+            return false;
         }
 
         int available = MaxPartySize - m_Enemies.Count;
@@ -61,7 +80,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             !GameManager.HasSpawnSlots(enemySpawnSlots, m_EnemyContainer, m_Enemies.Count + requested))
         {
             Debug.LogWarning("Cannot spawn wave: party is full or spawn settings or slots are unavailable.");
-            return;
+            return false;
         }
 
         var earnedEssence = m_GameManager.Economy?.EssenceEarned ?? System.Numerics.BigInteger.Zero;
@@ -70,12 +89,20 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         var staged = new List<Enemy>(requested);
         for (int retry = 0; retry <= WaveSpawnRetries; retry++)
         {
+            if (encounter != Guid.Empty && !m_GameManager.CanCommitWave(encounter))
+                return false;
+
             bool finalAttempt = retry == WaveSpawnRetries;
             bool failed = false;
             foreach (GameObject prefab in wave.m_Enemies)
             {
                 if (staged.Count == requested)
                     break;
+                if (encounter != Guid.Empty && !m_GameManager.CanCommitWave(encounter))
+                {
+                    failed = true;
+                    break;
+                }
                 int slot = m_Enemies.Count + staged.Count;
                 if (m_GameManager.TryCreateActor(prefab, m_EnemyContainer, enemySpawnSlots[slot].position,
                         m_GameSettings.gameSettings.CharacterSize, out Enemy enemy))
@@ -100,7 +127,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             if (staged.Count == 0)
             {
                 Debug.LogWarning("Wave spawn produced no ready enemies after retries.");
-                return;
+                return false;
             }
 
             int[] levels = LevelingService.AllocateWaveLevels(earnedEssence, staged.Count);
@@ -108,12 +135,20 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 if (levels[i] > 1)
                     staged[i].ApplySpawnLevel(levels[i]);
 
+            if (encounter != Guid.Empty && !m_GameManager.CanCommitWave(encounter))
+            {
+                foreach (Enemy enemy in staged)
+                    GameManager.DiscardActor(enemy);
+                return false;
+            }
+
+            if (encounter != Guid.Empty)
+                rosterEncounter = encounter;
             m_Enemies.AddRange(staged);
             OrderEnemies();
-            m_GameManager.NotifyWaveSpawned();
-            RuntimeEvents.EnemyPartySpawned.Publish(m_Enemies);
-            return;
+            return true;
         }
+        return false;
     }
 
     public void ResizeEnemies(float _)
@@ -128,9 +163,12 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     {
         if (!PartyRetirement.Retire(m_Enemies, enemy)) return;
         bool wiped = m_Enemies.Count == 0;
+        Guid encounter = rosterEncounter;
+        if (wiped)
+            rosterEncounter = Guid.Empty;
         CombatEvents.EnemyDefeated.PublishSafely(damage, Debug.LogException);
         if (wiped)
-            RuntimeEvents.EnemyPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
+            RuntimeEvents.EnemyPartyWiped.PublishSafely(encounter, Debug.LogException);
     }
 
     public List<Enemy> GetEnemyList()
@@ -176,6 +214,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void ResetEnemies()
     {
+        rosterEncounter = Guid.Empty;
         while (m_Enemies.Count > 0)
         {
             int last = m_Enemies.Count - 1;
