@@ -20,14 +20,14 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 06 | [Owned casts and locked targeting](06-cast-runtime.md) | 02, 05 | complete | Focused regressions and Windows x64 scripts build passed. Isolated suites reproduced the authored-content baseline failures. |
 | [x] | 07 | [Explicit activity and regeneration](07-regeneration.md) | 02, 06 | complete | EditMode 67/67, focused PlayMode 17/17, and full Windows x64 build passed. |
 | [x] | 08 | [State-driven actor presentation](08-presentation.md) | 05, 06, 07 | complete | User confirmed the implementation works in Play Mode and accepted Step 08. Formal verification remains unrecorded. |
-| [ ] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | in progress | Implemented. Focused regressions, scene smoke tests, authored content validation, and the Windows x64 build passed. Full suites have failures outside the content checks. [Verification evidence](09-content-validation.md#verification-on-unity-6000326f1). |
-| [ ] | 10 | [Transactional encounter progression](10-progression.md) | 09 | in progress | Implemented. Progression regressions, scene smoke tests, authored content validation, and the incremental Windows x64 build passed. The broader suites reproduce the failures recorded in Step 09. [Verification evidence](10-progression.md#verification-on-unity-6000326f1). |
-| [ ] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | in progress | Implemented. Pacing, failed-wave skips, cancellation, authored validation, and the full Windows x64 build passed. The broader suites reproduce known failures. [Verification evidence](11-encounter-lifetime.md#verification-on-unity-6000326f1). |
+| [x] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | complete | Focused regressions, scene smoke tests, authored content validation, and the Windows x64 build passed. [Verification evidence](09-content-validation.md#verification-on-unity-6000326f1). |
+| [x] | 10 | [Transactional encounter progression](10-progression.md) | 09 | complete | Progression regressions, scene smoke tests, authored content validation, and the incremental Windows x64 build passed. [Verification evidence](10-progression.md#verification-on-unity-6000326f1). |
+| [x] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | complete | Pacing, failed-wave skips, cancellation, authored content validation, and the full Windows x64 build passed. [Verification evidence](11-encounter-lifetime.md#verification-on-unity-6000326f1). |
 | [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | planned | Pending |
 | [ ] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | planned | Pending |
 | [ ] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | planned | Pending |
 | [ ] | 15 | [Explicit composition and readiness](15-bootstrap.md) | 03, 09, 14 | planned | Pending |
-| [ ] | 16 | [Migration gate and architecture updates](16-integration.md) | 08, 12, 14, 15 | planned | Pending |
+| [ ] | 16 | [Migration gate and architecture updates](16-integration.md) | 08, 12, 14, 15 | planned | Resolve the legacy combat EditMode failures and the Init Args PlayMode failure recorded during Steps 09–11. |
 
 ## Groups and scope
 
