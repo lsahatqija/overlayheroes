@@ -166,7 +166,6 @@ MonoBehaviour:
   essenceValue: 100
   m_heroData: {fileID: 11400000, guid: b82650c0c046af94f8eecff2b2b72419, type: 2}
   currentPosition: 0
-  quipText: {fileID: 8194313053685236042}
 --- !u!114 &3912685644719395411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538,14 +537,3 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1692701096714797548, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
   m_PrefabInstance: {fileID: 1369875441888792875}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8194313053685236042 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7114220913101459553, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
-  m_PrefabInstance: {fileID: 1369875441888792875}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

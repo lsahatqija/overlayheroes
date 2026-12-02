@@ -16,6 +16,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     }
 
     Label levelText;
+    Label quipText;
     VisualElement m_HealthFill;
     VisualElement m_StaminaFill;
     VisualElement m_PoisonBar, m_PoisonFill;
@@ -29,6 +30,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
         levelText = root.Q<Label>("level");
+        quipText = root.Q<Label>("quip");
         m_HealthFill = root.Q("healthFill");
         m_StaminaFill = root.Q("staminaFill");
         m_PoisonBar = root.Q("poison"); m_PoisonFill = root.Q("poisonFill");
@@ -46,7 +48,15 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         UpdateStatusMeters();
     }
 
-    void LateUpdate() => ToolkitView.PositionAtWorld(m_Root, m_Hero.transform.position, new Vector2(0f, -12f));
+    void LateUpdate()
+    {
+        ToolkitView.PositionAtWorld(m_Root, m_Hero.transform.position, new Vector2(0f, -12f));
+        if (quipText.text != m_Hero.CurrentQuip)
+        {
+            quipText.text = m_Hero.CurrentQuip;
+            ToolkitView.SetVisible(quipText, quipText.text.Length > 0);
+        }
+    }
 
     private void OnDestroy()
     {

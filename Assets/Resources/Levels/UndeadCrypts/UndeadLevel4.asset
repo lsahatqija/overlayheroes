@@ -54,26 +54,12 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 5c6dafb1e45e7a3408b301a9cb314417, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
-  BossIntro:
-    TalkerName: Revenant King
-    DialoguePortrait: {fileID: 21300000, guid: 488ecd20959784a44b6e8ab3daf83353, type: 3}
-    DialogueText: Kneel before your cursed sovereign!
-  HeroIntroReply:
-  - TalkerName: Knight
-    DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
-    DialogueText: Your crown holds no light.
-  - TalkerName: Battlebard
-    DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-    DialogueText: I bow only to a better song
-  - TalkerName: Ranger
-    DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-    DialogueText: The forest kneels to no throne
-  BossOutro:
-    TalkerName: Revenant King
-    DialoguePortrait: {fileID: 21300000, guid: 488ecd20959784a44b6e8ab3daf83353, type: 3}
-    DialogueText: "My crown\u2026 falls once more\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: 7f97f8d65e1441a9b52cf928ba4b2872, type: 2}
+  - {fileID: 11400000, guid: 44a7d8f4a953467693a90ec50edfd176, type: 2}

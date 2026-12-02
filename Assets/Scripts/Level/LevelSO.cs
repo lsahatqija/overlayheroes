@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,24 +14,8 @@ public class LevelSO : ScriptableObject
     public int preBossWaveCount;
     public EnemyWave bossWave;
 
-    public Dialogue BossIntro;
-    public List<Dialogue> HeroIntroReply;
-    public Dialogue BossOutro;
+    [Tooltip("Standalone dialogue assets available in this level. Assets marked Require Level Reference must appear here to be eligible in this level.")]
+    public List<DialogueAsset> Conversations = new List<DialogueAsset>();
 }
 
-[Serializable]
-public class Dialogue
-{
-    [Tooltip("Stable content identity, such as dialogue.zone1.boss_intro.")]
-    public string DialogueId;
-    [Tooltip("Stable speaker identity used for selection, such as hero.knight.")]
-    public string SpeakerId;
-    public string TalkerNameKey;
-    public string DialogueTextKey;
-    [Tooltip("English fallback. This is display text, never content identity.")]
-    public string TalkerName;
-    public Sprite DialoguePortrait;
-    [TextArea, Tooltip("English fallback. This is display text, never content identity.")]
-    public string DialogueText;
-}
 }

@@ -9,6 +9,30 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class Phase6LoadoutDialogueTests
     {
         [Test]
+        public void MigratedBossDialogueAssetsLoadFromTheCatalog()
+        {
+            var catalog = new HashSet<OverlayHeroes.Runtime.DialogueAsset>(
+                UnityEngine.Resources.LoadAll<OverlayHeroes.Runtime.DialogueAsset>("Dialogue"));
+            Assert.That(catalog, Is.Not.Empty);
+            var ids = new HashSet<string>();
+            foreach (var asset in catalog)
+            {
+                Assert.That(asset.Id, Is.Not.Empty);
+                Assert.That(ids.Add(asset.Id), Is.True, asset.Id);
+                Assert.That(asset.Exchanges, Is.Not.Empty, asset.Id);
+            }
+            int references = 0;
+            foreach (var zone in OverlayHeroes.Runtime.RuntimeAssets.Catalog.zones)
+                foreach (var level in zone.levels)
+                    foreach (var asset in level.Conversations)
+                    {
+                        Assert.That(asset, Is.Not.Null, level.name);
+                        references++;
+                    }
+            Assert.That(references, Is.GreaterThan(0));
+        }
+
+        [Test]
         public void ItemCatalogKeepsAuthoredBasesPrefixesAndSuffixesSeparate()
         {
             var baseItem = new ItemBaseDefinition("weapon.sword", "item.sword", new[] { Modifier("base", 2f) });

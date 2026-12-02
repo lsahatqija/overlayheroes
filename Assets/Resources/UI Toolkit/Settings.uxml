@@ -14,7 +14,7 @@
         </ui:VisualElement>
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
-          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:Toggle name="showDialogue" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:DropdownField name="showDialogue" /></ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="LEVELING" class="setting-label" /><ui:DropdownField name="leveling" class="rpg-dropdown" /></ui:VisualElement>

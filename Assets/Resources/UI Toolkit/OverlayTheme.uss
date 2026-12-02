@@ -159,6 +159,7 @@
 
 .actor-hud { position: absolute; width: 110px; height: 80px; }
 .actor-status-hud { position: absolute; width: 130px; height: 130px; translate: -65px -130px; }
+.actor-quip { position: absolute; bottom: 100%; left: -40px; right: -40px; white-space: normal; -unity-text-align: lower-center; }
 .actor-level { position: absolute; left: 0; right: 0; bottom: 37px; color: #e7c274; font-size: 18px; -unity-text-align: middle-center; -unity-text-outline-width: 1px; -unity-text-outline-color: #20140f; }
 .actor-vitals { position: absolute; left: 27px; right: 27px; bottom: 0; }
 .actor-statuses { position: absolute; left: 27px; right: 27px; top: 0; }

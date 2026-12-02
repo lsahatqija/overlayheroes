@@ -11,6 +11,11 @@ public class Constants
     public const string ENEMY_LAYER = "Enemy";
     public const string PLAYER_LAYER = "Player";
 
+    public const float DIALOGUE_LINE_SECONDS = 6f;
+    public const float REST_DIALOGUE_SECONDS = 2f;
+    public const float REWARD_SECONDS = 5f;
+    public const float EMPTY_REWARD_SECONDS = 1f;
+    public const float QUIP_SECONDS = 3f;
     public const float QUIP_CHANCE = .2f; // 20% chance to say a quip on hit
     
     

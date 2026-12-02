@@ -23,7 +23,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | complete | Focused regressions, scene smoke tests, authored content validation, and the Windows x64 build passed. [Verification evidence](09-content-validation.md#verification-on-unity-6000326f1). |
 | [x] | 10 | [Transactional encounter progression](10-progression.md) | 09 | complete | Progression regressions, scene smoke tests, authored content validation, and the incremental Windows x64 build passed. [Verification evidence](10-progression.md#verification-on-unity-6000326f1). |
 | [x] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | complete | Pacing, failed-wave skips, cancellation, authored content validation, and the full Windows x64 build passed. [Verification evidence](11-encounter-lifetime.md#verification-on-unity-6000326f1). |
-| [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | planned | Pending |
+| [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | in progress | Dialogue assets, Reward timing, and rest playback implemented. See [verification evidence](12-dialogue.md#verification-on-unity-6000326f1). |
 | [ ] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | planned | Pending |
 | [ ] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | planned | Pending |
 | [ ] | 15 | [Explicit composition and readiness](15-bootstrap.md) | 03, 09, 14 | planned | Pending |
@@ -31,7 +31,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 
 ## Groups and scope
 
-Rest clarification: tasks 07, 08, 11 and 12 include timed party rest after waves, longer rest between levels, a dedicated resting sprite/animation state, enhanced regeneration and optional hero dialogue. All dialogue pauses gameplay, including regeneration and the rest countdown; dialogue auto-advance continues independently. Rest resumes without catch-up afterwards. Exact durations remain unspecified in DECISIONS.md. This is planned work, not an implemented feature.
+Tasks 07, 08, 11 and 12 cover timed party rest after waves, longer rest between levels, resting presentation, enhanced regeneration, and optional hero dialogue. Step 12 adds Reward before Rest. Full dialogue pauses gameplay, including regeneration and the rest countdown. Quips leave gameplay running. Rest resumes without catch-up after full dialogue.
 
 Actor ownership and behaviour: 01–08. Encounter/progression: 09–12. Network authority/composition: 13–15. Integration: 16.
 

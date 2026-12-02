@@ -55,25 +55,11 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 486033d75f1b338428bf7e932bd822fb, type: 3}
     - {fileID: 1464232234106250975, guid: 486033d75f1b338428bf7e932bd822fb, type: 3}
     - {fileID: 1464232234106250975, guid: 732f2098e0b0aad4a941a5226896e7f3, type: 3}
-  BossIntro:
-    TalkerName: The Lich
-    DialoguePortrait: {fileID: 21300000, guid: fd90a034435cc3c4a946f25d21b85050, type: 3}
-    DialogueText: I have ended kingdoms with a whisper. You are dust waiting to scatter.
-  HeroIntroReply:
-  - TalkerName: Sorceress
-    DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
-    DialogueText: Then the stars will scatter you in turn
-  - TalkerName: Herald
-    DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
-    DialogueText: "The dead belong to Varosh\xEBn, not you"
-  - TalkerName: Battlebard
-    DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-    DialogueText: "I\u2019ll write your requiem in a brighter key"
-  BossOutro:
-    TalkerName: The Lich
-    DialoguePortrait: {fileID: 21300000, guid: fd90a034435cc3c4a946f25d21b85050, type: 3}
-    DialogueText: "Immortality\u2026 fades to silence\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: 274d7571bcdc40cf8c0b99c6acb3e198, type: 2}
+  - {fileID: 11400000, guid: b3edd00dd58c4b95bd72d187b77e05d8, type: 2}

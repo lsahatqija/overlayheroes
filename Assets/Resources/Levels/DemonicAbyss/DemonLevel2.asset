@@ -49,26 +49,12 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 3219734406192892738, guid: cdba66ce384541e46b00272e7a8cb1f4, type: 3}
     - {fileID: 3219734406192892738, guid: a01dbe6d2be259646a5878b8c9ed466e, type: 3}
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 043dcb8dba0a0c04d95a09835b603be1, type: 3}
-  BossIntro:
-    TalkerName: Possessor
-    DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
-    DialogueText: Your flesh is mine to wear
-  HeroIntroReply:
-  - TalkerName: Rogue
-    DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-    DialogueText: "Not a chance\u2014you couldn\u2019t walk a step in my skin"
-  - TalkerName: Herald
-    DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
-    DialogueText: Souls belong to the lantern, not your shell
-  - TalkerName: Sorceress
-    DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
-    DialogueText: "I\u2019ll burn you out of every vessel"
-  BossOutro:
-    TalkerName: Possessor
-    DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
-    DialogueText: "The shell\u2026 shatters\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: c588ced7792a4d248611c8d55ff897e9, type: 2}
+  - {fileID: 11400000, guid: 88d989c705984a809443f9ae66cba3ab, type: 2}

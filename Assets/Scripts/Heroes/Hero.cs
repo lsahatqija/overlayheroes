@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using TMPro;
 using Sisus.Init;
 
 namespace OverlayHeroes.Runtime
@@ -19,8 +18,8 @@ public class Hero : Actor
 
     public int currentPosition;
 
-    [SerializeField] TextMeshProUGUI quipText;
     Coroutine quipCoroutine;
+    internal string CurrentQuip { get; private set; } = string.Empty;
 
     protected override void InitializeActorData(int initialLevel)
     {
@@ -64,7 +63,9 @@ public class Hero : Actor
             RuntimeEvents.HeroLeveledUp.Publish(this);
             if (IsAlive && isActiveAndEnabled && m_HeroManager.GetHeroParty()?.Contains(this) == true)
             {
-                SetQuipText(m_heroData.levelupQuip);
+                if (!m_GameManager.PlayHeroQuip(DialogueTrigger.SelfAscending, this))
+                    SetQuipText(m_heroData.levelupQuip);
+                m_GameManager.PlayHeroQuip(DialogueTrigger.HeroAscending, this);
             }
         }
         catch (Exception exception)
@@ -80,7 +81,9 @@ public class Hero : Actor
     {
         m_HeroManager.HeroDied(this);
 
-        SetQuipText(m_heroData.deathQuip);
+        if (!m_GameManager.PlayHeroQuip(DialogueTrigger.SelfDeath, this))
+            SetQuipText(m_heroData.deathQuip);
+        m_GameManager.PlayHeroQuip(DialogueTrigger.HeroDeath, this);
     }
 
     public override void Deinitialize(object parameter)
@@ -99,21 +102,37 @@ public class Hero : Actor
 
     public void SetQuipText(List<string> quipSet)
     {
-        if (quipText == null || quipSet == null || quipSet.Count == 0)
+        if (quipSet == null || quipSet.Count == 0)
             return;
         
         int randomIndex = UnityEngine.Random.Range(0, quipSet.Count);
 
+        ShowQuip(quipSet[randomIndex]);
+    }
+
+    internal bool ShowQuip(string text)
+    {
+        if (!isActiveAndEnabled || string.IsNullOrWhiteSpace(text) || GameSettings.CurrentDialogueMode == DialogueMode.Off)
+            return false;
+        ClearQuip();
+        quipCoroutine = StartCoroutine(QuipRoutine(text));
+        return true;
+    }
+
+    internal void ClearQuip()
+    {
         if (quipCoroutine != null)
             StopCoroutine(quipCoroutine);
-        quipCoroutine = StartCoroutine(QuipRoutine(quipSet[randomIndex]));
+        quipCoroutine = null;
+        CurrentQuip = string.Empty;
     }
 
     IEnumerator QuipRoutine(string txt)
     {
-        quipText.SetText(txt);
-        yield return new WaitForSeconds(3f);
-        quipText.SetText("");
+        CurrentQuip = txt;
+        yield return new WaitForSecondsRealtime(Constants.QUIP_SECONDS);
+        CurrentQuip = string.Empty;
+        quipCoroutine = null;
     }
 }
 }

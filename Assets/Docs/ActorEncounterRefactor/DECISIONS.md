@@ -15,7 +15,8 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - Successful level-ups enter or restart [Ascending](05.5-ascending.md).
 - Regeneration continues normally during attacks, at half speed while recovering and double speed while resting. Applies to both resources with modifiers/caps.
 - Targets lock at cast acceptance. At execution, skip invalid targets and affect surviving valid targets. Cancel the cast if no valid targets remain. Never retarget automatically.
-- Dialogue blocks combat and advances automatically after a constant delay stored in Constants. Numerical value is not yet specified. Preserve manual advance/skip unless separately changed.
+- Full dialogue blocks combat and advances every six seconds per line. Preserve manual advance and skip. Quips leave gameplay running. Off suppresses all dialogue, Quips enables hero-canvas playback, and Full enables both formats.
+- Dialogue may be always available, once per save, once per NG cycle, or subject to a cooldown measured in completed waves. A hero's death quip can fire on entry to the death state.
 - Empty waves are filtered before runtime spawning/selection. Prepare a runtime view rather than rewriting authored assets.
 - When an enemy fails initialization, roll back the staged wave while retries remain. After finite retries, proceed with enemies that initialized successfully.
 - Keep the effective encounter pacing at five seconds before the opening wave, seven seconds between waves or before a boss, and ten seconds between levels or zones.
@@ -32,11 +33,11 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 
 ### Rest-period clarification
 
-Resting is a coordinated downtime state for the living hero party between encounters, distinct from stamina-exhaustion recovery. On wave completion, the encounter coordinator places participating heroes into rest for a short duration. Between levels the rest duration is longer and may contain optional dialogue between heroes. Rest has its own animation state and sprite, selected by presentation from actor state, and applies the approved 2x health/stamina regeneration. Heroes do not cast during rest. Reaching full resources does not end rest early; the coordinator owns its duration and transition into the next encounter.
+Resting is a coordinated downtime state for the living hero party between encounters, distinct from stamina-exhaustion recovery. Every completed wave enters Reward, then Rest. The wave determines reward availability and quality. Reward lasts five seconds when there is something to show and supports skip. Empty Reward completes after one second. The reward window is a future feature. The existing rest durations apply after Reward. Rest has its own animation state and applies 2x health and stamina regeneration. Heroes do not cast during rest, and reaching full resources does not end rest early.
 
-Hero conversation content and selection rules remain open. Optional dialogue support does not imply a required conversation after every level. Defeat, reset, and mode stop cancel pending rest transitions. Rest is the pacing interval before the next spawn.
+Optional hero conversations can start two seconds into Rest when authored conditions match. Defeat, reset, and mode stop cancel pending rest transitions. Rest is the pacing interval before the next spawn.
 
-Confirmed: rest dialogue pauses gameplay exactly like boss dialogue. Pause attacks, cast timers, cooldowns, status timers, regeneration and the rest countdown. Dialogue auto-advance continues on its independent clock. On completion or skip, resume the remaining rest duration without gameplay catch-up; dialogue therefore extends wall-clock downtime. The next encounter cannot activate while dialogue is active. Presentation may continue displaying the resting sprite; this is not a request to freeze the dialogue UI or its timer.
+Full rest dialogue pauses attacks, cast timers, cooldowns, status timers, regeneration, and the rest countdown. Dialogue auto-advance continues on its independent clock. Completion or skip resumes the remaining rest duration without catch-up, so full dialogue extends wall-clock downtime.
 
 These make the approved direction coherent but are not additional confirmed product rules: dead/retired actors cannot be leveled back to life; a valid-target dodge alone does not cancel; combat blocking freezes cast/cooldown/status/regeneration clocks with no catch-up; dialogue advancement uses an independent advancing clock and lives in the coordinator; resting/recovery are mutually exclusive states; notifications describe committed state and membership; UI failures cannot interrupt authoritative death processing.
 
