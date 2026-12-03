@@ -141,7 +141,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
             ToolkitView.SetSprite(portrait, e.GetEnemyData().EnemyPortrait);
             portraitFrame.Add(portrait);
             card.Add(portraitFrame);
-            Label name = new Label(e.GetEnemyData().EnemyClass);
+            Label name = new Label(e.GetEnemyData().EnemyName);
             name.AddToClassList("list-name");
             card.Add(name);
             card.RegisterCallback<PointerUpEvent>(_ => RuntimeEvents.EnemyInspect.Publish(e));

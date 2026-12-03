@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: swamplevel2.boss_intro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: swamplevel2.boss_intro
+  RequireLevelReference: 1
+  Trigger: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1025
+      DialogueId: dialogue.unkeyed.boss_intro
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}
+      DialogueText: "Breathe deep \u2014 the sickness blossoms"
+    Replies:
+    - SpeakerId: 7
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
+      DialogueText: The stars will cleanse your rot
+    - SpeakerId: 5
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: The forest rejects your blight
+    - SpeakerId: 1
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: Your bloom dies in silence

@@ -48,7 +48,9 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_masterVolumeSlider.RegisterValueChangedCallback(evt => SetMasterVolume(evt.newValue));
         m_soundsVolumeSlider.RegisterValueChangedCallback(evt => SetSoundsVolume(evt.newValue));
         m_root.Q<Toggle>("afkMode").RegisterValueChangedCallback(evt => m_GameSettings.SetAfkMode(evt.newValue));
-        m_root.Q<Toggle>("showDialogue").RegisterValueChangedCallback(evt => m_GameSettings.SetDialogueEnabled(evt.newValue));
+        var dialogue = m_root.Q<DropdownField>("showDialogue");
+        dialogue.choices = new System.Collections.Generic.List<string> { "Off", "Quips", "Full" };
+        dialogue.RegisterValueChangedCallback(_ => m_GameSettings.SetDialogueMode((DialogueMode)dialogue.index));
         DropdownField language = m_root.Q<DropdownField>("language");
         language.choices = Enum.GetNames(typeof(Languages)).ToList();
         language.RegisterValueChangedCallback(evt => m_GameSettings.SetLanguage((Languages)Enum.Parse(typeof(Languages), evt.newValue)));
@@ -79,7 +81,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_soundsVolumeSlider.value = m_GameSettings.gameSettings.SoundsVolume;
         m_soundsVolumeValue.text = $"{m_soundsVolumeSlider.value * 100f:F0}%";
         m_root.Q<Toggle>("afkMode").value = m_GameSettings.gameSettings.AFKMode;
-        m_root.Q<Toggle>("showDialogue").value = m_GameSettings.gameSettings.DialogueEnabled;
+        m_root.Q<DropdownField>("showDialogue").index = (int)m_GameSettings.gameSettings.Dialogue;
         m_root.Q<DropdownField>("language").value = m_GameSettings.gameSettings.Language.ToString();
     }
 

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: HollowcapSentinel
   m_EditorClassIdentifier: 
-  EnemyClass: Hollowcap Sentinel
+  EnemyClass: 27
+  EnemyName: Hollowcap Sentinel
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 250

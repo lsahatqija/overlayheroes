@@ -60,7 +60,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     internal System.Numerics.BigInteger EssenceReward { get; set; }
     protected float essenceMultiplier = 1.75f;
 
-    private bool IsDialogueActive => m_HeroManager != null && m_HeroManager.IsDialogueActive;
+    internal bool IsDialogueActive => m_HeroManager != null && m_HeroManager.IsDialogueActive;
 
     private sealed class PendingCast
     {
@@ -92,7 +92,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void AdvanceCombat(float seconds)
     {
-        if (!IsInitialized || !IsAlive || IsDialogueActive)
+        if (!IsInitialized || !IsAlive || IsDialogueActive || m_GameManager?.CurrentGameState == GameState.Reward)
             return;
 
         bool wasRecovering = castTime < recoveryUntil;

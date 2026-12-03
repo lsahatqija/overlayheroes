@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: DummyData
   m_EditorClassIdentifier: 
-  EnemyClass: Training Dummy
+  EnemyClass: 1
+  EnemyName: Training Dummy
   EnemyType: 0
   abilities: []
   positionPreference: 1

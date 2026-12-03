@@ -21,6 +21,7 @@ public class GameSettings : MonoBehaviour
         if (gameSettings != null)
         {
             gameSettings = Instantiate(gameSettings);
+            CurrentDialogueMode = gameSettings.Dialogue = (DialogueMode)Mathf.Clamp(PlayerPrefs.GetInt(nameof(DialogueMode), (int)gameSettings.Dialogue), 0, 2);
             int saved = PlayerPrefs.GetInt(LevelingPreference, (int)gameSettings.Leveling);
             if (saved >= (int)LevelingMethod.Manual && saved <= (int)LevelingMethod.Automatic)
                 gameSettings.Leveling = (LevelingMethod)saved;
@@ -66,12 +67,15 @@ public class GameSettings : MonoBehaviour
         gameSettings.SaveSettings();
     }
 
-    public void SetDialogueEnabled(bool enabled)
+    public static DialogueMode CurrentDialogueMode { get; private set; } = DialogueMode.Full;
+
+    public void SetDialogueMode(DialogueMode mode)
     {
         if (gameSettings == null) return;
-        gameSettings.DialogueEnabled = enabled;
-        gameSettings.SaveSettings();
-        RuntimeEvents.DialogueToggled.Publish(enabled);
+        CurrentDialogueMode = gameSettings.Dialogue = mode;
+        PlayerPrefs.SetInt(nameof(DialogueMode), (int)mode);
+        PlayerPrefs.Save();
+        RuntimeEvents.DialogueModeChanged.Publish(mode);
     }
 
     public void SetLevelingMethod(LevelingMethod method)

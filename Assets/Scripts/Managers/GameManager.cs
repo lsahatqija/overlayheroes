@@ -25,6 +25,12 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     Guid pendingEncounter;
     Guid activeEncounter;
     float waveSecondsRemaining;
+    WaveRewardQuality activeReward;
+    float rewardSecondsRemaining;
+    float restDialogueSecondsRemaining;
+    LevelSO restDialogueLevel;
+    RestDialogueContext restContext;
+    public WaveRewardQuality PendingReward { get; private set; }
 
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
@@ -34,7 +40,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
     internal bool IsEncounterResting => waitingForNextWave ||
-        CurrentGameState == GameState.Victory || CurrentGameState == GameState.Resting;
+        CurrentGameState == GameState.Victory || CurrentGameState == GameState.Reward || CurrentGameState == GameState.Resting;
     internal bool CanCommitWave(Guid encounter) => encounter != Guid.Empty && encounter == pendingEncounter &&
         encounterLifetime == EncounterLifetime.Spawning &&
         (CurrentGameState == GameState.Fight || CurrentGameState == GameState.Victory ||
@@ -56,11 +62,24 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (activeEncounter == encounter && CurrentGameState == GameState.Fight)
         {
             EncounterLog.Spawn(m_LevelManager, m_EnemyManager.GetEnemyList());
-            m_EnemyManager.PublishSpawned();
+            LevelSO level = m_LevelManager.GetCurrentLevel();
+            if (m_LevelManager.inBossWave)
+            {
+                m_HeroManager.DialogueCoordinator?.Play(level, DialogueTrigger.BossSpawned,
+                    m_LevelManager.NewGamePlusCycle, m_EnemyManager.GetEnemyList());
+                RuntimeEvents.BossSpawned.PublishSafely(level, Debug.LogException);
+            }
+            if (activeEncounter == encounter && CurrentGameState == GameState.Fight)
+                m_EnemyManager.PublishSpawned();
         }
     }
 
     internal EconomyManager Economy => m_EconomyManager;
+
+    internal bool PlayHeroQuip(DialogueTrigger trigger, Hero hero) =>
+        m_HeroManager?.DialogueCoordinator?.Play(
+            m_LevelManager != null && m_LevelManager.zones.Count > 0 ? m_LevelManager.GetCurrentLevel() : null,
+            trigger, m_LevelManager?.NewGamePlusCycle ?? 0, triggerHero: hero) == true;
 
     protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
     {
@@ -83,6 +102,35 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (encounterLifetime != EncounterLifetime.Preparing || m_HeroManager.IsDialogueActive)
             return;
 
+        if (CurrentGameState == GameState.Reward)
+        {
+            rewardSecondsRemaining -= elapsed;
+            if (rewardSecondsRemaining <= 0f)
+                BeginRest();
+            return;
+        }
+
+        if (CurrentGameState == GameState.Resting && restDialogueLevel != null)
+        {
+            float untilDialogue = restDialogueSecondsRemaining;
+            restDialogueSecondsRemaining -= elapsed;
+            if (restDialogueSecondsRemaining <= 0f && waveSecondsRemaining >= untilDialogue)
+            {
+                LevelSO level = restDialogueLevel;
+                restDialogueLevel = null;
+                Guid encounterAtRest = pendingEncounter;
+                m_HeroManager.DialogueCoordinator?.Play(level, DialogueTrigger.Rest, m_LevelManager.NewGamePlusCycle,
+                    restAfter: restContext);
+                if (pendingEncounter != encounterAtRest)
+                    return;
+                if (m_HeroManager.IsDialogueActive)
+                {
+                    waveSecondsRemaining -= untilDialogue;
+                    return;
+                }
+            }
+        }
+
         waveSecondsRemaining -= elapsed;
         if (waveSecondsRemaining > 0f)
             return;
@@ -98,9 +146,33 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         }
 
         if (wave != null && m_EnemyManager.TrySpawnWave(wave, encounter))
+        {
+            activeReward = wave.RewardQuality;
             ActivateWave(encounter);
+        }
         else if (CanCommitWave(encounter))
             SkipFailedWave(wave, encounter);
+    }
+
+    public void SkipReward()
+    {
+        if (CurrentGameState != GameState.Reward || PendingReward == WaveRewardQuality.None)
+            return;
+        rewardSecondsRemaining = 0f;
+        if (!m_HeroManager.IsDialogueActive)
+            BeginRest();
+    }
+
+    private void BeginRest()
+    {
+        PendingReward = WaveRewardQuality.None;
+        restDialogueSecondsRemaining = Constants.REST_DIALOGUE_SECONDS;
+        Guid encounterAtRest = pendingEncounter;
+        SetPartyResting(true);
+        if (pendingEncounter != encounterAtRest)
+            return;
+        EncounterLog.Add(EncounterEvent.Progress, "The party is resting.");
+        RequestGameStateChange(GameState.Resting);
     }
 
     private Guid ScheduleWave(EnemyWave wave, float delay)
@@ -138,6 +210,10 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         activeEncounter = Guid.Empty;
         encounterLifetime = EncounterLifetime.Cancelled;
         waveSecondsRemaining = 0f;
+        rewardSecondsRemaining = 0f;
+        PendingReward = WaveRewardQuality.None;
+        restDialogueLevel = null;
+        m_HeroManager?.DialogueCoordinator?.Cancel();
         if (waitingForNextWave)
             SetPartyResting(false);
     }
@@ -290,9 +366,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
             CurrentGameState != GameState.Fight || waitingForNextWave)
             return;
 
-        SetPartyResting(true);
-        if (activeEncounter != encounter || CurrentGameState != GameState.Fight)
-            return;
+        waitingForNextWave = true;
         RequestGameStateChange(GameState.Victory);
         if (activeEncounter != encounter || CurrentGameState != GameState.Victory)
             return;
@@ -301,9 +375,17 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         encounterLifetime = EncounterLifetime.Completed;
         EncounterLog.Add(EncounterEvent.Progress, m_LevelManager.inBossWave
             ? "Boss encounter cleared." : $"Wave {m_LevelManager.curWaveInLevel + 1} cleared.");
-        EncounterLog.Add(EncounterEvent.Progress, "The party is resting.");
+        bool bossDefeated = m_LevelManager.inBossWave;
+        restContext = bossDefeated ? RestDialogueContext.BossWave : RestDialogueContext.OrdinaryWave;
+        LevelSO completedLevel = m_LevelManager.GetCurrentLevel();
+        WaveRewardQuality reward = activeReward;
+        m_HeroManager.DialogueCoordinator?.RecordCompletedWave();
+        if (bossDefeated)
+            m_HeroManager.DialogueCoordinator?.Play(completedLevel, DialogueTrigger.BossDefeated, m_LevelManager.NewGamePlusCycle);
+        if (CurrentGameState != GameState.Victory || encounterLifetime != EncounterLifetime.Completed)
+            return;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
-        ScheduleFollowingWave(result, true);
+        ScheduleFollowingWave(result, true, reward);
     }
 
     private void SkipFailedWave(EnemyWave wave, Guid encounter)
@@ -321,58 +403,52 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         ScheduleFollowingWave(result, false);
     }
 
-    private void ScheduleFollowingWave(ProgressionResult result, bool defeated)
+    private void ScheduleFollowingWave(ProgressionResult result, bool defeated,
+        WaveRewardQuality reward = WaveRewardQuality.None)
     {
         LevelSO completedLevel = m_LevelManager.zones[result.CompletedEncounter.Zone].levels[result.CompletedEncounter.Level];
-        switch (result.Step)
+        bool zoneCompleted = result.Step == ProgressionStep.ZoneCompleted || result.Step == ProgressionStep.CycleCompleted;
+        bool levelCompleted = zoneCompleted || result.Step == ProgressionStep.LevelCompleted;
+        float delay = result.Step switch
         {
-            case ProgressionStep.OrdinaryWave:
-                ScheduleWave(m_LevelManager.GetCurrentWave(), progressionDelays.betweenWaves);
-                if (defeated)
-                    RuntimeEvents.WaveCompleted.PublishSafely(completedLevel, Debug.LogException);
-                break;
-            case ProgressionStep.BossWave:
-                EnemyWave boss = m_LevelManager.GetCurrentWave();
-                Guid bossEncounter = ScheduleWave(boss, progressionDelays.beforeBoss);
-                if (defeated)
-                    RuntimeEvents.WaveCompleted.PublishSafely(completedLevel, Debug.LogException);
-                if (boss != null && pendingEncounter == bossEncounter)
-                    RuntimeEvents.BossSpawned.PublishSafely(completedLevel, Debug.LogException);
-                break;
-            case ProgressionStep.LevelCompleted:
-                ScheduleNextLevel(completedLevel, false, defeated);
-                break;
-            case ProgressionStep.ZoneCompleted:
-                ScheduleNextLevel(completedLevel, true, defeated);
-                break;
-            case ProgressionStep.CycleCompleted:
-                if (defeated)
-                {
-                    EncounterLog.Add(EncounterEvent.Progress, $"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
-                    Logging.Instance.Log($"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
-                }
-                ScheduleNextLevel(completedLevel, true, defeated);
-                break;
+            ProgressionStep.BossWave => progressionDelays.beforeBoss,
+            ProgressionStep.LevelCompleted => progressionDelays.betweenLevels,
+            ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted => progressionDelays.betweenZones,
+            _ => progressionDelays.betweenWaves
+        };
+        Guid nextEncounter = ScheduleWave(m_LevelManager.GetCurrentWave(), delay);
+        if (!defeated)
+        {
+            restDialogueLevel = null;
+            BeginRest();
+            return;
         }
-    }
 
-    void ScheduleNextLevel(LevelSO completedLevel, bool zoneCompleted, bool defeated)
-    {
-        Guid nextEncounter = ScheduleWave(m_LevelManager.GetCurrentWave(),
-            zoneCompleted ? progressionDelays.betweenZones : progressionDelays.betweenLevels);
-        if (defeated)
+        restDialogueLevel = completedLevel;
+        PendingReward = reward;
+        rewardSecondsRemaining = reward == WaveRewardQuality.None ? Constants.EMPTY_REWARD_SECONDS : Constants.REWARD_SECONDS;
+        RequestGameStateChange(GameState.Reward);
+        if (pendingEncounter != nextEncounter)
+            return;
+
+        if (!levelCompleted)
         {
-            EncounterLog.Add(EncounterEvent.Progress, $"{EncounterLogEntry.Safe(completedLevel.LevelName)} cleared.");
-            if (zoneCompleted)
-                EncounterLog.Add(EncounterEvent.Progress, "Zone cleared.");
-            RuntimeEvents.BossDefeated.PublishSafely(completedLevel, Debug.LogException);
-            RuntimeEvents.LevelCompleted.PublishSafely(completedLevel, Debug.LogException);
-            if (zoneCompleted)
-                RuntimeEvents.ZoneCompleted.PublishSafely(Unit.Value, Debug.LogException);
+            RuntimeEvents.WaveCompleted.PublishSafely(completedLevel, Debug.LogException);
+            return;
         }
-        if (pendingEncounter == nextEncounter &&
-            (CurrentGameState == GameState.Victory || (!defeated && CurrentGameState == GameState.Fight)))
-            RequestGameStateChange(GameState.Resting);
+
+        if (result.Step == ProgressionStep.CycleCompleted)
+        {
+            EncounterLog.Add(EncounterEvent.Progress, $"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
+            Logging.Instance.Log($"Campaign completed. Starting NG+ {m_LevelManager.NewGamePlusCycle}.");
+        }
+        EncounterLog.Add(EncounterEvent.Progress, $"{EncounterLogEntry.Safe(completedLevel.LevelName)} cleared.");
+        if (zoneCompleted)
+            EncounterLog.Add(EncounterEvent.Progress, "Zone cleared.");
+        RuntimeEvents.BossDefeated.PublishSafely(completedLevel, Debug.LogException);
+        RuntimeEvents.LevelCompleted.PublishSafely(completedLevel, Debug.LogException);
+        if (zoneCompleted)
+            RuntimeEvents.ZoneCompleted.PublishSafely(Unit.Value, Debug.LogException);
     }
 
     public void LevelCompleted(object parameter)
@@ -453,7 +529,9 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 return newState == GameState.Menu || newState == GameState.Resting;
             case GameState.Victory:
                 return newState == GameState.Menu || newState == GameState.Fight ||
-                    newState == GameState.Resting || newState == GameState.Defeat;
+                    newState == GameState.Reward || newState == GameState.Resting || newState == GameState.Defeat;
+            case GameState.Reward:
+                return newState == GameState.Resting || newState == GameState.Menu || newState == GameState.Defeat;
             case GameState.Resting:
                 return newState == GameState.Menu || newState == GameState.Fight || newState == GameState.Defeat;
         }
@@ -485,6 +563,7 @@ public enum GameState
     Fight,      // game is in progress, there are heroes and enemies on the field
     Defeat,     // all heroes are dead, game over
     Victory,    // all enemies are dead, level completed
-    Resting,    // between zones, heroes can rest and recover, and the player can itemize in a relaxed state
+    Resting,
+    Reward,
 }
 }

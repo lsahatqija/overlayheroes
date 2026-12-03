@@ -16,6 +16,5 @@ MonoBehaviour:
   CharacterSize: 0.7
   Volume: 1
   AFKMode: 0
-  DialogueEnabled: 1
-  QuipsEnabled: 1
+  Dialogue: 2
   Language: 0

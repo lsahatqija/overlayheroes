@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: Hellhound
   m_EditorClassIdentifier: 
-  EnemyClass: Hellhound
+  EnemyClass: 23
+  EnemyName: Hellhound
   EnemyType: 0
   baseStats:
     s_MaximumHealth: 75

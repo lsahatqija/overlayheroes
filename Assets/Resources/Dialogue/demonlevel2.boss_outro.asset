@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: demonlevel2.boss_outro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: demonlevel2.boss_outro
+  Trigger: 1
+  RequireLevelReference: 1
+  RestAfter: 0
+  Quip: 0
+  Repeat: 3
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1013
+      DialogueId: dialogue.unkeyed.boss_outro
+      RightPortrait: 1
+      EncounterOutro: 1
+      DialogueTextKey: 
+      DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
+      DialogueText: "The shell\u2026 shatters\u2026"
+    Replies:
+    - SpeakerId: 0
+      DialogueId: 
+      RightPortrait: 0
+      EncounterOutro: 0
+      DialogueTextKey: 
+      DialoguePortrait: {fileID: 0}
+      DialogueText: 

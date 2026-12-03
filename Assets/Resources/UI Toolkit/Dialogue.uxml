@@ -1,15 +1,19 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="dialogue-root">
-    <ui:VisualElement name="dialogueBox" class="dialogue-box">
-      <ui:Label name="speaker" class="dialogue-speaker" />
-      <ui:Label name="dialogueText" class="dialogue-line" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Resources/UI%20Toolkit/OverlayTheme.uss?fileID=7433441132597879392&amp;guid=96a876a951db46248be8b12e8bcb9713&amp;type=3#OverlayTheme"/>
+    <ui:VisualElement name="root" class="dialogue-root" style="display: flex; visibility: visible;">
+        <ui:VisualElement name="dialogueBox" class="dialogue-box" style="opacity: 1;">
+            <ui:Label name="speaker" text="" class="dialogue-speaker" style="font-size: 22px;"/>
+            <ui:Label name="dialogueText" view-data-key="" text="" class="dialogue-line" style="font-size: 20px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="leftPortraitFrame" class="dialogue-portrait dialogue-left portrait-frame" style="top: 10px; left: 75px;">
+            <ui:VisualElement class="portrait-background">
+                <ui:VisualElement name="leftPortrait" class="portrait-image"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="rightPortraitFrame" class="dialogue-portrait dialogue-right portrait-frame" style="top: 10px; right: 75px;">
+            <ui:VisualElement class="portrait-background">
+                <ui:VisualElement name="rightPortrait" class="portrait-image"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="leftPortraitFrame" class="dialogue-portrait dialogue-left portrait-frame">
-      <ui:VisualElement class="portrait-background"><ui:VisualElement name="leftPortrait" class="portrait-image" /></ui:VisualElement>
-    </ui:VisualElement>
-    <ui:VisualElement name="rightPortraitFrame" class="dialogue-portrait dialogue-right portrait-frame">
-      <ui:VisualElement class="portrait-background"><ui:VisualElement name="rightPortrait" class="portrait-image" /></ui:VisualElement>
-    </ui:VisualElement>
-  </ui:VisualElement>
 </ui:UXML>

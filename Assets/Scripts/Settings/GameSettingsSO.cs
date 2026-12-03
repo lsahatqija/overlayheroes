@@ -11,8 +11,7 @@ public class GameSettingsSO : ScriptableObject
     public float Volume = 1f;
     public float SoundsVolume = 1f;
     public bool AFKMode = false;
-    public bool DialogueEnabled = true;
-    public bool QuipsEnabled = true;
+    public DialogueMode Dialogue = DialogueMode.Full;
 
     public LevelingMethod Leveling = LevelingMethod.Manual;
     [Min(.01f)] public float EnemyDifficulty = 1f;

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: DemonSorcerer
   m_EditorClassIdentifier: 
-  EnemyClass: Sorcerer
+  EnemyClass: 18
+  EnemyName: Sorcerer
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 150

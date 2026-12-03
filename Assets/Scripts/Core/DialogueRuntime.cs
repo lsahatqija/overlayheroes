@@ -44,6 +44,14 @@ namespace OverlayHeroes.Dialogue
             if (!Current.HasValue) ShowNext();
         }
 
+        public void EnqueueRange(IReadOnlyList<DialogueLine<TPortrait>> lines)
+        {
+            for (int i = 0; i < lines.Count; i++)
+                queue.Enqueue(lines[i]);
+            if (queue.Count > 0 && !Current.HasValue)
+                ShowNext();
+        }
+
         public void Advance()
         {
             if (Current.HasValue) ShowNext();

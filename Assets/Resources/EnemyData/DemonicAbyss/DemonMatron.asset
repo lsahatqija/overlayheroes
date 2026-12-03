@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: DemonMatron
   m_EditorClassIdentifier: 
-  EnemyClass: Matron
+  EnemyClass: 20
+  EnemyName: Matron
   EnemyType: 2
   baseStats:
     s_MaximumHealth: 750

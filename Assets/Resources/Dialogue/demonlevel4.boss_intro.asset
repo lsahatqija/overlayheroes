@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: demonlevel4.boss_intro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: demonlevel4.boss_intro
+  RequireLevelReference: 1
+  Trigger: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1022
+      DialogueId: dialogue.unkeyed.boss_intro
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
+      DialogueText: "Heeheehee\u2014skin! I smell your skin! It will look perfect on
+        me!"
+    Replies:
+    - SpeakerId: 5
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "You\u2019ll feed the soil, not your madness"
+    - SpeakerId: 8
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: The stone will grind you down, scrap by scrap
+    - SpeakerId: 6
+      DialogueId: dialogue.unkeyed.hero_reply
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "Try to touch me, and I\u2019ll carve first"

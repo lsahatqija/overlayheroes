@@ -47,26 +47,12 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 06d78998c6408e942a4cea6ef0e1ec7a, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
-  BossIntro:
-    TalkerName: Matron
-    DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
-    DialogueText: My brood feasts on your screams!
-  HeroIntroReply:
-  - TalkerName: Ranger
-    DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-    DialogueText: Your spawn will burn with you
-  - TalkerName: Warden
-    DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
-    DialogueText: No brood outlasts the hammer of stone
-  - TalkerName: Cleric
-    DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
-    DialogueText: The Mother shelters us from your brood
-  BossOutro:
-    TalkerName: Matron
-    DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
-    DialogueText: "Children\u2026 scatter\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: efc0d2383efb4c03bd4ac73fa5cd9b21, type: 2}
+  - {fileID: 11400000, guid: 43f5bab826d14f9090d26ae135d2a402, type: 2}

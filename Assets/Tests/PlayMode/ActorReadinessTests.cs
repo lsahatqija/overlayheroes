@@ -41,18 +41,18 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(levels, "progression", new CampaignProgression(new List<IReadOnlyList<int>> { new[] { 1 } }));
 
             var heroHost = Root("Heroes", false);
-            heroes = heroHost.AddComponent<HeroManager>();
             var heroPositions = heroHost.AddComponent<HeroSpawnPositionService>();
             heroSlots = CreateSlots(heroPositions);
-            ((Sisus.Init.IInitializable<GameSettings, HeroSpawnPositionService>)heroes).Init(settings, heroPositions);
+            heroes = Sisus.Init.AddComponentExtensions.AddComponent<HeroManager, GameSettings, HeroSpawnPositionService>(
+                heroHost, settings, heroPositions);
             heroHost.SetActive(true);
             heroes.InitializeHeroManager(2, game);
 
             var enemyHost = Root("Enemies", false);
-            enemies = enemyHost.AddComponent<EnemyManager>();
             var enemyPositions = enemyHost.AddComponent<EnemySpawnPositionService>();
             enemySlots = CreateSlots(enemyPositions);
-            ((Sisus.Init.IInitializable<GameSettings, EnemySpawnPositionService>)enemies).Init(settings, enemyPositions);
+            enemies = Sisus.Init.AddComponentExtensions.AddComponent<EnemyManager, GameSettings, EnemySpawnPositionService>(
+                enemyHost, settings, enemyPositions);
             enemyHost.SetActive(true);
             enemies.InitializeEnemyManager(2, game);
 
@@ -136,6 +136,9 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
 
             RuntimeEvents.EnemyPartyWiped.Publish(first);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            tick.Invoke(game, new object[] { 1f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
             tick.Invoke(game, new object[] { 7f });
             RuntimeEvents.EnemyPartyWiped.Publish(first);
             game.ResetGame();
@@ -214,6 +217,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(completedWaves, Is.EqualTo(1));
 
             LogAssert.Expect(LogType.Warning, "First level: Boss wave failed to spawn any ready enemies and was skipped.");
+            Tick(1f);
             Tick(7f);
             Assert.That(levels.currentLevelInZone, Is.EqualTo(1));
             Assert.That(levels.GetLevelsCompleted(), Is.Zero);
@@ -547,11 +551,12 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(sprite.sprite, Is.SameAs(ascending));
             Assert.That(hero.CombatantState.Health, Is.EqualTo(health));
             Assert.That(hero.CombatantState.Stamina, Is.EqualTo(stamina));
-            Assert.That(statuses.HasAnyActiveStatus, Is.False);
+            Assert.That(statuses.HasAnyActiveStatus, Is.True);
 
             Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
             dialogue.Queue.Skip();
             yield return new WaitUntil(() => effects == 1);
+            Assert.That(statuses.HasAnyActiveStatus, Is.False);
             Assert.That(hero.IsAscending, Is.True);
             Assert.That(sprite.sprite, Is.SameAs(ascending));
             yield return new WaitForSeconds(.35f);
@@ -781,6 +786,8 @@ namespace OverlayHeroes.Phase0.Tests
         {
             Hero template = Template<Hero>("Resting hero");
             var data = Asset<HeroData>();
+            data.HeroClass = HeroClass.Knight;
+            data.HeroName = "Resting Knight";
             data.heroAttributes = new Attributes();
             data.baseStats = Stats();
             var authored = Asset<Ability>();
@@ -801,7 +808,11 @@ namespace OverlayHeroes.Phase0.Tests
             state.UpdateBaseStatsAndResources(stats, 20f, 10f);
 
             var enemy = EnemyTemplate("Next wave", 1);
-            var wave = new EnemyWave { m_Enemies = new List<GameObject> { enemy.gameObject } };
+            var wave = new EnemyWave
+            {
+                m_Enemies = new List<GameObject> { enemy.gameObject },
+                RewardQuality = WaveRewardQuality.Common
+            };
             var level = Asset<LevelSO>();
             level.preBossWaveCount = 2;
             level.Waves = new List<EnemyWave> { wave, wave };
@@ -809,6 +820,7 @@ namespace OverlayHeroes.Phase0.Tests
             var zone = Asset<ZoneSO>();
             zone.levels = new List<LevelSO> { level };
             Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            SetField(game, "progressionDelays", new ProgressionPresentationDelays { betweenWaves = 3.25f });
             game.RequestGameStateChange(GameState.Menu);
             game.StartGame(hero);
 
@@ -819,19 +831,49 @@ namespace OverlayHeroes.Phase0.Tests
 
             tickWave.Invoke(game, new object[] { 5f });
             DefeatWaveEnemy();
+            Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Normal));
+            Assert.That(retired.Activity, Is.EqualTo(CombatActivity.Normal));
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            Assert.That(game.PendingReward, Is.EqualTo(WaveRewardQuality.Common));
+            tickWave.Invoke(game, new object[] { 4f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            game.SkipReward();
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
             Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Resting));
             Assert.That(retired.Activity, Is.EqualTo(CombatActivity.Resting));
-            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Victory));
             float retiredStamina = retiredState.Stamina;
             heroes.DismissHeroFromParty(retired);
             tickActor.Invoke(retired, new object[] { 5f });
             Assert.That(retiredState.Stamina, Is.EqualTo(retiredStamina));
             Assert.That(retired.IsAlive, Is.False);
 
-            var dialogue = Root("Dialogue", false).AddComponent<DialogueCoordinatorService>();
-            ((Sisus.Init.IInitializable<HeroManager>)dialogue).Init(heroes);
-            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
-                new LocalizedText("test.line"), null, false));
+            AuthoredDialogueLine Line(string text) => new AuthoredDialogueLine
+            {
+                SpeakerId = DialogueSpeaker.HeroKnight, DialogueText = text
+            };
+            DialogueAsset conversation = Asset<DialogueAsset>();
+            conversation.IsActive = true;
+            conversation.Id = "test.rest";
+            conversation.Trigger = DialogueTrigger.Rest;
+            conversation.Exchanges = new List<DialogueExchange>
+                {
+                    new DialogueExchange { Opening = Line("First"), Replies = new List<AuthoredDialogueLine> { Line("Reply") } },
+                    new DialogueExchange { Opening = Line("Last") }
+                };
+            var dialogueHost = Root("Dialogue", false);
+            var dialogue = Sisus.Init.AddComponentExtensions.AddComponent<DialogueCoordinatorService, HeroManager>(dialogueHost, heroes);
+            SetField(dialogue, "catalog", new[] { conversation });
+            dialogueHost.SetActive(true);
+            tickWave.Invoke(game, new object[] { 1f });
+            Assert.That(dialogue.Queue.IsActive, Is.False);
+            tickWave.Invoke(game, new object[] { 1f });
+            Assert.That(dialogue.Queue.Current.Value.Text.EnglishFallback, Is.EqualTo("First"));
+            Assert.That(dialogue.Queue.Current.Value.Speaker.EnglishFallback, Is.EqualTo(data.HeroName));
+            Assert.That(dialogue.Queue.Current.Value.Speaker.Key, Is.EqualTo("hero.knight.name"));
+            typeof(DialogueCoordinatorService).GetMethod("AdvanceDialogue", flags).Invoke(dialogue, new object[] { 6f });
+            Assert.That(dialogue.Queue.Current.Value.Text.EnglishFallback, Is.EqualTo("Reply"));
+            dialogue.Queue.Advance();
+            Assert.That(dialogue.Queue.Current.Value.Text.EnglishFallback, Is.EqualTo("Last"));
             tickActor.Invoke(hero, new object[] { 10f });
             tickWave.Invoke(game, new object[] { 10f });
             Assert.That(state.Health, Is.EqualTo(20f));
@@ -848,10 +890,25 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(OwnedAbility(hero).isUseable, Is.True);
             Assert.That(enemies.m_Enemies, Is.Empty);
 
-            tickWave.Invoke(game, new object[] { 6f });
+            tickWave.Invoke(game, new object[] { .25f });
             Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
             Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Normal));
+
+            DefeatWaveEnemy();
+            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
+                new LocalizedText("test.reward"), null, false));
+            dialogue.Queue.Skip();
+            tickWave.Invoke(game, new object[] { 4f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            game.SkipReward();
+            tickWave.Invoke(game, new object[] { 2f });
+            Assert.That(dialogue.Queue.IsActive, Is.True);
+            typeof(GameManager).GetMethod("OnDisable", flags).Invoke(game, null);
+            Assert.That(dialogue.Queue.IsActive, Is.False);
+            tickWave.Invoke(game, new object[] { 30f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
             yield return null;
         }
 

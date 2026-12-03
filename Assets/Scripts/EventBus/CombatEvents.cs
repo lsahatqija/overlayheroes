@@ -67,6 +67,6 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<TarotCard> TarotCardInspect = new Signal<TarotCard>();
         public static readonly Signal<Unit> ToggleGameVisibility = new Signal<Unit>();
         public static readonly Signal<float> CharacterSizeChanged = new Signal<float>();
-        public static readonly Signal<bool> DialogueToggled = new Signal<bool>();
+        public static readonly Signal<DialogueMode> DialogueModeChanged = new Signal<DialogueMode>();
     }
 }

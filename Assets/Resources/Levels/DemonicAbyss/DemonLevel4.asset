@@ -45,27 +45,12 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 386596a185f2486468f7348b507660aa, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
-  BossIntro:
-    TalkerName: Flesh Harvester
-    DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
-    DialogueText: "Heeheehee\u2014skin! I smell your skin! It will look perfect on
-      me!"
-  HeroIntroReply:
-  - TalkerName: Ranger
-    DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-    DialogueText: "You\u2019ll feed the soil, not your madness"
-  - TalkerName: Warden
-    DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
-    DialogueText: The stone will grind you down, scrap by scrap
-  - TalkerName: Rogue
-    DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-    DialogueText: "Try to touch me, and I\u2019ll carve first"
-  BossOutro:
-    TalkerName: Flesh Harvester
-    DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
-    DialogueText: "Split me, carve me, hahahaha\u2014ohhh\u2026 empty\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: a295df1315ba472da21e3c015f246e52, type: 2}
+  - {fileID: 11400000, guid: aa56788b45cc44fdbd58be6063612104, type: 2}

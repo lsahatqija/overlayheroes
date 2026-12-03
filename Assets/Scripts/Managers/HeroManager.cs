@@ -19,7 +19,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public List<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
     internal DialogueCoordinatorService DialogueCoordinator { get; set; }
-    internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.Queue?.IsActive == true;
+    internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.BlocksGameplay;
     Transform m_HeroContainer;
     [SerializeField] List<Transform> m_heroSlots;
     IEnumerator partyMovement;
@@ -129,7 +129,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
 
         m_Party.Add(hero);
-        if (m_GameManager.IsEncounterResting)
+        if (m_GameManager.CurrentGameState == GameState.Resting)
             hero.SetEncounterResting(true);
         OrderHeroes();
 
@@ -263,15 +263,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public void SetKillQuip(DamageInfo damageInfo)
     {
-        if (Random.Range(0f, 1f) > Constants.QUIP_CHANCE)
-            return;
-
-        if (damageInfo == null)
-            return;
-        if (damageInfo.Attacker is Hero hero && hero != null && m_Party.Contains(hero))
-        {
+        if (damageInfo?.Attacker is Hero hero && hero != null && hero.IsAlive && m_Party.Contains(hero) &&
+            !m_GameManager.PlayHeroQuip(DialogueTrigger.EnemyKill, hero) && Random.value < Constants.QUIP_CHANCE)
             hero.SetQuipText(hero.GetHeroData().killQuip);
-        }
     }
 
     public bool IsHeroInParty(HeroClass heroClass)

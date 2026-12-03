@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: demonlevel1.boss_outro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: demonlevel1.boss_outro
+  Trigger: 1
+  RequireLevelReference: 1
+  RestAfter: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1020
+      DialogueId: dialogue.unkeyed.boss_outro
+      RightPortrait: 1
+      EncounterOutro: 1
+      DialogueTextKey: 
+      DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
+      DialogueText: "Children\u2026 scatter\u2026"
+    Replies: []

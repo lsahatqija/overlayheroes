@@ -56,26 +56,12 @@ MonoBehaviour:
   preBossWaveCount: 10
   bossWave:
     IsBossWave: 1
+    RewardQuality: 3
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: f284887b82ab66545868f4c5d7df013a, type: 3}
     - {fileID: 1464232234106250975, guid: f284887b82ab66545868f4c5d7df013a, type: 3}
-  BossIntro:
-    TalkerName: Death Knight
-    DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
-    DialogueText: "I am death armored in steel \u2014 who dares defy me?"
-  HeroIntroReply:
-  - TalkerName: Knight
-    DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
-    DialogueText: "I\u2019ll break your shield of lies"
-  - TalkerName: Cleric
-    DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
-    DialogueText: You wear death, but it does not belong to you
-  - TalkerName: Rogue
-    DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-    DialogueText: "Heavy armor won\u2019t save a hollow heart"
-  BossOutro:
-    TalkerName: Death Knight
-    DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
-    DialogueText: "Chains\u2026 drag me down again\u2026"
+  Conversations:
+  - {fileID: 11400000, guid: 6e34afcd2d7643f08db789c6e5c3f2b5, type: 2}
+  - {fileID: 11400000, guid: c06dc6fb88774afd965006f12384c7ae, type: 2}

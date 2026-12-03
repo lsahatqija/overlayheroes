@@ -88,5 +88,8 @@ crashlytics-build.properties
 !Assets/Scripts/Items/ItemAffixAsset.cs.meta
 !Assets/Scripts/Items/ItemCatalogAsset.cs.meta
 !Assets/Scripts/ActorPresentation.cs.meta
+!Assets/Scripts/Level/DialogueAsset.cs.meta
+!Assets/Resources/Dialogue.meta
+!Assets/Resources/Dialogue/*.asset.meta
 
 /.agents/skills
