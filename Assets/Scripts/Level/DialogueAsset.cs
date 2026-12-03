@@ -47,24 +47,60 @@ public sealed class DialogueExchange
     public List<AuthoredDialogueLine> Replies = new List<AuthoredDialogueLine>();
 }
 
+public enum DialogueSpeaker
+{
+    None = 0,
+    HeroBattlebard = (int)HeroClass.Battlebard,
+    HeroCleric = (int)HeroClass.Cleric,
+    HeroHerald = (int)HeroClass.Herald,
+    HeroKnight = (int)HeroClass.Knight,
+    HeroRanger = (int)HeroClass.Ranger,
+    HeroRogue = (int)HeroClass.Rogue,
+    HeroSorceress = (int)HeroClass.Sorceress,
+    HeroWarden = (int)HeroClass.Warden,
+    EnemyTrainingDummy = 1000 + (int)EnemyClass.TrainingDummy,
+    EnemyWraith = 1000 + (int)EnemyClass.Wraith,
+    EnemySkeletonSoldier = 1000 + (int)EnemyClass.SkeletonSoldier,
+    EnemySkeletonArcher = 1000 + (int)EnemyClass.SkeletonArcher,
+    EnemyAcolyte = 1000 + (int)EnemyClass.Acolyte,
+    EnemyRevenantKing = 1000 + (int)EnemyClass.RevenantKing,
+    EnemyNecromancer = 1000 + (int)EnemyClass.Necromancer,
+    EnemyLich = 1000 + (int)EnemyClass.Lich,
+    EnemyBoneGolem = 1000 + (int)EnemyClass.BoneGolem,
+    EnemyGhoul = 1000 + (int)EnemyClass.Ghoul,
+    EnemyDeathKnight = 1000 + (int)EnemyClass.DeathKnight,
+    EnemySuccubus = 1000 + (int)EnemyClass.Succubus,
+    EnemyPossessor = 1000 + (int)EnemyClass.Possessor,
+    EnemyOverlord = 1000 + (int)EnemyClass.Overlord,
+    EnemyJailer = 1000 + (int)EnemyClass.Jailer,
+    EnemyWizard = 1000 + (int)EnemyClass.Wizard,
+    EnemyIncubus = 1000 + (int)EnemyClass.Incubus,
+    EnemySorcerer = 1000 + (int)EnemyClass.Sorcerer,
+    EnemyImp = 1000 + (int)EnemyClass.Imp,
+    EnemyMatron = 1000 + (int)EnemyClass.Matron,
+    EnemyHellKnight = 1000 + (int)EnemyClass.HellKnight,
+    EnemyFleshHarvester = 1000 + (int)EnemyClass.FleshHarvester,
+    EnemyHellhound = 1000 + (int)EnemyClass.Hellhound,
+    EnemySwampWitch = 1000 + (int)EnemyClass.SwampWitch,
+    EnemyPlagueNymph = 1000 + (int)EnemyClass.PlagueNymph,
+    EnemyPestilentCroaker = 1000 + (int)EnemyClass.PestilentCroaker,
+    EnemyHollowcapSentinel = 1000 + (int)EnemyClass.HollowcapSentinel,
+    EnemyFungalFey = 1000 + (int)EnemyClass.FungalFey,
+}
+
 [Serializable]
 public class AuthoredDialogueLine
 {
     [Tooltip("Optional localization key prefix for this line. Leave blank to derive it from the conversation ID and the line's position.")]
     public string DialogueId;
-    [Tooltip("Hero class such as hero.knight, or the EnemyClass from the speaker's enemy data.")]
-    public string SpeakerId;
-    [Tooltip("Enable for a hero speaker. A matching living hero must be in the active party. Quips require a hero speaker.")]
-    public bool IsHero;
+    [Tooltip("Choose the hero or enemy class that speaks this line.")]
+    public DialogueSpeaker SpeakerId;
+    internal bool IsHero => (int)SpeakerId > 0 && (int)SpeakerId < 1000;
     [Tooltip("Show the portrait on the right side of the main dialogue box. Leave disabled to show it on the left.")]
     public bool RightPortrait;
     [HideInInspector] public bool EncounterOutro;
-    [Tooltip("Optional localization key for the speaker name in the main dialogue box. Leave blank to use the line's key prefix followed by .speaker.")]
-    public string TalkerNameKey;
     [Tooltip("Optional localization key for the spoken text in the main dialogue box. Leave blank to use the line's key prefix followed by .text.")]
     public string DialogueTextKey;
-    [Tooltip("English speaker name shown in the main dialogue box when no localized name is found.")]
-    public string TalkerName;
     [Tooltip("Sprite shown beside the speaker's line in the main dialogue box.")]
     public Sprite DialoguePortrait;
     [TextArea, Tooltip("English line text. Used directly for quips and as the fallback in the main dialogue box. A blank line is skipped.")]

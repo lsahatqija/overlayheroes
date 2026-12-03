@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: Overlord
   m_EditorClassIdentifier: 
-  EnemyClass: Overlord
+  EnemyClass: 14
+  EnemyName: Overlord
   EnemyType: 3
   baseStats:
     s_MaximumHealth: 2500

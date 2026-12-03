@@ -21,29 +21,24 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1014
       DialogueId: dialogue.unkeyed.boss_intro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Overlord
-      TalkerName: Overlord
       DialoguePortrait: {fileID: 21300000, guid: 3026bf4c89d1ac24784e7e865b9be7de, type: 3}
       DialogueText: Bow, or be broken beneath my reign!
     Replies:
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 4
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Knight
       DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
       DialogueText: The sun bows to no tyrant
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 1
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Battlebard
       DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
       DialogueText: "Your reign will be remembered\u2026 as a bad verse."
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 3
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Herald
       DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
       DialogueText: "Your soul\u2019s reign ends at the lantern"

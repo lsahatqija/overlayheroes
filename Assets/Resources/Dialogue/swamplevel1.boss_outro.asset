@@ -21,12 +21,10 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1026
       DialogueId: dialogue.unkeyed.boss_outro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Pestilent Croaker
       EncounterOutro: 1
-      TalkerName: Pestilent Croaker
       DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
       DialogueText: "The swamp\u2026 swallows me\u2026"
     Replies: []

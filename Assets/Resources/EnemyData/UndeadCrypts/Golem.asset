@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: Golem
   m_EditorClassIdentifier: 
-  EnemyClass: Bone Golem
+  EnemyClass: 9
+  EnemyName: Bone Golem
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 250

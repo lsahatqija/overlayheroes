@@ -21,29 +21,24 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1011
       DialogueId: dialogue.unkeyed.boss_intro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Death Knight
-      TalkerName: Death Knight
       DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
       DialogueText: "I am death armored in steel \u2014 who dares defy me?"
     Replies:
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 4
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Knight
       DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
       DialogueText: "I\u2019ll break your shield of lies"
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 2
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Cleric
       DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
       DialogueText: You wear death, but it does not belong to you
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 6
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Rogue
       DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
       DialogueText: "Heavy armor won\u2019t save a hollow heart"

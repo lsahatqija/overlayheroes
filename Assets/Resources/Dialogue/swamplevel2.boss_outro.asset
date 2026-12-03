@@ -21,12 +21,10 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1025
       DialogueId: dialogue.unkeyed.boss_outro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Plague Nymph
       EncounterOutro: 1
-      TalkerName: Plague Nymph
       DialoguePortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}
       DialogueText: "Wilted\u2026 like the rest\u2026"
     Replies: []

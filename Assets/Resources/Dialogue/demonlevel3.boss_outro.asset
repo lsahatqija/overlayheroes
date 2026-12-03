@@ -21,12 +21,10 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1016
       DialogueId: dialogue.unkeyed.boss_outro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Wizard
       EncounterOutro: 1
-      TalkerName: Demon Wizard
       DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
       DialogueText: "Snuffed\u2026 by mortal hands\u2026"
     Replies: []

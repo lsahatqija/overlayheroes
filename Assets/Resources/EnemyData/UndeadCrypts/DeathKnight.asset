@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
   m_Name: DeathKnight
   m_EditorClassIdentifier: 
-  EnemyClass: Death Knight
+  EnemyClass: 11
+  EnemyName: Death Knight
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 350

@@ -786,6 +786,8 @@ namespace OverlayHeroes.Phase0.Tests
         {
             Hero template = Template<Hero>("Resting hero");
             var data = Asset<HeroData>();
+            data.HeroClass = HeroClass.Knight;
+            data.HeroName = "Resting Knight";
             data.heroAttributes = new Attributes();
             data.baseStats = Stats();
             var authored = Asset<Ability>();
@@ -846,7 +848,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             AuthoredDialogueLine Line(string text) => new AuthoredDialogueLine
             {
-                IsHero = true, SpeakerId = data.HeroClass.ToString(), DialogueText = text
+                SpeakerId = DialogueSpeaker.HeroKnight, DialogueText = text
             };
             DialogueAsset conversation = Asset<DialogueAsset>();
             conversation.IsActive = true;
@@ -865,6 +867,8 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(dialogue.Queue.IsActive, Is.False);
             tickWave.Invoke(game, new object[] { 1f });
             Assert.That(dialogue.Queue.Current.Value.Text.EnglishFallback, Is.EqualTo("First"));
+            Assert.That(dialogue.Queue.Current.Value.Speaker.EnglishFallback, Is.EqualTo(data.HeroName));
+            Assert.That(dialogue.Queue.Current.Value.Speaker.Key, Is.EqualTo("hero.knight.name"));
             typeof(DialogueCoordinatorService).GetMethod("AdvanceDialogue", flags).Invoke(dialogue, new object[] { 6f });
             Assert.That(dialogue.Queue.Current.Value.Text.EnglishFallback, Is.EqualTo("Reply"));
             dialogue.Queue.Advance();

@@ -21,30 +21,25 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1022
       DialogueId: dialogue.unkeyed.boss_intro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Flesh Harvester
-      TalkerName: Flesh Harvester
       DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
       DialogueText: "Heeheehee\u2014skin! I smell your skin! It will look perfect on
         me!"
     Replies:
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 5
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Ranger
       DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
       DialogueText: "You\u2019ll feed the soil, not your madness"
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 8
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Warden
       DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
       DialogueText: The stone will grind you down, scrap by scrap
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 6
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Rogue
       DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
       DialogueText: "Try to touch me, and I\u2019ll carve first"

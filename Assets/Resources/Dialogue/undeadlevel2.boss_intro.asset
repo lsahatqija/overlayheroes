@@ -21,29 +21,24 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1007
       DialogueId: dialogue.unkeyed.boss_intro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Necromancer
-      TalkerName: Necromancer
       DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
       DialogueText: The dead rise at my command!
     Replies:
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 3
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Herald
       DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
       DialogueText: You profane what should be preserved
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 7
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Sorceress
       DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
       DialogueText: The arcane bends to me, not you
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 4
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Knight
       DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
       DialogueText: "Then I\u2019ll cut your puppets down first"

@@ -41,7 +41,7 @@ namespace OverlayHeroes.Runtime
         {
             if (enemy == null) return;
             EnemyData data = enemy.GetEnemyData();
-            enemyClass.text = data.EnemyClass;
+            enemyClass.text = data.EnemyName;
             enemyRank.text = data.EnemyType.ToString();
             enemyTags.text = string.Join(" · ", data.enemyTags.Select(tag => tag.ToString()));
             Sprite fallback = enemy.GetComponentInChildren<SpriteRenderer>()?.sprite;

@@ -10,6 +10,8 @@ Create standalone assets with Assets > Create > Overlay Heroes > Dialogue and sa
 
 Repeat policies are always available, once per save, once per NG cycle, and a cooldown measured in completed waves. Dialogue history uses the current game's local PlayerPrefs storage.
 
+Choose the speaker class from Speaker ID on each line. Heroes are listed first, followed by enemies. The speaker name comes from Hero Data or Enemy Data, and the localization key follows the class, for example `hero.knight.name` or `enemy.bonegolem.name`. Spoken text keeps its own localization key.
+
 Authored quips can also trigger on Enemy Kill, Hero Death, Hero Ascending, Self Ascending, and Self Death. Enemy Kill uses the killer as the speaker. Hero Death and Hero Ascending let another living party member react. Self Ascending uses the ascending hero, and Self Death displays the fallen hero's first eligible line immediately. Trigger Hero can restrict which class causes the event. Existing kill, level-up, and death quips serve as fallbacks when an authored quip for that actor is unavailable.
 
 Every completed wave enters Reward before Rest. The wave's authored reward quality determines whether Reward lasts five seconds and can be skipped, or lasts one second with no presentation. Existing boss waves are marked Boss quality, and ordinary waves default to None. The future reward window can read PendingReward and call SkipReward. The existing loot economy continues to grant drops through its current path.

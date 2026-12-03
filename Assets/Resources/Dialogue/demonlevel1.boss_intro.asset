@@ -21,29 +21,24 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1020
       DialogueId: dialogue.unkeyed.boss_intro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Matron
-      TalkerName: Matron
       DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
       DialogueText: My brood feasts on your screams!
     Replies:
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 5
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Ranger
       DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
       DialogueText: Your spawn will burn with you
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 8
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Warden
       DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
       DialogueText: No brood outlasts the hammer of stone
-    - DialogueId: dialogue.unkeyed.hero_reply
-      IsHero: 1
+    - SpeakerId: 2
+      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      TalkerName: Cleric
       DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
       DialogueText: The Mother shelters us from your brood

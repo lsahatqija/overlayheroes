@@ -21,12 +21,10 @@ MonoBehaviour:
   CooldownWaves: 1
   Exchanges:
   - Opening:
+      SpeakerId: 1011
       DialogueId: dialogue.unkeyed.boss_outro
-      IsHero: 0
       RightPortrait: 1
-      SpeakerId: Death Knight
       EncounterOutro: 1
-      TalkerName: Death Knight
       DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
       DialogueText: "Chains\u2026 drag me down again\u2026"
     Replies: []

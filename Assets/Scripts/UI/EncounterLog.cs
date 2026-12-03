@@ -33,7 +33,7 @@ namespace OverlayHeroes.Runtime
             }
             else if (actor is Enemy enemy && enemy.GetEnemyData() is EnemyData enemyData)
             {
-                Name = enemyData.EnemyClass;
+                Name = enemyData.EnemyName;
                 Color = enemyData.logColor;
                 RegularEnemy = enemyData.EnemyType != EnemyRank.Boss;
             }

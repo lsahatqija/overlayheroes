@@ -9,7 +9,8 @@ namespace OverlayHeroes.Runtime
 [CreateAssetMenu(fileName = "New Enemy Data", order = 0)]
 public class EnemyData : ScriptableObject
 {
-    public string EnemyClass;
+    public EnemyClass EnemyClass;
+    public string EnemyName;
     [Tooltip("Transparent uses the Encounter Log text color.")]
     public Color logColor = Color.clear;
     public EnemyRank EnemyType;
@@ -30,6 +31,39 @@ public class EnemyData : ScriptableObject
 
 
     public List<EnemyTags> enemyTags; // e.g., Undead, Demon, Beast, etc.
+}
+
+public enum EnemyClass
+{
+    None = 0,
+    TrainingDummy = 1,
+    Wraith = 2,
+    SkeletonSoldier = 3,
+    SkeletonArcher = 4,
+    Acolyte = 5,
+    RevenantKing = 6,
+    Necromancer = 7,
+    Lich = 8,
+    BoneGolem = 9,
+    Ghoul = 10,
+    DeathKnight = 11,
+    Succubus = 12,
+    Possessor = 13,
+    Overlord = 14,
+    Jailer = 15,
+    Wizard = 16,
+    Incubus = 17,
+    Sorcerer = 18,
+    Imp = 19,
+    Matron = 20,
+    HellKnight = 21,
+    FleshHarvester = 22,
+    Hellhound = 23,
+    SwampWitch = 24,
+    PlagueNymph = 25,
+    PestilentCroaker = 26,
+    HollowcapSentinel = 27,
+    FungalFey = 28,
 }
 
 public enum EnemyRank

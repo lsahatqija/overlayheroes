@@ -11,6 +11,7 @@ namespace OverlayHeroes.Runtime
     {
         HeroManager heroManager;
         DialogueAsset[] catalog;
+        EnemyData[] enemyCatalog;
         IDisposable lineSubscription;
         IDisposable modeSubscription;
         float lineSecondsRemaining;
@@ -26,6 +27,7 @@ namespace OverlayHeroes.Runtime
         {
             this.heroManager = heroManager;
             catalog = Array.FindAll(Resources.LoadAll<DialogueAsset>("Dialogue"), asset => asset.IsActive);
+            enemyCatalog = Resources.LoadAll<EnemyData>("EnemyData");
             completedWaves = PlayerPrefs.GetInt("dialogue.completedWaves");
             Queue = new DialogueCoordinator<Sprite>(blocked => BlocksGameplay = blocked);
             lineSubscription = Queue.CurrentChanged.Subscribe(_ =>
@@ -162,13 +164,15 @@ namespace OverlayHeroes.Runtime
 
                 bool EnemyCanSpeak(AuthoredDialogueLine line)
                 {
+                    if (!TryGetEnemyClass(line, out EnemyClass enemyClass))
+                        return false;
                     if (trigger == DialogueTrigger.BossDefeated)
                         return line.EncounterOutro;
                     if (enemies == null)
                         return false;
                     foreach (Enemy enemy in enemies)
                         if (enemy != null && enemy.IsAlive &&
-                            string.Equals(enemy.GetEnemyData().EnemyClass, line.SpeakerId, StringComparison.Ordinal))
+                            enemy.GetEnemyData().EnemyClass == enemyClass)
                             return true;
                     return false;
                 }
@@ -182,7 +186,7 @@ namespace OverlayHeroes.Runtime
                         candidateQuips.Add((FindSpeaker(line, trigger, triggerHero), line.DialogueText));
                     }
                     else
-                        lines.Add(ToLine(line, entry.Id, position));
+                        lines.Add(ToLine(line, entry.Id, position, FindSpeaker(line, trigger, triggerHero)));
                 }
             }
             if (eligible.Count == 0)
@@ -227,13 +231,9 @@ namespace OverlayHeroes.Runtime
 
         Hero FindSpeaker(AuthoredDialogueLine line, DialogueTrigger trigger, Hero triggerHero)
         {
-            string speakerId = string.IsNullOrWhiteSpace(line.SpeakerId) ? line.TalkerName : line.SpeakerId;
-            if (string.IsNullOrWhiteSpace(speakerId))
+            if (!line.IsHero)
                 return null;
-            if (speakerId.StartsWith("hero.", StringComparison.OrdinalIgnoreCase))
-                speakerId = speakerId.Substring("hero.".Length);
-            if (!Enum.TryParse(speakerId, true, out HeroClass heroClass))
-                return null;
+            HeroClass heroClass = (HeroClass)line.SpeakerId;
             if (trigger == DialogueTrigger.EnemyKill || trigger == DialogueTrigger.SelfAscending ||
                 trigger == DialogueTrigger.SelfDeath)
             {
@@ -247,14 +247,35 @@ namespace OverlayHeroes.Runtime
             return null;
         }
 
-        static DialogueLine<Sprite> ToLine(AuthoredDialogueLine line, string entryId, string position)
+        static bool TryGetEnemyClass(AuthoredDialogueLine line, out EnemyClass enemyClass)
+        {
+            enemyClass = (EnemyClass)((int)line.SpeakerId - 1000);
+            return enemyClass != EnemyClass.None && Enum.IsDefined(typeof(EnemyClass), enemyClass);
+        }
+
+        DialogueLine<Sprite> ToLine(AuthoredDialogueLine line, string entryId, string position, Hero hero)
         {
             string scope = string.IsNullOrWhiteSpace(line.DialogueId) ? $"dialogue.{entryId}.{position}" : line.DialogueId;
-            string speaker = string.IsNullOrWhiteSpace(line.TalkerNameKey) ? scope + ".speaker" : line.TalkerNameKey;
             string text = string.IsNullOrWhiteSpace(line.DialogueTextKey) ? scope + ".text" : line.DialogueTextKey;
-            return new DialogueLine<Sprite>(new LocalizedText(speaker, line.TalkerName),
+            string speaker;
+            string speakerName;
+            if (hero != null)
+            {
+                HeroData data = hero.GetHeroData();
+                speaker = $"hero.{data.HeroClass.ToString().ToLowerInvariant()}.name";
+                speakerName = data.HeroName;
+            }
+            else
+            {
+                TryGetEnemyClass(line, out EnemyClass enemyClass);
+                EnemyData data = Array.Find(enemyCatalog, enemy => enemy.EnemyClass == enemyClass);
+                speaker = $"enemy.{enemyClass.ToString().ToLowerInvariant()}.name";
+                speakerName = data != null ? data.EnemyName : enemyClass.ToString();
+            }
+            return new DialogueLine<Sprite>(new LocalizedText(speaker, speakerName),
                 new LocalizedText(text, line.DialogueText), line.DialoguePortrait, line.RightPortrait);
         }
+
     }
 
     [CreateAssetMenu(fileName = "English Localization", menuName = "Localization/English Catalog")]
