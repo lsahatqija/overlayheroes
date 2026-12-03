@@ -849,6 +849,7 @@ namespace OverlayHeroes.Phase0.Tests
                 IsHero = true, SpeakerId = data.HeroClass.ToString(), DialogueText = text
             };
             DialogueAsset conversation = Asset<DialogueAsset>();
+            conversation.IsActive = true;
             conversation.Id = "test.rest";
             conversation.Trigger = DialogueTrigger.Rest;
             conversation.Exchanges = new List<DialogueExchange>

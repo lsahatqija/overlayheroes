@@ -25,7 +25,7 @@ namespace OverlayHeroes.Runtime
         protected override void Init(HeroManager heroManager)
         {
             this.heroManager = heroManager;
-            catalog = Resources.LoadAll<DialogueAsset>("Dialogue");
+            catalog = Array.FindAll(Resources.LoadAll<DialogueAsset>("Dialogue"), asset => asset.IsActive);
             completedWaves = PlayerPrefs.GetInt("dialogue.completedWaves");
             Queue = new DialogueCoordinator<Sprite>(blocked => BlocksGameplay = blocked);
             lineSubscription = Queue.CurrentChanged.Subscribe(_ =>
@@ -122,7 +122,8 @@ namespace OverlayHeroes.Runtime
                 List<(Hero Speaker, string Text)> Quips)>();
             foreach (DialogueAsset entry in assets)
             {
-                if (entry == null || string.IsNullOrWhiteSpace(entry.Id) || entry.Trigger != trigger || (!entry.Quip && mode != DialogueMode.Full))
+                if (entry == null || !entry.IsActive || string.IsNullOrWhiteSpace(entry.Id) ||
+                    entry.Trigger != trigger || (!entry.Quip && mode != DialogueMode.Full))
                     continue;
                 if (triggerHero != null && (!entry.Quip ||
                     (entry.TriggerHero != HeroClass.None && entry.TriggerHero != triggerHero.GetHeroData().HeroClass)))

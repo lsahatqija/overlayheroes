@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
   m_Name: demonlevel4.boss_intro
   m_EditorClassIdentifier: 
+  IsActive: 1
   Id: demonlevel4.boss_intro
   RequireLevelReference: 1
   Trigger: 0

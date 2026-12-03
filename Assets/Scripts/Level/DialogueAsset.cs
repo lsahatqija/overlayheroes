@@ -16,6 +16,8 @@ public enum DialogueRepeat { Always, OncePerSave, OncePerCycle, WaveCooldown }
 [CreateAssetMenu(fileName = "Dialogue", menuName = "Overlay Heroes/Dialogue")]
 public sealed class DialogueAsset : ScriptableObject
 {
+    [Tooltip("Enable to make this conversation available for playback.")]
+    public bool IsActive;
     [Tooltip("Unique, stable ID used to track repeat limits across saves.")]
     public string Id;
     [Tooltip("When this can play. Enemy Kill is spoken by the hero who landed the kill. Hero Death and Hero Ascending are reactions by other heroes. Self Death and Self Ascending are spoken by the affected hero. These five triggers require Quip.")]

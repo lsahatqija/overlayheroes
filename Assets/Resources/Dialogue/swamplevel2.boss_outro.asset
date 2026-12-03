@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
   m_Name: swamplevel2.boss_outro
   m_EditorClassIdentifier: 
+  IsActive: 1
   Id: swamplevel2.boss_outro
   RequireLevelReference: 1
   Trigger: 1

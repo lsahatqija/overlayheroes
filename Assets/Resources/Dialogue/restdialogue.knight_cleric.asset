@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
   m_Name: restdialogue.knight_cleric
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
   Id: restdialogue.knight_cleric
   Trigger: 2
   TriggerHero: 0
   RequireLevelReference: 0
   RestAfter: 0
-  Quip: 1
+  Quip: 0
   Repeat: 3
   CooldownWaves: 1
   Exchanges:
