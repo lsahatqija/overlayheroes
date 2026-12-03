@@ -42,7 +42,10 @@ At feature-slice completion, record compilation, relevant EditMode/PlayMode suit
 - The actor readiness PlayMode fixture passed 23 of 24. The Reward skip, delayed multi-line rest dialogue, status freeze, and next-wave regressions passed. The remaining failure was the previously recorded Init Args error in the hero-retargeting test.
 - Extracted 24 standalone boss conversation assets from 12 levels. The level references preserve the existing speaker display names, text, portraits, and boss associations.
 - After extraction, Unity recompiled, the focused EditMode fixture passed 6 of 6 including asset loading, and the level-independent rest dialogue PlayMode regression passed.
-- The original Windows build was interrupted during shader preparation and produced no player artifact. The standalone asset revision still needs a Windows build and manual settings UI verification.
+- Closeout compilation passed. EditMode passed 74 of 81, including the six dialogue and loadout tests and authored content validation. The seven failures match the legacy combat characterization failures recorded in Step 11.
+- Actor readiness PlayMode passed 23 of 24, with the same previously recorded Init Args error in hero retargeting. The expanded focused regression passed with dialogue starting 1.25 seconds before Rest expires. It covered six-second advance without a view, manual advance, skip, one next-wave spawn, preservation of the separate Reward phase after dialogue skip, and teardown with dialogue active.
+- In Play Mode, the Settings dropdown mapped Off, Quips, and Full to their runtime modes. The final 1280 × 720 dialogue capture showed the 90-unit portrait above the paper with the speaker and wrapped dialogue text clear.
+- The full Windows x64 player build succeeded at `Builds/Phase12/OverlayHeroes.exe` with zero errors and zero warnings.
 
 To roll back the migration, revert the dialogue code and its level and settings asset changes together. Level asset GUIDs were preserved.
 

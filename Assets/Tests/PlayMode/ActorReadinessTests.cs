@@ -820,6 +820,7 @@ namespace OverlayHeroes.Phase0.Tests
             var zone = Asset<ZoneSO>();
             zone.levels = new List<LevelSO> { level };
             Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            SetField(game, "progressionDelays", new ProgressionPresentationDelays { betweenWaves = 3.25f });
             game.RequestGameStateChange(GameState.Menu);
             game.StartGame(hero);
 
@@ -889,10 +890,25 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(OwnedAbility(hero).isUseable, Is.True);
             Assert.That(enemies.m_Enemies, Is.Empty);
 
-            tickWave.Invoke(game, new object[] { 4f });
+            tickWave.Invoke(game, new object[] { .25f });
             Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
             Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Normal));
+
+            DefeatWaveEnemy();
+            dialogue.Queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.speaker"),
+                new LocalizedText("test.reward"), null, false));
+            dialogue.Queue.Skip();
+            tickWave.Invoke(game, new object[] { 4f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            game.SkipReward();
+            tickWave.Invoke(game, new object[] { 2f });
+            Assert.That(dialogue.Queue.IsActive, Is.True);
+            typeof(GameManager).GetMethod("OnDisable", flags).Invoke(game, null);
+            Assert.That(dialogue.Queue.IsActive, Is.False);
+            tickWave.Invoke(game, new object[] { 30f });
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(enemies.m_Enemies, Is.Empty);
             yield return null;
         }
 

@@ -23,7 +23,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 09 | [Prepare valid runtime wave content](09-content-validation.md) | 01 | complete | Focused regressions, scene smoke tests, authored content validation, and the Windows x64 build passed. [Verification evidence](09-content-validation.md#verification-on-unity-6000326f1). |
 | [x] | 10 | [Transactional encounter progression](10-progression.md) | 09 | complete | Progression regressions, scene smoke tests, authored content validation, and the incremental Windows x64 build passed. [Verification evidence](10-progression.md#verification-on-unity-6000326f1). |
 | [x] | 11 | [Encounter scheduling and cancellation](11-encounter-lifetime.md) | 05, 10 | complete | Pacing, failed-wave skips, cancellation, authored content validation, and the full Windows x64 build passed. [Verification evidence](11-encounter-lifetime.md#verification-on-unity-6000326f1). |
-| [ ] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | in progress | Dialogue assets, Reward timing, and rest playback implemented. See [verification evidence](12-dialogue.md#verification-on-unity-6000326f1). |
+| [x] | 12 | [Dialogue combat blocking](12-dialogue.md) | 06, 07, 11 | complete | Focused dialogue regressions, authored content validation, Settings and layout checks, and the full Windows x64 build passed. See [verification evidence](12-dialogue.md#verification-on-unity-6000326f1). |
 | [ ] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | planned | Pending |
 | [ ] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | planned | Pending |
 | [ ] | 15 | [Explicit composition and readiness](15-bootstrap.md) | 03, 09, 14 | planned | Pending |
