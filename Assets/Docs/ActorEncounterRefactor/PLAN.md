@@ -27,7 +27,7 @@ Read [DECISIONS.md](DECISIONS.md) first. Work in dependency order; independent t
 | [x] | 13 | [Service authority and event contracts](13-authority.md) | 04, 05, 06, 10 | complete | Authority regressions and content validation passed. Windows x64 build succeeded with worker shutdown diagnostics. The compatibility bridge was retired after manual PlayMode sign-off. [Verification evidence](13-authority.md#verification-on-unity-6000326f1). |
 | [x] | 14 | [Current game mode and mode lifetime](14-game-mode.md) | 11, 12, 13 | complete | Campaign lifecycle regressions, scene smoke tests, authored content validation, and Windows x64 build passed. Full suites reproduced known baseline failures. [Verification evidence](14-game-mode.md#unity-6000326f1). |
 | [x] | 15 | [Explicit composition and readiness](15-bootstrap.md) | 03, 09, 14 | complete | All 34 PlayMode tests passed, including startup retry and the former Init Args failure. Content validation and Windows x64 build passed. [Verification evidence](15-bootstrap.md#verification-on-unity-6000326f1). |
-| [ ] | 16 | [Migration gate and architecture updates](16-integration.md) | 08, 12, 14, 15 | planned | Resolve the seven legacy combat EditMode failures and rerun both suites. |
+| [x] | 16 | [Migration gate and architecture updates](16-integration.md) | 08, 12, 14, 15 | complete | All 82 EditMode and 38 PlayMode tests passed. Authored content validation and Windows x64 build passed. [Verification evidence](16-integration.md#verification-on-unity-6000326f1). |
 
 ## Groups and scope
 

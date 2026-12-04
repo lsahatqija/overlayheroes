@@ -9,10 +9,17 @@ namespace OverlayHeroes.Runtime
     {
         public static bool TryPrepare(IReadOnlyList<ZoneSO> zones, int capacity,
             Action<Object, bool, string> report,
-            out Dictionary<LevelSO, (List<EnemyWave> Ordinary, EnemyWave Boss)> prepared)
+            out Dictionary<LevelSO, (List<EnemyWave> Ordinary, EnemyWave Boss)> prepared) =>
+            TryPrepare(zones, capacity, report, out prepared, out _);
+
+        internal static bool TryPrepare(IReadOnlyList<ZoneSO> zones, int capacity,
+            Action<Object, bool, string> report,
+            out Dictionary<LevelSO, (List<EnemyWave> Ordinary, EnemyWave Boss)> prepared,
+            out List<(ZoneSO Zone, List<LevelSO> Levels)> runtimeZones)
         {
             var levels = new Dictionary<LevelSO, (List<EnemyWave>, EnemyWave)>();
             prepared = null;
+            runtimeZones = new List<(ZoneSO, List<LevelSO>)>();
             bool valid = true;
 
             void Error(Object asset, string message)
@@ -68,12 +75,16 @@ namespace OverlayHeroes.Runtime
                     continue;
                 }
 
+                if (zone.Testing)
+                    continue;
+
                 if (zone.levels == null || zone.levels.Count == 0)
                 {
                     Error(zone, "Zone contains no levels.");
                     continue;
                 }
 
+                var runtimeLevels = new List<LevelSO>(zone.levels.Count);
                 for (int levelIndex = 0; levelIndex < zone.levels.Count; levelIndex++)
                 {
                     LevelSO level = zone.levels[levelIndex];
@@ -82,6 +93,9 @@ namespace OverlayHeroes.Runtime
                         Error(zone, $"Level reference {levelIndex + 1} is missing.");
                         continue;
                     }
+                    if (level.Testing)
+                        continue;
+                    runtimeLevels.Add(level);
                     if (levels.ContainsKey(level))
                         continue;
 
@@ -101,7 +115,13 @@ namespace OverlayHeroes.Runtime
 
                     levels.Add(level, (ordinary, PrepareWave(level, level.bossWave, "Boss wave", true)));
                 }
+
+                if (runtimeLevels.Count > 0)
+                    runtimeZones.Add((zone, runtimeLevels));
             }
+
+            if (valid && runtimeZones.Count == 0)
+                Error(null, "The runtime catalog contains no production zones with playable levels.");
 
             if (valid)
                 prepared = levels;

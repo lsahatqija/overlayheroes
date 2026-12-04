@@ -475,7 +475,7 @@ internal sealed class CampaignGameMode : IGameMode
     private void ScheduleFollowingWave(ProgressionResult result, bool defeated,
         WaveRewardQuality reward = WaveRewardQuality.None)
     {
-        LevelSO completedLevel = m_LevelManager.zones[result.CompletedEncounter.Zone].levels[result.CompletedEncounter.Level];
+        LevelSO completedLevel = m_LevelManager.GetLevel(result.CompletedEncounter);
         bool zoneCompleted = result.Step == ProgressionStep.ZoneCompleted || result.Step == ProgressionStep.CycleCompleted;
         bool levelCompleted = zoneCompleted || result.Step == ProgressionStep.LevelCompleted;
         float delay = result.Step switch

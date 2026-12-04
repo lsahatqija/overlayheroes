@@ -9,9 +9,9 @@ test in the same change whenever a classification is intentionally resolved.
 | Behavior | Classification | Guard |
 | --- | --- | --- |
 | Actor stats use the scalar formulas in `LevelUtils` | Preserve until an explicit balance pass | EditMode stat test |
-| Damage resistance is a percentage reduction, clamped between zero and raw damage | Preserve | EditMode damage test |
+| Damage uses the resistance-rating curve for its damage type | Preserve the current curve | EditMode damage test |
 | Party position lookup follows authored list order and rejects out-of-range indexes | Preserve until slot-domain migration | EditMode slot test |
-| Status buildup is reduced by the matching percentage resistance | Preserve until the new threshold model replaces it | EditMode status test |
+| Status buildup uses the resistance-rating curve for the matching status type | Preserve the current curve | EditMode status test |
 | Shared Essence cannot be overdrawn | Preserved | EditMode economy test |
 | Authored ScriptableObjects remain editable in the Inspector | Product contract | Content validator and migration rules |
 | One enabled baseline scene boots the managers and recruitment surface | Preserve | PlayMode smoke test |
@@ -41,7 +41,7 @@ test in the same change whenever a classification is intentionally resolved.
 
 ## Actor encounter follow-up
 
-Source audit at `60979bb`. PlayMode reproduction is pending.
+The original source audit at `60979bb` informed the fixes below. See the [integration verification](../ActorEncounterRefactor/16-integration.md) for current regression evidence.
 
 | Observed code path | Classification | Owning step |
 |---|---|---|
@@ -53,6 +53,8 @@ Source audit at `60979bb`. PlayMode reproduction is pending.
 | An empty ordinary wave could be selected and leave combat waiting for enemies. | Defect addressed by filtering the runtime pool and rejecting unusable levels and bosses | Actor encounter 09 |
 | An unqualified wipe could advance a later encounter, and retained progression results tracked the live position. | Defects addressed by checking the active encounter ID and retaining immutable positions | Actor encounter 10 |
 | A wave that spawned no enemies could leave the encounter waiting forever. | Defect addressed by dropping the failed wave, logging its source, and advancing without victory credit | Actor encounter 11 |
+| EditMode characterization actors lacked combat readiness, and two tests referenced the removed animator field. | Test fixture defect corrected with the existing combat clock and seeded random source. The original combat assertions and authored values are preserved. | Actor encounter 16 |
+| The authored scene retained a button listener with a null target and the retired `AddXP` method name. | Disconnected serialized callback removed after auditing the active scene. | Actor encounter 16 |
 
 ## Intentionally undefined until its owning phase
 

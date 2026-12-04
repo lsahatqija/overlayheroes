@@ -293,16 +293,6 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     public bool TryLevelUp(Hero hero) => m_EconomyManager.TryLevelUp(hero);
 
-    public void LevelCompleted(object parameter)
-    {
-        Logging.Instance.Log("LevelCompleted is now driven by WaveCompleted.", LoggingLevel.Verbose);
-    }
-
-    public void ZoneCompleted(object parameter)
-    {
-        Logging.Instance.Log("ZoneCompleted is now driven by WaveCompleted.", LoggingLevel.Verbose);
-    }
-
     public void RequestGameStateChange (GameState newState)
     {
         if (!startupReady || switchingMode || modeDisabled)

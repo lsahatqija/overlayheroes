@@ -616,6 +616,39 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void CampaignSkipsTestingZonesAndLevelsWithoutChangingAuthoredLists()
+        {
+            var wave = new EnemyWave { m_Enemies = new List<GameObject> { EnemyTemplate("Production enemy", 1).gameObject } };
+            var first = Asset<LevelSO>();
+            first.preBossWaveCount = 1;
+            first.Waves = new List<EnemyWave> { wave };
+            first.bossWave = wave;
+            var last = Object.Instantiate(first);
+            owned.Add(last);
+            var testingLevel = Asset<LevelSO>();
+            testingLevel.Testing = true;
+
+            var testingZone = Asset<ZoneSO>();
+            testingZone.Testing = true;
+            var firstZone = Asset<ZoneSO>();
+            firstZone.levels = new List<LevelSO> { testingLevel, first, testingLevel, last };
+            var emptyProductionZone = Asset<ZoneSO>();
+            emptyProductionZone.levels = new List<LevelSO> { testingLevel };
+
+            Assert.That(levels.TryInitializeLevelManager(new[] { testingZone, firstZone, emptyProductionZone }, 2), Is.True);
+            Assert.That(levels.zones, Is.EqualTo(new[] { firstZone }));
+            Assert.That(levels.GetCurrentLevel(), Is.SameAs(first));
+            Assert.That(levels.GetZoneProgression().y, Is.EqualTo(2f));
+            levels.CompleteEncounter();
+            levels.CompleteEncounter();
+            Assert.That(levels.GetCurrentLevel(), Is.SameAs(last));
+            Assert.That(firstZone.levels, Is.EqualTo(new[] { testingLevel, first, testingLevel, last }));
+
+            LogAssert.Expect(LogType.Error, "RuntimeContentCatalog: The runtime catalog contains no production zones with playable levels.");
+            Assert.That(levels.TryInitializeLevelManager(new[] { testingZone, emptyProductionZone }, 2), Is.False);
+        }
+
+        [Test]
         public void InvalidEncounterContentReturnsFailureAndReportsAsset()
         {
             var zone = Asset<ZoneSO>();

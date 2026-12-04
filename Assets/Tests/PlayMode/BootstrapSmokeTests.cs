@@ -150,7 +150,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 03")]
+        [UnityTest]
         public IEnumerator RecruitmentPublishesCombatReadyHeroImmediately()
         {
             yield return LoadMainScene();
@@ -170,7 +170,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(readyAtPublication, Is.True);
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 02")]
+        [UnityTest]
         public IEnumerator PaidLevelUpPreservesActiveModifierAndItsHandle()
         {
             yield return LoadMainScene();
@@ -193,7 +193,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(damageWithModifier - damageAfterDisposal, Is.EqualTo(bonus).Within(0.001f));
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 11")]
+        [UnityTest]
         public IEnumerator DefeatCancelsPendingWaveSpawn()
         {
             yield return LoadMainScene();
@@ -206,13 +206,20 @@ namespace OverlayHeroes.Phase0.Tests
             {
                 game.GameOver(Unit.Value);
                 Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
-                yield return new WaitForSeconds(5.1f);
+                game.AdvanceWaveCountdown(6f);
+                yield return null;
             }
 
             Assert.That(spawned, Is.False);
+            yield return LoadMainScene();
+            var reloaded = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            Assert.That(game == null, Is.True);
+            Assert.That(reloaded.StartupReady, Is.True);
+            Assert.That(reloaded.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(UnityEngine.Object.FindFirstObjectByType<EnemyManager>().GetEnemyList(), Is.Empty);
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Steps 05–06")]
+        [UnityTest]
         public IEnumerator DeathPreventsPendingAbilityEffect()
         {
             yield return LoadMainScene();

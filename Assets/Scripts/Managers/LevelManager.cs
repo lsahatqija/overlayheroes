@@ -10,6 +10,7 @@ namespace OverlayHeroes.Runtime
     {
         CampaignProgression progression;
         Dictionary<LevelSO, (List<EnemyWave> Ordinary, EnemyWave Boss)> preparedWaves;
+        List<(ZoneSO Zone, List<LevelSO> Levels)> runtimeZones;
         readonly HashSet<EnemyWave> failedWaves = new HashSet<EnemyWave>();
 
         public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
@@ -24,16 +25,17 @@ namespace OverlayHeroes.Runtime
 
         public bool TryInitializeLevelManager(IReadOnlyList<ZoneSO> catalogZones, int enemyCapacity, int startingZone = 0)
         {
-            if (!EncounterContent.TryPrepare(catalogZones, enemyCapacity, ReportContentIssue, out var waves))
+            if (!EncounterContent.TryPrepare(catalogZones, enemyCapacity, ReportContentIssue, out var waves, out var filteredZones))
                 return false;
-            if (startingZone < 0 || startingZone >= catalogZones.Count)
+            if (startingZone < 0 || startingZone >= filteredZones.Count)
             {
                 ReportContentIssue(null, true, $"Starting zone index {startingZone} is outside the runtime catalog.");
                 return false;
             }
 
-            zones = new List<ZoneSO>(catalogZones);
-            zones.Sort((a, b) => a.ZoneOrder.CompareTo(b.ZoneOrder));
+            filteredZones.Sort((a, b) => a.Zone.ZoneOrder.CompareTo(b.Zone.ZoneOrder));
+            runtimeZones = filteredZones;
+            zones = filteredZones.ConvertAll(entry => entry.Zone);
             preparedWaves = waves;
             failedWaves.Clear();
             progression = new CampaignProgression(BuildDefinition(), encounter: new EncounterState(startingZone));
@@ -52,10 +54,10 @@ namespace OverlayHeroes.Runtime
         IReadOnlyList<IReadOnlyList<int>> BuildDefinition()
         {
             var definition = new List<IReadOnlyList<int>>(zones.Count);
-            foreach (ZoneSO zone in zones)
+            foreach (var zone in runtimeZones)
             {
-                var levels = new List<int>(zone.levels.Count);
-                foreach (LevelSO level in zone.levels)
+                var levels = new List<int>(zone.Levels.Count);
+                foreach (LevelSO level in zone.Levels)
                     levels.Add(level.preBossWaveCount);
                 definition.Add(levels);
             }
@@ -118,9 +120,11 @@ namespace OverlayHeroes.Runtime
         public ZoneSO GetCurrentZone() => zones[currentZone];
         public LevelSO GetCurrentLevel() => CurrentLevel;
         public Vector2 GetLevelProgression() => progression == null ? Vector2.zero : new Vector2(curWaveInLevel, maxWavesInLevel);
-        public Vector2 GetZoneProgression() => progression == null ? Vector2.zero : new Vector2(currentLevelInZone, zones[currentZone].levels.Count);
+        public Vector2 GetZoneProgression() => progression == null ? Vector2.zero : new Vector2(currentLevelInZone, runtimeZones[currentZone].Levels.Count);
         public Vector2 GetGameProgression() => new Vector2(currentZone, zones.Count);
 
-        LevelSO CurrentLevel => zones[currentZone].levels[currentLevelInZone];
+        internal LevelSO GetLevel(EncounterState position) => runtimeZones[position.Zone].Levels[position.Level];
+
+        LevelSO CurrentLevel => GetLevel(progression.Encounter);
     }
 }

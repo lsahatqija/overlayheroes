@@ -110,7 +110,13 @@ namespace OverlayHeroes.Phase0
             foreach (string guid in zoneGuids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                UnityEngine.Object zone = AssetDatabase.LoadMainAssetAtPath(path);
+                var zone = AssetDatabase.LoadAssetAtPath<ZoneSO>(path);
+                if (zone == null || zone.Testing)
+                    continue;
+                if (zone.levels != null && zone.levels.Count > 0 &&
+                    zone.levels.All(level => level != null && level.Testing))
+                    continue;
+
                 var serializedZone = new SerializedObject(zone);
                 SerializedProperty order = serializedZone.FindProperty("ZoneOrder");
                 SerializedProperty levels = serializedZone.FindProperty("levels");
@@ -145,7 +151,8 @@ namespace OverlayHeroes.Phase0
                         continue;
                     }
 
-                    ValidateLevel(level, issues);
+                    if (level is LevelSO { Testing: false })
+                        ValidateLevel(level, issues);
                 }
             }
         }

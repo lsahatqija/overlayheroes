@@ -9,6 +9,7 @@ the current implementation can be understood before it is changed.
 
 ## Documents
 
+- [Actor and Encounter Runtime](actor-encounter-runtime.md) describes the integrated startup, combat, encounter and presentation ownership.
 - [Current Architecture Audit](current-architecture-audit.md) — verified structure,
   dependency flow, risks, and correctness concerns in the existing project.
 - [Target Architecture and Migration Strategy](refactoring-strategy.md) — proposed

@@ -11,6 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3353b6906873f7b46a498f87b1796ccf, type: 3}
   m_Name: TestZoneD
+  Testing: 1
   m_EditorClassIdentifier: 
   ZoneName: Test Zone 2
   levels:

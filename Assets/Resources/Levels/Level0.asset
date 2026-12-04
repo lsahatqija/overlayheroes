@@ -11,6 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: Level0
+  Testing: 1
   m_EditorClassIdentifier: 
   LevelName: Test level 0
   Waves:
