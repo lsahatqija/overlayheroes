@@ -1,38 +1,67 @@
 using System;
+using System.Globalization;
+using System.Numerics;
 using OverlayHeroes.Progression;
 using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
-    internal static class CampaignCheckpoint
+    [Serializable]
+    internal sealed class CampaignRunSave
+    {
+        internal const int CurrentVersion = 1;
+        public int version;
+        public CampaignSaveDto progression;
+        public HeroSave[] heroes;
+        public string essence;
+        public string essenceEarned;
+    }
+
+    [Serializable]
+    internal sealed class HeroSave
+    {
+        public HeroClass heroClass;
+        public int level;
+        public Attributes attributes;
+    }
+
+    internal sealed class CampaignCheckpoint
     {
         internal const string SaveKey = "campaign";
-        private const string PreferenceKey = "overlayheroes.modes." + SaveKey + ".checkpoint";
+        private readonly string preferenceKey;
 
-        internal static void Restore(LevelManager levels, bool enabled)
+        internal CampaignCheckpoint(string preferenceKey = "overlayheroes.modes." + SaveKey + ".checkpoint")
         {
-            if (enabled && PlayerPrefs.HasKey(PreferenceKey))
-            {
-                try
-                {
-                    var save = JsonUtility.FromJson<CampaignSaveDto>(PlayerPrefs.GetString(PreferenceKey));
-                    levels.RestoreCampaign(save);
-                    return;
-                }
-                catch (Exception exception) when (exception is ArgumentException || exception is NotSupportedException)
-                {
-                    Debug.LogWarning($"Campaign checkpoint could not be loaded. Starting a fresh campaign. {exception.Message}");
-                }
-            }
-
-            levels.RestartCampaign();
+            this.preferenceKey = preferenceKey;
         }
 
-        internal static void Save(LevelManager levels)
+        internal bool TryRead(out CampaignRunSave save, out BigInteger essence, out BigInteger essenceEarned)
+        {
+            save = null;
+            essence = essenceEarned = BigInteger.Zero;
+            if (!PlayerPrefs.HasKey(preferenceKey))
+                return false;
+
+            try
+            {
+                save = JsonUtility.FromJson<CampaignRunSave>(PlayerPrefs.GetString(preferenceKey));
+                return save?.version == CampaignRunSave.CurrentVersion &&
+                    save.progression?.version == CampaignSaveDto.CurrentVersion &&
+                    save.heroes?.Length > 0 &&
+                    BigInteger.TryParse(save.essence, NumberStyles.None, CultureInfo.InvariantCulture, out essence) &&
+                    BigInteger.TryParse(save.essenceEarned, NumberStyles.None, CultureInfo.InvariantCulture, out essenceEarned);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+        }
+
+        internal void Save(CampaignRunSave save)
         {
             try
             {
-                PlayerPrefs.SetString(PreferenceKey, JsonUtility.ToJson(levels.CaptureCampaignCheckpoint()));
+                PlayerPrefs.SetString(preferenceKey, JsonUtility.ToJson(save));
                 PlayerPrefs.Save();
             }
             catch (PlayerPrefsException exception)

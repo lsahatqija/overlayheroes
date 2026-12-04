@@ -42,16 +42,20 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         EssenceScaling = scaling;
     }
 
+    internal void RestoreEssence(BigInteger balance, BigInteger earned)
+    {
+        EssenceEarned = earned;
+        Essence.SetWithoutNotify(balance);
+        Essence.NotifyCommittedValue();
+    }
+
     public void AddGold(int amount)
     {
         Gold.Add(amount);
     }
 
-    internal void AwardEnemyDefeat(Enemy enemy, DamageInfo damageInfo)
+    internal void AwardEnemyDefeat(Enemy enemy, Hero hero)
     {
-        if (damageInfo?.Attacker is not Hero hero || hero.CombatantState == null || damageInfo.Target != enemy)
-            return;
-
         int scale = Mathf.Max(0, Mathf.RoundToInt(EssenceScaling * 1000f));
         BigInteger reward = enemy.EssenceReward * scale / 1000;
         float discovery = hero.CombatantState.GetStat(OverlayHeroes.Combat.CombatStat.Discovery);

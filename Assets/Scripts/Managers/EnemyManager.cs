@@ -179,7 +179,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             expiry.Completed += () => CompleteWipe(expiry, encounter);
         }
 
-        m_GameManager.Economy?.AwardEnemyDefeat(enemy, damage);
+        m_GameManager.AwardEnemyDefeat(enemy, damage);
         CombatEvents.EnemyDefeated.PublishSafely(damage, Debug.LogException);
     }
 

@@ -70,10 +70,10 @@ namespace OverlayHeroes.Runtime
 
         internal void RestartCampaign() => SetCampaign(new CampaignProgression(BuildDefinition()));
 
-        internal void RestoreCampaign(CampaignSaveDto save) =>
-            SetCampaign(CampaignSaveData.RestoreProgression(BuildDefinition(), save));
+        internal CampaignProgression ReadCampaign(CampaignSaveDto save) =>
+            CampaignSaveData.RestoreProgression(BuildDefinition(), save);
 
-        private void SetCampaign(CampaignProgression campaign)
+        internal void SetCampaign(CampaignProgression campaign)
         {
             progression = campaign;
             failedWaves.Clear();

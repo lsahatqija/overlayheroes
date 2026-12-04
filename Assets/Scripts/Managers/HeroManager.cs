@@ -72,66 +72,51 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal RecruitList RecruitCatalog { get; set; }
     internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
 
-    private void Update()
-    {
-        if (Leveling != LevelingMethod.Automatic || m_GameManager?.Economy == null || party == null)
-            return;
-
-        Hero next = null;
-        foreach (Hero hero in party)
-            if (hero.CanLevelUp && !hero.IsAscending &&
-                (next == null || hero.currentLevel.Value < next.currentLevel.Value))
-                next = hero;
-
-        EconomyManager economy = m_GameManager.Economy;
-        if (next != null && economy.Essence.Value - next.requiredEssence >= RecruitmentReserve())
-            economy.TryLevelUp(next);
-    }
-
-    private int RecruitmentReserve()
-    {
-        if (party.Count >= MaxPartySize)
-            return 0;
-
-        var recruits = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
-        int? cheapest = null;
-        if (recruits != null)
-            foreach (GameObject prefab in recruits)
-                if (prefab != null && prefab.activeSelf && prefab.TryGetComponent(out Hero hero) &&
-                    hero.enabled && hero.GetHeroData() != null)
-                    cheapest = Mathf.Min(cheapest ?? int.MaxValue, GetRecruitmentCost(prefab));
-
-        return cheapest ?? 0;
-    }
+    private void Update() => m_GameManager?.AutoLevelHeroes();
 
     public void AddHeroToParty(object parameter) => RecruitHeroAtLevel(parameter as GameObject, 1);
 
     public void RecruitHeroAtLevel(GameObject prefab, int initialLevel)
     {
-        if (party == null || party.Count >= MaxPartySize ||
-            m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
-            !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, party.Count + 1))
+        if (party == null || m_GameManager == null || m_GameSettings?.gameSettings == null)
         {
             Debug.LogWarning("Cannot recruit hero: party is full or spawn settings or slots are unavailable.");
             return;
         }
 
-        int cost = GetRecruitmentCost(prefab);
+        int? price = m_GameManager.GetRecruitmentCost(prefab, out IGameMode recruitingMode);
+        if (!price.HasValue)
+            return;
+        bool startsNewParty = recruitingMode.StartsNewPartyOnRecruit;
+        int slot = startsNewParty ? 0 : party.Count;
+        if (slot >= MaxPartySize || !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, slot + 1))
+        {
+            Debug.LogWarning("Cannot recruit hero: party is full or spawn settings or slots are unavailable.");
+            return;
+        }
+
+        int cost = price.Value;
         EconomyManager economy = m_GameManager.Economy;
         if (cost > 0 && (economy == null || economy.Essence.Value < cost))
             return;
 
-        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[party.Count].position,
+        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[slot].position,
                 m_GameSettings.gameSettings.CharacterSize, out Hero hero, initialLevel))
             return;
 
-        if (cost > 0 && !economy.TryCommitEssenceCharge(cost))
+        if (!ReferenceEquals(recruitingMode, m_GameManager.ActiveMode) ||
+            startsNewParty != recruitingMode.StartsNewPartyOnRecruit ||
+            (!startsNewParty && slot != party.Count) ||
+            (cost > 0 && !economy.TryCommitEssenceCharge(cost)))
         {
             GameManager.DiscardActor(hero);
             return;
         }
 
-        party.Add(hero);
+        if (startsNewParty)
+            ReplaceParty(new[] { hero });
+        else
+            party.Add(hero);
         if (m_GameManager.CurrentGameState == GameState.Resting)
             hero.SetEncounterResting(true);
         OrderHeroes();
@@ -141,16 +126,75 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (!EncounterLog.Active)
             EncounterLog.Begin();
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
+        m_GameManager.RecruitmentCommitted(recruitingMode, hero);
         RuntimeEvents.HeroRecruited.Publish(hero);
     }
 
-    private int GetRecruitmentCost(GameObject prefab)
+    internal void CancelPendingCasts()
     {
-        if (party.Count == 0 || prefab == null || !prefab.TryGetComponent(out Hero hero))
-            return 0;
+        if (party == null)
+            return;
+        foreach (Hero hero in party.ToArray())
+            if (hero != null)
+            {
+                try { hero.CancelPendingCast(); }
+                catch (System.Exception exception) { Debug.LogException(exception, hero); }
+            }
+    }
 
-        HeroData data = hero.GetHeroData();
-        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
+    internal bool TryRestoreParty(HeroSave[] saved, System.Func<bool> canCommit)
+    {
+        var catalog = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
+        if (party == null || catalog == null || saved.Length > MaxPartySize ||
+            m_GameSettings?.gameSettings == null || !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, saved.Length))
+            return false;
+
+        var staged = new List<Hero>(saved.Length);
+        try
+        {
+            foreach (HeroSave member in saved)
+            {
+                if (member?.attributes == null || member.level < 1 || !canCommit())
+                    return false;
+
+                GameObject prefab = catalog.Find(candidate => candidate != null && candidate.TryGetComponent(out Hero hero) &&
+                    hero.GetHeroData()?.HeroClass == member.heroClass);
+                if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[staged.Count].position,
+                        m_GameSettings.gameSettings.CharacterSize, out Hero restored, member.level))
+                    return false;
+
+                staged.Add(restored);
+                restored.RestoreAttributes(member.attributes);
+            }
+
+            if (!canCommit())
+                return false;
+
+            ReplaceParty(staged);
+            staged.Clear();
+            OrderHeroes();
+            return true;
+        }
+        catch (System.InvalidOperationException exception)
+        {
+            Debug.LogWarning($"Campaign party could not be restored. {exception.Message}");
+            return false;
+        }
+        finally
+        {
+            foreach (Hero hero in staged)
+                GameManager.DiscardActor(hero);
+        }
+    }
+
+    void ReplaceParty(IEnumerable<Hero> replacement)
+    {
+        Hero[] previous = party.ToArray();
+        party.Clear();
+        party.AddRange(replacement);
+        foreach (Hero hero in previous)
+            if (hero != null)
+                GameManager.DiscardActor(hero);
     }
 
     public void ResizeHeroes(float _)

@@ -1000,14 +1000,32 @@
 
 .rpg-toggle {
     color: var(--ink);
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
 }
 
 .rpg-toggle > .unity-toggle__input {
     width: 24px;
     height: 24px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     background-color: rgb(42, 29, 25);
     border-width: 2px;
     border-color: rgb(111, 77, 49);
+}
+
+.rpg-toggle .unity-toggle__checkmark {
+    width: 12px;
+    height: 12px;
+}
+
+.rpg-toggle .unity-toggle__input:checked .unity-toggle__checkmark {
+    background-color: var(--gold);
 }
 
 .rpg-dropdown {

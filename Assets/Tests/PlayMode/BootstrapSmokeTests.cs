@@ -15,6 +15,17 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class BootstrapSmokeTests
     {
         private const string MainScenePath = "Assets/Resources/Art/Scenes/SampleScene.unity";
+        private string campaignTestKey;
+
+        [TearDown]
+        public void ClearCampaignTestSave()
+        {
+            if (campaignTestKey == null)
+                return;
+            PlayerPrefs.DeleteKey(campaignTestKey);
+            PlayerPrefs.Save();
+            campaignTestKey = null;
+        }
 
         [UnityTest]
         public IEnumerator MainSceneLoadsWithBootstrapAndRecruitmentSurface()
@@ -172,12 +183,20 @@ namespace OverlayHeroes.Phase0.Tests
             yield return null;
         }
 
-        private static void RecruitFirstHero()
+        private void RecruitFirstHero()
         {
             var recruiter = UnityEngine.Object.FindFirstObjectByType<HeroRecruiterMenu>(FindObjectsInactive.Include);
             if (recruiter == null)
                 Assert.Inconclusive("The baseline scene has no HeroRecruiterMenu component. Resolve the bootstrap smoke failure before running this regression.");
 
+            var game = recruiter.m_GameManager;
+            campaignTestKey = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            var checkpoint = new CampaignCheckpoint(campaignTestKey);
+            Assert.That(game.ReplaceMode(() => new CampaignGameMode(
+                UnityEngine.Object.FindFirstObjectByType<LevelManager>(),
+                UnityEngine.Object.FindFirstObjectByType<HeroManager>(),
+                UnityEngine.Object.FindFirstObjectByType<EnemyManager>(),
+                game.Economy, new ProgressionPresentationDelays(), checkpoint)), Is.True);
             recruiter.RecruiteHero(0);
         }
 

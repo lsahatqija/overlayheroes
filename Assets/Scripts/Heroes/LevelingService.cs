@@ -126,6 +126,7 @@ namespace OverlayHeroes.Runtime
                     return false;
 
                 hero.ApplyLevelUp(targetLevel, result.Attributes, result.Stats, result.NextCost);
+                hero.m_GameManager.HeroLevelCommitted();
                 economy?.Essence.NotifyCommittedValue();
                 hero.NotifyLevelUp();
                 return true;

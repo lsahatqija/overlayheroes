@@ -21,13 +21,13 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - When an enemy fails initialization, roll back the staged wave while retries remain. After finite retries, proceed with enemies that initialized successfully.
 - Keep the effective encounter pacing at five seconds before the opening wave, seven seconds between waves or before a boss, and ten seconds between levels or zones.
 - If a validated wave produces no ready enemies, warn with its authored level asset and drop that wave from the current run. Advance without victory events or credit for a defeated boss.
-- Full persistence is deferred. Each mode owns its progress under a stable save key, and a central user save tracks the associated mode saves. Step 14 includes the campaign key and an opt-in progression checkpoint only. See [the checkpoint behavior](14-game-mode.md#save-ownership).
+- Each mode owns its progress under a stable save key. A future central user save will track the associated mode saves. The campaign save includes progression, recruited heroes and Essence and loads only from the hero menu. See [the checkpoint behavior](14-game-mode.md#save-ownership).
 
 ## Open decisions and implementation gates
 
 1. If all ordinary waves are empty or final/boss wave is empty, skipping the entire level/boss is not authorized. Reject unusable content with diagnostics pending a fallback policy.
 2. Unusable authored levels or boss waves fail content validation before startup. Runtime spawn failures follow the approved skip rule above.
-3. NG+ curves and future cross-mode state transfer are deferred. Campaign checkpoint retention follows the step 14 toggle.
+3. NG+ curves and future cross-mode state transfer are deferred. Fresh recruitment replaces the campaign save, and Load Game resumes it explicitly.
 
 ## Proposed technical contracts
 

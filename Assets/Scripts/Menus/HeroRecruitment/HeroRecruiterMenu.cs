@@ -16,6 +16,9 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
     [SerializeField] RecruitList m_recruitList;
 
     VisualElement recruitList;
+    Button loadGame;
+    Label loadError;
+    IDisposable gameStateSubscription;
 
     public void Init(GameManager gameManager, HeroManager heroManager, LevelManager levelManager)
     {
@@ -32,6 +35,10 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
         m_root = ToolkitView.Mount(this, "RecruitMenu").Q("root");
         ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
         recruitList = m_root.Q("recruitList");
+        loadGame = m_root.Q<Button>("loadGame");
+        loadError = m_root.Q<Label>("loadError");
+        loadGame.clicked += LoadGame;
+        gameStateSubscription = RuntimeEvents.GameStateChanged.Subscribe(_ => RefreshLoadGame());
         m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
         if (FindFirstObjectByType<HeroDetailMenu>() == null)
         {
@@ -40,6 +47,32 @@ public class HeroRecruiterMenu : Menu, IInitializable<GameManager, HeroManager, 
             detailObject.AddComponent<HeroDetailMenu>();
         }
         PopulateHeroList();
+        RefreshLoadGame();
+    }
+
+    void OnDestroy() => gameStateSubscription?.Dispose();
+
+    public override void ToggleMenu()
+    {
+        base.ToggleMenu();
+        RefreshLoadGame();
+    }
+
+    void RefreshLoadGame()
+    {
+        bool canLoad = m_GameManager?.CanLoadGame == true;
+        ToolkitView.SetVisible(loadGame, canLoad);
+        if (m_root?.Q<Label>("recruitPrompt") is Label prompt)
+            prompt.text = canLoad ? "RECRUIT TO REPLACE SAVE" : "CLICK TO RECRUIT";
+        ToolkitView.SetVisible(loadError, false);
+    }
+
+    void LoadGame()
+    {
+        if (m_GameManager.TryLoadGame())
+            RefreshLoadGame();
+        else
+            ToolkitView.SetVisible(loadError, true);
     }
 
     RecruitList InitializeRecruits()

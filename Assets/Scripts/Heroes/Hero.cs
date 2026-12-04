@@ -39,6 +39,23 @@ public class Hero : Actor
     }
 
     #region Leveling
+    internal void RestoreAttributes(Attributes saved)
+    {
+        long points = 0;
+        foreach (AttributeList kind in Attributes.Kinds)
+        {
+            long gained = (long)saved[kind] - m_BaseAttributes[kind];
+            if (gained < 0)
+                throw new InvalidOperationException("Saved attributes are below the hero's starting attributes.");
+            points += gained;
+        }
+        if (points != currentLevel.Value - 1)
+            throw new InvalidOperationException("Saved attributes do not match the hero's level.");
+
+        m_CurrentAttributes = saved.Copy();
+        ApplyBaseStats(ActorProgression.Derive(m_BaseActorStats, m_BaseAttributes, m_CurrentAttributes));
+    }
+
     [ContextMenu("Level Up")]
     public bool LevelUp()
     {
