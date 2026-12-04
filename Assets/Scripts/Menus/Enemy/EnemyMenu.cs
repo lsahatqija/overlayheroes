@@ -96,8 +96,8 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 
     void InitializeMenu()
     {
-        spawnedSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(OnEnemySpawned);
-        spawnedProgressSubscription = RuntimeEvents.EnemyPartySpawned.Subscribe(_ => UpdateProgress());
+        spawnedSubscription = RuntimeEvents.EnemyRosterSpawned.Subscribe(OnEnemySpawned);
+        spawnedProgressSubscription = RuntimeEvents.EnemyRosterSpawned.Subscribe(_ => UpdateProgress());
         wipedProgressSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => UpdateProgress());
 
         zoneNameText.text = "";
@@ -113,7 +113,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         wipedProgressSubscription?.Dispose();
     }
 
-    private void OnEnemySpawned(List<Enemy> enemies)
+    private void OnEnemySpawned(IReadOnlyList<Enemy> enemies)
     {
         cardHolder.Clear();
 
@@ -128,7 +128,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         UpdateZoneProgress();
     }
 
-    private void PopulateEnemyCards(List<Enemy> enemies)
+    private void PopulateEnemyCards(IReadOnlyList<Enemy> enemies)
     {
         foreach (Enemy e in enemies)
         {

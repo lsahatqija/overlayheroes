@@ -348,7 +348,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 presentation.PlayHit();
             ResourcesChanged?.Invoke();
 
-            CombatEvents.DamageResolved.Publish(damageObject);
+            CombatEvents.DamageResolved.PublishSafely(damageObject, Debug.LogException);
             return result.Amount;
         }
         return 0f;

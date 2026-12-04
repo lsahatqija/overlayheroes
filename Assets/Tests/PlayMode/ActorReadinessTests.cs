@@ -130,7 +130,19 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(levels.curWaveInLevel, Is.Zero);
             wipedEncounter = Guid.Empty;
             tick.Invoke(game, new object[] { 5f });
-            DefeatWaveEnemy();
+            Enemy corpse;
+            using (CombatEvents.EnemyDefeated.Subscribe(_ => throw new System.InvalidOperationException("Broken kill presentation")))
+            {
+                LogAssert.Expect(LogType.Exception, new System.Text.RegularExpressions.Regex("Broken kill presentation"));
+                corpse = DefeatWaveEnemy(finishPresentation: false);
+            }
+            Assert.That(corpse.gameObject.activeInHierarchy, Is.True);
+            Assert.That(enemies.m_Enemies, Is.Empty);
+            Assert.That(wipedEncounter, Is.EqualTo(Guid.Empty));
+            var active = typeof(GameManager).GetField("activeEncounter", flags);
+            RuntimeEvents.EnemyPartyWiped.Publish((Guid)active.GetValue(game));
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            FinishDeathPresentation(corpse);
             Guid first = wipedEncounter;
             Assert.That(first, Is.Not.EqualTo(Guid.Empty));
             Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
@@ -164,6 +176,67 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(levels.curWaveInLevel, Is.Zero);
             Assert.That(waveCompletions, Is.EqualTo(1));
             Assert.That(enemies.m_Enemies, Is.Empty);
+
+            game.StartGame(null);
+            tick.Invoke(game, new object[] { 5f });
+            corpse = DefeatWaveEnemy(finishPresentation: false);
+            game.ResetGame();
+            FinishDeathPresentation(corpse);
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(levels.curWaveInLevel, Is.Zero);
+            Assert.That(waveCompletions, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void NestedDefeatsCommitEachRewardOnceAndPublishTheOriginalSpawnRoster()
+        {
+            var template = Template<Hero>("Reward hero");
+            var data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.AddHeroToParty(template.gameObject);
+            Hero hero = heroes.GetHeroParty().Single();
+
+            var enemyTemplate = EnemyTemplate("Reward enemy", 1);
+            IReadOnlyList<Enemy> spawned = null;
+            using (RuntimeEvents.EnemyRosterSpawned.Subscribe(roster => spawned = roster))
+                enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject>
+                    { enemyTemplate.gameObject, enemyTemplate.gameObject } });
+            Enemy first = spawned[0];
+            Enemy last = spawned[1];
+            FinishIntro(first, last);
+
+            var reward = typeof(Actor).GetProperty("EssenceReward", BindingFlags.Instance | BindingFlags.NonPublic);
+            reward.SetValue(first, new BigInteger(10));
+            reward.SetValue(last, new BigInteger(20));
+            economy.SetEssenceScaling(1);
+            var firstKill = new DamageInfo(hero, first, 10000f, 0f, 1f, DamageType.Physical, false);
+            var lastKill = new DamageInfo(hero, last, 10000f, 0f, 1f, DamageType.Physical, false);
+            var balances = new List<BigInteger>();
+            using var defeated = CombatEvents.EnemyDefeated.Subscribe(death =>
+            {
+                balances.Add(economy.Essence.Value);
+                if (death.Target == first)
+                {
+                    first.TakeDamage(firstKill);
+                    last.TakeDamage(lastKill);
+                }
+            });
+
+            first.TakeDamage(firstKill);
+            CombatEvents.EnemyDefeated.Publish(lastKill);
+            Assert.That(balances, Is.EqualTo(new BigInteger[] { 10, 30, 30 }));
+            Assert.That(economy.EssenceEarned, Is.EqualTo(new BigInteger(30)));
+            Assert.That(enemies.GetEnemyList(), Is.Empty);
+            Assert.That(spawned, Is.EqualTo(new[] { first, last }));
+
+            int wipes = 0;
+            using var wiped = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => wipes++);
+            enemies.ResetEnemies();
+            FinishDeathPresentation(last);
+            Assert.That(wipes, Is.Zero);
         }
 
         [Test]
@@ -1208,11 +1281,21 @@ namespace OverlayHeroes.Phase0.Tests
             ((CampaignProgression)field.GetValue(levels)).CompleteEncounter();
         }
 
-        private void DefeatWaveEnemy()
+        private Enemy DefeatWaveEnemy(bool finishPresentation = true)
         {
             var enemy = enemies.m_Enemies.Single();
             FinishIntro(enemy);
             enemy.TakeDamage(new DamageInfo(enemy, enemy, 10000f, 0f, 1f, DamageType.Physical, false));
+            if (finishPresentation)
+                FinishDeathPresentation(enemy);
+            return enemy;
+        }
+
+        private static void FinishDeathPresentation(Enemy enemy)
+        {
+            var expiry = enemy.GetComponent<OverlayHeroes.Platform.PresentationExpiry>();
+            typeof(OverlayHeroes.Platform.PresentationExpiry)
+                .GetMethod("Expire", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(expiry, null);
         }
 
         private Enemy EnemyTemplate(string name, int preference)

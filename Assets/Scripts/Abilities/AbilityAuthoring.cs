@@ -197,7 +197,7 @@ namespace OverlayHeroes.Runtime
                 {
                     float multiplier = damageMultipliers.TryGetValue(pierced ? source : target, out float bonus) ? bonus : 1f;
                     float amount = ability.ScaleAmount(ability.damage.amount) * strength * multiplier;
-                    appliedHealthEffects += CombatEvents.ApplyDamage(new DamageInfo(owner, target, amount,
+                    appliedHealthEffects += CombatCommands.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged) { Ability = ability });
                 }
@@ -205,7 +205,7 @@ namespace OverlayHeroes.Runtime
                 if (ability.healing.enabled)
                 {
                     float amount = ability.ScaleAmount(ability.healing.amount) * strength;
-                    appliedHealthEffects += CombatEvents.ApplyHealing(new HealInfo(owner, target, amount,
+                    appliedHealthEffects += CombatCommands.ApplyHealing(new HealInfo(owner, target, amount,
                         ability.healing.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.healing.canBeDodged));
                 }
@@ -218,7 +218,7 @@ namespace OverlayHeroes.Runtime
                 if (ability.status.enabled && ability.status.type != StatusEffectType.None)
                 {
                     float power = ability.ScaleAmount(1f) * strength;
-                    CombatEvents.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
+                    CombatCommands.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
                         ability.status.tickDamage * power, ability.status.duration * strength,
                         ability.status.tickInterval * strength,
                         ability.status.buildup * power, ability.status.diminishingDamageFactor) { LogAbility = new LogAbility(ability) });
@@ -362,8 +362,8 @@ namespace OverlayHeroes.Runtime
             if (candidate.TryGetComponent(out AbilityTargetSlot slot))
                 return IsPositionSelected(ability.targeting, slot.AdjacentPosition);
             int index = candidate is Hero
-                ? candidate.m_HeroManager.GetHeroParty().IndexOf((Hero)candidate)
-                : candidate is Enemy ? candidate.m_EnemyManager.GetEnemyList().IndexOf((Enemy)candidate) : -1;
+                ? candidate.m_HeroManager.IndexOf((Hero)candidate)
+                : candidate is Enemy ? candidate.m_EnemyManager.IndexOf((Enemy)candidate) : -1;
             return IsPositionSelected(ability.targeting, index + 1);
         }
 

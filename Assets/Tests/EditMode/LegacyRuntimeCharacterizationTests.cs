@@ -129,7 +129,8 @@ namespace OverlayHeroes.Phase0.Tests
             IList party = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(heroType));
             party.Add(front);
             party.Add(back);
-            SetAutoProperty(manager, "m_Party", party);
+            SetAutoProperty(manager, "party", party);
+            SetAutoProperty(manager, "m_Party", party.GetType().GetMethod("AsReadOnly").Invoke(party, null));
 
             Assert.That(Invoke(manager, "GetHeroAtPosition", 0), Is.SameAs(front));
             Assert.That(Invoke(manager, "GetHeroAtPosition", 1), Is.SameAs(back));
@@ -203,7 +204,8 @@ namespace OverlayHeroes.Phase0.Tests
             Component enemyManager = CreateComponent("EnemyManager", "Enemy manager");
             IList enemies = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(RuntimeType("Enemy")));
             enemies.Add(defender);
-            SetAutoProperty(enemyManager, "m_Enemies", enemies);
+            SetAutoProperty(enemyManager, "enemies", enemies);
+            SetAutoProperty(enemyManager, "m_Enemies", enemies.GetType().GetMethod("AsReadOnly").Invoke(enemies, null));
             SetAutoProperty(attacker, "m_EnemyManager", enemyManager);
             SetAutoProperty(defender, "m_EnemyManager", enemyManager);
             SetField(attacker, "m_CurrentAttributes", New("Attributes"));

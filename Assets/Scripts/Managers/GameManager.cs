@@ -16,8 +16,6 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     EnemyManager m_EnemyManager;
     EconomyManager m_EconomyManager;
     IDisposable heroRecruitedSubscription;
-    IDisposable heroPartyWipedSubscription;
-    IDisposable enemyPartyWipedSubscription;
     bool waitingForNextWave;
     enum EncounterLifetime { Cancelled, Preparing, Spawning, Active, Completed }
     EncounterLifetime encounterLifetime;
@@ -187,11 +185,11 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     private void SetPartyResting(bool resting)
     {
         waitingForNextWave = resting;
-        List<Hero> party = m_HeroManager != null ? m_HeroManager.GetHeroParty() : null;
+        IReadOnlyList<Hero> party = m_HeroManager != null ? m_HeroManager.GetHeroParty() : null;
         if (party == null)
             return;
 
-        foreach (Hero hero in party.ToArray())
+        foreach (Hero hero in new List<Hero>(party))
         {
             if (waitingForNextWave != resting)
                 break;
@@ -329,8 +327,6 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
             heroRecruitedSubscription?.Dispose();
             heroRecruitedSubscription = null;
-            heroPartyWipedSubscription = RuntimeEvents.HeroPartyWiped.Subscribe(GameOver);
-            enemyPartyWipedSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(WaveCompleted);
             RequestGameStateChange(GameState.Fight);
             if (CurrentGameState == GameState.Fight && (pendingEncounter == encounter || activeEncounter == encounter))
                 RuntimeEvents.GameStarted.PublishSafely(Unit.Value, Debug.LogException);
@@ -360,7 +356,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public bool TryLevelUp(Hero hero) => m_EconomyManager.TryLevelUp(hero);
 
-    private void WaveCompleted(Guid encounter)
+    internal void WaveCompleted(Guid encounter)
     {
         if (encounter == Guid.Empty || encounter != activeEncounter || encounterLifetime != EncounterLifetime.Active ||
             CurrentGameState != GameState.Fight || waitingForNextWave)
@@ -381,7 +377,16 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         WaveRewardQuality reward = activeReward;
         m_HeroManager.DialogueCoordinator?.RecordCompletedWave();
         if (bossDefeated)
-            m_HeroManager.DialogueCoordinator?.Play(completedLevel, DialogueTrigger.BossDefeated, m_LevelManager.NewGamePlusCycle);
+        {
+            try
+            {
+                m_HeroManager.DialogueCoordinator?.Play(completedLevel, DialogueTrigger.BossDefeated, m_LevelManager.NewGamePlusCycle);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception);
+            }
+        }
         if (CurrentGameState != GameState.Victory || encounterLifetime != EncounterLifetime.Completed)
             return;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
@@ -464,7 +469,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     public void ResetGame()
     {
         bool resettingPendingWave = CurrentGameState == GameState.Fight &&
-            (encounterLifetime == EncounterLifetime.Preparing || encounterLifetime == EncounterLifetime.Spawning);
+            (encounterLifetime == EncounterLifetime.Preparing || encounterLifetime == EncounterLifetime.Spawning ||
+                (m_EnemyManager != null && m_EnemyManager.IsAwaitingWipe(activeEncounter)));
         if (CurrentGameState == GameState.Intro ||
             (!resettingPendingWave && !IsValidTransition(CurrentGameState, GameState.Menu)))
             return;
@@ -487,11 +493,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     private void DisposeSubscriptions()
     {
         heroRecruitedSubscription?.Dispose();
-        heroPartyWipedSubscription?.Dispose();
-        enemyPartyWipedSubscription?.Dispose();
         heroRecruitedSubscription = null;
-        heroPartyWipedSubscription = null;
-        enemyPartyWipedSubscription = null;
     }
 
     public void RequestGameStateChange (GameState newState)
