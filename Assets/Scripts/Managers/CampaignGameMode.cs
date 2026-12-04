@@ -514,7 +514,10 @@ internal sealed class CampaignGameMode : IGameMode
         EncounterLog.Add(EncounterEvent.Progress, $"{EncounterLogEntry.Safe(completedLevel.LevelName)} cleared.");
         if (zoneCompleted)
             EncounterLog.Add(EncounterEvent.Progress, "Zone cleared.");
-        RuntimeEvents.BossDefeated.PublishSafely(completedLevel, Debug.LogException);
+        if (result.CompletedEncounter.Phase == EncounterPhase.BossWave)
+            RuntimeEvents.BossDefeated.PublishSafely(completedLevel, Debug.LogException);
+        else
+            RuntimeEvents.WaveCompleted.PublishSafely(completedLevel, Debug.LogException);
         if (pendingEncounter != nextEncounter)
             return;
         RuntimeEvents.LevelCompleted.PublishSafely(completedLevel, Debug.LogException);

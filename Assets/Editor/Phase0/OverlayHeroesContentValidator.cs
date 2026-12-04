@@ -119,7 +119,6 @@ namespace OverlayHeroes.Phase0
 
                 var serializedZone = new SerializedObject(zone);
                 SerializedProperty order = serializedZone.FindProperty("ZoneOrder");
-                SerializedProperty levels = serializedZone.FindProperty("levels");
 
                 if (order != null)
                 {
@@ -136,58 +135,6 @@ namespace OverlayHeroes.Phase0
                     }
                 }
 
-                if (levels == null || !levels.isArray || levels.arraySize == 0)
-                {
-                    issues.Add(new ValidationIssue(ValidationSeverity.Error, path, "Zone contains no levels."));
-                    continue;
-                }
-
-                for (int i = 0; i < levels.arraySize; i++)
-                {
-                    UnityEngine.Object level = levels.GetArrayElementAtIndex(i).objectReferenceValue;
-                    if (level == null)
-                    {
-                        issues.Add(new ValidationIssue(ValidationSeverity.Error, path, $"Level reference at index {i} is missing."));
-                        continue;
-                    }
-
-                    if (level is LevelSO { Testing: false })
-                        ValidateLevel(level, issues);
-                }
-            }
-        }
-
-        private static void ValidateLevel(UnityEngine.Object level, ICollection<ValidationIssue> issues)
-        {
-            string path = AssetDatabase.GetAssetPath(level);
-            var serializedLevel = new SerializedObject(level);
-            SerializedProperty waves = serializedLevel.FindProperty("Waves");
-            SerializedProperty preBossWaveCount = serializedLevel.FindProperty("preBossWaveCount");
-            SerializedProperty bossWave = serializedLevel.FindProperty("bossWave");
-
-            if (waves == null || !waves.isArray || waves.arraySize == 0)
-                issues.Add(new ValidationIssue(ValidationSeverity.Error, path, "Level contains no authored waves."));
-            else
-            {
-                for (int i = 0; i < waves.arraySize; i++)
-                {
-                    SerializedProperty wave = waves.GetArrayElementAtIndex(i);
-                    SerializedProperty enemies = wave.FindPropertyRelative("m_Enemies");
-                    if (enemies == null || !enemies.isArray || enemies.arraySize == 0)
-                        issues.Add(new ValidationIssue(ValidationSeverity.Warning, path, $"Wave {i} contains no enemies."));
-                }
-            }
-
-            if (preBossWaveCount == null || preBossWaveCount.intValue < 1)
-                issues.Add(new ValidationIssue(ValidationSeverity.Error, path, "preBossWaveCount must be at least one."));
-
-            if (bossWave == null)
-                issues.Add(new ValidationIssue(ValidationSeverity.Error, path, "bossWave is missing."));
-            else
-            {
-                SerializedProperty bossEnemies = bossWave.FindPropertyRelative("m_Enemies");
-                if (bossEnemies == null || !bossEnemies.isArray || bossEnemies.arraySize == 0)
-                    issues.Add(new ValidationIssue(ValidationSeverity.Warning, path, "Boss wave contains no enemies."));
             }
         }
 

@@ -23,7 +23,7 @@ Provide a small start/stop contract and configuration separate from mutable stat
 - Each mode has a stable save key and its own progress. Playing or resetting one mode must never modify another mode's progress.
 - A central user save owns the list of associated mode saves. Each mode save owns its gameplay progress. A mode loads only its own save through the session's persistence boundary.
 - The campaign uses the stable key `campaign`. The central save index and cross-mode persistence remain deferred.
-- **Load Game** in the hero menu is the only load entry point. It restores the next encounter, campaign counters, recruited heroes with their exact levels and attributes, and both current and lifetime-earned Essence. Hero classes resolve against the recruit catalog. Heroes start with full health and stamina.
+- **Load Game** in the hero menu is the only load entry point. It restores the next encounter, NG+ cycle, cumulative waves, levels and zones cleared, recruited heroes with their exact levels and attributes, and both current and lifetime-earned Essence. Hero classes resolve against the recruit catalog. Heroes start with full health and stamina.
 - Recruiting a hero from the pre-run menu starts a fresh roster with zero Essence at zone 0, level 0, wave 0. A successful recruit replaces the previous save. Subsequent recruits and level-ups save the roster and Essence immediately. Only a successfully completed wave advances the saved encounter. A failed recruit or a failed load leaves the stored save intact.
 - The previous progression-only checkpoint lacks the roster data required by this format. It stays on disk until replaced by a successful fresh start and is unavailable from **Load Game**.
 

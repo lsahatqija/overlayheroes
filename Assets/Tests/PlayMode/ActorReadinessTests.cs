@@ -649,37 +649,55 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void InvalidEncounterContentReturnsFailureAndReportsAsset()
+        public void InvalidContentWarnsAndSinglePhaseLevelsStillAdvanceAndSave()
         {
-            var zone = Asset<ZoneSO>();
-            var level = Asset<LevelSO>();
-            level.preBossWaveCount = 1;
-            level.Waves = new List<EnemyWave> { null, new EnemyWave() };
-            zone.levels = new List<LevelSO> { null, level };
-            var errors = new List<string>();
-            void Report(Object asset, bool error, string message)
+            var enemy = EnemyTemplate("Valid enemy", 1).gameObject;
+            var usableWave = new EnemyWave { m_Enemies = new List<GameObject> { enemy } };
+            var invalid = Asset<LevelSO>();
+            invalid.name = "Invalid level";
+            invalid.preBossWaveCount = 1;
+            invalid.Waves = new List<EnemyWave>
             {
-                if (error)
-                    errors.Add(message);
-            }
+                new EnemyWave { m_Enemies = new List<GameObject> { Root("Missing enemy component"), null } }
+            };
+            var ordinaryOnly = Asset<LevelSO>();
+            ordinaryOnly.name = "Ordinary level";
+            ordinaryOnly.preBossWaveCount = 1;
+            ordinaryOnly.Waves = new List<EnemyWave> { usableWave };
+            var bossOnly = Asset<LevelSO>();
+            bossOnly.name = "Boss level";
+            bossOnly.bossWave = usableWave;
+            var zone = Asset<ZoneSO>();
+            zone.name = "Campaign zone";
+            zone.levels = new List<LevelSO> { invalid, ordinaryOnly, bossOnly };
+            var issues = new List<(Object Asset, bool Error, string Message)>();
+            void Report(Object asset, bool error, string message) => issues.Add((asset, error, message));
 
-            Assert.That(EncounterContent.TryPrepare(new[] { zone, null }, 1, Report, out var prepared), Is.False);
-            Assert.That(prepared, Is.Null);
-            Assert.That(errors, Has.Some.Contains("Zone reference 2"));
-            Assert.That(errors, Has.Some.Contains("Level reference 1"));
-            Assert.That(errors, Has.Some.Contains("no usable ordinary waves"));
-            Assert.That(errors, Has.Some.Contains("Boss wave contains no enemies"));
+            Assert.That(EncounterContent.TryPrepare(new[] { zone }, 1, Report, out var prepared), Is.True);
+            Assert.That(prepared.Keys, Is.EquivalentTo(new[] { ordinaryOnly, bossOnly }));
+            Assert.That(issues.All(issue => !issue.Error), Is.True);
+            Assert.That(issues.Any(issue => issue.Asset == invalid && issue.Message.Contains("capacity is 1")), Is.True);
+            Assert.That(issues.Any(issue => issue.Asset == invalid && issue.Message.Contains("Missing enemy component")), Is.True);
+            Assert.That(issues.Any(issue => issue.Asset == invalid && issue.Message.Contains("missing prefab")), Is.True);
+            Assert.That(issues.Any(issue => issue.Asset == invalid && issue.Message.Contains("no usable ordinary or boss waves")), Is.True);
 
-            errors.Clear();
-            zone.levels.RemoveAt(0);
-            var malformed = Root("Missing enemy component");
-            level.Waves[0] = new EnemyWave { m_Enemies = new List<GameObject> { malformed, null } };
-            level.bossWave = new EnemyWave { m_Enemies = new List<GameObject> { EnemyTemplate("Boss", 1).gameObject } };
-            Assert.That(EncounterContent.TryPrepare(new[] { zone }, 1, Report, out prepared), Is.False);
-            Assert.That(prepared, Is.Null);
-            Assert.That(errors, Has.Some.Contains("capacity is 1"));
-            Assert.That(errors, Has.Some.Contains("Missing enemy component"));
-            Assert.That(errors, Has.Some.Contains("missing prefab"));
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 1), Is.True);
+            Assert.That(levels.GetCurrentLevel(), Is.SameAs(ordinaryOnly));
+            Assert.That(levels.inBossWave, Is.False);
+            Assert.That(levels.GetCurrentWave(), Is.Not.Null);
+            Assert.That(levels.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.LevelCompleted));
+            Assert.That(levels.GetCurrentLevel(), Is.SameAs(bossOnly));
+            Assert.That(levels.inBossWave, Is.True);
+            Assert.That(levels.GetCurrentWave(), Is.Not.Null);
+            Assert.That(levels.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.CycleCompleted));
+
+            var saved = JsonUtility.FromJson<CampaignSaveDto>(JsonUtility.ToJson(levels.CaptureCampaignCheckpoint()));
+            var restored = levels.ReadCampaign(saved);
+            Assert.That(restored.Campaign.Cycle, Is.EqualTo(1));
+            Assert.That(restored.Campaign.CompletedWaves, Is.EqualTo(2));
+            Assert.That(restored.Campaign.CompletedLevels, Is.EqualTo(2));
+            Assert.That(restored.Campaign.CompletedZones, Is.EqualTo(1));
+            Assert.That(zone.levels.Count, Is.EqualTo(3));
         }
 
         [UnityTest]

@@ -194,6 +194,133 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator AuthoredManualAllocationAndLevelingMilestones()
+        {
+            yield return LoadMainScene();
+            RecruitFirstHero();
+            yield return null;
+
+            var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            var hero = game.Heroes.GetHeroParty().Single();
+            var settings = UnityEngine.Object.FindFirstObjectByType<GameSettings>().gameSettings;
+            var previous = settings.Leveling;
+            settings.Leveling = LevelingMethod.Manual;
+            try
+            {
+                var data = hero.GetHeroData();
+                var start = LevelingService.CalculateHero(data, 1);
+                var recommended = LevelingService.CalculateHero(data, 100);
+                var extended = LevelingService.CalculateHero(data, 1000);
+                int Assigned(Attributes attributes) =>
+                    Attributes.Kinds.Sum(kind => attributes[kind] - start.Attributes[kind]);
+
+                Assert.That(Assigned(recommended.Attributes), Is.EqualTo(99));
+                Assert.That(Assigned(extended.Attributes), Is.EqualTo(999));
+                foreach (var attribute in Attributes.Kinds)
+                    Assert.That(recommended.Attributes[attribute], Is.EqualTo(data.idealAllocation[attribute]));
+                Assert.That(extended.Stats.s_MaximumHealth, Is.GreaterThan(recommended.Stats.s_MaximumHealth));
+                Assert.That(extended.NextCost, Is.GreaterThan(recommended.NextCost));
+
+                var control = hero.GetComponentInChildren<LevelUpButton>();
+                var root = control.GetComponent<UIDocument>().rootVisualElement;
+                var panel = root.Q("attributeAllocation");
+                var actions = root.Q("actions");
+                ToolkitView.SetVisible(actions, true);
+                var price = hero.requiredEssence;
+                game.Economy.Essence.Value = price;
+                yield return null;
+
+                const System.Reflection.BindingFlags callbacks =
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                void Click(Button button)
+                {
+                    Assert.That(button.enabledInHierarchy, Is.True);
+                    var invoke = typeof(Clickable).GetMethod("Invoke", callbacks);
+                    Assert.That(invoke, Is.Not.Null);
+                    using var submit = NavigationSubmitEvent.GetPooled();
+                    invoke.Invoke(button.clickable, new object[] { submit });
+                }
+
+                Click(root.Q<Button>("levelUp"));
+                Assert.That(panel.ClassListContains("is-hidden"), Is.False);
+                Assert.That(panel.Query<VisualElement>(className: "allocation-row").ToList(), Has.Count.EqualTo(9));
+                Assert.That(panel.Q<Label>(className: "allocation-cost").text, Does.Contain("Essence"));
+                Assert.That(game.Economy.Essence.Value, Is.EqualTo(price));
+                int vitality = hero.GetAttributes().Vitality;
+                var vitalityRow = panel.Q<Label>(nameof(AttributeList.Vitality)).parent;
+                Click(vitalityRow.Q<Button>());
+                Assert.That(hero.currentLevel.Value, Is.EqualTo(2));
+                Assert.That(hero.GetAttributes().Vitality, Is.EqualTo(vitality + 1));
+                Assert.That(game.Economy.Essence.Value.IsZero, Is.True);
+            }
+            finally
+            {
+                settings.Leveling = previous;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AuthoredCampaignClearsIntoNgPlusAndPersistsTotals()
+        {
+            yield return LoadMainScene();
+            RecruitFirstHero();
+            var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            var enemies = UnityEngine.Object.FindFirstObjectByType<EnemyManager>();
+            var hero = game.Heroes.GetHeroParty().Single();
+            var settings = UnityEngine.Object.FindFirstObjectByType<GameSettings>().gameSettings;
+            var dialogueMode = typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode));
+            var previousDialogue = GameSettings.CurrentDialogueMode;
+            var previousLeveling = settings.Leveling;
+            dialogueMode.SetValue(null, DialogueMode.Off);
+            settings.Leveling = LevelingMethod.Manual;
+            const System.Reflection.BindingFlags hidden =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var introDeadline = typeof(Actor).GetField("introEndsAt", hidden);
+            var expire = typeof(OverlayHeroes.Platform.PresentationExpiry).GetMethod("Expire", hidden);
+            var expectedLevels = game.Levels.zones.Sum(zone => zone.levels.Count(level => !level.Testing));
+            int cleared = 0;
+
+            try
+            {
+                while (game.Levels.NewGamePlusCycle == 0 && cleared < 500)
+                {
+                    game.AdvanceWaveCountdown(10f);
+                    var roster = enemies.GetEnemyList().ToArray();
+                    Assert.That(roster, Is.Not.Empty, $"No roster for wave {cleared + 1}.");
+                    foreach (Enemy enemy in roster)
+                    {
+                        introDeadline.SetValue(enemy, double.NegativeInfinity);
+                        enemy.TakeDamage(new DamageInfo(hero, enemy, 1e9f, 0f, 1f, DamageType.Physical, false));
+                        var expiry = enemy.GetComponent<OverlayHeroes.Platform.PresentationExpiry>();
+                        Assert.That(expiry, Is.Not.Null);
+                        expire.Invoke(expiry, null);
+                    }
+
+                    cleared++;
+                    Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+                    game.AdvanceWaveCountdown(5f);
+                    yield return null;
+                }
+
+                var checkpoint = new CampaignCheckpoint(campaignTestKey);
+                Assert.That(checkpoint.TryRead(out var saved, out _, out _), Is.True);
+                Assert.That(saved.progression.cycle, Is.EqualTo(1));
+                Assert.That(saved.progression.completedWaves, Is.EqualTo(cleared));
+                Assert.That(saved.progression.completedLevels, Is.EqualTo(expectedLevels));
+                Assert.That(saved.progression.completedZones, Is.EqualTo(game.Levels.zones.Count));
+                var resumed = game.Levels.ReadCampaign(saved.progression);
+                Assert.That(resumed.Campaign.Cycle, Is.EqualTo(1));
+                Assert.That(resumed.Encounter.Zone, Is.Zero);
+                Assert.That(resumed.Encounter.Level, Is.Zero);
+            }
+            finally
+            {
+                settings.Leveling = previousLeveling;
+                dialogueMode.SetValue(null, previousDialogue);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DefeatCancelsPendingWaveSpawn()
         {
             yield return LoadMainScene();

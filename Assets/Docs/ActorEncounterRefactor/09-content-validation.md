@@ -8,7 +8,7 @@ Filter empty waves from a runtime view of the active catalog before selection, w
 
 ## Implementation notes
 
-Validate referenced zones/levels/waves, enemy components, slots and capacity. Exclude empty ordinary entries and log asset-specific diagnostics. Return explicit content failure for all-empty levels or empty final/boss waves.
+Validate referenced zones, levels, waves, enemy components, slots and capacity. Warn about and exclude empty or malformed waves. Keep ordinary-only and boss-only levels, and exclude levels with neither usable phase. Return explicit content failure when no playable campaign remains.
 
 ## Acceptance criteria
 
@@ -16,13 +16,13 @@ No empty wave is selected; no silent empty encounter deadlock. Invalid content i
 
 ## Implementation
 
-Game startup prepares the active catalog before initializing recruitment or entering the menu. The first usable ordinary wave opens the level. Later ordinary selections use the remaining pool when available, and the authored wave count still determines when the boss appears. Empty ordinary entries produce warnings. Missing references, unusable levels or bosses, invalid enemy prefabs, and waves exceeding the available slot capacity fail preparation.
+Game startup prepares the active catalog before initializing recruitment or entering the menu. The first usable ordinary wave opens the level when present. Later ordinary selections use the prepared pool. The authored ordinary-wave count controls pacing, then the campaign advances to the boss if present or completes the level. Invalid references, enemy prefabs, and slot overflows produce warnings and the affected wave or level is excluded.
 
 The editor validator shares the catalog checks. The runtime startup check also uses the active spawn-slot binding and configured enemy party limit. The changes are confined to code and tests and can be reverted together without an asset migration.
 
 ## Verification and boundaries
 
-Mixed pools, null entries, all-empty levels, missing components and overflow. Skipping entire levels/bosses is not authorized.
+Mixed pools, null entries, all-empty levels, ordinary-only and boss-only levels, missing components and overflow.
 
 ## Verification on Unity 6000.3.26f1
 

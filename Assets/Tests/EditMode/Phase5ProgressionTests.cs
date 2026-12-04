@@ -98,6 +98,18 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void EarlierCheckpointKeepsKnownTotalsAndDefaultsAbsentCounters()
+        {
+            var save = UnityEngine.JsonUtility.FromJson<CampaignSaveDto>(
+                "{\"version\":1,\"cycle\":3,\"completedLevels\":12}");
+            var restored = CampaignSaveData.RestoreProgression(new[] { new[] { 1 } }, save);
+            Assert.That(restored.Campaign.Cycle, Is.EqualTo(3));
+            Assert.That(restored.Campaign.CompletedLevels, Is.EqualTo(12));
+            Assert.That(restored.Campaign.CompletedWaves, Is.Zero);
+            Assert.That(restored.Campaign.CompletedZones, Is.Zero);
+        }
+
+        [Test]
         public void NgPlusScalingSaturatesBeforeOverflow()
         {
             Assert.That(NewGamePlusScaling.Scale(100, 2), Is.EqualTo(156));

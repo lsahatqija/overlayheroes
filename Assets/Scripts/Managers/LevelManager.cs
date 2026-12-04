@@ -16,7 +16,7 @@ namespace OverlayHeroes.Runtime
         public List<ZoneSO> zones { get; private set; } = new List<ZoneSO>();
         public int currentZone => progression?.Encounter.Zone ?? 0;
         public int currentLevelInZone => progression?.Encounter.Level ?? 0;
-        public int maxWavesInLevel => CurrentLevel.preBossWaveCount;
+        public int maxWavesInLevel => OrdinaryWaveCount(CurrentLevel);
         public int curWaveInLevel => progression?.Encounter.Wave ?? 0;
         public bool inBossWave => progression?.Encounter.Phase == EncounterPhase.BossWave;
         public long NewGamePlusCycle => progression?.Campaign.Cycle ?? 0;
@@ -38,7 +38,9 @@ namespace OverlayHeroes.Runtime
             zones = filteredZones.ConvertAll(entry => entry.Zone);
             preparedWaves = waves;
             failedWaves.Clear();
-            progression = new CampaignProgression(BuildDefinition(), encounter: new EncounterState(startingZone));
+            progression = new CampaignProgression(BuildDefinition(),
+                encounter: new EncounterState(startingZone, phase: OrdinaryWaveCount(runtimeZones[startingZone].Levels[0]) == 0
+                    ? EncounterPhase.BossWave : EncounterPhase.OrdinaryWave), hasBoss: HasBoss);
             return true;
         }
 
@@ -58,22 +60,27 @@ namespace OverlayHeroes.Runtime
             {
                 var levels = new List<int>(zone.Levels.Count);
                 foreach (LevelSO level in zone.Levels)
-                    levels.Add(level.preBossWaveCount);
+                    levels.Add(OrdinaryWaveCount(level));
                 definition.Add(levels);
             }
             return definition;
         }
 
-        public EnemyWave InitializeLevel() => preparedWaves[CurrentLevel].Ordinary[0];
+        int OrdinaryWaveCount(LevelSO level) => preparedWaves[level].Ordinary.Count == 0 ? 0 : level.preBossWaveCount;
+
+        bool HasBoss(int zone, int level) => preparedWaves[runtimeZones[zone].Levels[level]].Boss != null;
+
+        public EnemyWave InitializeLevel() => OrdinaryWaveCount(CurrentLevel) > 0
+            ? preparedWaves[CurrentLevel].Ordinary[0] : preparedWaves[CurrentLevel].Boss;
         internal ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
 
         internal CampaignSaveDto CaptureCampaignCheckpoint() =>
             CampaignSaveData.CaptureProgression(progression);
 
-        internal void RestartCampaign() => SetCampaign(new CampaignProgression(BuildDefinition()));
+        internal void RestartCampaign() => SetCampaign(new CampaignProgression(BuildDefinition(), hasBoss: HasBoss));
 
         internal CampaignProgression ReadCampaign(CampaignSaveDto save) =>
-            CampaignSaveData.RestoreProgression(BuildDefinition(), save);
+            CampaignSaveData.RestoreProgression(BuildDefinition(), save, HasBoss);
 
         internal void SetCampaign(CampaignProgression campaign)
         {

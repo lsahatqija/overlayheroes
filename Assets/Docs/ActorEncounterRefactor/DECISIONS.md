@@ -23,11 +23,12 @@ GameManager coordinates session/mode lifecycle. One runtime GameMode composes be
 - If a validated wave produces no ready enemies, warn with its authored level asset and drop that wave from the current run. Advance without victory events or credit for a defeated boss.
 - Each mode owns its progress under a stable save key. A future central user save will track the associated mode saves. The campaign save includes progression, recruited heroes and Essence and loads only from the hero menu. See [the checkpoint behavior](14-game-mode.md#save-ownership).
 
-## Open decisions and implementation gates
+## Content admission and campaign totals
 
-1. If all ordinary waves are empty or final/boss wave is empty, skipping the entire level/boss is not authorized. Reject unusable content with diagnostics pending a fallback policy.
-2. Unusable authored levels or boss waves fail content validation before startup. Runtime spawn failures follow the approved skip rule above.
-3. NG+ curves and future cross-mode state transfer are deferred. Fresh recruitment replaces the campaign save, and Load Game resumes it explicitly.
+1. A level with usable ordinary waves, a usable boss, or both participates in progression. The last usable phase clears the level. A level with neither is excluded before progression is constructed.
+2. Emit asset-specific Console warnings for invalid waves and levels. Exclude them from the runtime campaign. Startup fails if no playable campaign remains. Runtime spawn failures follow the approved skip rule above.
+3. Persist the NG+ cycle and cumulative waves, levels, and zones cleared in the campaign checkpoint. Older checkpoints retain their stored cycle and level total. Their previously untracked wave and zone counters start at zero.
+4. NG+ curve tuning and cross-mode state transfer are deferred. Fresh recruitment replaces the campaign save, and Load Game resumes it explicitly.
 
 ## Proposed technical contracts
 

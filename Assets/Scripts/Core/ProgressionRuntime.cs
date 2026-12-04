@@ -9,7 +9,9 @@ namespace OverlayHeroes.Progression
     public sealed class CampaignState
     {
         public long Cycle { get; internal set; }
+        public long CompletedWaves { get; internal set; }
         public long CompletedLevels { get; internal set; }
+        public long CompletedZones { get; internal set; }
     }
 
     public sealed class EncounterState
@@ -46,24 +48,27 @@ namespace OverlayHeroes.Progression
     public sealed class CampaignProgression
     {
         private readonly IReadOnlyList<IReadOnlyList<int>> ordinaryWaves;
+        private readonly Func<int, int, bool> hasBoss;
 
         public CampaignProgression(IReadOnlyList<IReadOnlyList<int>> ordinaryWaves,
-            CampaignState campaign = null, EncounterState encounter = null)
+            CampaignState campaign = null, EncounterState encounter = null, Func<int, int, bool> hasBoss = null)
         {
             if (ordinaryWaves == null || ordinaryWaves.Count == 0)
                 throw new ArgumentException("At least one zone is required.", nameof(ordinaryWaves));
+            this.hasBoss = hasBoss ?? ((_, _) => true);
             for (int zone = 0; zone < ordinaryWaves.Count; zone++)
             {
                 if (ordinaryWaves[zone] == null || ordinaryWaves[zone].Count == 0)
                     throw new ArgumentException("Every zone requires at least one level.", nameof(ordinaryWaves));
                 for (int level = 0; level < ordinaryWaves[zone].Count; level++)
-                    if (ordinaryWaves[zone][level] < 1)
-                        throw new ArgumentException("Every level requires at least one ordinary wave.", nameof(ordinaryWaves));
+                    if (ordinaryWaves[zone][level] < 0 ||
+                        (ordinaryWaves[zone][level] == 0 && !this.hasBoss(zone, level)))
+                        throw new ArgumentException("Every level requires at least one encounter.", nameof(ordinaryWaves));
             }
 
             this.ordinaryWaves = ordinaryWaves;
             Campaign = campaign ?? new CampaignState();
-            Encounter = encounter ?? new EncounterState();
+            Encounter = encounter ?? FirstEncounter(0, 0);
             ValidateState();
         }
 
@@ -79,27 +84,36 @@ namespace OverlayHeroes.Progression
             EncounterState completed = Encounter;
             int zone = completed.Zone;
             int level = completed.Level;
+            if (completedSuccessfully)
+                Campaign.CompletedWaves = Saturating.Add(Campaign.CompletedWaves, 1);
+
             if (completed.Phase == EncounterPhase.OrdinaryWave)
             {
                 if (completed.Wave + 1 < ordinaryWaves[zone][level])
                     return Advance(ProgressionStep.OrdinaryWave, new EncounterState(zone, level, completed.Wave + 1));
 
-                return Advance(ProgressionStep.BossWave, new EncounterState(zone, level, completed.Wave, EncounterPhase.BossWave));
+                if (hasBoss(zone, level))
+                    return Advance(ProgressionStep.BossWave, new EncounterState(zone, level, completed.Wave, EncounterPhase.BossWave));
             }
 
             if (completedSuccessfully)
                 Campaign.CompletedLevels = Saturating.Add(Campaign.CompletedLevels, 1);
             if (level + 1 < ordinaryWaves[zone].Count)
-                return Advance(ProgressionStep.LevelCompleted, new EncounterState(zone, level + 1));
+                return Advance(ProgressionStep.LevelCompleted, FirstEncounter(zone, level + 1));
 
+            if (completedSuccessfully)
+                Campaign.CompletedZones = Saturating.Add(Campaign.CompletedZones, 1);
             if (zone + 1 < ordinaryWaves.Count)
-                return Advance(ProgressionStep.ZoneCompleted, new EncounterState(zone + 1));
+                return Advance(ProgressionStep.ZoneCompleted, FirstEncounter(zone + 1, 0));
 
             Campaign.Cycle = Saturating.Add(Campaign.Cycle, 1);
-            return Advance(ProgressionStep.CycleCompleted, new EncounterState());
+            return Advance(ProgressionStep.CycleCompleted, FirstEncounter(0, 0));
         }
 
-        public void ResetEncounterToZoneCheckpoint() => Encounter = new EncounterState(Encounter.Zone);
+        public void ResetEncounterToZoneCheckpoint() => Encounter = FirstEncounter(Encounter.Zone, 0);
+
+        private EncounterState FirstEncounter(int zone, int level) => new EncounterState(zone, level, phase:
+            ordinaryWaves[zone][level] == 0 ? EncounterPhase.BossWave : EncounterPhase.OrdinaryWave);
 
         private ProgressionResult Advance(ProgressionStep step, EncounterState next)
         {
@@ -110,10 +124,13 @@ namespace OverlayHeroes.Progression
 
         private void ValidateState()
         {
-            if (Campaign.Cycle < 0 || Campaign.CompletedLevels < 0 || Encounter.Zone < 0 ||
+            if (Campaign.Cycle < 0 || Campaign.CompletedWaves < 0 || Campaign.CompletedLevels < 0 ||
+                Campaign.CompletedZones < 0 || Encounter.Zone < 0 ||
                 Encounter.Zone >= ordinaryWaves.Count || Encounter.Level < 0 ||
                 Encounter.Level >= ordinaryWaves[Encounter.Zone].Count || Encounter.Wave < 0 ||
-                Encounter.Wave >= ordinaryWaves[Encounter.Zone][Encounter.Level])
+                (Encounter.Phase == EncounterPhase.BossWave
+                    ? !hasBoss(Encounter.Zone, Encounter.Level) || Encounter.Wave >= Math.Max(1, ordinaryWaves[Encounter.Zone][Encounter.Level])
+                    : Encounter.Phase != EncounterPhase.OrdinaryWave || Encounter.Wave >= ordinaryWaves[Encounter.Zone][Encounter.Level]))
                 throw new ArgumentOutOfRangeException(nameof(Encounter), "Saved progression is outside the campaign definition.");
         }
     }
@@ -164,7 +181,9 @@ namespace OverlayHeroes.Progression
         public const int CurrentVersion = 1;
         public int version = CurrentVersion;
         public long cycle;
+        public long completedWaves;
         public long completedLevels;
+        public long completedZones;
         public int zone;
         public int level;
         public int wave;
@@ -189,7 +208,9 @@ namespace OverlayHeroes.Progression
             return new CampaignSaveDto
             {
                 cycle = progression.Campaign.Cycle,
+                completedWaves = progression.Campaign.CompletedWaves,
                 completedLevels = progression.Campaign.CompletedLevels,
+                completedZones = progression.Campaign.CompletedZones,
                 zone = progression.Encounter.Zone,
                 level = progression.Encounter.Level,
                 wave = progression.Encounter.Wave,
@@ -205,15 +226,21 @@ namespace OverlayHeroes.Progression
         }
 
         public static CampaignProgression RestoreProgression(IReadOnlyList<IReadOnlyList<int>> ordinaryWaves,
-            CampaignSaveDto save)
+            CampaignSaveDto save, Func<int, int, bool> hasBoss = null)
         {
             ValidateVersion(save);
             if (save.phase != EncounterPhase.OrdinaryWave && save.phase != EncounterPhase.BossWave)
                 throw new ArgumentOutOfRangeException(nameof(save), "Saved encounter phase is invalid.");
 
             return new CampaignProgression(ordinaryWaves,
-                new CampaignState { Cycle = save.cycle, CompletedLevels = save.completedLevels },
-                new EncounterState(save.zone, save.level, save.wave, save.phase));
+                new CampaignState
+                {
+                    Cycle = save.cycle,
+                    CompletedWaves = save.completedWaves,
+                    CompletedLevels = save.completedLevels,
+                    CompletedZones = save.completedZones
+                },
+                new EncounterState(save.zone, save.level, save.wave, save.phase), hasBoss);
         }
     }
 }
