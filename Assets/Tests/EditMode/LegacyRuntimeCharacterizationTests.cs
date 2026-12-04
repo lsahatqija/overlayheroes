@@ -98,7 +98,7 @@ namespace OverlayHeroes.Phase0.Tests
             object damage = Activator.CreateInstance(
                 RuntimeType("DamageInfo"), target, target, 25f, 0f, 1f, physical, false);
 
-            RuntimeType("CombatEvents").GetMethod("ApplyDamage", BindingFlags.Public | BindingFlags.Static)
+            RuntimeType("CombatCommands").GetMethod("ApplyDamage", BindingFlags.Public | BindingFlags.Static)
                 .Invoke(null, new[] { damage });
 
             Assert.That(CurrentHealth(target), Is.EqualTo(75f));

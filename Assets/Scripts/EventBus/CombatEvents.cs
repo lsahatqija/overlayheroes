@@ -11,11 +11,6 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<StatusEffectInfo> StatusExpired = new Signal<StatusEffectInfo>();
         public static readonly Signal<DamageInfo> EnemyDefeated = new Signal<DamageInfo>();
 
-        public static float ApplyDamage(DamageInfo damage) => CombatCommands.ApplyDamage(damage);
-        public static float ApplyHealing(HealInfo healing) => CombatCommands.ApplyHealing(healing);
-        public static void ApplyStatus(StatusEffectInfo effect) => CombatCommands.ApplyStatus(effect);
-        public static void ApplyBuff(BuffInfo buff) => CombatCommands.ApplyBuff(buff);
-
         internal static void PublishHealing(HealInfo applied)
         {
             EncounterLog.Heal(applied);
@@ -23,7 +18,7 @@ namespace OverlayHeroes.Runtime
         }
     }
 
-    internal static class CombatCommands
+    public static class CombatCommands
     {
         public static float ApplyDamage(DamageInfo damage) =>
             damage?.Target != null ? damage.Target.TakeDamage(damage) : 0f;
@@ -61,7 +56,6 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<Unit> HeroPartyWiped = new Signal<Unit>();
         public static readonly Signal<Hero> HeroInspect = new Signal<Hero>();
         public static readonly Signal<IReadOnlyList<Enemy>> EnemyRosterSpawned = new Signal<IReadOnlyList<Enemy>>();
-        public static readonly Signal<List<Enemy>> EnemyPartySpawned = new Signal<List<Enemy>>();
         public static readonly Signal<System.Guid> EnemyPartyWiped = new Signal<System.Guid>();
         public static readonly Signal<Enemy> EnemyInspect = new Signal<Enemy>();
         public static readonly Signal<Unit> GameStarted = new Signal<Unit>();

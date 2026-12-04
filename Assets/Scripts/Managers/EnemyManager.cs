@@ -72,9 +72,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     internal void PublishSpawned()
     {
-        var snapshot = new List<Enemy>(enemies);
-        RuntimeEvents.EnemyRosterSpawned.PublishSafely(snapshot.AsReadOnly(), Debug.LogException);
-        RuntimeEvents.EnemyPartySpawned.PublishSafely(new List<Enemy>(snapshot), Debug.LogException);
+        RuntimeEvents.EnemyRosterSpawned.PublishSafely(new List<Enemy>(enemies).AsReadOnly(), Debug.LogException);
     }
 
     internal bool TrySpawnWave(EnemyWave wave, Guid encounter)

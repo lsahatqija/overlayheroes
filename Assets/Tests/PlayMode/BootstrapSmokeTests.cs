@@ -113,7 +113,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
 
             bool spawned = false;
-            using (RuntimeEvents.EnemyPartySpawned.Subscribe(_ => spawned = true))
+            using (RuntimeEvents.EnemyRosterSpawned.Subscribe(_ => spawned = true))
             {
                 game.GameOver(Unit.Value);
                 Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));

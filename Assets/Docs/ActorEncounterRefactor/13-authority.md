@@ -16,11 +16,11 @@ Notifications observe consistent state/membership; duplicate facts cannot duplic
 
 ## Implementation
 
-- The hero and enemy managers own roster mutations and expose read-only views. The enemy menu consumes a read-only spawn snapshot. The compatibility spawn signal still delivers a detached list.
-- Combat commands apply effects directly. The existing command entry points forward to those operations while callers migrate. Defeat and wipe signals report results. Publishing them cannot award Essence, roll loot, or advance the campaign.
+- The hero and enemy managers own roster mutations and expose read-only views. The enemy menu consumes a read-only spawn snapshot.
+- Callers use `CombatCommands` to apply effects directly. Defeat and wipe signals report results. Publishing them cannot award Essence, roll loot, or advance the campaign.
 - The enemy manager accepts each death through roster removal, then explicitly asks the economy to commit eligible Essence and loot before publishing the defeat. A hero wipe calls the game coordinator directly.
 - The final enemy leaves the roster immediately and remains visible for the existing five-second death presentation. When that presentation expires, the enemy manager asks the game coordinator to complete the matching active encounter. Reset discards the pending corpse and invalidates completion.
-- The final-kill wait is an approved change to encounter timing. Legacy contract cleanup is a separate commit after validation.
+- The final-kill wait is an approved change to encounter timing.
 - The serialized-asset audit found no references to the changed runtime contracts. Asset GUIDs and Inspector authoring are preserved.
 
 ## Verification and boundaries
@@ -34,6 +34,7 @@ Failing presentation subscriber, nested callbacks, duplicate kill facts and scen
 - PlayMode passed 26 of 27, including the scene smoke tests, delayed completion, reset during final death presentation, nested defeats, and duplicate reward protection. The existing Init Args failure in `CastCancelsWithoutRetargetingAndRefundsActualSpend` reproduced.
 - The Windows x64 player build succeeded at `Builds/Phase13/OverlayHeroes.exe`. Unity reported five worker shutdown errors and zero warnings while producing the player.
 - Manual PlayMode validation passed with user sign-off.
+- After removing the bridge, compilation passed and EditMode reproduced the same seven legacy failures. PlayMode passed 26 of 27, with the previously recorded Init Args error surfacing in `RecruitingAgainRetargetsAHeroAlreadyMoving`.
 
 ## Migration notes
 

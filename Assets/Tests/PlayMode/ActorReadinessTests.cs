@@ -449,7 +449,7 @@ namespace OverlayHeroes.Phase0.Tests
             for (int attempt = 0; attempt < 3; attempt++)
                 LogAssert.Expect(LogType.Warning, "Cannot spawn Malformed enemy: Enemy data, attributes, or base stats are missing.");
             int publications = 0;
-            using (RuntimeEvents.EnemyPartySpawned.Subscribe(roster =>
+            using (RuntimeEvents.EnemyRosterSpawned.Subscribe(roster =>
             {
                 publications++;
                 Assert.That(roster.Select(actor => actor.GetPreferredPosition()), Is.EqualTo(new[] { 1, 2 }));
@@ -761,8 +761,8 @@ namespace OverlayHeroes.Phase0.Tests
             var healing = new List<float>();
             using var healed = CombatEvents.HealingResolved.Subscribe(result => healing.Add(result.HealAmount));
             var request = new HealInfo(hero, survivor, 10000f, 0f, 1f, false);
-            CombatEvents.ApplyHealing(request);
-            CombatEvents.ApplyHealing(request);
+            CombatCommands.ApplyHealing(request);
+            CombatCommands.ApplyHealing(request);
             Assert.That(healing, Is.EqualTo(new[] { missing }));
             Assert.That(request.HealAmount, Is.EqualTo(10000f));
         }
