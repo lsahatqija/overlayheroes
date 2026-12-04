@@ -326,74 +326,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2440436748554801830, guid: 1bc9f71a5ede8714a98a624f7b8b2600, type: 3}
   m_PrefabInstance: {fileID: 8011097867653881999}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &395847205
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 395847207}
-  - component: {fileID: 395847206}
-  - component: {fileID: 395847208}
-  m_Layer: 0
-  m_Name: HeroManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &395847206
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 395847205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5048ae5e6cb1dd94f94da6654cc98247, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_heroSlots:
-  - {fileID: 1445243419}
-  - {fileID: 1997641856}
-  - {fileID: 835373460}
-  - {fileID: 1834498994}
-  m_xpText: {fileID: 936234690}
---- !u!4 &395847207
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 395847205}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &395847208
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 395847205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
-  service: {fileID: 395847206}
-  toClients: 4
-  definingType:
-    scriptAssetGuid: 5048ae5e6cb1dd94f94da6654cc98247
-    TypeNameAndAssembly: OverlayHeroes.Runtime.HeroManager, OverlayHeroes.Runtime
 --- !u!1 &435703376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,84 +1048,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5dbcde2aa0b61749abb342d4aef6f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &936234690 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 987028878691844904, guid: 01ad8542b81ea2b4db0fcaa01d061265, type: 3}
-  m_PrefabInstance: {fileID: 2535226500973166539}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &954635567 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5308039760842814302, guid: 28e7331e8a3b1074e8128375611807a7, type: 3}
   m_PrefabInstance: {fileID: 1452763640574286136}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &982156032
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 982156034}
-  - component: {fileID: 982156033}
-  - component: {fileID: 982156035}
-  m_Layer: 0
-  m_Name: LevelManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &982156033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982156032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27c431efdb2978f48a24ede3cc2885a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &982156034
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982156032}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &982156035
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982156032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
-  service: {fileID: 982156033}
-  toClients: 4
-  definingType:
-    scriptAssetGuid: 27c431efdb2978f48a24ede3cc2885a4
-    TypeNameAndAssembly: OverlayHeroes.Runtime.LevelManager, OverlayHeroes.Runtime
 --- !u!1 &1069577334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1405,73 +1264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1420643300
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1420643302}
-  - component: {fileID: 1420643301}
-  - component: {fileID: 1420643303}
-  m_Layer: 0
-  m_Name: EnemyManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &1420643301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420643300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f59a94c3990cc7468dcd3d5f1704a78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemySpawnSlots:
-  - {fileID: 730702352}
-  - {fileID: 1741123897}
-  - {fileID: 2078748042}
-  - {fileID: 677744575}
---- !u!4 &1420643302
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420643300}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1420643303
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420643300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a0a779e9bbcba646a5e1b890dbb3f5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: InitArgs::Sisus.Init.Internal.ServiceTag
-  service: {fileID: 1420643301}
-  toClients: 4
-  definingType:
-    scriptAssetGuid: 6f59a94c3990cc7468dcd3d5f1704a78
-    TypeNameAndAssembly: OverlayHeroes.Runtime.EnemyManager, OverlayHeroes.Runtime
 --- !u!1 &1445243418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1654,6 +1446,50 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1799241997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1799241999}
+  - component: {fileID: 1799241998}
+  m_Layer: 0
+  m_Name: EntryPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1799241998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799241997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8557804f85ce0ac48bc15e1f7fee0b22, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.EntryPoint
+--- !u!4 &1799241999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799241997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1834498993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1827,19 +1663,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1905507717}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Hero, Assembly-CSharp
-        m_MethodName: AddXP
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1000000
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1905507717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5215,8 +5039,6 @@ SceneRoots:
   - {fileID: 2060545722}
   - {fileID: 1069577337}
   - {fileID: 435703378}
-  - {fileID: 982156034}
-  - {fileID: 395847207}
-  - {fileID: 1420643302}
   - {fileID: 789692608}
   - {fileID: 524974471}
+  - {fileID: 1799241999}

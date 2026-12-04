@@ -10,24 +10,28 @@ public class GameSettings : MonoBehaviour
     private const string LevelingPreference = "LevelingMethod";
     public GameSettingsSO gameSettings { get; private set; }
 
-    private void Start()
+    internal bool TryInitialize(GameSettingsSO defaults)
     {
-        Initialize();
-    }
-
-    private void Initialize()
-    {
-        gameSettings = RuntimeAssets.Catalog?.defaultSettings;
         if (gameSettings != null)
-        {
-            gameSettings = Instantiate(gameSettings);
-            CurrentDialogueMode = gameSettings.Dialogue = (DialogueMode)Mathf.Clamp(PlayerPrefs.GetInt(nameof(DialogueMode), (int)gameSettings.Dialogue), 0, 2);
-            int saved = PlayerPrefs.GetInt(LevelingPreference, (int)gameSettings.Leveling);
-            if (saved >= (int)LevelingMethod.Manual && saved <= (int)LevelingMethod.Automatic)
-                gameSettings.Leveling = (LevelingMethod)saved;
-        }
+            return true;
+        if (defaults == null)
+            return false;
+
+        gameSettings = Instantiate(defaults);
+        CurrentDialogueMode = gameSettings.Dialogue = (DialogueMode)Mathf.Clamp(PlayerPrefs.GetInt(nameof(DialogueMode), (int)gameSettings.Dialogue), 0, 2);
+        int saved = PlayerPrefs.GetInt(LevelingPreference, (int)gameSettings.Leveling);
+        if (saved >= (int)LevelingMethod.Manual && saved <= (int)LevelingMethod.Automatic)
+            gameSettings.Leveling = (LevelingMethod)saved;
 
         LoadDefaults();
+        RuntimeEvents.SettingsReady.PublishSafely(OverlayHeroes.Core.Unit.Value, Debug.LogException);
+        return true;
+    }
+
+    void OnDestroy()
+    {
+        if (gameSettings != null)
+            Destroy(gameSettings);
     }
 
     public void LoadDefaults()

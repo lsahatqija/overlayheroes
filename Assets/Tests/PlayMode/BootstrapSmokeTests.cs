@@ -9,12 +9,24 @@ using OverlayHeroes.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class BootstrapSmokeTests
     {
         private const string MainScenePath = "Assets/Resources/Art/Scenes/SampleScene.unity";
+        private string campaignTestKey;
+
+        [TearDown]
+        public void ClearCampaignTestSave()
+        {
+            if (campaignTestKey == null)
+                return;
+            PlayerPrefs.DeleteKey(campaignTestKey);
+            PlayerPrefs.Save();
+            campaignTestKey = null;
+        }
 
         [UnityTest]
         public IEnumerator MainSceneLoadsWithBootstrapAndRecruitmentSurface()
@@ -61,7 +73,84 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(prepared, Is.Not.Empty);
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 03")]
+        [UnityTest]
+        public IEnumerator StartupFailureKeepsGameplayClosedAndCanRetryInPlace()
+        {
+            EnemySpawnPositionService positions = null;
+            List<Transform> savedSlots = null;
+            void RemoveSlots(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != MainScenePath)
+                    return;
+                positions = UnityEngine.Object.FindFirstObjectByType<EnemySpawnPositionService>();
+                savedSlots = positions.spawnSlots;
+                positions.spawnSlots = new List<Transform>();
+            }
+
+            SceneManager.sceneLoaded += RemoveSlots;
+            try
+            {
+                yield return LoadMainScene();
+                var entry = UnityEngine.Object.FindFirstObjectByType<EntryPoint>();
+                var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+                var panel = entry.GetComponent<UIDocument>().rootVisualElement.Q("startupFailure");
+                Assert.That(panel.Q<Label>("message").text, Does.Contain("Enemy spawn positions"));
+                Assert.That(panel.Q<Button>("retry"), Is.Not.Null);
+                Assert.That(panel.Q<Button>("quit"), Is.Not.Null);
+                Assert.That(UnityEngine.Object.FindFirstObjectByType<HeroManager>(), Is.Null);
+                Assert.That(UnityEngine.Object.FindFirstObjectByType<EnemyManager>(), Is.Null);
+                Assert.That(game.TryLoadGame(), Is.False);
+                game.StartGame(null);
+                game.RequestGameStateChange(GameState.Menu);
+                Assert.That(game.ActiveMode, Is.Null);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Intro));
+
+                entry.TryStart(null);
+                Assert.That(panel.Q<Label>("message").text, Does.Contain("Game content"));
+                Assert.That(game.StartupReady, Is.False);
+
+                positions.spawnSlots = savedSlots;
+                positions.gameObject.SetActive(false);
+                entry.Retry();
+                Assert.That(game.StartupReady, Is.False);
+                positions.gameObject.SetActive(true);
+
+                int menuTransitions = 0;
+                using var changed = RuntimeEvents.GameStateChanged.Subscribe(state =>
+                {
+                    if (state == GameState.Menu)
+                        menuTransitions++;
+                });
+                entry.Retry();
+                var mode = game.ActiveMode;
+                entry.Retry();
+                Assert.That(game.StartupReady, Is.True);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+                Assert.That(mode, Is.Not.Null);
+                Assert.That(game.ActiveMode, Is.SameAs(mode));
+                Assert.That(menuTransitions, Is.EqualTo(1));
+                Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.None));
+                Assert.That(UnityEngine.Object.FindObjectsByType<HeroManager>(FindObjectsSortMode.None), Has.Length.EqualTo(1));
+                Assert.That(UnityEngine.Object.FindObjectsByType<EnemyManager>(FindObjectsSortMode.None), Has.Length.EqualTo(1));
+
+                RecruitFirstHero();
+                var recruited = game.Heroes.GetHeroParty().Single();
+                var presentation = recruited.GetComponent<ActorPresentation>();
+                Assert.That(presentation.AnimationDriver, Is.Not.Null);
+                Assert.That(presentation.AnimationDriver.GetComponentInChildren<SpriteRenderer>().sprite, Is.Not.Null);
+            }
+            finally
+            {
+                SceneManager.sceneLoaded -= RemoveSlots;
+                if (positions != null)
+                {
+                    positions.spawnSlots = savedSlots;
+                    positions.gameObject.SetActive(true);
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator RecruitmentPublishesCombatReadyHeroImmediately()
         {
             yield return LoadMainScene();
@@ -81,7 +170,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(readyAtPublication, Is.True);
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 02")]
+        [UnityTest]
         public IEnumerator PaidLevelUpPreservesActiveModifierAndItsHandle()
         {
             yield return LoadMainScene();
@@ -104,7 +193,134 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(damageWithModifier - damageAfterDisposal, Is.EqualTo(bonus).Within(0.001f));
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Step 11")]
+        [UnityTest]
+        public IEnumerator AuthoredManualAllocationAndLevelingMilestones()
+        {
+            yield return LoadMainScene();
+            RecruitFirstHero();
+            yield return null;
+
+            var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            var hero = game.Heroes.GetHeroParty().Single();
+            var settings = UnityEngine.Object.FindFirstObjectByType<GameSettings>().gameSettings;
+            var previous = settings.Leveling;
+            settings.Leveling = LevelingMethod.Manual;
+            try
+            {
+                var data = hero.GetHeroData();
+                var start = LevelingService.CalculateHero(data, 1);
+                var recommended = LevelingService.CalculateHero(data, 100);
+                var extended = LevelingService.CalculateHero(data, 1000);
+                int Assigned(Attributes attributes) =>
+                    Attributes.Kinds.Sum(kind => attributes[kind] - start.Attributes[kind]);
+
+                Assert.That(Assigned(recommended.Attributes), Is.EqualTo(99));
+                Assert.That(Assigned(extended.Attributes), Is.EqualTo(999));
+                foreach (var attribute in Attributes.Kinds)
+                    Assert.That(recommended.Attributes[attribute], Is.EqualTo(data.idealAllocation[attribute]));
+                Assert.That(extended.Stats.s_MaximumHealth, Is.GreaterThan(recommended.Stats.s_MaximumHealth));
+                Assert.That(extended.NextCost, Is.GreaterThan(recommended.NextCost));
+
+                var control = hero.GetComponentInChildren<LevelUpButton>();
+                var root = control.GetComponent<UIDocument>().rootVisualElement;
+                var panel = root.Q("attributeAllocation");
+                var actions = root.Q("actions");
+                ToolkitView.SetVisible(actions, true);
+                var price = hero.requiredEssence;
+                game.Economy.Essence.Value = price;
+                yield return null;
+
+                const System.Reflection.BindingFlags callbacks =
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                void Click(Button button)
+                {
+                    Assert.That(button.enabledInHierarchy, Is.True);
+                    var invoke = typeof(Clickable).GetMethod("Invoke", callbacks);
+                    Assert.That(invoke, Is.Not.Null);
+                    using var submit = NavigationSubmitEvent.GetPooled();
+                    invoke.Invoke(button.clickable, new object[] { submit });
+                }
+
+                Click(root.Q<Button>("levelUp"));
+                Assert.That(panel.ClassListContains("is-hidden"), Is.False);
+                Assert.That(panel.Query<VisualElement>(className: "allocation-row").ToList(), Has.Count.EqualTo(9));
+                Assert.That(panel.Q<Label>(className: "allocation-cost").text, Does.Contain("Essence"));
+                Assert.That(game.Economy.Essence.Value, Is.EqualTo(price));
+                int vitality = hero.GetAttributes().Vitality;
+                var vitalityRow = panel.Q<Label>(nameof(AttributeList.Vitality)).parent;
+                Click(vitalityRow.Q<Button>());
+                Assert.That(hero.currentLevel.Value, Is.EqualTo(2));
+                Assert.That(hero.GetAttributes().Vitality, Is.EqualTo(vitality + 1));
+                Assert.That(game.Economy.Essence.Value.IsZero, Is.True);
+            }
+            finally
+            {
+                settings.Leveling = previous;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AuthoredCampaignClearsIntoNgPlusAndPersistsTotals()
+        {
+            yield return LoadMainScene();
+            RecruitFirstHero();
+            var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            var enemies = UnityEngine.Object.FindFirstObjectByType<EnemyManager>();
+            var hero = game.Heroes.GetHeroParty().Single();
+            var settings = UnityEngine.Object.FindFirstObjectByType<GameSettings>().gameSettings;
+            var dialogueMode = typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode));
+            var previousDialogue = GameSettings.CurrentDialogueMode;
+            var previousLeveling = settings.Leveling;
+            dialogueMode.SetValue(null, DialogueMode.Off);
+            settings.Leveling = LevelingMethod.Manual;
+            const System.Reflection.BindingFlags hidden =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var introDeadline = typeof(Actor).GetField("introEndsAt", hidden);
+            var expire = typeof(OverlayHeroes.Platform.PresentationExpiry).GetMethod("Expire", hidden);
+            var expectedLevels = game.Levels.zones.Sum(zone => zone.levels.Count(level => !level.Testing));
+            int cleared = 0;
+
+            try
+            {
+                while (game.Levels.NewGamePlusCycle == 0 && cleared < 500)
+                {
+                    game.AdvanceWaveCountdown(10f);
+                    var roster = enemies.GetEnemyList().ToArray();
+                    Assert.That(roster, Is.Not.Empty, $"No roster for wave {cleared + 1}.");
+                    foreach (Enemy enemy in roster)
+                    {
+                        introDeadline.SetValue(enemy, double.NegativeInfinity);
+                        enemy.TakeDamage(new DamageInfo(hero, enemy, 1e9f, 0f, 1f, DamageType.Physical, false));
+                        var expiry = enemy.GetComponent<OverlayHeroes.Platform.PresentationExpiry>();
+                        Assert.That(expiry, Is.Not.Null);
+                        expire.Invoke(expiry, null);
+                    }
+
+                    cleared++;
+                    Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+                    game.AdvanceWaveCountdown(5f);
+                    yield return null;
+                }
+
+                var checkpoint = new CampaignCheckpoint(campaignTestKey);
+                Assert.That(checkpoint.TryRead(out var saved, out _, out _), Is.True);
+                Assert.That(saved.progression.cycle, Is.EqualTo(1));
+                Assert.That(saved.progression.completedWaves, Is.EqualTo(cleared));
+                Assert.That(saved.progression.completedLevels, Is.EqualTo(expectedLevels));
+                Assert.That(saved.progression.completedZones, Is.EqualTo(game.Levels.zones.Count));
+                var resumed = game.Levels.ReadCampaign(saved.progression);
+                Assert.That(resumed.Campaign.Cycle, Is.EqualTo(1));
+                Assert.That(resumed.Encounter.Zone, Is.Zero);
+                Assert.That(resumed.Encounter.Level, Is.Zero);
+            }
+            finally
+            {
+                settings.Leveling = previousLeveling;
+                dialogueMode.SetValue(null, previousDialogue);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DefeatCancelsPendingWaveSpawn()
         {
             yield return LoadMainScene();
@@ -113,17 +329,24 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
 
             bool spawned = false;
-            using (RuntimeEvents.EnemyPartySpawned.Subscribe(_ => spawned = true))
+            using (RuntimeEvents.EnemyRosterSpawned.Subscribe(_ => spawned = true))
             {
                 game.GameOver(Unit.Value);
                 Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
-                yield return new WaitForSeconds(5.1f);
+                game.AdvanceWaveCountdown(6f);
+                yield return null;
             }
 
             Assert.That(spawned, Is.False);
+            yield return LoadMainScene();
+            var reloaded = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            Assert.That(game == null, Is.True);
+            Assert.That(reloaded.StartupReady, Is.True);
+            Assert.That(reloaded.CurrentGameState, Is.EqualTo(GameState.Menu));
+            Assert.That(UnityEngine.Object.FindFirstObjectByType<EnemyManager>().GetEnemyList(), Is.Empty);
         }
 
-        [UnityTest, Explicit("Actor Encounter Refactor Steps 05–06")]
+        [UnityTest]
         public IEnumerator DeathPreventsPendingAbilityEffect()
         {
             yield return LoadMainScene();
@@ -172,12 +395,20 @@ namespace OverlayHeroes.Phase0.Tests
             yield return null;
         }
 
-        private static void RecruitFirstHero()
+        private void RecruitFirstHero()
         {
             var recruiter = UnityEngine.Object.FindFirstObjectByType<HeroRecruiterMenu>(FindObjectsInactive.Include);
             if (recruiter == null)
                 Assert.Inconclusive("The baseline scene has no HeroRecruiterMenu component. Resolve the bootstrap smoke failure before running this regression.");
 
+            var game = recruiter.m_GameManager;
+            campaignTestKey = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            var checkpoint = new CampaignCheckpoint(campaignTestKey);
+            Assert.That(game.ReplaceMode(() => new CampaignGameMode(
+                UnityEngine.Object.FindFirstObjectByType<LevelManager>(),
+                UnityEngine.Object.FindFirstObjectByType<HeroManager>(),
+                UnityEngine.Object.FindFirstObjectByType<EnemyManager>(),
+                game.Economy, new ProgressionPresentationDelays(), checkpoint)), Is.True);
             recruiter.RecruiteHero(0);
         }
 

@@ -4,7 +4,9 @@
     <ui:VisualElement name="drawer" class="side-drawer drawer-left rpg-panel">
       <ui:Button name="toggleButton" tooltip="Recruit heroes" class="drawer-tab icon-tab recruit-icon" />
       <ui:Label text="HEROES" class="rpg-title" />
-      <ui:Label text="CLICK TO RECRUIT" class="rpg-subtitle" />
+      <ui:Label name="recruitPrompt" text="CLICK TO RECRUIT" class="rpg-subtitle" />
+      <ui:Button name="loadGame" text="Load Game" class="rpg-button is-hidden" />
+      <ui:Label name="loadError" text="Could not load the saved campaign." class="rpg-copy is-hidden" />
       <ui:ScrollView name="recruitList" class="recruit-list" />
     </ui:VisualElement>
   </ui:VisualElement>

@@ -69,13 +69,12 @@ namespace OverlayHeroes.Phase0.Tests
         public void PhysicalDamageUsesArmorCurve()
         {
             Component actor = CreateComponent("Actor", "Damage target");
-            actor.gameObject.AddComponent<Animator>();
             object stats = New("ActorStats");
             SetField(stats, "s_MaximumHealth", 100f);
             SetField(stats, "s_PhysicalResistance", 20f);
             SetField(stats, "s_DodgeChance", 0f);
             Invoke(actor, "ApplyBaseStats", stats);
-            SetField(actor, "animator", actor.GetComponent<Animator>());
+            MarkCombatReady(actor);
 
             Type damageType = RuntimeType("DamageType");
             object physical = Enum.Parse(damageType, "Physical");
@@ -91,14 +90,12 @@ namespace OverlayHeroes.Phase0.Tests
         public void TypedCombatCommandAppliesDamageToItsNamedTarget()
         {
             Component target = CreateActor("Typed damage target", 100f, 100f);
-            Animator animator = target.gameObject.AddComponent<Animator>();
-            SetField(target, "animator", animator);
             Type damageType = RuntimeType("DamageType");
             object physical = Enum.Parse(damageType, "Physical");
             object damage = Activator.CreateInstance(
                 RuntimeType("DamageInfo"), target, target, 25f, 0f, 1f, physical, false);
 
-            RuntimeType("CombatEvents").GetMethod("ApplyDamage", BindingFlags.Public | BindingFlags.Static)
+            RuntimeType("CombatCommands").GetMethod("ApplyDamage", BindingFlags.Public | BindingFlags.Static)
                 .Invoke(null, new[] { damage });
 
             Assert.That(CurrentHealth(target), Is.EqualTo(75f));
@@ -129,7 +126,8 @@ namespace OverlayHeroes.Phase0.Tests
             IList party = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(heroType));
             party.Add(front);
             party.Add(back);
-            SetAutoProperty(manager, "m_Party", party);
+            SetAutoProperty(manager, "party", party);
+            SetAutoProperty(manager, "m_Party", party.GetType().GetMethod("AsReadOnly").Invoke(party, null));
 
             Assert.That(Invoke(manager, "GetHeroAtPosition", 0), Is.SameAs(front));
             Assert.That(Invoke(manager, "GetHeroAtPosition", 1), Is.SameAs(back));
@@ -147,6 +145,7 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(stats, "s_ResistancePoison", 25f);
             SetField(stats, "s_MaximumHealth", 100f);
             Invoke(actor, "ApplyBaseStats", stats);
+            MarkCombatReady(actor);
             SetField(handler, "self", actor);
 
             Type statusType = RuntimeType("StatusEffectType");
@@ -203,7 +202,8 @@ namespace OverlayHeroes.Phase0.Tests
             Component enemyManager = CreateComponent("EnemyManager", "Enemy manager");
             IList enemies = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(RuntimeType("Enemy")));
             enemies.Add(defender);
-            SetAutoProperty(enemyManager, "m_Enemies", enemies);
+            SetAutoProperty(enemyManager, "enemies", enemies);
+            SetAutoProperty(enemyManager, "m_Enemies", enemies.GetType().GetMethod("AsReadOnly").Invoke(enemies, null));
             SetAutoProperty(attacker, "m_EnemyManager", enemyManager);
             SetAutoProperty(defender, "m_EnemyManager", enemyManager);
             SetField(attacker, "m_CurrentAttributes", New("Attributes"));
@@ -323,6 +323,7 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(stats, "s_MiracleEfficiency", 1f);
             SetField(stats, "s_DodgeChance", 0f);
             Invoke(actor, "ApplyBaseStats", stats);
+            MarkCombatReady(actor);
             if (health < maxHealth)
             {
                 var state = (CombatantState)Invoke(actor, "GetCombatantState");
@@ -331,6 +332,14 @@ namespace OverlayHeroes.Phase0.Tests
                     OverlayHeroes.Runtime.DamageType.Physical, false));
             }
             return actor;
+        }
+
+        private static void MarkCombatReady(Component actor)
+        {
+            // EditMode has no actor intro or presentation lifecycle.
+            SetAutoProperty(actor, "IsInitialized", true);
+            SetField(actor, "introEndsAt", double.NegativeInfinity);
+            SetField(actor, "m_CombatResolver", new CombatResolver(new SeededRandomSource(1), new ManualCombatClock()));
         }
 
         private float CurrentHealth(Component actor)

@@ -6,6 +6,8 @@ namespace OverlayHeroes.Platform
     public sealed class PresentationExpiry : MonoBehaviour
     {
         DateTime deadlineUtc;
+        bool expired;
+        internal event Action Completed;
 
         public void Schedule(float seconds)
         {
@@ -15,7 +17,19 @@ namespace OverlayHeroes.Platform
         }
 
         void OnCatchUp(TimeSpan _) { if (DateTime.UtcNow >= deadlineUtc) Expire(); }
-        void Expire() { OverlayLifecycle.CatchUp -= OnCatchUp; if (this != null) Destroy(gameObject); }
+        void Expire()
+        {
+            if (expired)
+                return;
+
+            expired = true;
+            CancelInvoke(nameof(Expire));
+            OverlayLifecycle.CatchUp -= OnCatchUp;
+            Destroy(gameObject);
+            var completed = Completed;
+            Completed = null;
+            completed?.Invoke();
+        }
         void OnDestroy() => OverlayLifecycle.CatchUp -= OnCatchUp;
     }
 }

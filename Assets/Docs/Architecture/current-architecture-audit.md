@@ -1,7 +1,6 @@
 # Current Architecture Audit
 
-Status: evidence-backed draft. Product intent questions remain in
-`open-questions.md`.
+This audit records the pre-refactor baseline. See the [actor and encounter runtime](actor-encounter-runtime.md) for current ownership and dependency flow.
 
 ## Executive summary
 

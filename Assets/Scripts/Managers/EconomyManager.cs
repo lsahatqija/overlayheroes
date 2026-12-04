@@ -19,7 +19,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     private readonly List<FoundItem> items = new List<FoundItem>();
     public IReadOnlyList<FoundItem> Items => items.AsReadOnly();
     public float EssenceScaling { get; private set; } = 1f;
-    IDisposable enemyDefeatedSubscription;
+
 
     protected override void Init(GameSettings argument)
     {
@@ -35,9 +35,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         EssenceEarned = 0;
         Essence.Value = 0;
         items.Clear();
-
-        // Subscribe to relevant events
-        enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(EarnEssence);
     }
 
     public void SetEssenceScaling(float scaling)
@@ -45,16 +42,20 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         EssenceScaling = scaling;
     }
 
+    internal void RestoreEssence(BigInteger balance, BigInteger earned)
+    {
+        EssenceEarned = earned;
+        Essence.SetWithoutNotify(balance);
+        Essence.NotifyCommittedValue();
+    }
+
     public void AddGold(int amount)
     {
         Gold.Add(amount);
     }
 
-    public void EarnEssence(DamageInfo damageInfo)
+    internal void AwardEnemyDefeat(Enemy enemy, Hero hero)
     {
-        if (damageInfo?.Attacker is not Hero hero || damageInfo.Target is not Enemy enemy)
-            return;
-
         int scale = Mathf.Max(0, Mathf.RoundToInt(EssenceScaling * 1000f));
         BigInteger reward = enemy.EssenceReward * scale / 1000;
         float discovery = hero.CombatantState.GetStat(OverlayHeroes.Combat.CombatStat.Discovery);
@@ -71,9 +72,9 @@ public class EconomyManager : MonoBehaviour<GameSettings>
             else
                 reward += reward / 2;
         }
-        CreditEssence(reward);
         if (reward.Sign > 0)
             EncounterLog.Add(EncounterEvent.Reward, $"The party earned {reward} Essence.", detail: enemy.GetEnemyData()?.EnemyType != EnemyRank.Boss);
+        CreditEssence(reward);
     }
 
     public bool TrySellItem(FoundItem item)
@@ -90,7 +91,8 @@ public class EconomyManager : MonoBehaviour<GameSettings>
             return;
 
         EssenceEarned += amount;
-        Essence.Value += amount;
+        Essence.SetWithoutNotify(Essence.Value + amount);
+        Essence.NotifyCommittedValue();
     }
 
     public bool TrySpendEssence(BigInteger amount)
@@ -114,10 +116,6 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         return true;
     }
 
-    private void OnDestroy()
-    {
-        enemyDefeatedSubscription?.Dispose();
-    }
 }
 
 public sealed class FoundItem

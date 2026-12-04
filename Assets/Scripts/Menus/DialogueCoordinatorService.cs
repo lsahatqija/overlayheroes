@@ -6,8 +6,7 @@ using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
-    [Service(FindFromScene = true)]
-    public sealed class DialogueCoordinatorService : MonoBehaviour<HeroManager>
+    public sealed class DialogueCoordinatorService : MonoBehaviour, IInitializable<HeroManager>
     {
         HeroManager heroManager;
         DialogueAsset[] catalog;
@@ -23,9 +22,20 @@ namespace OverlayHeroes.Runtime
         public DialogueCoordinator<Sprite> Queue { get; private set; }
         internal bool BlocksGameplay { get; private set; }
 
-        protected override void Init(HeroManager heroManager)
+        void Awake() => InitializeViewState();
+
+        public void Init(HeroManager heroManager)
         {
+            InitializeViewState();
             this.heroManager = heroManager;
+            heroManager.DialogueCoordinator = this;
+        }
+
+        void InitializeViewState()
+        {
+            if (Queue != null)
+                return;
+
             catalog = Array.FindAll(Resources.LoadAll<DialogueAsset>("Dialogue"), asset => asset.IsActive);
             enemyCatalog = Resources.LoadAll<EnemyData>("EnemyData");
             completedWaves = PlayerPrefs.GetInt("dialogue.completedWaves");
@@ -35,7 +45,6 @@ namespace OverlayHeroes.Runtime
                 lineSecondsRemaining = Constants.DIALOGUE_LINE_SECONDS;
                 lineStartedFrame = Time.frameCount;
             });
-            heroManager.DialogueCoordinator = this;
         }
 
         void OnEnable() => modeSubscription = RuntimeEvents.DialogueModeChanged.Subscribe(ApplyMode);

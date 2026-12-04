@@ -38,7 +38,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
         m_FreezeBar = root.Q("freeze"); m_FreezeFill = root.Q("freezeFill");
         m_BleedBar = root.Q("bleed"); m_BleedFill = root.Q("bleedFill");
         // Initialize values
-        UpdateLevelText(1);
+        UpdateLevelText(m_Hero.currentLevel.Value);
         UpdateResourceBars();
 
         // Subscribe to events

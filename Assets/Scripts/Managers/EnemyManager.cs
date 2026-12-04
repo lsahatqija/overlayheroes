@@ -3,16 +3,17 @@ using System.Collections.Generic;
 using Sisus.Init;
 using OverlayHeroes.Core;
 using System;
+using OverlayHeroes.Platform;
 
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
 public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
 {
     private const int WaveSpawnRetries = 2;
 
-    public List<Enemy> m_Enemies { get; private set; }
+    private List<Enemy> enemies { get; set; }
+    public IReadOnlyList<Enemy> m_Enemies { get; private set; }
     public int MaxPartySize { get; private set; }
     Transform m_EnemyContainer;
     [SerializeField] List<Transform> enemySpawnSlots;
@@ -23,6 +24,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
     Guid rosterEncounter;
+    PresentationExpiry pendingWipe;
 
     protected override void Init(GameSettings gameSettings, EnemySpawnPositionService spawnPositionService)
     {
@@ -30,22 +32,14 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         this.m_SpawnPositionService = spawnPositionService;
     }
 
-    internal int GetWaveCapacity(int partyCapacity)
-    {
-        List<Transform> slots = m_SpawnPositionService?.spawnSlots;
-        Transform parent = slots != null && slots.Count > 0 && slots[0] != null ? slots[0].parent : null;
-        int capacity = 0;
-        while (capacity < partyCapacity && GameManager.HasSpawnSlots(slots, parent, capacity + 1))
-            capacity++;
-        return capacity;
-    }
-
     public void InitializeEnemyManager(int maxEnemiesInParty, GameManager gameManager)
     {
         m_GameManager = gameManager;
-        m_Enemies = new List<Enemy>();
+        enemies = new List<Enemy>();
+        m_Enemies = enemies.AsReadOnly();
         MaxPartySize = maxEnemiesInParty;
 
+        characterSizeSubscription?.Dispose();
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeEnemies);
 
         enemySpawnSlots = m_SpawnPositionService?.spawnSlots;
@@ -56,6 +50,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     private void OnDestroy()
     {
         characterSizeSubscription?.Dispose();
+        pendingWipe = null;
     }
 
     public void SpawnWave(EnemyWave wave)
@@ -64,27 +59,30 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             PublishSpawned();
     }
 
-    internal void PublishSpawned() => RuntimeEvents.EnemyPartySpawned.PublishSafely(m_Enemies, Debug.LogException);
+    internal void PublishSpawned()
+    {
+        RuntimeEvents.EnemyRosterSpawned.PublishSafely(new List<Enemy>(enemies).AsReadOnly(), Debug.LogException);
+    }
 
     internal bool TrySpawnWave(EnemyWave wave, Guid encounter)
     {
-        if (wave?.m_Enemies == null || wave.m_Enemies.Count == 0 || m_Enemies == null)
+        if (wave?.m_Enemies == null || wave.m_Enemies.Count == 0 || enemies == null)
         {
             Debug.LogWarning("Cannot spawn wave: no enemy prefabs or roster are available.");
             return false;
         }
 
-        int available = MaxPartySize - m_Enemies.Count;
+        int available = MaxPartySize - enemies.Count;
         int requested = Mathf.Min(available, wave.m_Enemies.Count);
         if (requested <= 0 || m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
-            !GameManager.HasSpawnSlots(enemySpawnSlots, m_EnemyContainer, m_Enemies.Count + requested))
+            !GameManager.HasSpawnSlots(enemySpawnSlots, m_EnemyContainer, enemies.Count + requested))
         {
             Debug.LogWarning("Cannot spawn wave: party is full or spawn settings or slots are unavailable.");
             return false;
         }
 
         var earnedEssence = m_GameManager.Economy?.EssenceEarned ?? System.Numerics.BigInteger.Zero;
-        foreach (Enemy enemy in m_Enemies)
+        foreach (Enemy enemy in enemies)
             earnedEssence -= LevelingService.CostThroughLevel(enemy.currentLevel.Value);
         var staged = new List<Enemy>(requested);
         for (int retry = 0; retry <= WaveSpawnRetries; retry++)
@@ -103,7 +101,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                     failed = true;
                     break;
                 }
-                int slot = m_Enemies.Count + staged.Count;
+                int slot = enemies.Count + staged.Count;
                 if (m_GameManager.TryCreateActor(prefab, m_EnemyContainer, enemySpawnSlots[slot].position,
                         m_GameSettings.gameSettings.CharacterSize, out Enemy enemy))
                 {
@@ -142,9 +140,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 return false;
             }
 
-            if (encounter != Guid.Empty)
-                rosterEncounter = encounter;
-            m_Enemies.AddRange(staged);
+            pendingWipe = null;
+            rosterEncounter = encounter;
+            enemies.AddRange(staged);
             OrderEnemies();
             return true;
         }
@@ -153,7 +151,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     public void ResizeEnemies(float _)
     {
-        foreach (Enemy hero in m_Enemies)
+        foreach (Enemy hero in enemies)
         {
             hero.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
         }
@@ -161,28 +159,46 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
     internal void EnemyDied(Enemy enemy, DamageInfo damage)
     {
-        if (!PartyRetirement.Retire(m_Enemies, enemy)) return;
-        bool wiped = m_Enemies.Count == 0;
-        Guid encounter = rosterEncounter;
-        if (wiped)
-            rosterEncounter = Guid.Empty;
+        if (!PartyRetirement.Retire(enemies, enemy)) return;
+        if (enemies.Count == 0)
+        {
+            Guid encounter = rosterEncounter;
+            var expiry = enemy.GetComponent<PresentationExpiry>();
+            pendingWipe = expiry;
+            expiry.Completed += () => CompleteWipe(expiry, encounter);
+        }
+
+        m_GameManager.AwardEnemyDefeat(enemy, damage);
         CombatEvents.EnemyDefeated.PublishSafely(damage, Debug.LogException);
-        if (wiped)
-            RuntimeEvents.EnemyPartyWiped.PublishSafely(encounter, Debug.LogException);
     }
 
-    public List<Enemy> GetEnemyList()
+    private void CompleteWipe(PresentationExpiry expiry, Guid encounter)
+    {
+        if (pendingWipe != expiry || rosterEncounter != encounter || enemies.Count != 0)
+            return;
+
+        pendingWipe = null;
+        rosterEncounter = Guid.Empty;
+        m_GameManager.WaveCompleted(encounter);
+        RuntimeEvents.EnemyPartyWiped.PublishSafely(encounter, Debug.LogException);
+    }
+
+    internal bool IsAwaitingWipe(Guid encounter) => pendingWipe != null && rosterEncounter == encounter;
+
+    public IReadOnlyList<Enemy> GetEnemyList()
     {
         return m_Enemies;
     }
 
+    internal int IndexOf(Enemy enemy) => enemies.IndexOf(enemy);
+
     public Actor GetEnemyAtPosition(int index)
     {
-        if (index < 0 || index >= m_Enemies.Count)
+        if (index < 0 || index >= enemies.Count)
             return null;
 
-        if (m_Enemies[index] != null)
-            return m_Enemies[index];
+        if (enemies[index] != null)
+            return enemies[index];
 
         return null;
     }
@@ -192,34 +208,38 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         Logging.Instance.Log("Ordering enemies", LoggingLevel.Verbose);
 
         // order party by preferred position
-        for (int i = 0; i < m_Enemies.Count; i++)
+        for (int i = 0; i < enemies.Count; i++)
         {
-            for (int j = 0; j < m_Enemies.Count - 1; j++)
+            for (int j = 0; j < enemies.Count - 1; j++)
             {
-                if (m_Enemies[j].GetPreferredPosition() > m_Enemies[j + 1].GetPreferredPosition())
+                if (enemies[j].GetPreferredPosition() > enemies[j + 1].GetPreferredPosition())
                 {
-                    Enemy temp = m_Enemies[j];
-                    m_Enemies[j] = m_Enemies[j + 1];
-                    m_Enemies[j + 1] = temp;
+                    Enemy temp = enemies[j];
+                    enemies[j] = enemies[j + 1];
+                    enemies[j + 1] = temp;
                 }
             }
         }
 
         // set hero positions
-        for (int i = 0; i < m_Enemies.Count; i++)
+        for (int i = 0; i < enemies.Count; i++)
         {
-            m_Enemies[i].transform.position = enemySpawnSlots[i].position;
+            enemies[i].transform.position = enemySpawnSlots[i].position;
         }
     }
 
     public void ResetEnemies()
     {
+        var expiry = pendingWipe;
+        pendingWipe = null;
+        if (expiry != null)
+            Destroy(expiry.gameObject);
         rosterEncounter = Guid.Empty;
-        while (m_Enemies.Count > 0)
+        while (enemies.Count > 0)
         {
-            int last = m_Enemies.Count - 1;
-            Enemy enemy = m_Enemies[last];
-            m_Enemies.RemoveAt(last);
+            int last = enemies.Count - 1;
+            Enemy enemy = enemies[last];
+            enemies.RemoveAt(last);
             if (enemy != null)
                 GameManager.DiscardActor(enemy);
         }

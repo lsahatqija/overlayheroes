@@ -15,9 +15,11 @@ namespace OverlayHeroes.Runtime
                 document = owner.gameObject.AddComponent<UIDocument>();
 
             if (document.panelSettings == null)
-                document.panelSettings = RuntimeAssets.Catalog?.panelSettings;
+                document.panelSettings = RuntimeAssets.Catalog?.panelSettings
+                    ?? Resources.Load<PanelSettings>("UI Toolkit/OverlayPanelSettings");
 
-            VisualTreeAsset tree = RuntimeAssets.Catalog?.GetUi(resourceName);
+            VisualTreeAsset tree = RuntimeAssets.Catalog?.GetUi(resourceName)
+                ?? Resources.Load<VisualTreeAsset>($"UI Toolkit/{resourceName}");
             document.visualTreeAsset = tree;
             document.sortingOrder = sortingOrder;
             VisualElement root = document.rootVisualElement;

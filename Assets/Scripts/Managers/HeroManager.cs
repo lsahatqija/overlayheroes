@@ -9,14 +9,14 @@ using OverlayHeroes.Core;
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
 public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 {
     GameSettings m_GameSettings;
     HeroSpawnPositionService m_SpawnPositionService;
     GameManager m_GameManager;
 
-    public List<Hero> m_Party { get; private set; }
+    private List<Hero> party { get; set; }
+    public IReadOnlyList<Hero> m_Party { get; private set; }
     public int MaxPartySize { get; private set; }
     internal DialogueCoordinatorService DialogueCoordinator { get; set; }
     internal bool IsDialogueActive => DialogueCoordinator != null && DialogueCoordinator.BlocksGameplay;
@@ -40,9 +40,11 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         m_GameManager = gameManager;
         MaxPartySize = partySize;
-        m_Party = new List<Hero>();
+        party = new List<Hero>();
+        m_Party = party.AsReadOnly();
 
-
+        enemyDefeatedSubscription?.Dispose();
+        characterSizeSubscription?.Dispose();
         enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(SetKillQuip);
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeHeroes);
 
@@ -69,66 +71,51 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal RecruitList RecruitCatalog { get; set; }
     internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
 
-    private void Update()
-    {
-        if (Leveling != LevelingMethod.Automatic || m_GameManager?.Economy == null || m_Party == null)
-            return;
-
-        Hero next = null;
-        foreach (Hero hero in m_Party)
-            if (hero.CanLevelUp && !hero.IsAscending &&
-                (next == null || hero.currentLevel.Value < next.currentLevel.Value))
-                next = hero;
-
-        EconomyManager economy = m_GameManager.Economy;
-        if (next != null && economy.Essence.Value - next.requiredEssence >= RecruitmentReserve())
-            economy.TryLevelUp(next);
-    }
-
-    private int RecruitmentReserve()
-    {
-        if (m_Party.Count >= MaxPartySize)
-            return 0;
-
-        var recruits = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
-        int? cheapest = null;
-        if (recruits != null)
-            foreach (GameObject prefab in recruits)
-                if (prefab != null && prefab.activeSelf && prefab.TryGetComponent(out Hero hero) &&
-                    hero.enabled && hero.GetHeroData() != null)
-                    cheapest = Mathf.Min(cheapest ?? int.MaxValue, GetRecruitmentCost(prefab));
-
-        return cheapest ?? 0;
-    }
+    private void Update() => m_GameManager?.AutoLevelHeroes();
 
     public void AddHeroToParty(object parameter) => RecruitHeroAtLevel(parameter as GameObject, 1);
 
     public void RecruitHeroAtLevel(GameObject prefab, int initialLevel)
     {
-        if (m_Party == null || m_Party.Count >= MaxPartySize ||
-            m_GameManager == null || m_GameSettings == null || m_GameSettings.gameSettings == null ||
-            !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, m_Party.Count + 1))
+        if (party == null || m_GameManager == null || m_GameSettings?.gameSettings == null)
         {
             Debug.LogWarning("Cannot recruit hero: party is full or spawn settings or slots are unavailable.");
             return;
         }
 
-        int cost = GetRecruitmentCost(prefab);
+        int? price = m_GameManager.GetRecruitmentCost(prefab, out IGameMode recruitingMode);
+        if (!price.HasValue)
+            return;
+        bool startsNewParty = recruitingMode.StartsNewPartyOnRecruit;
+        int slot = startsNewParty ? 0 : party.Count;
+        if (slot >= MaxPartySize || !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, slot + 1))
+        {
+            Debug.LogWarning("Cannot recruit hero: party is full or spawn settings or slots are unavailable.");
+            return;
+        }
+
+        int cost = price.Value;
         EconomyManager economy = m_GameManager.Economy;
         if (cost > 0 && (economy == null || economy.Essence.Value < cost))
             return;
 
-        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[m_Party.Count].position,
+        if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[slot].position,
                 m_GameSettings.gameSettings.CharacterSize, out Hero hero, initialLevel))
             return;
 
-        if (cost > 0 && !economy.TryCommitEssenceCharge(cost))
+        if (!ReferenceEquals(recruitingMode, m_GameManager.ActiveMode) ||
+            startsNewParty != recruitingMode.StartsNewPartyOnRecruit ||
+            (!startsNewParty && slot != party.Count) ||
+            (cost > 0 && !economy.TryCommitEssenceCharge(cost)))
         {
             GameManager.DiscardActor(hero);
             return;
         }
 
-        m_Party.Add(hero);
+        if (startsNewParty)
+            ReplaceParty(new[] { hero });
+        else
+            party.Add(hero);
         if (m_GameManager.CurrentGameState == GameState.Resting)
             hero.SetEncounterResting(true);
         OrderHeroes();
@@ -138,21 +125,80 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (!EncounterLog.Active)
             EncounterLog.Begin();
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
+        m_GameManager.RecruitmentCommitted(recruitingMode, hero);
         RuntimeEvents.HeroRecruited.Publish(hero);
     }
 
-    private int GetRecruitmentCost(GameObject prefab)
+    internal void CancelPendingCasts()
     {
-        if (m_Party.Count == 0 || prefab == null || !prefab.TryGetComponent(out Hero hero))
-            return 0;
+        if (party == null)
+            return;
+        foreach (Hero hero in party.ToArray())
+            if (hero != null)
+            {
+                try { hero.CancelPendingCast(); }
+                catch (System.Exception exception) { Debug.LogException(exception, hero); }
+            }
+    }
 
-        HeroData data = hero.GetHeroData();
-        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
+    internal bool TryRestoreParty(HeroSave[] saved, System.Func<bool> canCommit)
+    {
+        var catalog = (RecruitCatalog ?? RuntimeAssets.Catalog?.recruits)?.HeroPrefabs;
+        if (party == null || catalog == null || saved.Length > MaxPartySize ||
+            m_GameSettings?.gameSettings == null || !GameManager.HasSpawnSlots(m_heroSlots, m_HeroContainer, saved.Length))
+            return false;
+
+        var staged = new List<Hero>(saved.Length);
+        try
+        {
+            foreach (HeroSave member in saved)
+            {
+                if (member?.attributes == null || member.level < 1 || !canCommit())
+                    return false;
+
+                GameObject prefab = catalog.Find(candidate => candidate != null && candidate.TryGetComponent(out Hero hero) &&
+                    hero.GetHeroData()?.HeroClass == member.heroClass);
+                if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[staged.Count].position,
+                        m_GameSettings.gameSettings.CharacterSize, out Hero restored, member.level))
+                    return false;
+
+                staged.Add(restored);
+                restored.RestoreAttributes(member.attributes);
+            }
+
+            if (!canCommit())
+                return false;
+
+            ReplaceParty(staged);
+            staged.Clear();
+            OrderHeroes();
+            return true;
+        }
+        catch (System.InvalidOperationException exception)
+        {
+            Debug.LogWarning($"Campaign party could not be restored. {exception.Message}");
+            return false;
+        }
+        finally
+        {
+            foreach (Hero hero in staged)
+                GameManager.DiscardActor(hero);
+        }
+    }
+
+    void ReplaceParty(IEnumerable<Hero> replacement)
+    {
+        Hero[] previous = party.ToArray();
+        party.Clear();
+        party.AddRange(replacement);
+        foreach (Hero hero in previous)
+            if (hero != null)
+                GameManager.DiscardActor(hero);
     }
 
     public void ResizeHeroes(float _)
     {
-        foreach (Hero hero in m_Party)
+        foreach (Hero hero in party)
         {
             hero.transform.localScale = Vector3.one * m_GameSettings.gameSettings.CharacterSize;
         }
@@ -160,30 +206,35 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     internal void HeroDied(Hero hero)
     {
-        if (!PartyRetirement.Retire(m_Party, hero)) return;
-        if (m_Party.Count == 0)
+        if (!PartyRetirement.Retire(party, hero)) return;
+        if (party.Count == 0)
+        {
+            m_GameManager.GameOver(Unit.Value);
             RuntimeEvents.HeroPartyWiped.PublishSafely(Unit.Value, Debug.LogException);
+        }
     }
 
     public void DismissHeroFromParty(Hero hero)
     {
-        if (hero == null || !PartyRetirement.Retire(m_Party, hero)) return;
+        if (hero == null || !PartyRetirement.Retire(party, hero)) return;
         EncounterLog.Add(EncounterEvent.Roster, "left the party.", hero);
         GameManager.DiscardActor(hero);
     }
 
-    public List<Hero> GetHeroParty()
+    public IReadOnlyList<Hero> GetHeroParty()
     {
         return m_Party;
     }
 
+    internal int IndexOf(Hero hero) => party.IndexOf(hero);
+
     public Actor GetHeroAtPosition(int index)
     {
-        if (index < 0 || index >= m_Party.Count)
+        if (index < 0 || index >= party.Count)
             return null;
 
-        if (m_Party[index] != null)
-            return m_Party[index];
+        if (party[index] != null)
+            return party[index];
 
         return null;
     }
@@ -191,22 +242,22 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     private void OrderHeroes()
     {
         // order party by preferred position
-        for (int i = 0; i < m_Party.Count; i++)
+        for (int i = 0; i < party.Count; i++)
         {
-            for (int j = 0; j < m_Party.Count - 1; j++)
+            for (int j = 0; j < party.Count - 1; j++)
             {
-                if (m_Party[j].GetPreferredPosition() > m_Party[j + 1].GetPreferredPosition())
+                if (party[j].GetPreferredPosition() > party[j + 1].GetPreferredPosition())
                 {
-                    Hero temp = m_Party[j];
-                    m_Party[j] = m_Party[j + 1];
-                    m_Party[j + 1] = temp;
+                    Hero temp = party[j];
+                    party[j] = party[j + 1];
+                    party[j + 1] = temp;
                 }
             }
         }
 
         // Assign every slot before the movement coroutine reads them.
-        for (int i = 0; i < m_Party.Count; i++)
-            m_Party[i].currentPosition = i;
+        for (int i = 0; i < party.Count; i++)
+            party[i].currentPosition = i;
 
         if (partyMovement == null)
         {
@@ -220,7 +271,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         while (true)
         {
             bool moving = false;
-            foreach (Hero hero in m_Party)
+            foreach (Hero hero in party)
             {
                 if (hero == null || !hero.IsAlive)
                     continue;
@@ -263,14 +314,14 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public void SetKillQuip(DamageInfo damageInfo)
     {
-        if (damageInfo?.Attacker is Hero hero && hero != null && hero.IsAlive && m_Party.Contains(hero) &&
+        if (damageInfo?.Attacker is Hero hero && hero != null && hero.IsAlive && party.Contains(hero) &&
             !m_GameManager.PlayHeroQuip(DialogueTrigger.EnemyKill, hero) && Random.value < Constants.QUIP_CHANCE)
             hero.SetQuipText(hero.GetHeroData().killQuip);
     }
 
     public bool IsHeroInParty(HeroClass heroClass)
     {
-        foreach (Hero hero in m_Party)
+        foreach (Hero hero in party)
         {
             if (hero.GetHeroData().HeroClass == heroClass)
                 return true;
@@ -280,7 +331,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     public Hero GetHeroByClass(HeroClass heroClass)
     {
-        foreach (Hero hero in m_Party)
+        foreach (Hero hero in party)
         {
             if (hero.GetHeroData().HeroClass == heroClass)
                 return hero;

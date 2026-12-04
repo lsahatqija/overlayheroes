@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="OverlayTheme.uss" />
+  <ui:VisualElement name="startupFailure" picking-mode="Ignore" style="flex-grow: 1; align-items: center; justify-content: center;">
+    <ui:VisualElement class="rpg-panel" style="width: 320px; max-width: 95%; padding: 16px;">
+      <ui:Label text="Couldn't start Overlay Heroes" class="rpg-title" />
+      <ui:Label name="message" style="white-space: normal; font-size: 20px; color: #25180f; margin-bottom: 12px;" />
+      <ui:VisualElement picking-mode="Ignore" style="flex-direction: row; justify-content: flex-end;">
+        <ui:Button name="quit" text="Quit" class="rpg-button" />
+        <ui:Button name="retry" text="Retry" class="rpg-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

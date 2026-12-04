@@ -153,12 +153,16 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             return;
 
         SetActivity(resting ? CombatActivity.Resting : CombatActivity.Normal);
-        if (resting && pendingCast != null)
-        {
-            PendingCast cast = pendingCast;
-            pendingCast = null;
+        if (resting)
+            CancelPendingCast();
+    }
+
+    internal void CancelPendingCast()
+    {
+        PendingCast cast = pendingCast;
+        pendingCast = null;
+        if (cast != null)
             CancelCast(cast);
-        }
     }
 
     private void SetActivity(CombatActivity activity)
@@ -348,7 +352,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 presentation.PlayHit();
             ResourcesChanged?.Invoke();
 
-            CombatEvents.DamageResolved.Publish(damageObject);
+            CombatEvents.DamageResolved.PublishSafely(damageObject, Debug.LogException);
             return result.Amount;
         }
         return 0f;

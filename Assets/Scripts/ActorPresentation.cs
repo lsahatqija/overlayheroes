@@ -55,6 +55,9 @@ namespace OverlayHeroes.Runtime
 
         public Animator AnimationDriver => animator != null ? animator : GetComponentInChildren<Animator>();
 
+        internal bool HasBindings => AnimationDriver is { } driver && driver != null &&
+            driver.GetComponentInChildren<SpriteRenderer>() != null;
+
         private Actor actor;
         private SpriteRenderer sprite;
         private SpriteRenderer[] hoverSprites;

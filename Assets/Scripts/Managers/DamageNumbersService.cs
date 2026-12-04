@@ -8,7 +8,6 @@ using OverlayHeroes.Combat;
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
 public class DamageNumbersService : MonoBehaviour<GameManager, GameSettings>
 {
     GameManager m_GameManager;
