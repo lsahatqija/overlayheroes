@@ -8,7 +8,6 @@ using OverlayHeroes.Platform;
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
 public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionService>
 {
     private const int WaveSpawnRetries = 2;
@@ -31,16 +30,6 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     {
         this.m_GameSettings = gameSettings;
         this.m_SpawnPositionService = spawnPositionService;
-    }
-
-    internal int GetWaveCapacity(int partyCapacity)
-    {
-        List<Transform> slots = m_SpawnPositionService?.spawnSlots;
-        Transform parent = slots != null && slots.Count > 0 && slots[0] != null ? slots[0].parent : null;
-        int capacity = 0;
-        while (capacity < partyCapacity && GameManager.HasSpawnSlots(slots, parent, capacity + 1))
-            capacity++;
-        return capacity;
     }
 
     public void InitializeEnemyManager(int maxEnemiesInParty, GameManager gameManager)

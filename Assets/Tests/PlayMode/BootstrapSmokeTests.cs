@@ -9,6 +9,7 @@ using OverlayHeroes.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Phase0.Tests
 {
@@ -70,6 +71,83 @@ namespace OverlayHeroes.Phase0.Tests
                 }, out var prepared);
             Assert.That(valid, Is.True, string.Join("\n", errors));
             Assert.That(prepared, Is.Not.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator StartupFailureKeepsGameplayClosedAndCanRetryInPlace()
+        {
+            EnemySpawnPositionService positions = null;
+            List<Transform> savedSlots = null;
+            void RemoveSlots(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != MainScenePath)
+                    return;
+                positions = UnityEngine.Object.FindFirstObjectByType<EnemySpawnPositionService>();
+                savedSlots = positions.spawnSlots;
+                positions.spawnSlots = new List<Transform>();
+            }
+
+            SceneManager.sceneLoaded += RemoveSlots;
+            try
+            {
+                yield return LoadMainScene();
+                var entry = UnityEngine.Object.FindFirstObjectByType<EntryPoint>();
+                var game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+                var panel = entry.GetComponent<UIDocument>().rootVisualElement.Q("startupFailure");
+                Assert.That(panel.Q<Label>("message").text, Does.Contain("Enemy spawn positions"));
+                Assert.That(panel.Q<Button>("retry"), Is.Not.Null);
+                Assert.That(panel.Q<Button>("quit"), Is.Not.Null);
+                Assert.That(UnityEngine.Object.FindFirstObjectByType<HeroManager>(), Is.Null);
+                Assert.That(UnityEngine.Object.FindFirstObjectByType<EnemyManager>(), Is.Null);
+                Assert.That(game.TryLoadGame(), Is.False);
+                game.StartGame(null);
+                game.RequestGameStateChange(GameState.Menu);
+                Assert.That(game.ActiveMode, Is.Null);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Intro));
+
+                entry.TryStart(null);
+                Assert.That(panel.Q<Label>("message").text, Does.Contain("Game content"));
+                Assert.That(game.StartupReady, Is.False);
+
+                positions.spawnSlots = savedSlots;
+                positions.gameObject.SetActive(false);
+                entry.Retry();
+                Assert.That(game.StartupReady, Is.False);
+                positions.gameObject.SetActive(true);
+
+                int menuTransitions = 0;
+                using var changed = RuntimeEvents.GameStateChanged.Subscribe(state =>
+                {
+                    if (state == GameState.Menu)
+                        menuTransitions++;
+                });
+                entry.Retry();
+                var mode = game.ActiveMode;
+                entry.Retry();
+                Assert.That(game.StartupReady, Is.True);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+                Assert.That(mode, Is.Not.Null);
+                Assert.That(game.ActiveMode, Is.SameAs(mode));
+                Assert.That(menuTransitions, Is.EqualTo(1));
+                Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.None));
+                Assert.That(UnityEngine.Object.FindObjectsByType<HeroManager>(FindObjectsSortMode.None), Has.Length.EqualTo(1));
+                Assert.That(UnityEngine.Object.FindObjectsByType<EnemyManager>(FindObjectsSortMode.None), Has.Length.EqualTo(1));
+
+                RecruitFirstHero();
+                var recruited = game.Heroes.GetHeroParty().Single();
+                var presentation = recruited.GetComponent<ActorPresentation>();
+                Assert.That(presentation.AnimationDriver, Is.Not.Null);
+                Assert.That(presentation.AnimationDriver.GetComponentInChildren<SpriteRenderer>().sprite, Is.Not.Null);
+            }
+            finally
+            {
+                SceneManager.sceneLoaded -= RemoveSlots;
+                if (positions != null)
+                {
+                    positions.spawnSlots = savedSlots;
+                    positions.gameObject.SetActive(true);
+                }
+            }
         }
 
         [UnityTest, Explicit("Actor Encounter Refactor Step 03")]

@@ -12,6 +12,9 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 {
     GameSettings m_GameSettings;
 
+    internal bool HasStartupView => m_characterSizeSlider?.panel != null;
+    IDisposable settingsReadySubscription;
+
     Slider m_characterSizeSlider;
     Slider m_masterVolumeSlider;
     Slider m_soundsVolumeSlider;
@@ -56,7 +59,6 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         language.RegisterValueChangedCallback(evt => m_GameSettings.SetLanguage((Languages)Enum.Parse(typeof(Languages), evt.newValue)));
         DropdownField leveling = m_root.Q<DropdownField>("leveling");
         leveling.choices = new System.Collections.Generic.List<string> { "Manual", "Semi-automatic", "Automatic" };
-        leveling.index = (int)m_GameSettings.gameSettings.Leveling;
         leveling.RegisterValueChangedCallback(_ => m_GameSettings.SetLevelingMethod((LevelingMethod)leveling.index));
         Button sell = m_root.Q<Button>("sellLoot");
         sell.clicked += () =>
@@ -69,11 +71,18 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
                 economy.TrySellItem(item);
             m_root.Q<Label>("lootValue").text = items.Count == 0 ? "No loot to sell" : $"Sold {items.Count} item{(items.Count == 1 ? "" : "s")}";
         };
+        settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
     }
 
+    void OnDestroy() => settingsReadySubscription?.Dispose();
+
     void InitializeValues()
     {
+        if (m_GameSettings.gameSettings == null)
+            return;
+        m_root.Q<DropdownField>("leveling").SetValueWithoutNotify(
+            m_root.Q<DropdownField>("leveling").choices[(int)m_GameSettings.gameSettings.Leveling]);
         m_characterSizeSlider.value = m_GameSettings.gameSettings.CharacterSize;
         m_characterSizeValue.text = m_characterSizeSlider.value.ToString("F2");
         m_masterVolumeSlider.value = m_GameSettings.gameSettings.Volume;

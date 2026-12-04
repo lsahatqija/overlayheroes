@@ -61,6 +61,7 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(game, "m_EnemyManager", enemies);
             SetField(game, "m_LevelManager", levels);
             SetField(game, "m_EconomyManager", economy);
+            game.OpenStartupGate();
         }
 
         [UnityTearDown]

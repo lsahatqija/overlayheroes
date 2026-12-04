@@ -9,7 +9,6 @@ using OverlayHeroes.Core;
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
 public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 {
     GameSettings m_GameSettings;

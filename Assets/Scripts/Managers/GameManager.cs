@@ -7,8 +7,7 @@ using System.Collections.Generic;
 namespace OverlayHeroes.Runtime
 {
 
-[Service]
-public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager, EconomyManager>, IGameModeHost
+public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameModeHost
 {
     LevelManager m_LevelManager;
     HeroManager m_HeroManager;
@@ -23,12 +22,17 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     public GameState CurrentGameState { get; private set; } = GameState.Intro;
     IGameMode activeMode;
     Func<IGameMode> modeFactory;
+    bool startupReady;
+    bool requireActorPresentation;
     bool switchingMode;
     bool modeDisabled;
     bool tickingMode;
     bool startAfterTick;
     bool publishMenuAfterTick;
 
+    internal bool StartupReady => startupReady;
+    internal HeroManager Heroes => m_HeroManager;
+    internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
     public WaveRewardQuality PendingReward => activeMode?.PendingReward ?? WaveRewardQuality.None;
     internal bool IsEncounterResting => CurrentGameState is GameState.Victory or GameState.Reward or GameState.Resting ||
@@ -65,7 +69,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     IGameMode EnsureMode()
     {
-        if (activeMode == null && !switchingMode && !modeDisabled)
+        if (startupReady && activeMode == null && !switchingMode && !modeDisabled)
         {
             modeFactory ??= CreateCampaign;
             activeMode = modeFactory();
@@ -201,29 +205,32 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     internal bool PlayHeroQuip(DialogueTrigger trigger, Hero hero) =>
         activeMode?.PlayHeroQuip(trigger, hero) == true;
 
-    protected override void Init(LevelManager firstArgument, EnemyManager secondArgument, HeroManager thirdArgument, EconomyManager fourthArgument)
+    protected override void Init(LevelManager levelManager, EconomyManager economyManager)
     {
-        this.m_LevelManager = firstArgument;
-        this.m_EnemyManager = secondArgument;
-        this.m_HeroManager = thirdArgument;
-        this.m_EconomyManager = fourthArgument;
+        m_LevelManager = levelManager;
+        m_EconomyManager = economyManager;
     }
 
-    private void Start()
+    internal void InitializeGameplayServices(HeroManager heroes, EnemyManager enemies)
     {
-        InitializeGameManager();
-    }
-
-    private bool InitializeManagers()
-    {
-        int enemyCapacity = m_EnemyManager.GetWaveCapacity(maxEnemiesInParty);
-        if (!m_LevelManager.TryInitializeLevelManager(RuntimeAssets.Catalog?.zones, enemyCapacity))
-            return false;
-
-        m_HeroManager.InitializeHeroManager(maxHeroesInParty, this);
-        m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty, this);
+        requireActorPresentation = true;
+        m_HeroManager = heroes;
+        m_EnemyManager = enemies;
+        heroes.InitializeHeroManager(maxHeroesInParty, this);
+        enemies.InitializeEnemyManager(maxEnemiesInParty, this);
         m_EconomyManager.InitializeEconomyManager();
-        return true;
+    }
+
+    internal void OpenStartupGate() => startupReady = true;
+
+    internal void ActivateInitialMode()
+    {
+        modeFactory = CreateCampaign;
+        var mode = modeFactory();
+        mode.Start(this);
+        activeMode = mode;
+        OpenStartupGate();
+        PublishGameState(GameState.Menu);
     }
 
     internal bool TryCreateActor<T>(GameObject prefab, Transform parent, Vector3 position, float scale, out T actor,
@@ -240,6 +247,12 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         {
             string prefabName = prefab == null ? "<missing prefab>" : prefab.name;
             Debug.LogWarning($"Cannot spawn {prefabName}: expected an active {typeof(T).Name}.");
+            return false;
+        }
+        if (requireActorPresentation &&
+            (!prefab.TryGetComponent(out ActorPresentation presentation) || !presentation.HasBindings))
+        {
+            Debug.LogWarning($"Cannot spawn {prefab.name}: sprite and animator bindings are required.", prefab);
             return false;
         }
 
@@ -278,15 +291,6 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         return true;
     }
 
-    public void InitializeGameManager()
-    {
-        if (CurrentGameState != GameState.Intro || !InitializeManagers())
-            return;
-
-        EncounterLog.Begin();
-        RequestGameStateChange(GameState.Menu);
-    }
-
     public bool TryLevelUp(Hero hero) => m_EconomyManager.TryLevelUp(hero);
 
     public void LevelCompleted(object parameter)
@@ -301,7 +305,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
 
     public void RequestGameStateChange (GameState newState)
     {
-        if (switchingMode || modeDisabled)
+        if (!startupReady || switchingMode || modeDisabled)
             return;
 
         if (!IsValidTransition(CurrentGameState, newState))

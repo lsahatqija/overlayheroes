@@ -1,12 +1,11 @@
 using System;
 using OverlayHeroes.Dialogue;
-using Sisus.Init;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
-    public sealed class DialogueBox : MonoBehaviour<DialogueCoordinatorService>
+    public sealed class DialogueBox : MonoBehaviour
     {
         DialogueCoordinatorService coordinator;
         IDisposable currentChangedSubscription;
@@ -20,7 +19,7 @@ namespace OverlayHeroes.Runtime
         Label talkerName;
         Label dialogueText;
 
-        protected override void Init(DialogueCoordinatorService coordinator) => this.coordinator = coordinator;
+        internal bool HasStartupView => dialogueText?.panel != null && coordinator != null;
 
         void Start()
         {
@@ -32,6 +31,12 @@ namespace OverlayHeroes.Runtime
             talkerName = root.Q<Label>("speaker");
             dialogueText = root.Q<Label>("dialogueText");
             root.RegisterCallback<PointerUpEvent>(OnPointerUp);
+            if (!TryGetComponent(out coordinator))
+            {
+                Display(null);
+                return;
+            }
+
             currentChangedSubscription = coordinator.Queue.CurrentChanged.Subscribe(Display);
             Display(coordinator.Queue.Current);
         }
@@ -41,8 +46,8 @@ namespace OverlayHeroes.Runtime
             currentChangedSubscription?.Dispose();
         }
 
-        public void Advance() => coordinator.Queue.Advance();
-        public void Skip() => coordinator.Queue.Skip();
+        public void Advance() => coordinator?.Queue.Advance();
+        public void Skip() => coordinator?.Queue.Skip();
         void OnPointerUp(PointerUpEvent eventData)
         {
             if (eventData.button == 1) Skip();

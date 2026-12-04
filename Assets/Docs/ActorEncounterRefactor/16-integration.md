@@ -16,7 +16,7 @@ Clean compilation and relevant suites; Windows build; no gameplay timing control
 
 ## Verification and boundaries
 
-Resolve the seven legacy combat EditMode failures and the Init Args PlayMode initialization failure recorded in [Step 11 verification](11-encounter-lifetime.md#verification-on-unity-6000326f1). Rerun both suites to verify the fixes.
+Resolve the seven legacy combat EditMode failures recorded in [Step 11 verification](11-encounter-lifetime.md#verification-on-unity-6000326f1). Rerun both suites and retain the passing Init Args startup coverage from [Step 15](15-bootstrap.md#verification-on-unity-6000326f1).
 
 Recruit→fight→level-up→dialogue→death→progress→restart; death in windup, modifier preservation, pending-spawn defeat, duplicate completion and scene reload. No saves, new modes, AI, equipment or curve redesign.
 
