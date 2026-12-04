@@ -65,6 +65,20 @@ namespace OverlayHeroes.Runtime
         public EnemyWave InitializeLevel() => preparedWaves[CurrentLevel].Ordinary[0];
         internal ProgressionResult CompleteEncounter() => progression.CompleteEncounter();
 
+        internal CampaignSaveDto CaptureCampaignCheckpoint() =>
+            CampaignSaveData.CaptureProgression(progression);
+
+        internal void RestartCampaign() => SetCampaign(new CampaignProgression(BuildDefinition()));
+
+        internal void RestoreCampaign(CampaignSaveDto save) =>
+            SetCampaign(CampaignSaveData.RestoreProgression(BuildDefinition(), save));
+
+        private void SetCampaign(CampaignProgression campaign)
+        {
+            progression = campaign;
+            failedWaves.Clear();
+        }
+
         internal ProgressionResult SkipFailedWave(EnemyWave wave)
         {
             if (wave != null)

@@ -80,6 +80,24 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void CampaignCheckpointResumesAtNextEncounterAcrossBossAndCycle()
+        {
+            IReadOnlyList<IReadOnlyList<int>> definition = new[] { new[] { 1 } };
+            var progression = new CampaignProgression(definition);
+            progression.CompleteEncounter();
+
+            progression = CampaignSaveData.RestoreProgression(definition, CampaignSaveData.CaptureProgression(progression));
+            Assert.That(progression.Encounter.Phase, Is.EqualTo(EncounterPhase.BossWave));
+            Assert.That(progression.CompleteEncounter().Step, Is.EqualTo(ProgressionStep.CycleCompleted));
+
+            progression = CampaignSaveData.RestoreProgression(definition, CampaignSaveData.CaptureProgression(progression));
+            Assert.That(progression.Encounter.Phase, Is.EqualTo(EncounterPhase.OrdinaryWave));
+            Assert.That(progression.Encounter.Wave, Is.Zero);
+            Assert.That(progression.Campaign.Cycle, Is.EqualTo(1));
+            Assert.That(progression.Campaign.CompletedLevels, Is.EqualTo(1));
+        }
+
+        [Test]
         public void NgPlusScalingSaturatesBeforeOverflow()
         {
             Assert.That(NewGamePlusScaling.Scale(100, 2), Is.EqualTo(156));

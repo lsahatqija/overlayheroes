@@ -178,6 +178,14 @@ namespace OverlayHeroes.Progression
         {
             if (progression == null) throw new ArgumentNullException(nameof(progression));
             if (wallet == null) throw new ArgumentNullException(nameof(wallet));
+            CampaignSaveDto save = CaptureProgression(progression);
+            save.essence = wallet.Balance;
+            return save;
+        }
+
+        public static CampaignSaveDto CaptureProgression(CampaignProgression progression)
+        {
+            if (progression == null) throw new ArgumentNullException(nameof(progression));
             return new CampaignSaveDto
             {
                 cycle = progression.Campaign.Cycle,
@@ -185,8 +193,7 @@ namespace OverlayHeroes.Progression
                 zone = progression.Encounter.Zone,
                 level = progression.Encounter.Level,
                 wave = progression.Encounter.Wave,
-                phase = progression.Encounter.Phase,
-                essence = wallet.Balance
+                phase = progression.Encounter.Phase
             };
         }
 
@@ -195,6 +202,18 @@ namespace OverlayHeroes.Progression
             if (save == null) throw new ArgumentNullException(nameof(save));
             if (save.version != CampaignSaveDto.CurrentVersion)
                 throw new NotSupportedException($"Save version {save.version} is not supported.");
+        }
+
+        public static CampaignProgression RestoreProgression(IReadOnlyList<IReadOnlyList<int>> ordinaryWaves,
+            CampaignSaveDto save)
+        {
+            ValidateVersion(save);
+            if (save.phase != EncounterPhase.OrdinaryWave && save.phase != EncounterPhase.BossWave)
+                throw new ArgumentOutOfRangeException(nameof(save), "Saved encounter phase is invalid.");
+
+            return new CampaignProgression(ordinaryWaves,
+                new CampaignState { Cycle = save.cycle, CompletedLevels = save.completedLevels },
+                new EncounterState(save.zone, save.level, save.wave, save.phase));
         }
     }
 }

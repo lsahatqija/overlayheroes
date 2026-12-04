@@ -33,6 +33,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
     [SerializeField] public int maxHeroesInParty = 4;
     [SerializeField] public int maxEnemiesInParty = 4;
     [SerializeField] ProgressionPresentationDelays progressionDelays = new ProgressionPresentationDelays();
+    [SerializeField] bool loadCampaignCheckpoint;
 
     public int currentLevel = 1;
 
@@ -231,7 +232,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         {
             EncounterLog.End("The run ended.");
             if (m_LevelManager != null)
-                m_LevelManager.ResetToCheckpoint();
+                CampaignCheckpoint.Restore(m_LevelManager, loadCampaignCheckpoint);
             if (m_EnemyManager != null && m_EnemyManager.m_Enemies != null)
                 m_EnemyManager.ResetEnemies();
             CurrentGameState = GameState.Menu;
@@ -244,6 +245,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (!m_LevelManager.TryInitializeLevelManager(RuntimeAssets.Catalog?.zones, enemyCapacity))
             return false;
 
+        CampaignCheckpoint.Restore(m_LevelManager, loadCampaignCheckpoint);
         m_HeroManager.InitializeHeroManager(maxHeroesInParty, this);
         m_EnemyManager.InitializeEnemyManager(maxEnemiesInParty, this);
         m_EconomyManager.InitializeEconomyManager();
@@ -322,7 +324,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
                 EncounterLog.Begin();
             m_EnemyManager.ResetEnemies();
 
-            EnemyWave enemyWave = m_LevelManager.InitializeLevel();
+            EnemyWave enemyWave = m_LevelManager.GetCurrentWave();
             Guid encounter = ScheduleWave(enemyWave, progressionDelays.openingWave);
 
             heroRecruitedSubscription?.Dispose();
@@ -390,6 +392,8 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         if (CurrentGameState != GameState.Victory || encounterLifetime != EncounterLifetime.Completed)
             return;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
+        if (loadCampaignCheckpoint)
+            CampaignCheckpoint.Save(m_LevelManager);
         ScheduleFollowingWave(result, true, reward);
     }
 
@@ -481,7 +485,7 @@ public class GameManager : MonoBehaviour<LevelManager, EnemyManager, HeroManager
         DisposeSubscriptions();
         if (EncounterLog.Active)
             EncounterLog.Begin();
-        m_LevelManager.ResetToCheckpoint();     // keep zone, reset level to last checkpoint / first level in zone
+        CampaignCheckpoint.Restore(m_LevelManager, loadCampaignCheckpoint);
         m_EnemyManager.ResetEnemies();
         PublishGameState(GameState.Menu);
         if (CurrentGameState == GameState.Menu)
