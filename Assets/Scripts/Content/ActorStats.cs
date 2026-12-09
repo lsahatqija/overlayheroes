@@ -14,7 +14,7 @@ public class ActorStats
     public float s_MaximumStamina;
     public float s_StaminaRegeneration;
     public float s_AttackDamage;
-    public float s_AttackSpeed;
+    public float s_AttackSpeed = 1f;
     public float s_CriticalChance;
     public float s_CriticalDamageMultiplier;
     public float s_DodgeChance;

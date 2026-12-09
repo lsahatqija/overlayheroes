@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using OverlayHeroes.Combat;
 
 namespace OverlayHeroes.Runtime
 {
@@ -103,9 +104,9 @@ namespace OverlayHeroes.Runtime
             stats.s_HolyPower += OffensivePowerPerPoint * faith;
             stats.s_AlchemyEfficiency += OffensivePowerPerPoint * willpower;
             stats.s_MiracleEfficiency += .018f * faith;
-            stats.s_AttackSpeed = dexterity;
-            stats.s_DodgeChance = dexterity + .25f * luck;
-            stats.s_CriticalChance = luck;
+            stats.s_AttackSpeed = StatCurves.Bounded(.5f * dexterity, authored.s_AttackSpeed, 3f, 25f);
+            stats.s_DodgeChance = StatCurves.Bounded(.5f * dexterity + .25f * luck, authored.s_DodgeChance, .8f, 40f);
+            stats.s_CriticalChance = StatCurves.Bounded(luck, authored.s_CriticalChance, .8f, 30f);
             stats.s_PhysicalResistance += 1.5f * strength + .5f * constitution + .25f * willpower;
             stats.s_ArcaneResistance += intelligence + .5f * willpower + .25f * constitution;
             stats.s_MiracleResistance += faith + .5f * willpower + .25f * constitution;

@@ -1522,17 +1522,23 @@ namespace OverlayHeroes.Phase0.Tests
             data.heroAttributes = new Attributes();
             data.idealAllocation = new Attributes { Dexterity = 41, Luck = 60 };
             data.baseStats = Stats();
+            data.baseStats.s_AttackSpeed = .75f;
+            data.baseStats.s_DodgeChance = .1f;
+            data.baseStats.s_CriticalChance = .05f;
             data.abilities = new List<Ability> { Asset<Ability>() };
             SetField(template, "m_heroData", data);
 
             heroes.RecruitHeroAtLevel(template.gameObject, 1);
             Hero hero = heroes.GetHeroParty().Single();
-            Assert.That(hero.CombatantState.CriticalChance, Is.Zero);
-            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.Zero);
-            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(1f));
+            Assert.That(hero.CombatantState.CriticalChance, Is.EqualTo(.05f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.EqualTo(.1f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(.75f));
             Assert.That(LevelingService.TryGrantLevels(hero, 99), Is.True);
             Assert.That(hero.GetAttributes().Dexterity, Is.EqualTo(41));
             Assert.That(hero.GetAttributes().Luck, Is.EqualTo(60));
+            Assert.That(hero.CombatantState.CriticalChance, Is.EqualTo(StatCurves.Bounded(59f, .05f, .8f, 30f)));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.EqualTo(StatCurves.Bounded(34.75f, .1f, .8f, 40f)));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(StatCurves.Bounded(20f, .75f, 3f, 25f)));
             Assert.That(LevelingService.TryGrantLevels(hero, 990), Is.True);
             Assert.That(hero.GetAttributes().Dexterity, Is.EqualTo(441));
             Assert.That(hero.GetAttributes().Luck, Is.EqualTo(650));
