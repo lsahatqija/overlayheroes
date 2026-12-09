@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 7
   EnemyName: Necromancer
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 650
@@ -26,6 +27,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
@@ -48,18 +50,19 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 12
-    Strength: 12
+    Strength: 3
     Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
+    Intelligence: 21
+    Faith: 15
+    Endurance: 9
+    Willpower: 15
+    Constitution: 9
     Luck: 12
   abilities:
   - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
   - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  experienceReward: 750
+  essenceReward: 750
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 000000000b000000

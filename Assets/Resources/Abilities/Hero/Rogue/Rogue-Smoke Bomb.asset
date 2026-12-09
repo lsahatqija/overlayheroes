@@ -15,10 +15,26 @@ MonoBehaviour:
   targeting:
     side: 1
     position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
     maximumTargets: 4
+    affectedNeighbors: 0
+    piercing: 0
     requireAlive: 1
     requireTargetable: 1
     excludeOwner: 0
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
   cost:
     stamina: 12
     requireFullStamina: 1
@@ -26,12 +42,51 @@ MonoBehaviour:
     seconds: 20
   damage:
     enabled: 0
-  abilityName: Smoke Bomb
+    amount: 10
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+    scaleWithAbility: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    scaleBuildupWithAbility: 1
+    tickDamage: 0
+    tickInterval: 1
+    duration: 5
+    diminishingDamageFactor: 0.5
   timedModifiers:
     enabled: 1
-    duration: 5
+    duration: 10
+    refreshGroup: 
     modifiers:
     - stat: 5
       operation: 1
       value: 1.5
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
+  vfx:
+    prefab: {fileID: 0}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
+  abilityName: Smoke Bomb
+  animation: 0
+  power: 0
   scalingAttribute: 0
+  scalingFactor: 0.06
+  isUseable: 0
+  icon: {fileID: 0}

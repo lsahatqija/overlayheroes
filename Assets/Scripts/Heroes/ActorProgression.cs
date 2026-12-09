@@ -6,7 +6,7 @@ namespace OverlayHeroes.Runtime
 {
     internal static class ActorProgression
     {
-        internal const int ReferencePoints = 99;
+        internal const int ReferencePoints = Constants.IdealAllocationPoints;
         private const float OffensivePowerPerPoint = .012f;
 
         internal static int[] Weights(Attributes starting, Attributes ideal)

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 8
   EnemyName: The Lich
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 3
   baseStats:
     s_MaximumHealth: 2500
@@ -26,6 +27,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
@@ -47,20 +49,21 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 15
+    Strength: 5
+    Dexterity: 9
+    Intelligence: 18
+    Faith: 15
+    Endurance: 15
+    Willpower: 15
+    Constitution: 15
+    Luck: 1
   abilities:
   - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
   - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
   - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 2500
+  essenceReward: 2500
   positionPreference: 5
   EnemyPortrait: {fileID: 21300000, guid: fd90a034435cc3c4a946f25d21b85050, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 000000000b000000

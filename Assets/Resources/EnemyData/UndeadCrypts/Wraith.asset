@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 2
   EnemyName: Wraith
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
     s_MaximumHealth: 125
@@ -26,6 +27,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
@@ -48,18 +50,19 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Strength: 1
+    Dexterity: 15
+    Intelligence: 1
+    Faith: 1
+    Endurance: 15
+    Willpower: 25
+    Constitution: 37
+    Luck: 1
   abilities:
   - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
   - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
-  experienceReward: 150
+  essenceReward: 150
   positionPreference: 2
   EnemyPortrait: {fileID: 21300000, guid: 07e5d1f3a0497a14fad20829851efe57, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 01000000
