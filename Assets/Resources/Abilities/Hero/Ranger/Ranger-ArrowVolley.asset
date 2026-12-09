@@ -64,5 +64,5 @@ MonoBehaviour:
   abilityName: Arrow Volley
   animation: 0
   scalingAttribute: 6
-  scalingFactor: 0.22
+  scalingFactor: 0.14
   icon: {fileID: 0}

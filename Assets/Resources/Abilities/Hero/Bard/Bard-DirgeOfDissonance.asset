@@ -64,5 +64,5 @@ MonoBehaviour:
   abilityName: Dissonance
   animation: 0
   scalingAttribute: 9
-  scalingFactor: 0.22
+  scalingFactor: 0.14
   icon: {fileID: 0}

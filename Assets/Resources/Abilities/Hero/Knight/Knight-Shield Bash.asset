@@ -57,5 +57,5 @@ MonoBehaviour:
   abilityName: Shield Bash
   animation: 0
   scalingAttribute: 1
-  scalingFactor: 0.3
+  scalingFactor: 0.14
   icon: {fileID: 0}
