@@ -57,8 +57,8 @@ MonoBehaviour:
   status:
     enabled: 1
     type: 4
-    buildup: 35
-    tickDamage: 1
+    buildup: 17.5
+    tickDamage: 0.1
     tickInterval: 1
     duration: 20
     diminishingDamageFactor: 0.5

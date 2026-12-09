@@ -1515,6 +1515,39 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator BleedBurstAndTicksUseCurrentHealthWithoutPowerScaling()
+        {
+            Hero template = Template<Hero>("Bleeding hero");
+            template.gameObject.AddComponent<StatusEffectHandler>();
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.baseStats.s_AttackDamage = 2f;
+            var authored = Asset<Ability>();
+            authored.damage.enabled = false;
+            authored.status.enabled = true;
+            authored.status.type = StatusEffectType.Bleed;
+            authored.status.buildup = 100f;
+            authored.status.tickDamage = .1f;
+            authored.status.tickInterval = 1f;
+            authored.status.duration = 2f;
+            data.abilities = new List<Ability> { authored };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            FinishIntro(hero);
+            hero.TakeDamage(new DamageInfo(hero, hero, 50f, 0f, 1f, DamageType.Physical, false));
+
+            OwnedAbility(hero).ResolveEffect(new List<Actor> { hero }, null);
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(42.5f).Within(.0001f));
+
+            yield return new WaitForSeconds(.5f);
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(42.5f).Within(.0001f));
+            yield return new WaitForSeconds(.65f);
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(42.4575f).Within(.0001f));
+        }
+
+        [UnityTest]
         public IEnumerator EvasionAndResistanceBreakRefreshWithoutStackingAndExpire()
         {
             Hero template = Template<Hero>("Evasion hero");
