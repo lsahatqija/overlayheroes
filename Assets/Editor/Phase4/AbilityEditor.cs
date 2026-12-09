@@ -34,6 +34,7 @@ namespace OverlayHeroes.EditorTools
             Draw("healing");
             Draw("staminaEffect");
             Draw("status");
+            Draw("timedModifiers");
             Draw("casterRestoration");
             Draw("vfx");
             serializedObject.ApplyModifiedProperties();

@@ -18,8 +18,8 @@ MonoBehaviour:
     position2: 1
     position3: 0
     position4: 0
-    statePreference: 1
-    maximumTargets: 1
+    statePreference: 0
+    maximumTargets: 2
     affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     stamina: 8
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 8
+    seconds: 6
   damage:
     enabled: 1
     amount: 6
@@ -55,12 +55,12 @@ MonoBehaviour:
   staminaEffect:
     enabled: 0
   status:
-    enabled: 0
-    type: 0
-    buildup: 0
-    tickDamage: 0
-    tickInterval: 0.5
-    duration: 10
+    enabled: 1
+    type: 4
+    buildup: 22
+    tickDamage: 0.5
+    tickInterval: 1
+    duration: 6
     diminishingDamageFactor: 0.5
   casterRestoration:
     healthFromDamage: 0
@@ -71,5 +71,5 @@ MonoBehaviour:
   abilityName: Pickaxe Strike
   animation: 0
   scalingAttribute: 2
-  scalingFactor: 0.15
+  scalingFactor: 0.14
   icon: {fileID: 0}

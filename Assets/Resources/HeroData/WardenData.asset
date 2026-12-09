@@ -28,13 +28,13 @@ MonoBehaviour:
     s_ArcaneEfficiency: 1
     s_MiracleEfficiency: 1
     s_AlchemyEfficiency: 1
-    s_PhysicalResistance: 20
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 10
-    s_ResistancePoison: 10
-    s_ResistanceBleed: 10
+    s_PhysicalResistance: 35
+    s_ArcaneResistance: 18
+    s_MiracleResistance: 18
+    s_ResistanceCurse: 10
+    s_ResistanceFreeze: 15
+    s_ResistancePoison: 15
+    s_ResistanceBleed: 20
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 1

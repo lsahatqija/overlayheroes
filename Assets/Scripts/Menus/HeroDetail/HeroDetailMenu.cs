@@ -69,8 +69,15 @@ public class HeroDetailMenu : Menu
             VisualElement icon = new VisualElement(); icon.AddToClassList("ability-icon"); ToolkitView.SetSprite(icon, ability.icon);
             string effect = ability.damage.enabled ? $"{ability.damage.type} {ability.damage.amount}"
                 : ability.healing.enabled ? $"Heal {ability.healing.amount}" : ability.status.type.ToString();
+            if (ability.timedModifiers.enabled)
+            {
+                string modifiers = ability.timedModifiers.Describe();
+                effect = ability.damage.enabled || ability.healing.enabled ? $"{effect}\n{modifiers}" : modifiers;
+            }
             row.Add(icon);
-            row.Add(new Label($"{ability.abilityName}\n{effect}\n{ability.power} Power{(ability.scalingAttribute == AttributeList.None ? "" : $" + {ability.scalingAttribute}")}"));
+            string scaling = ability.timedModifiers.enabled && !ability.damage.enabled && !ability.healing.enabled
+                ? "" : $"\n{ability.power} Power{(ability.scalingAttribute == AttributeList.None ? "" : $" + {ability.scalingAttribute}")}";
+            row.Add(new Label($"{ability.abilityName}\n{effect}{scaling}"));
             abilities.Add(row);
         }
     }

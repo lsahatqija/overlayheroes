@@ -19,6 +19,7 @@ public sealed class Ability : ScriptableObject
     public AbilityHealingDefinition healing = new AbilityHealingDefinition();
     public AbilityStaminaEffectDefinition staminaEffect = new AbilityStaminaEffectDefinition();
     public AbilityStatusDefinition status = new AbilityStatusDefinition();
+    public AbilityTimedModifiers timedModifiers = new AbilityTimedModifiers();
     public AbilityCasterRestorationDefinition casterRestoration = new AbilityCasterRestorationDefinition();
     public AbilityVfxDefinition vfx = new AbilityVfxDefinition();
 
@@ -58,7 +59,7 @@ public sealed class Ability : ScriptableObject
         return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
     }
     public AttributeList scalingAttribute;
-    public float scalingFactor = .1f;
+    public float scalingFactor = .06f;
 
     public bool isUseable;
 
@@ -110,7 +111,7 @@ public sealed class Ability : ScriptableObject
         if (targeting.maximumTargets < 1) errors.Add("Maximum targets must be at least one.");
         if (targeting.minimumHealthPercent > targeting.maximumHealthPercent)
             errors.Add("Target health restriction minimum exceeds maximum.");
-        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled && !casterRestoration.HasEffect)
+        if (!damage.enabled && !healing.enabled && !staminaEffect.enabled && !status.enabled && !timedModifiers.enabled && !casterRestoration.HasEffect)
             errors.Add("At least one effect must be enabled.");
         if (!damage.enabled && !healing.enabled &&
             (casterRestoration.healthFromDamage > 0f || casterRestoration.staminaFromDamage > 0f))
@@ -121,6 +122,14 @@ public sealed class Ability : ScriptableObject
         if (status.enabled && status.buildup <= 0f) errors.Add("Enabled status requires positive buildup.");
         if (status.enabled && (status.duration <= 0f || status.tickInterval <= 0f))
             errors.Add("Status duration and tick interval must be positive.");
+        if (timedModifiers.enabled && (!(timedModifiers.duration > 0f) || float.IsInfinity(timedModifiers.duration) ||
+            timedModifiers.modifiers.Count == 0))
+            errors.Add("Timed stat modifiers require a finite positive duration and at least one modifier.");
+        if (timedModifiers.enabled && timedModifiers.modifiers.Any(modifier =>
+            !System.Enum.IsDefined(typeof(OverlayHeroes.Combat.CombatStat), modifier.stat) ||
+            !System.Enum.IsDefined(typeof(OverlayHeroes.Combat.ModifierOperation), modifier.operation) ||
+            float.IsNaN(modifier.value) || float.IsInfinity(modifier.value)))
+            errors.Add("Each timed modifier requires a valid stat, operation, and finite value.");
         return errors;
     }
 

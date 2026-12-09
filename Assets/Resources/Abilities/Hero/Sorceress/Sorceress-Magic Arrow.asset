@@ -32,6 +32,7 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
@@ -54,16 +55,27 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 0
     type: 0
     buildup: 0
+    scaleBuildupWithAbility: 1
     tickDamage: 0
     tickInterval: 1
     duration: 10
     diminishingDamageFactor: 0.5
+  buff:
+    enabled: 0
+    type: 0
+    magnitude: 0
+    duration: 5
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 8945275103013059745, guid: 75305d7c58ad1494cb2db86e614cccd0, type: 3}
     offset: {x: 0, y: 1, z: 0}
@@ -72,5 +84,6 @@ MonoBehaviour:
   animation: 0
   power: 1
   scalingAttribute: 4
-  scalingFactor: 0.25
+  scalingFactor: 0.22
+  isUseable: 0
   icon: {fileID: 0}

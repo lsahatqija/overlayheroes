@@ -1515,6 +1515,61 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator EvasionAndResistanceBreakRefreshWithoutStackingAndExpire()
+        {
+            Hero template = Template<Hero>("Evasion hero");
+            template.gameObject.AddComponent<HeroBuffHandler>();
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.baseStats.s_DodgeChance = .2f;
+            data.baseStats.s_ArcaneResistance = 40f;
+            data.baseStats.s_MiracleResistance = 40f;
+            data.baseStats.s_ResistanceFreeze = 40f;
+            data.baseStats.s_ResistanceCurse = 40f;
+            data.baseStats.s_PhysicalResistance = 40f;
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            FinishIntro(hero);
+            var affected = new[] { DamageType.Arcane, DamageType.Holy, DamageType.Freeze, DamageType.Curse };
+            var smoke = Asset<Ability>();
+            smoke.abilityName = "Test smoke";
+            smoke.damage.enabled = false;
+            smoke.timedModifiers.enabled = true;
+            smoke.timedModifiers.duration = .05f;
+            smoke.timedModifiers.modifiers.Add(new AbilityTimedModifierDefinition
+                { stat = CombatStat.DodgeChance, value = 1.5f });
+            smoke.Initialize(hero);
+
+            var sunder = Asset<Ability>();
+            sunder.abilityName = "Test sunder";
+            sunder.damage.enabled = false;
+            sunder.timedModifiers.enabled = true;
+            sunder.timedModifiers.duration = .05f;
+            foreach (CombatStat stat in new[] { CombatStat.ArcaneResistance, CombatStat.HolyResistance,
+                CombatStat.FreezeResistance, CombatStat.CurseResistance })
+                sunder.timedModifiers.modifiers.Add(new AbilityTimedModifierDefinition { stat = stat, value = .75f });
+            sunder.Initialize(hero);
+
+            var targets = new List<Actor> { hero };
+            smoke.ResolveEffect(targets, null);
+            smoke.ResolveEffect(targets, null);
+            sunder.ResolveEffect(targets, null);
+            sunder.ResolveEffect(targets, null);
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.EqualTo(.3f).Within(.0001f));
+            foreach (DamageType type in affected)
+                Assert.That(hero.CombatantState.Resistance(type), Is.EqualTo(30f));
+            Assert.That(hero.CombatantState.Resistance(DamageType.Physical), Is.EqualTo(40f));
+
+            yield return new WaitForSeconds(.15f);
+            Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.EqualTo(.2f).Within(.0001f));
+            foreach (DamageType type in affected)
+                Assert.That(hero.CombatantState.Resistance(type), Is.EqualTo(40f));
+        }
+
+        [UnityTest]
         public IEnumerator LevelOneHundredMatchesIdealAndHigherLevelsExtendIt()
         {
             Hero template = Template<Hero>("Growth hero");

@@ -65,5 +65,5 @@ MonoBehaviour:
   animation: 0
   power: 1
   scalingAttribute: 0
-  scalingFactor: 0.1
+  scalingFactor: 0.06
   icon: {fileID: 0}

@@ -242,6 +242,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         Activity = CombatActivity.Normal;
         if (TryGetComponent(out StatusEffectHandler statuses))
             statuses.ClearStatuses();
+        if (TryGetComponent(out HeroBuffHandler buffs))
+            buffs.ClearBuffs();
         ReleaseAbilities();
     }
 

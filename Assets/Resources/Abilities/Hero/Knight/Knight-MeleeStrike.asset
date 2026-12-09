@@ -64,5 +64,5 @@ MonoBehaviour:
   abilityName: Sword Strike
   animation: 0
   scalingAttribute: 2
-  scalingFactor: 0.25
+  scalingFactor: 0.14
   icon: {fileID: 0}

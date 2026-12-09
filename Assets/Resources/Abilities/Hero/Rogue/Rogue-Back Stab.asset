@@ -41,12 +41,12 @@ MonoBehaviour:
     seconds: 8
   damage:
     enabled: 1
-    amount: 3
+    amount: 2.5
     type: 6
     canCritical: 1
     canBeDodged: 1
     bonusBelowTargetHealthPercent: 0.25
-    lowHealthMultiplier: 3
+    lowHealthMultiplier: 1.5
   healing:
     enabled: 0
     amount: 10
@@ -71,5 +71,5 @@ MonoBehaviour:
   abilityName: Back Stab
   animation: 0
   scalingAttribute: 3
-  scalingFactor: 0.3
+  scalingFactor: 0.22
   icon: {fileID: 0}

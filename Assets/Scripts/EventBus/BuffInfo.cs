@@ -11,6 +11,20 @@ public class BuffInfo
     public float Duration;     // Duration of the buff in seconds
     public float Magnitude;    // How strong the buff is
 
+    internal string RefreshGroup { get; }
+    internal AbilityTimedModifiers TimedModifiers { get; }
+    internal float Strength { get; }
+
+    internal BuffInfo(Actor caster, Actor target, string refreshGroup, AbilityTimedModifiers modifiers, float strength)
+    {
+        Caster = caster;
+        Target = target;
+        Duration = modifiers.duration;
+        RefreshGroup = refreshGroup;
+        TimedModifiers = modifiers;
+        Strength = strength;
+    }
+
     public BuffInfo(Actor caster, Actor target, BuffType buffType, float duration, float magnitude)
     {
         Caster = caster;

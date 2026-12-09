@@ -18,9 +18,9 @@ MonoBehaviour:
     position2: 0
     position3: 0
     position4: 0
-    statePreference: 1
-    maximumTargets: 1
-    affectedNeighbors: 1
+    statePreference: 0
+    maximumTargets: 3
+    affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
     requireTargetable: 1
@@ -28,7 +28,7 @@ MonoBehaviour:
     minimumHealthPercent: 0
     maximumHealthPercent: 1
   conditions:
-    minimumValidTargets: 1
+    minimumValidTargets: 2
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
     stamina: 15
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 14
+    seconds: 12
   damage:
     enabled: 1
     amount: 4
@@ -57,10 +57,10 @@ MonoBehaviour:
   status:
     enabled: 1
     type: 4
-    buildup: 25
-    tickDamage: 1
+    buildup: 32
+    tickDamage: 0.75
     tickInterval: 1
-    duration: 10
+    duration: 8
     diminishingDamageFactor: 0.5
   casterRestoration:
     healthFromDamage: 0

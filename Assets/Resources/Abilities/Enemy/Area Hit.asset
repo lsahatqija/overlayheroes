@@ -71,5 +71,5 @@ MonoBehaviour:
   abilityName: Area Hit
   animation: 0
   scalingAttribute: 0
-  scalingFactor: 0.1
+  scalingFactor: 0.06
   icon: {fileID: 0}
