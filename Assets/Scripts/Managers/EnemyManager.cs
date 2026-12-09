@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Sisus.Init;
 using OverlayHeroes.Core;
 using System;
+using System.Linq;
 using OverlayHeroes.Platform;
 
 namespace OverlayHeroes.Runtime
@@ -129,9 +130,20 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             }
 
             int[] levels = LevelingService.AllocateWaveLevels(earnedEssence, staged.Count);
+            int catchUp = 0;
+            if (Constants.EnablePartialEnemyCatchUp && m_GameManager.Heroes?.GetHeroParty() is { } party)
+            {
+                double heroLevel = party.Where(hero => hero != null && hero.IsAlive)
+                    .Select(hero => (double)hero.currentLevel.Value).DefaultIfEmpty(1d).Average();
+                catchUp = LevelingService.PartialCatchUp(heroLevel, levels.Average());
+            }
+
             for (int i = 0; i < staged.Count; i++)
-                if (levels[i] > 1)
-                    staged[i].ApplySpawnLevel(levels[i]);
+            {
+                int level = levels[i] + Math.Min(catchUp, int.MaxValue - levels[i]);
+                if (level > 1)
+                    staged[i].ApplySpawnLevel(level);
+            }
 
             if (encounter != Guid.Empty && !m_GameManager.CanCommitWave(encounter))
             {

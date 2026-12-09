@@ -36,3 +36,38 @@ state, time, coroutines, and animation callbacks are not injectable. Formula
 checkpoints above are deterministic and executable. Full seeded traces become a
 required artifact once Phase 3 supplies an explicit seed, simulation clock, and
 trace sink.
+
+## Balance revision targets
+
+Use four heroes with recommended allocations and no equipment or tarot effects
+to calibrate ordinary four-enemy waves. The reference clear time is
+`40 + 20 * 0.05^((level - 1) / 499)` seconds. It starts at 60 seconds and
+reaches 41 seconds at level 500, approaching 40 seconds thereafter. Damage
+and survival-oriented parties can finish at different times and both be viable.
+
+Record wins, clear time, hero defeats, landed hits per enemy defeat, and time in
+stamina recovery. At the level-500 cap, normal combat restores 2.5% of maximum
+stamina per second. Check that sustained baseline rotations still drain stamina
+at that rate, accounting for cast time and cooldowns.
+
+### Offensive scaling estimate
+
+The reference wave uses the two Skeleton Soldiers and two Skeleton Archers
+from Deathly Barracks. Both sides use the same checkpoint level and recommended
+allocations. These estimates step through the heroes' authored direct attacks,
+using expected dodge and critical damage, enemy mitigation and passive recovery,
+and hero cooldowns and stamina costs. Enemies do not attack in this estimate.
+Position restrictions, support abilities, status effects, and cast interruption
+need a full encounter test.
+
+| Hero lineup | Scaling | Level 1 | Level 100 | Level 500 |
+| --- | --- | ---: | ---: | ---: |
+| Knight, Rogue, Ranger, Sorceress | Previous | 151 s | 20 s | 11 s |
+| Knight, Rogue, Ranger, Sorceress | Revised | 49 s | 30 s | 27 s |
+| Knight, Cleric, Ranger, Herald | Previous | 156 s | 33 s | 17 s |
+| Knight, Cleric, Ranger, Herald | Revised | 56 s | 50 s | 50 s |
+
+The revised offensive power gain is 0.012 per point for the four damage
+channels. Direct damage starts 20% higher, with that bonus decaying
+exponentially over a 60-level timescale. The gap between the lineups is useful
+for calibration, but win rates and hero defeats still need to be measured.

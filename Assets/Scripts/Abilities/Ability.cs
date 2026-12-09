@@ -36,6 +36,14 @@ public sealed class Ability : ScriptableObject
     internal float ScaleAmount(float amount) =>
         amount * PowerMultiplier() * (1f + AttributeValue() * scalingFactor);
 
+    internal float ScaleDirectDamage(float amount)
+    {
+        const float startingBonus = .2f;
+        const float decayLevels = 60f;
+        float levelsGained = Mathf.Max(0, owner.currentLevel.Value - 1);
+        return ScaleAmount(amount) * (1f + startingBonus * Mathf.Exp(-levelsGained / decayLevels));
+    }
+
     private int AttributeValue() => scalingAttribute == AttributeList.None ? 0 : owner.GetAttributes()[scalingAttribute];
 
     internal float PowerMultiplier()

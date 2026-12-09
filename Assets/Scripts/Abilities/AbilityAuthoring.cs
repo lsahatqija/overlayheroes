@@ -196,7 +196,7 @@ namespace OverlayHeroes.Runtime
                 if (ability.damage.enabled)
                 {
                     float multiplier = damageMultipliers.TryGetValue(pierced ? source : target, out float bonus) ? bonus : 1f;
-                    float amount = ability.ScaleAmount(ability.damage.amount) * strength * multiplier;
+                    float amount = ability.ScaleDirectDamage(ability.damage.amount) * strength * multiplier;
                     appliedHealthEffects += CombatCommands.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged) { Ability = ability });

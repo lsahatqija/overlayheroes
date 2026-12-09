@@ -53,7 +53,7 @@ public class Hero : Actor
             throw new InvalidOperationException("Saved attributes do not match the hero's level.");
 
         m_CurrentAttributes = saved.Copy();
-        ApplyBaseStats(ActorProgression.Derive(m_BaseActorStats, m_BaseAttributes, m_CurrentAttributes));
+        ApplyBaseStats(ActorProgression.Derive(m_BaseActorStats, m_BaseAttributes, m_CurrentAttributes, currentLevel.Value));
     }
 
     [ContextMenu("Level Up")]

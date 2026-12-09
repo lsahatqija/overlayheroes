@@ -30,5 +30,6 @@ public class Constants
     public const float CHARACTER_SPACING_MAX = 2.0f;
 
     public const float ESSENCE_SCALING = 1f;
+    public static bool EnablePartialEnemyCatchUp { get; set; } = true;
 }
 }

@@ -418,7 +418,6 @@ namespace OverlayHeroes.Combat
             float healthMultiplier = activity switch
             {
                 CombatActivity.Recovering => .5f,
-                CombatActivity.Resting => 2f,
                 _ => 1f
             };
             float staminaMultiplier = activity switch
