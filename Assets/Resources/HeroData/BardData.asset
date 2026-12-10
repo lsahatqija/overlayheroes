@@ -18,8 +18,10 @@ MonoBehaviour:
   HeroTitle: Kirathean Dawnsinger
   baseStats:
     s_MaximumHealth: 50
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
@@ -31,11 +33,11 @@ MonoBehaviour:
     s_MiracleEfficiency: 1.05
     s_AlchemyEfficiency: 1
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 10
-    s_MiracleResistance: 10
-    s_ResistanceCurse: 0
+    s_ArcaneResistance: 20
+    s_MiracleResistance: 20
+    s_ResistanceCurse: 20
     s_ResistanceFreeze: 0
-    s_ResistancePoison: 10
+    s_ResistancePoison: 20
     s_ResistanceBleed: 0
     s_ItemDropChance: 5
   heroAttributes:

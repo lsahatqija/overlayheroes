@@ -17,11 +17,13 @@ MonoBehaviour:
   logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
-    s_MaximumHealth: 125
+    s_MaximumHealth: 150
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
-    s_AttackDamage: 1
+    s_AttackDamage: 1.05
     s_AttackSpeed: 1
     s_CriticalChance: 0.2
     s_CriticalDamageMultiplier: 2
@@ -36,7 +38,7 @@ MonoBehaviour:
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistanceBleed: 40
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -60,6 +62,7 @@ MonoBehaviour:
     Luck: 1
   abilities:
   - {fileID: 11400000, guid: 568aa7de009aee84f93e0e5fde9a5433, type: 2}
+  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
   essenceReward: 100
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 6bcc131e97d3e8f429d33e00a47c24b8, type: 3}

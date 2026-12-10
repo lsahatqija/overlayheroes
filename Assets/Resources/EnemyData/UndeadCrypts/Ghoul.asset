@@ -17,9 +17,11 @@ MonoBehaviour:
   logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
-    s_MaximumHealth: 75
+    s_MaximumHealth: 100
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 0.75
     s_AttackSpeed: 1.25
@@ -32,10 +34,10 @@ MonoBehaviour:
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
     s_ArcaneResistance: 0
-    s_MiracleResistance: 0
+    s_MiracleResistance: 40
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
-    s_ResistancePoison: 0
+    s_ResistancePoison: 100
     s_ResistanceBleed: 0
     s_ItemDropChance: 0
   enemyAttributes:
