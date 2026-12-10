@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 19
   EnemyName: Imp
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
     s_MaximumHealth: 75
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
-    s_AttackDamage: 1
-    s_AttackSpeed: 1
-    s_CriticalChance: 0.2
-    s_CriticalDamageMultiplier: 2
+    s_AttackDamage: 0.75
+    s_AttackSpeed: 1.25
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
     s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_MiracleResistance: 40
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 100
+    s_ResistanceBleed: 15
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,18 +51,19 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 7
+    Strength: 9
+    Dexterity: 15
+    Intelligence: 6
+    Faith: 1
+    Endurance: 6
+    Willpower: 27
+    Constitution: 27
+    Luck: 10
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  experienceReward: 75
+  - {fileID: 11400000, guid: 1c7a5c88ab6356afa8e5fa65c0e9fdef, type: 2}
+  essenceReward: 75
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 88bf6b4c0d4ea824f86d582a5544057d, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 08000000

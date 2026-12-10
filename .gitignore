@@ -94,5 +94,6 @@ crashlytics-build.properties
 !/Assets/Resources/Abilities/Hero/Knight/Knight-Field Dressing.asset.meta
 !/Assets/Resources/Abilities/Hero/Rogue/Rogue-Smoke Bomb.asset.meta
 !/Assets/Resources/Abilities/Hero/Cleric/Cleric-Sundering Light.asset.meta
+!/Assets/Resources/Abilities/Enemy/*/*.asset.meta
 
 /.agents/skills

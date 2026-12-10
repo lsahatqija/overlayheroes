@@ -75,8 +75,9 @@ public class HeroDetailMenu : Menu
                 effect = ability.damage.enabled || ability.healing.enabled ? $"{effect}\n{modifiers}" : modifiers;
             }
             row.Add(icon);
+            bool scalesWithAttribute = ability.scalingAttribute != AttributeList.None && ability.scalingRank != AbilityScalingRank.None;
             string scaling = ability.timedModifiers.enabled && !ability.damage.enabled && !ability.healing.enabled
-                ? "" : $"\n{ability.power} Power{(ability.scalingAttribute == AttributeList.None ? "" : $" + {ability.scalingAttribute}")}";
+                ? "" : $"\n{ability.power} Power{(scalesWithAttribute ? $" + {ability.scalingAttribute} ({ability.scalingRank})" : "")}";
             row.Add(new Label($"{ability.abilityName}\n{effect}{scaling}"));
             abilities.Add(row);
         }

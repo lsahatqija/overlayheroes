@@ -16,7 +16,7 @@ MonoBehaviour:
   EnemyName: Plague Nymph
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 750
+    s_MaximumHealth: 1050
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
     s_StaminaRegenerationMultiplier: 1
@@ -27,13 +27,13 @@ MonoBehaviour:
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
     s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
+    s_AlchemyEfficiency: 2
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
+    s_ArcaneResistance: 25
+    s_MiracleResistance: 50
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
-    s_ResistancePoison: 50
+    s_ResistancePoison: 85
     s_ResistanceBleed: 50
     s_ItemDropChance: 1
   enemyAttributes:
@@ -47,17 +47,17 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
+    Vitality: 20
+    Strength: 4
+    Dexterity: 16
+    Intelligence: 10
+    Faith: 4
+    Endurance: 14
+    Willpower: 24
     Constitution: 12
-    Luck: 12
+    Luck: 4
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
+  - {fileID: 11400000, guid: ed75c9712583528a80b2c991996a508e, type: 2}
   experienceReward: 750
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}

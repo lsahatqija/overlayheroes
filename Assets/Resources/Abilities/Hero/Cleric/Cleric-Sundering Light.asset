@@ -49,4 +49,4 @@ MonoBehaviour:
   abilityName: Sundering Light
   power: 2
   scalingAttribute: 7
-  scalingFactor: 0.03
+  scalingRank: 1

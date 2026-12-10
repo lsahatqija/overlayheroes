@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 17
   EnemyName: Incubus
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
-    s_MaximumHealth: 150
+    s_MaximumHealth: 125
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.2
     s_CriticalDamageMultiplier: 2
     s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
-    s_MiracleEfficiency: 0
+    s_ArcaneEfficiency: 1.5
+    s_HolyPower: 0.5
+    s_MiracleEfficiency: 1.5
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ArcaneResistance: 20
+    s_MiracleResistance: 40
+    s_ResistanceCurse: 20
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 20
+    s_ResistanceBleed: 25
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,18 +51,19 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
+    Vitality: 6
+    Strength: 9
+    Dexterity: 15
+    Intelligence: 18
     Faith: 12
     Endurance: 12
     Willpower: 12
     Constitution: 12
     Luck: 12
   abilities:
-  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
-  experienceReward: 125
+  - {fileID: 11400000, guid: 6761d2864ab651d0a5b89493ca13ea66, type: 2}
+  essenceReward: 125
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 269a54334f23a324ebb0c4935d81f3d7, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 08000000

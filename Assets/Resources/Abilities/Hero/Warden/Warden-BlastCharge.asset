@@ -60,11 +60,11 @@ MonoBehaviour:
   status:
     enabled: 1
     type: 4
-    buildup: 16
-    scaleBuildupWithAbility: 1
+    buildup: 14
+    scaleBuildupWithAbility: 0
     tickDamage: 0.1
     tickInterval: 1
-    duration: 8
+    duration: 6
     diminishingDamageFactor: 0.5
   timedModifiers:
     enabled: 0
@@ -84,6 +84,6 @@ MonoBehaviour:
   animation: 0
   power: 3
   scalingAttribute: 8
-  scalingFactor: 0.12
+  scalingRank: 4
   isUseable: 0
   icon: {fileID: 0}

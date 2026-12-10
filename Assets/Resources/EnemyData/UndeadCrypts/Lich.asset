@@ -17,7 +17,7 @@ MonoBehaviour:
   logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 3
   baseStats:
-    s_MaximumHealth: 3750
+    s_MaximumHealth: 2750
     s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
@@ -28,7 +28,7 @@ MonoBehaviour:
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.05
-    s_ArcaneEfficiency: 1
+    s_ArcaneEfficiency: 1.5
     s_HolyPower: 1
     s_MiracleEfficiency: 1
     s_AlchemyEfficiency: 1
@@ -61,9 +61,9 @@ MonoBehaviour:
     Constitution: 15
     Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
+  - {fileID: 11400000, guid: f2b9393964035e488a548e805125639f, type: 2}
+  - {fileID: 11400000, guid: 7b4cebf48a345bc18612e3213d6fedb2, type: 2}
+  - {fileID: 11400000, guid: d8c1250cb1db56e58ed875bd4fa6c448, type: 2}
   essenceReward: 2500
   positionPreference: 5
   EnemyPortrait: {fileID: 21300000, guid: fd90a034435cc3c4a946f25d21b85050, type: 3}

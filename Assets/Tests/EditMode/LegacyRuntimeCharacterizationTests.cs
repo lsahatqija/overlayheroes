@@ -213,13 +213,13 @@ namespace OverlayHeroes.Phase0.Tests
             try
             {
                 attack.damage.amount = 10f;
-                attack.scalingFactor = 0f;
+                attack.scalingRank = OverlayHeroes.Runtime.AbilityScalingRank.None;
                 composed.targeting.side = OverlayHeroes.Runtime.AbilityTargetSide.Enemies;
                 composed.damage.enabled = true;
                 composed.damage.amount = 10f;
                 composed.power = OverlayHeroes.Runtime.AbilityPower.Arcane;
                 composed.scalingAttribute = OverlayHeroes.Runtime.AttributeList.Strength;
-                composed.scalingFactor = .5f;
+                composed.scalingRank = OverlayHeroes.Runtime.AbilityScalingRank.A;
                 Invoke(attack, "Initialize", attacker);
                 Invoke(composed, "Initialize", attacker);
 
@@ -235,7 +235,7 @@ namespace OverlayHeroes.Phase0.Tests
                     object composedTargets = Invoke(composed, "LockTargets", new object[] { null });
                     Assert.That(composedTargets, Is.Not.Null);
                     Invoke(composed, "ResolveEffect", composedTargets, null);
-                    Assert.That(CurrentHealth(defender), Is.EqualTo(10f).Within(.0001f));
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(14.56f).Within(.0001f));
                 }
             }
             finally

@@ -1623,7 +1623,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(hero.CombatantState.GetStat(CombatStat.DodgeChance), Is.EqualTo(.1f));
             Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(.75f));
             Assert.That(LevelingService.TryGrantLevels(hero, 99), Is.True);
-            Assert.That(hero.CombatantState.MaximumHealth, Is.EqualTo(496f));
+            Assert.That(hero.CombatantState.MaximumHealth, Is.EqualTo(397f));
             Assert.That(hero.GetAttributes().Dexterity, Is.EqualTo(41));
             Assert.That(hero.GetAttributes().Luck, Is.EqualTo(60));
             Assert.That(hero.CombatantState.CriticalChance, Is.EqualTo(StatCurves.Bounded(59f, .05f, .8f, 30f)));
@@ -1649,7 +1649,7 @@ namespace OverlayHeroes.Phase0.Tests
             };
             ActorStats stats = ActorProgression.Derive(Stats(), starting, current, 100);
 
-            Assert.That(stats.s_MaximumHealth, Is.EqualTo(636f));
+            Assert.That(stats.s_MaximumHealth, Is.EqualTo(507f));
             Assert.That(stats.s_AttackDamage, Is.EqualTo(.456f).Within(.0001f));
             Assert.That(stats.s_AlchemyEfficiency, Is.EqualTo(.48f).Within(.0001f));
         }
@@ -1681,6 +1681,7 @@ namespace OverlayHeroes.Phase0.Tests
             }, Is.EqualTo(new[] { 10f, 20f, 30f, 40f, 50f, 60f, 70f }));
         }
 
+        [TestCase(0f, 0f)]
         [TestCase(0f, .5f)]
         [TestCase(1.5f, 2f)]
         public void ProgressionAppliesAuthoredRegenerationMultipliers(float healthMultiplier, float staminaMultiplier)
@@ -1695,11 +1696,11 @@ namespace OverlayHeroes.Phase0.Tests
             ActorStats leveled = ActorProgression.Derive(authored, starting, current, 100);
 
             Assert.That(initial.s_HealthRegeneration, Is.Zero);
-            Assert.That(initial.s_StaminaRegeneration, Is.EqualTo(staminaMultiplier));
+            Assert.That(initial.s_StaminaRegeneration, Is.EqualTo(6f * staminaMultiplier));
             Assert.That(leveled.s_HealthRegeneration,
-                Is.EqualTo(leveled.s_MaximumHealth * .025f * healthMultiplier).Within(.0001f));
+                Is.EqualTo(leveled.s_MaximumHealth * .01875f * healthMultiplier).Within(.0001f));
             Assert.That(leveled.s_StaminaRegeneration,
-                Is.EqualTo(leveled.s_MaximumStamina * .025f * staminaMultiplier).Within(.0001f));
+                Is.EqualTo((leveled.s_MaximumStamina * .025f + 5f) * staminaMultiplier).Within(.0001f));
         }
 
         [UnityTest]

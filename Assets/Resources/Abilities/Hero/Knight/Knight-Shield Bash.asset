@@ -42,7 +42,7 @@ MonoBehaviour:
     seconds: 10
   damage:
     enabled: 1
-    amount: 3
+    amount: 4
     type: 0
     canCritical: 1
     canBeDodged: 1
@@ -87,6 +87,6 @@ MonoBehaviour:
   animation: 0
   power: 0
   scalingAttribute: 1
-  scalingFactor: 0.12
+  scalingRank: 4
   isUseable: 0
   icon: {fileID: 0}

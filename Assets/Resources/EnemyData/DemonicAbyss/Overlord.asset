@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 14
   EnemyName: Overlord
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 3
   baseStats:
-    s_MaximumHealth: 2500
+    s_MaximumHealth: 2050
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
-    s_AttackDamage: 1
+    s_AttackDamage: 2
     s_AttackSpeed: 1
-    s_CriticalChance: 0.2
-    s_CriticalDamageMultiplier: 2
-    s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
-    s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0.05
+    s_ArcaneEfficiency: 1.5
+    s_HolyPower: 1
+    s_MiracleEfficiency: 1
+    s_AlchemyEfficiency: 1
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ArcaneResistance: 80
+    s_MiracleResistance: 20
+    s_ResistanceCurse: 40
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 55
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,20 +51,21 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
+    Vitality: 20
     Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
+    Dexterity: 15
+    Intelligence: 11
+    Faith: 3
+    Endurance: 15
     Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Constitution: 15
+    Luck: 5
   abilities:
-  - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 2500
+  - {fileID: 11400000, guid: da8494bf3ce5599dbc85136ccf59d1ff, type: 2}
+  - {fileID: 11400000, guid: abae74933b6e5c99ba9e9c43efd70582, type: 2}
+  - {fileID: 11400000, guid: 40653d152687509c806332ef161de1c5, type: 2}
+  essenceReward: 2500
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 3026bf4c89d1ac24784e7e865b9be7de, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 08000000030000000b000000

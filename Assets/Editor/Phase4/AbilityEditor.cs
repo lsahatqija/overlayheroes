@@ -23,7 +23,7 @@ namespace OverlayHeroes.EditorTools
             Draw("animation");
             Draw("power");
             Draw("scalingAttribute");
-            Draw("scalingFactor");
+            Draw("scalingRank");
             EditorGUILayout.Space();
             DrawTargeting();
             Draw("conditions");

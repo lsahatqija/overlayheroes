@@ -17,7 +17,7 @@ MonoBehaviour:
   logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
-    s_MaximumHealth: 100
+    s_MaximumHealth: 75
     s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
@@ -61,7 +61,7 @@ MonoBehaviour:
     Constitution: 27
     Luck: 10
   abilities:
-  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
+  - {fileID: 11400000, guid: 7c17c5d637c556388b567f9ad079da22, type: 2}
   essenceReward: 150
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: e48fefbca50997b4ea2895096f920011, type: 3}

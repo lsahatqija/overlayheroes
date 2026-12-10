@@ -16,7 +16,7 @@ MonoBehaviour:
   EnemyName: Swamp Witch
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 150
+    s_MaximumHealth: 190
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
     s_StaminaRegenerationMultiplier: 1
@@ -25,15 +25,15 @@ MonoBehaviour:
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
+    s_ArcaneEfficiency: 1.5
     s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
+    s_AlchemyEfficiency: 1.5
     s_PhysicalResistance: 0
     s_ArcaneResistance: 0
-    s_MiracleResistance: 0
+    s_MiracleResistance: 35
     s_ResistanceCurse: 20
     s_ResistanceFreeze: 1
-    s_ResistancePoison: 20
+    s_ResistancePoison: 40
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   enemyAttributes:
@@ -47,18 +47,18 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 9
+    Strength: 4
+    Dexterity: 13
+    Intelligence: 23
+    Faith: 6
+    Endurance: 10
+    Willpower: 23
+    Constitution: 13
+    Luck: 7
   abilities:
-  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
-  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
+  - {fileID: 11400000, guid: d0fc0a6bffb75522ab7b97394f3d9a84, type: 2}
+  - {fileID: 11400000, guid: 4e0947d0382f5cc49c1c29af3f50fa1f, type: 2}
   experienceReward: 125
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 6c83b006a215fc147aa96581806fe5c3, type: 3}

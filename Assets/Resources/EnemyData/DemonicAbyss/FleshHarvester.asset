@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 22
   EnemyName: Flesh Harvester
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 2
   baseStats:
     s_MaximumHealth: 750
-    s_HealthRegenerationMultiplier: 0
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0.25
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
-    s_AttackDamage: 1
+    s_AttackDamage: 1.25
     s_AttackSpeed: 1
-    s_CriticalChance: 0.2
-    s_CriticalDamageMultiplier: 2
-    s_DodgeChance: 0.15
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0.05
     s_ArcaneEfficiency: 0
+    s_HolyPower: 0
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 20
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ResistanceCurse: 100
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 80
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,19 +51,20 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 21
+    Strength: 21
+    Dexterity: 13
+    Intelligence: 1
+    Faith: 1
+    Endurance: 22
+    Willpower: 19
+    Constitution: 9
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  experienceReward: 1000
+  - {fileID: 11400000, guid: 9ca6b0fff0ba5a7ba24d4d14c8eb25b5, type: 2}
+  - {fileID: 11400000, guid: 5cb6922201b15202a188e064185d18a7, type: 2}
+  essenceReward: 1000
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 080000000a000000

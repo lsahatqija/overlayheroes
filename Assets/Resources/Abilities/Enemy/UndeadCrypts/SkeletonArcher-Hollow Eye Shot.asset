@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
+  m_Name: SkeletonArcher-Hollow Eye Shot
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 2
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 11
+    maximumTargets: 1
+    affectedNeighbors: 0
+    piercing: 0
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 20
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 8
+  damage:
+    enabled: 1
+    amount: 7
+    type: 0
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+    scaleWithAbility: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    scaleBuildupWithAbility: 1
+    tickDamage: 0
+    tickInterval: 0.5
+    duration: 10
+    diminishingDamageFactor: 0.5
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
+  vfx:
+    prefab: {fileID: 3681003105057097295, guid: 3ae2075bc1bc13649bf7c905b08fd68d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
+  abilityName: Hollow Eye Shot
+  animation: 0
+  power: 0
+  scalingAttribute: 3
+  scalingRank: 2
+  isUseable: 0
+  icon: {fileID: 0}

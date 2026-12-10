@@ -7,6 +7,14 @@ namespace OverlayHeroes.Runtime
 
 public enum AbilityPower { Attack, Arcane, Holy, Alchemy }
 public enum AbilityAnimation { Attack = 0, Ability = 1, Ultimate = 2 }
+public enum AbilityScalingRank
+{
+    [InspectorName("-: 0")] None = 0,
+    [InspectorName("D: 0.03")] D = 1,
+    [InspectorName("C: 0.06")] C = 2,
+    [InspectorName("B: 0.09")] B = 3,
+    [InspectorName("A: 0.12")] A = 4
+}
 
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability/Composed Ability")]
 public sealed class Ability : ScriptableObject
@@ -35,7 +43,7 @@ public sealed class Ability : ScriptableObject
     public AbilityPower power = AbilityPower.Attack;
 
     internal float ScaleAmount(float amount) =>
-        amount * (PowerMultiplier() + AttributeValue() * scalingFactor);
+        amount * (PowerMultiplier() + AttributeValue() * ScalingFactor);
 
     internal float ScaleDirectDamage(float amount)
     {
@@ -59,7 +67,15 @@ public sealed class Ability : ScriptableObject
         return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
     }
     public AttributeList scalingAttribute;
-    public float scalingFactor = .03f;
+    public AbilityScalingRank scalingRank = AbilityScalingRank.D;
+    public float ScalingFactor => scalingRank switch
+    {
+        AbilityScalingRank.A => .12f,
+        AbilityScalingRank.B => .09f,
+        AbilityScalingRank.C => .06f,
+        AbilityScalingRank.D => .03f,
+        _ => 0f
+    };
 
     public bool isUseable;
 

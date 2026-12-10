@@ -88,18 +88,18 @@ namespace OverlayHeroes.Runtime
             int luck = current.Luck - starting.Luck;
 
             ActorStats stats = authored.Copy();
-            stats.s_MaximumHealth += 4f * (level - 1) + 4f * vitality + willpower + endurance + constitution;
+            stats.s_MaximumHealth += 3f * (level - 1) + 4f * vitality + 0.5f * (willpower + endurance + constitution);
             stats.s_MaximumStamina += 2f * endurance;
             // This logarithmic curve reaches half its cap at level 100 and its cap at 500.
             const double regenScale = 9801d / 301d;
             double regenProgress = Math.Log(1d + (Math.Min(level, 500) - 1) / regenScale) /
                 Math.Log(1d + 499d / regenScale);
             float regenRate = (float)(.05d * regenProgress);
-            stats.s_HealthRegeneration = stats.s_MaximumHealth * regenRate * Math.Max(0f, authored.s_HealthRegenerationMultiplier);
+            stats.s_HealthRegeneration = 0.75f * stats.s_MaximumHealth * regenRate * Math.Max(0f, authored.s_HealthRegenerationMultiplier);
             float staminaRegeneration = level <= 100
                 ? 1f + (stats.s_MaximumStamina * .025f - 1f) * (float)(2d * regenProgress)
                 : stats.s_MaximumStamina * regenRate;
-            stats.s_StaminaRegeneration = staminaRegeneration * Math.Max(0f, authored.s_StaminaRegenerationMultiplier);
+            stats.s_StaminaRegeneration = (staminaRegeneration + 5f) * Math.Max(0f, authored.s_StaminaRegenerationMultiplier);
             stats.s_AttackDamage += OffensivePowerPerPoint * strength;
             stats.s_ArcaneEfficiency += OffensivePowerPerPoint * intelligence;
             stats.s_HolyPower += OffensivePowerPerPoint * faith;
