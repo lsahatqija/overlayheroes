@@ -63,6 +63,9 @@ public class HeroDetailAbility : MonoBehaviour
 
     string SetStatusEffectText(Ability ability)
     {
+        if (ability.timedModifiers.enabled)
+            return ability.timedModifiers.Describe();
+
         if (!ability.status.enabled || ability.status.type == StatusEffectType.None)
             return " ";
 
@@ -92,7 +95,7 @@ public class HeroDetailAbility : MonoBehaviour
 
     string SetScalingText(Ability ability)
     {
-        if (ability.scalingAttribute == AttributeList.None)
+        if (ability.scalingAttribute == AttributeList.None || ability.scalingRank == AbilityScalingRank.None)
             return " ";
 
         string scalingAttribute = "";
@@ -127,17 +130,7 @@ public class HeroDetailAbility : MonoBehaviour
                 break;
         }
 
-        string scalingFactor = "D";
-        if (ability.scalingFactor >= 0.3f)
-            scalingFactor = "S";
-        else if (ability.scalingFactor >= 0.2f)
-            scalingFactor = "A";
-        else if (ability.scalingFactor >= 0.15f)
-            scalingFactor = "B";
-        else if (ability.scalingFactor >= 0.1f)
-            scalingFactor = "C";
-
-        return $"{scalingAttribute}\n{scalingFactor}";
+        return $"{scalingAttribute}\n{ability.scalingRank}";
     }
 }
 }

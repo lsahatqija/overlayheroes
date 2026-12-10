@@ -32,6 +32,7 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
@@ -41,7 +42,7 @@ MonoBehaviour:
     seconds: 10
   damage:
     enabled: 1
-    amount: 3
+    amount: 4
     type: 0
     canCritical: 1
     canBeDodged: 1
@@ -54,22 +55,35 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 0
     type: 0
     buildup: 0
+    scaleBuildupWithAbility: 1
     tickDamage: 0
     tickInterval: 0.5
     duration: 10
     diminishingDamageFactor: 0.5
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 1995381589776712739, guid: 219726b2131c6f8499b86da523e3e2e1, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Area Hit
   animation: 0
+  power: 0
   scalingAttribute: 0
-  scalingFactor: 0.1
+  scalingRank: 2
+  isUseable: 0
   icon: {fileID: 0}

@@ -23,7 +23,7 @@ namespace OverlayHeroes.EditorTools
             Draw("animation");
             Draw("power");
             Draw("scalingAttribute");
-            Draw("scalingFactor");
+            Draw("scalingRank");
             EditorGUILayout.Space();
             DrawTargeting();
             Draw("conditions");
@@ -34,6 +34,7 @@ namespace OverlayHeroes.EditorTools
             Draw("healing");
             Draw("staminaEffect");
             Draw("status");
+            Draw("timedModifiers");
             Draw("casterRestoration");
             Draw("vfx");
             serializedObject.ApplyModifiedProperties();

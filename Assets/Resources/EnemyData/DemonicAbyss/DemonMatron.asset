@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 20
   EnemyName: Matron
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 2
   baseStats:
-    s_MaximumHealth: 750
+    s_MaximumHealth: 650
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_AttackDamage: 1
-    s_AttackSpeed: 1
-    s_CriticalChance: 0.2
-    s_CriticalDamageMultiplier: 2
-    s_DodgeChance: 0.15
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 1.25
+    s_AttackSpeed: 0.75
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0.05
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_AlchemyEfficiency: 1
+    s_PhysicalResistance: 20
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ResistanceCurse: 60
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 100
+    s_ResistanceBleed: 40
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,19 +51,20 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
+    Vitality: 27
     Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Dexterity: 5
+    Intelligence: 5
+    Faith: 5
+    Endurance: 18
+    Willpower: 20
+    Constitution: 15
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 500
+  - {fileID: 11400000, guid: 0ee30420366f5a5ab2e98f2a0a282d66, type: 2}
+  - {fileID: 11400000, guid: 8ec25001fb865f1a8d9a4b20d945f242, type: 2}
+  essenceReward: 500
   positionPreference: 2
   EnemyPortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 08000000

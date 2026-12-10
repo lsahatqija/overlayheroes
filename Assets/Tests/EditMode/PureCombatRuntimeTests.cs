@@ -24,7 +24,7 @@ namespace OverlayHeroes.Phase0.Tests
 
         [TestCase(CombatActivity.Normal, 1f, .5f)]
         [TestCase(CombatActivity.Recovering, .5f, 1f)]
-        [TestCase(CombatActivity.Resting, 2f, 2f)]
+        [TestCase(CombatActivity.Resting, 1f, 2f)]
         [TestCase(CombatActivity.Ascending, 1f, 1f)]
         public void ActivityScalesBothResourcesAndRespectsModifiersAndCaps(
             CombatActivity activity, float healthMultiplier, float staminaMultiplier)

@@ -16,10 +16,10 @@ MonoBehaviour:
   EnemyName: Pestilent Croaker
   EnemyType: 2
   baseStats:
-    s_MaximumHealth: 750
-    s_HealthRegeneration: 1
+    s_MaximumHealth: 1100
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
@@ -27,13 +27,13 @@ MonoBehaviour:
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
     s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_AlchemyEfficiency: 2
+    s_PhysicalResistance: 35
     s_ArcaneResistance: 0
-    s_MiracleResistance: 0
+    s_MiracleResistance: 50
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
-    s_ResistancePoison: 20
+    s_ResistancePoison: 85
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   enemyAttributes:
@@ -47,18 +47,18 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 23
+    Strength: 10
+    Dexterity: 6
+    Intelligence: 5
+    Faith: 4
+    Endurance: 19
+    Willpower: 21
+    Constitution: 16
+    Luck: 4
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
+  - {fileID: 11400000, guid: 0f2b5f1608a75f489b89bdbf8ca4be05, type: 2}
+  - {fileID: 11400000, guid: 18ab50e59b4b547689d218b999151819, type: 2}
   experienceReward: 1000
   positionPreference: 5
   EnemyPortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}

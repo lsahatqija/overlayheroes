@@ -130,10 +130,60 @@ namespace OverlayHeroes.Runtime
         public bool enabled;
         public StatusEffectType type;
         [Min(0f)] public float buildup;
-        [Min(0f)] public float tickDamage;
+        public bool scaleBuildupWithAbility = true;
+        [Min(0f), Tooltip("For Bleed, this is a percentage of current HP per tick and does not scale with ability power.")]
+        public float tickDamage;
         [Min(0.01f)] public float tickInterval = 1f;
         [Min(0.01f)] public float duration = 5f;
         [Range(0f, 1f)] public float diminishingDamageFactor = .5f;
+    }
+
+    [Serializable]
+    public sealed class AbilityTimedModifierDefinition
+    {
+        public CombatStat stat;
+        public ModifierOperation operation = ModifierOperation.Multiply;
+        [Tooltip("Multiply uses a factor, such as 1.5 for a 50% bonus or 0.75 for a 25% reduction.")]
+        public float value = 1f;
+    }
+
+    [Serializable]
+    public sealed class AbilityTimedModifiers
+    {
+        public bool enabled;
+        [Min(.01f)] public float duration = 5f;
+        [Tooltip("Reapplying the same group refreshes it. Leave blank to use the ability name.")]
+        public string refreshGroup;
+        public List<AbilityTimedModifierDefinition> modifiers = new List<AbilityTimedModifierDefinition>();
+
+        internal string Describe()
+        {
+            if (!enabled)
+                return "";
+
+            var effects = modifiers.GroupBy(modifier => (modifier.operation, modifier.value)).Select(group =>
+            {
+                var (operation, value) = group.Key;
+                string amount = operation switch
+                {
+                    ModifierOperation.Add => value.ToString("+0.##;-0.##;0"),
+                    ModifierOperation.Multiply => (value - 1f).ToString("+0%;-0%;0%"),
+                    _ => $"= {value:0.##}"
+                };
+                return $"{string.Join(", ", group.Select(modifier => StatName(modifier.stat)))} {amount}";
+            });
+            return $"{string.Join("; ", effects)} for {duration:0.#} s";
+        }
+
+        private static string StatName(CombatStat stat) => stat switch
+        {
+            CombatStat.DodgeChance => "Dodge",
+            CombatStat.ArcaneResistance => "Arcane resist.",
+            CombatStat.HolyResistance => "Miracle resist.",
+            CombatStat.FreezeResistance => "Freeze resist.",
+            CombatStat.CurseResistance => "Curse resist.",
+            _ => stat.ToString()
+        };
     }
 
     [Serializable]
@@ -196,7 +246,7 @@ namespace OverlayHeroes.Runtime
                 if (ability.damage.enabled)
                 {
                     float multiplier = damageMultipliers.TryGetValue(pierced ? source : target, out float bonus) ? bonus : 1f;
-                    float amount = ability.ScaleAmount(ability.damage.amount) * strength * multiplier;
+                    float amount = ability.ScaleDirectDamage(ability.damage.amount) * strength * multiplier;
                     appliedHealthEffects += CombatCommands.ApplyDamage(new DamageInfo(owner, target, amount,
                         ability.damage.canCritical ? ownerState.CriticalChance : 0f,
                         ownerState.CriticalMultiplier, ability.damage.type, ability.damage.canBeDodged) { Ability = ability });
@@ -218,10 +268,20 @@ namespace OverlayHeroes.Runtime
                 if (ability.status.enabled && ability.status.type != StatusEffectType.None)
                 {
                     float power = ability.ScaleAmount(1f) * strength;
+                    float buildup = ability.status.buildup * (ability.status.scaleBuildupWithAbility ? power : strength);
+                    float tickDamage = ability.status.type == StatusEffectType.Bleed
+                        ? ability.status.tickDamage : ability.status.tickDamage * power;
                     CombatCommands.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
-                        ability.status.tickDamage * power, ability.status.duration * strength,
+                        tickDamage, ability.status.duration * strength,
                         ability.status.tickInterval * strength,
-                        ability.status.buildup * power, ability.status.diminishingDamageFactor) { LogAbility = new LogAbility(ability) });
+                        buildup, ability.status.diminishingDamageFactor) { LogAbility = new LogAbility(ability) });
+                }
+
+                if (ability.timedModifiers.enabled)
+                {
+                    string group = string.IsNullOrWhiteSpace(ability.timedModifiers.refreshGroup)
+                        ? ability.abilityName : ability.timedModifiers.refreshGroup;
+                    CombatCommands.ApplyBuff(new BuffInfo(owner, target, group, ability.timedModifiers, strength));
                 }
             }
 

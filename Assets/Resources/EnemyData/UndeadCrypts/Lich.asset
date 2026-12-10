@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 8
   EnemyName: The Lich
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 3
   baseStats:
-    s_MaximumHealth: 2500
+    s_MaximumHealth: 2750
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_AttackDamage: 1
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 2
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
-    s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
-    s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
+    s_DodgeChance: 0.05
+    s_ArcaneEfficiency: 1.5
+    s_HolyPower: 1
+    s_MiracleEfficiency: 1
+    s_AlchemyEfficiency: 1
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 0
+    s_ArcaneResistance: 80
+    s_MiracleResistance: 20
+    s_ResistanceCurse: 40
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistanceBleed: 40
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -47,20 +51,21 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 15
+    Strength: 5
+    Dexterity: 9
+    Intelligence: 18
+    Faith: 15
+    Endurance: 15
+    Willpower: 15
+    Constitution: 15
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 2500
+  - {fileID: 11400000, guid: f2b9393964035e488a548e805125639f, type: 2}
+  - {fileID: 11400000, guid: 7b4cebf48a345bc18612e3213d6fedb2, type: 2}
+  - {fileID: 11400000, guid: d8c1250cb1db56e58ed875bd4fa6c448, type: 2}
+  essenceReward: 2500
   positionPreference: 5
   EnemyPortrait: {fileID: 21300000, guid: fd90a034435cc3c4a946f25d21b85050, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 000000000b000000

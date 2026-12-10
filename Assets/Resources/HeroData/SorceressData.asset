@@ -14,23 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 7
   HeroName: Vaelira of the Moon
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   HeroTitle: Moonlight Sorceress
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 1
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 1
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.05
     s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0.05
     s_ArcaneEfficiency: 1.1
-    s_MiracleEfficiency: 1
+    s_HolyPower: 1
+    s_MiracleEfficiency: 1.5
     s_AlchemyEfficiency: 1
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 20
-    s_MiracleResistance: 10
+    s_ArcaneResistance: 40
+    s_MiracleResistance: 20
     s_ResistanceCurse: 20
     s_ResistanceFreeze: 1
     s_ResistancePoison: 1
@@ -60,12 +64,14 @@ MonoBehaviour:
   SecondaryAttribute: 7
   TertiaryAttribute: 3
   HeroType: 2
+  recruitmentEssenceCost: 0
   abilities:
   - {fileID: 11400000, guid: d18a5e39911deee4f81f9a1e60654e13, type: 2}
   - {fileID: 11400000, guid: ce89cd824a68d594eaaab462b15a29fa, type: 2}
   - {fileID: 11400000, guid: b0ba145e68bb0c34090b49d7392476db, type: 2}
   positionPreference: 10
   heroPortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
+  detailArt: {fileID: 0}
   heroCard: {fileID: 21300000, guid: d1ded839b2a6fcf46805a60fdff8ccdc, type: 3}
   spawnQuip:
   - The stars answer my call

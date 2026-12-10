@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 11
   EnemyName: Death Knight
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 350
+    s_MaximumHealth: 250
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 150
-    s_StaminaRegeneration: 10
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1.5
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 2
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 60
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistanceBleed: 20
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -47,19 +51,20 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
+    Vitality: 18
+    Strength: 18
+    Dexterity: 15
+    Intelligence: 3
+    Faith: 3
+    Endurance: 18
     Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Constitution: 16
+    Luck: 5
   abilities:
-  - {fileID: 11400000, guid: 568aa7de009aee84f93e0e5fde9a5433, type: 2}
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  experienceReward: 500
+  - {fileID: 11400000, guid: fc557636eb385f66bc4c5a10f7d1b52c, type: 2}
+  - {fileID: 11400000, guid: 7018c20f3a2e5a3f8c0d4bb328ed1a7b, type: 2}
+  essenceReward: 500
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 000000000400000003000000

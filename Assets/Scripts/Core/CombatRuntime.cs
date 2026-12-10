@@ -214,10 +214,9 @@ namespace OverlayHeroes.Combat
             if (!stats.UsesProgressionRatings) return value;
             return stat switch
             {
-                CombatStat.AttackSpeed => Clamp(Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier,
-                    StatCurves.Bounded(value, 1f, 3f, 25f)), .01f, 2.9999998f),
-                CombatStat.CriticalChance => StatCurves.Bounded(value, 0f, .8f, 30f),
-                CombatStat.DodgeChance => StatCurves.Bounded(value, 0f, .8f, 40f),
+                CombatStat.AttackSpeed => Clamp(Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier, value), .01f, 2.9999998f),
+                CombatStat.CriticalChance => Clamp(value, 0f, .79999995f),
+                CombatStat.DodgeChance => Clamp(value, 0f, .79999995f),
                 CombatStat.Discovery => StatCurves.Bounded(value, 0f, .5f, 40f),
                 CombatStat.CriticalDamage => Clamp(value, 1f, 3f),
                 _ => value
@@ -418,7 +417,6 @@ namespace OverlayHeroes.Combat
             float healthMultiplier = activity switch
             {
                 CombatActivity.Recovering => .5f,
-                CombatActivity.Resting => 2f,
                 _ => 1f
             };
             float staminaMultiplier = activity switch

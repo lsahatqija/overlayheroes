@@ -49,7 +49,13 @@ MonoBehaviour:
     amount: 25
     scaleWithAbility: 1
   status:
-    enabled: 0
+    enabled: 1
+    type: 2
+    buildup: 8
+    scaleBuildupWithAbility: 0
+    tickDamage: 0
+    tickInterval: 1
+    duration: 3
   vfx:
     prefab: {fileID: 2174375014773410936, guid: b5e978ab7b74ee141a19744f4d9b860a, type: 3}
     offset: {x: 0, y: 1, z: 0}
@@ -58,5 +64,5 @@ MonoBehaviour:
   animation: 0
   power: 2
   scalingAttribute: 7
-  scalingFactor: 0.25
+  scalingRank: 3
   icon: {fileID: 0}

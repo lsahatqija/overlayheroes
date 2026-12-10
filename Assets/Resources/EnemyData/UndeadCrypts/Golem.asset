@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 9
   EnemyName: Bone Golem
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 250
+    s_MaximumHealth: 350
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_AttackDamage: 1
-    s_AttackSpeed: 0.5
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 1.25
+    s_AttackSpeed: 0.75
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.05
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 60
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
-    s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistancePoison: 100
+    s_ResistanceBleed: 100
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -47,19 +51,20 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 27
+    Strength: 20
+    Dexterity: 5
+    Intelligence: 1
+    Faith: 1
+    Endurance: 18
+    Willpower: 15
+    Constitution: 20
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 990f30684e2935c4897844cee7a01837, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 250
+  - {fileID: 11400000, guid: a7d1e6ca301a53179e705f89b3513dbf, type: 2}
+  - {fileID: 11400000, guid: 5f48d81f843e5225a43edf3d7d32d94a, type: 2}
+  essenceReward: 250
   positionPreference: 2
   EnemyPortrait: {fileID: 21300000, guid: d48c7cc5992aeec40880ffa39434f74a, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 0000000006000000

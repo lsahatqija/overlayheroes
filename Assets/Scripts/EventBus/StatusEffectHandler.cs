@@ -140,7 +140,8 @@ public class StatusEffectHandler : MonoBehaviour
                 existing.Dispose();
             }
 
-            effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
+            if (effect.EffectType != StatusEffectType.Bleed)
+                effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
             effect.AppliedStacks = stacks;
             CombatEvents.StatusActivated.Publish(effect);
             if (!self.IsAlive)
@@ -160,17 +161,20 @@ public class StatusEffectHandler : MonoBehaviour
             yield break;
         while (elapsedTime < effect.Duration)
         {
-            float remaining = effect.TickInterval;
+            float tickDelay = effect.EffectType == StatusEffectType.Bleed
+                ? Mathf.Min(effect.TickInterval, effect.Duration - elapsedTime) : effect.TickInterval;
+            float remaining = tickDelay;
             do
             {
                 yield return null;
                 if (!self.IsDialogueActive)
                     remaining -= Time.deltaTime;
             } while (remaining > 0f || self.IsDialogueActive);
-            ProcessEffectTick(effect);
+            if (tickDelay >= effect.TickInterval)
+                ProcessEffectTick(effect);
             if (!self.IsAlive)
                 yield break;
-            elapsedTime += effect.TickInterval;
+            elapsedTime += tickDelay;
         }
 
         EndEffect(effect, status);
@@ -263,15 +267,14 @@ public class StatusEffectHandler : MonoBehaviour
     private void ApplyBleed(StatusEffectInfo effect)
     {
         Logging.Instance.Log($"{effect.Target.name} is Bleeding", LoggingLevel.Verbose);
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * .15f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().Health * .15f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
         AddModifier(effect, CombatStat.HealingEfficiency, .5f);
         AddModifier(effect, CombatStat.HealthRegeneration, .5f);
         m_BleedMeter = 0f; // Reset bleed meter
     }
     private void BleedTick(StatusEffectInfo effect)
     {
-        // damage is percentage based, so Magnitude is a percentage of max health per tick
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().MaximumHealth * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().Health * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
     }
     private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {

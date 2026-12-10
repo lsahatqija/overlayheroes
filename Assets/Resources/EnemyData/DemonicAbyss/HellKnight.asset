@@ -14,28 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 21
   EnemyName: Hellknight
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 500
+    s_MaximumHealth: 350
     s_HealthRegeneration: 0
-    s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_AttackDamage: 1
-    s_AttackSpeed: 1
-    s_CriticalChance: 0.2
+    s_HealthRegenerationMultiplier: 0
+    s_MaximumStamina: 175
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 1.5
+    s_AttackSpeed: 0.8
+    s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 2
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 60
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 1
-    s_ResistanceBleed: 1
-    s_ItemDropChance: 1
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 50
+    s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
     Strength: 1
@@ -47,18 +51,19 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
+    Vitality: 18
+    Strength: 18
+    Dexterity: 15
+    Intelligence: 3
+    Faith: 3
+    Endurance: 18
     Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Constitution: 16
+    Luck: 5
   abilities:
-  - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
-  experienceReward: 250
+  - {fileID: 11400000, guid: 1e94cfe18dde54a69025c93f7b765c2c, type: 2}
+  essenceReward: 250
   positionPreference: 1
   EnemyPortrait: {fileID: 21300000, guid: 13d485ac832657c40860f2c5827046fe, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 0800000004000000

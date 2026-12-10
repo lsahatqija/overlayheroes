@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 6
   HeroName: Velkann Hollowstep
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   HeroTitle: The Black Vial
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 1
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 1
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.1
     s_ArcaneEfficiency: 1
+    s_HolyPower: 1
     s_MiracleEfficiency: 1
-    s_AlchemyEfficiency: 1.05
+    s_AlchemyEfficiency: 1.25
     s_PhysicalResistance: 0
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
     s_ResistancePoison: 20
-    s_ResistanceBleed: 10
+    s_ResistanceBleed: 20
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 1
@@ -49,22 +53,25 @@ MonoBehaviour:
   idealAllocation:
     Vitality: 8
     Strength: 8
-    Dexterity: 30
+    Dexterity: 24
     Intelligence: 8
     Faith: 8
-    Endurance: 8
-    Willpower: 8
-    Constitution: 16
+    Endurance: 12
+    Willpower: 14
+    Constitution: 12
     Luck: 21
   PrimaryAttribute: 3
   SecondaryAttribute: 9
   TertiaryAttribute: 8
   HeroType: 1
+  recruitmentEssenceCost: 0
   abilities:
+  - {fileID: 11400000, guid: 769ccdd231cc44659ef06289289488d6, type: 2}
   - {fileID: 11400000, guid: 53ac51a2ab8f6704188e56f909917f55, type: 2}
   - {fileID: 11400000, guid: 5f348724b20c9ef408e9ca90ce4d1d31, type: 2}
   positionPreference: 6
   heroPortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+  detailArt: {fileID: 0}
   heroCard: {fileID: 21300000, guid: 969be637f80573648a54af9e9e915a88, type: 3}
   spawnQuip:
   - In shadows, I strike

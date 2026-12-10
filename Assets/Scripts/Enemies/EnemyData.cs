@@ -14,7 +14,7 @@ public class EnemyData : ScriptableObject
     [Tooltip("Transparent uses the Encounter Log text color.")]
     public Color logColor = Color.clear;
     public EnemyRank EnemyType;
-    public ActorStats baseStats;
+    public ActorStats baseStats = new ActorStats { s_HealthRegenerationMultiplier = 0f };
     public Attributes enemyAttributes;
     [Tooltip("Final attributes at level 100. The gains must total 99 points.")]
     public Attributes idealAllocation;

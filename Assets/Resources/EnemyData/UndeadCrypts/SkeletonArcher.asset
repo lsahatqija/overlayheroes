@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 4
   EnemyName: Skeleton Archer
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
     s_MaximumHealth: 100
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
-    s_AttackSpeed: 1
+    s_AttackSpeed: 1.1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 20
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistanceBleed: 40
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -47,20 +51,21 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Vitality: 6
+    Strength: 9
+    Dexterity: 15
+    Intelligence: 1
+    Faith: 1
+    Endurance: 24
+    Willpower: 24
+    Constitution: 27
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
-  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
-  experienceReward: 125
+  - {fileID: 11400000, guid: 54330dd4cec258fcb28b5723cf650303, type: 2}
+  - {fileID: 11400000, guid: 1830ba62a84856cc8b93bc46ff34c9cc, type: 2}
+  - {fileID: 11400000, guid: 8af8fcd41ff753c3a73f8bae5cf829f7, type: 2}
+  essenceReward: 125
   positionPreference: 4
   EnemyPortrait: {fileID: 21300000, guid: f1f112a977f41b84197ee553ba70f69a, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 0000000003000000

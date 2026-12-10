@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 4
   HeroName: Auren of Ezgroth
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   HeroTitle: Knight of the Dawn
   baseStats:
     s_MaximumHealth: 100
-    s_HealthRegeneration: 1
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 2
-    s_AttackDamage: 1
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 1.2
     s_AttackSpeed: 1
     s_CriticalChance: 0.05
     s_CriticalDamageMultiplier: 1.25
     s_DodgeChance: 0.05
     s_ArcaneEfficiency: 1
+    s_HolyPower: 1
     s_MiracleEfficiency: 1
     s_AlchemyEfficiency: 1
-    s_PhysicalResistance: 20
+    s_PhysicalResistance: 40
     s_ArcaneResistance: 0
-    s_MiracleResistance: 0
+    s_MiracleResistance: 20
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 20
+    s_ResistanceBleed: 40
     s_ItemDropChance: 1
   heroAttributes:
     Vitality: 2
@@ -48,23 +52,26 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 16
-    Strength: 30
-    Dexterity: 8
+    Strength: 27
+    Dexterity: 14
     Intelligence: 8
     Faith: 8
-    Endurance: 8
-    Willpower: 21
+    Endurance: 11
+    Willpower: 15
     Constitution: 8
     Luck: 8
   PrimaryAttribute: 2
   SecondaryAttribute: 7
   TertiaryAttribute: 1
   HeroType: 0
+  recruitmentEssenceCost: 0
   abilities:
+  - {fileID: 11400000, guid: 2f3da24a982b41239c2ab43c339c5eca, type: 2}
   - {fileID: 11400000, guid: 005271a0d0b9ee940a16b922a3c5197e, type: 2}
   - {fileID: 11400000, guid: 1d914967f7293814bbdbf0f0ae0867f1, type: 2}
   positionPreference: 1
   heroPortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+  detailArt: {fileID: 0}
   heroCard: {fileID: 21300000, guid: 778e1436324c4984890566be3a3095ea, type: 3}
   spawnQuip:
   - Steel and sun, I march

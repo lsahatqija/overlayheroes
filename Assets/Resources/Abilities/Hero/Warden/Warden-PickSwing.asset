@@ -18,8 +18,8 @@ MonoBehaviour:
     position2: 1
     position3: 0
     position4: 0
-    statePreference: 1
-    maximumTargets: 1
+    statePreference: 0
+    maximumTargets: 2
     affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
@@ -32,16 +32,17 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
     stamina: 8
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 8
+    seconds: 6
   damage:
     enabled: 1
-    amount: 6
+    amount: 4
     type: 0
     canCritical: 1
     canBeDodged: 1
@@ -54,22 +55,35 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
-    enabled: 0
-    type: 0
-    buildup: 0
-    tickDamage: 0
-    tickInterval: 0.5
-    duration: 10
+    enabled: 1
+    type: 4
+    buildup: 11
+    scaleBuildupWithAbility: 1
+    tickDamage: 0.1
+    tickInterval: 1
+    duration: 6
     diminishingDamageFactor: 0.5
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 2360655870356088562, guid: 57a776ff377f3c44e8403e2067a4d41f, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Pickaxe Strike
   animation: 0
+  power: 0
   scalingAttribute: 2
-  scalingFactor: 0.15
+  scalingRank: 2
+  isUseable: 0
   icon: {fileID: 0}

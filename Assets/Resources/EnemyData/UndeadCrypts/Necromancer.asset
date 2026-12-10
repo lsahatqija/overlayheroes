@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 7
   EnemyName: Necromancer
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
-    s_MaximumHealth: 650
+    s_MaximumHealth: 600
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_AttackDamage: 1
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 1.5
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
-    s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 0
+    s_ArcaneEfficiency: 2
+    s_HolyPower: 1
+    s_MiracleEfficiency: 1
+    s_AlchemyEfficiency: 1
     s_PhysicalResistance: 0
-    s_ArcaneResistance: 0
-    s_MiracleResistance: 0
-    s_ResistanceCurse: 0
+    s_ArcaneResistance: 40
+    s_MiracleResistance: 40
+    s_ResistanceCurse: 40
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBleed: 0
+    s_ResistanceBleed: 100
     s_ItemDropChance: 0
   enemyAttributes:
     Vitality: 1
@@ -48,18 +52,19 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 12
-    Strength: 12
+    Strength: 3
     Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
+    Intelligence: 21
+    Faith: 15
+    Endurance: 9
+    Willpower: 15
+    Constitution: 9
     Luck: 12
   abilities:
-  - {fileID: 11400000, guid: 86ec588dd71619148918cff5ba4c42cb, type: 2}
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  experienceReward: 750
+  - {fileID: 11400000, guid: 0b681a48740c55959e1c840039617716, type: 2}
+  - {fileID: 11400000, guid: bb6135c2f07750d3a34929a4a00c030b, type: 2}
+  essenceReward: 750
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 000000000b000000

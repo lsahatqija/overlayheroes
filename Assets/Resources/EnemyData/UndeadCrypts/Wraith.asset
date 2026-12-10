@@ -14,24 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 2
   EnemyName: Wraith
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
   baseStats:
     s_MaximumHealth: 125
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
-    s_PhysicalResistance: 0
+    s_PhysicalResistance: 40
     s_ArcaneResistance: 0
     s_MiracleResistance: 0
-    s_ResistanceCurse: 0
+    s_ResistanceCurse: 60
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
     s_ResistanceBleed: 0
@@ -48,18 +52,19 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Strength: 1
+    Dexterity: 15
+    Intelligence: 1
+    Faith: 1
+    Endurance: 15
+    Willpower: 25
+    Constitution: 37
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
-  experienceReward: 150
+  - {fileID: 11400000, guid: 88368c57b6355286aad93d4928921694, type: 2}
+  - {fileID: 11400000, guid: 79f48abc8c785ed88a5d2cd02f34fae3, type: 2}
+  essenceReward: 150
   positionPreference: 2
   EnemyPortrait: {fileID: 21300000, guid: 07e5d1f3a0497a14fad20829851efe57, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 01000000

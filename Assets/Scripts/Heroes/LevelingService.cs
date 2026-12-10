@@ -16,7 +16,7 @@ namespace OverlayHeroes.Runtime
                 throw new ArgumentOutOfRangeException(nameof(level));
 
             Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level, current, currentLevel, choice);
-            return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes), ActorProgression.Cost(level));
+            return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level), ActorProgression.Cost(level));
         }
 
         internal static (Attributes Attributes, ActorStats Stats, BigInteger Reward) CalculateEnemy(EnemyData data, int level, float difficulty)
@@ -24,8 +24,9 @@ namespace OverlayHeroes.Runtime
             if (data == null || data.enemyAttributes == null || data.baseStats == null)
                 throw new InvalidOperationException("Enemy data, attributes, or base stats are missing.");
             Attributes attributes = ActorProgression.Allocate(data.enemyAttributes, data.idealAllocation, level);
-            ActorStats stats = ActorProgression.Derive(data.baseStats, data.enemyAttributes, attributes);
+            ActorStats stats = ActorProgression.Derive(data.baseStats, data.enemyAttributes, attributes, level);
             stats.s_MaximumHealth *= difficulty;
+            stats.s_HealthRegeneration *= difficulty;
             stats.s_AttackDamage *= difficulty;
             stats.s_ArcaneEfficiency *= difficulty;
             stats.s_HolyPower *= difficulty;
@@ -65,6 +66,9 @@ namespace OverlayHeroes.Runtime
             return levels;
         }
 
+        internal static int PartialCatchUp(double heroLevel, double enemyLevel) =>
+            (int)Math.Round(Math.Max(0d, heroLevel - enemyLevel) * .25d, MidpointRounding.AwayFromZero);
+
         internal static BigInteger CostThroughLevel(int level)
         {
             BigInteger total = 0;
@@ -84,7 +88,7 @@ namespace OverlayHeroes.Runtime
             HeroData data = hero.GetHeroData();
             Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level + 1,
                 hero.GetAttributes(), level, choice);
-            ActorStats stats = ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes);
+            ActorStats stats = ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level + 1);
             return hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(stats), stats);
         }
 

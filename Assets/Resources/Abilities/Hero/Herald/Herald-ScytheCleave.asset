@@ -52,8 +52,8 @@ MonoBehaviour:
   status:
     enabled: 1
     type: 4
-    buildup: 22.5
-    tickDamage: 3
+    buildup: 11.25
+    tickDamage: 0.1
     tickInterval: 1
     duration: 10
     diminishingDamageFactor: 0.5
@@ -65,5 +65,5 @@ MonoBehaviour:
   animation: 0
   power: 2
   scalingAttribute: 3
-  scalingFactor: 0.125
+  scalingRank: 2
   icon: {fileID: 0}

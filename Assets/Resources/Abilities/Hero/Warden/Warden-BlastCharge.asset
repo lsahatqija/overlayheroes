@@ -18,9 +18,9 @@ MonoBehaviour:
     position2: 0
     position3: 0
     position4: 0
-    statePreference: 1
-    maximumTargets: 1
-    affectedNeighbors: 1
+    statePreference: 0
+    maximumTargets: 3
+    affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
     requireTargetable: 1
@@ -28,20 +28,21 @@ MonoBehaviour:
     minimumHealthPercent: 0
     maximumHealthPercent: 1
   conditions:
-    minimumValidTargets: 1
+    minimumValidTargets: 2
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
     stamina: 15
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 14
+    seconds: 12
   damage:
     enabled: 1
-    amount: 4
+    amount: 2
     type: 0
     canCritical: 1
     canBeDodged: 1
@@ -54,16 +55,27 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 1
     type: 4
-    buildup: 25
-    tickDamage: 1
+    buildup: 14
+    scaleBuildupWithAbility: 0
+    tickDamage: 0.1
     tickInterval: 1
-    duration: 10
+    duration: 6
     diminishingDamageFactor: 0.5
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 3286184312766171272, guid: ad535ba57db640e48a6dc1c468875df7, type: 3}
     offset: {x: 0, y: 1, z: 0}
@@ -72,5 +84,6 @@ MonoBehaviour:
   animation: 0
   power: 3
   scalingAttribute: 8
-  scalingFactor: 0.3
+  scalingRank: 4
+  isUseable: 0
   icon: {fileID: 0}

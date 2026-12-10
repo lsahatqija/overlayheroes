@@ -14,18 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 16
   EnemyName: Wizard
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 2
   baseStats:
     s_MaximumHealth: 450
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.2
     s_CriticalDamageMultiplier: 2
     s_DodgeChance: 0.15
-    s_ArcaneEfficiency: 0
+    s_ArcaneEfficiency: 1.5
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 0
     s_PhysicalResistance: 0
@@ -34,7 +38,7 @@ MonoBehaviour:
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
     s_ResistancePoison: 1
-    s_ResistanceBleed: 1
+    s_ResistanceBleed: 30
     s_ItemDropChance: 1
   enemyAttributes:
     Vitality: 1
@@ -48,20 +52,21 @@ MonoBehaviour:
     Luck: 1
   idealAllocation:
     Vitality: 12
-    Strength: 12
-    Dexterity: 12
-    Intelligence: 12
-    Faith: 12
-    Endurance: 12
-    Willpower: 12
-    Constitution: 12
-    Luck: 12
+    Strength: 3
+    Dexterity: 18
+    Intelligence: 25
+    Faith: 15
+    Endurance: 9
+    Willpower: 16
+    Constitution: 9
+    Luck: 1
   abilities:
-  - {fileID: 11400000, guid: 664abc4bf8339b842a3eb2befdcf9731, type: 2}
-  - {fileID: 11400000, guid: 1cc73735e4b66a646a7affbaf19628f2, type: 2}
-  - {fileID: 11400000, guid: 0e257dbee5d4e4c449a68dac5728ca5d, type: 2}
-  - {fileID: 11400000, guid: e600c768ac310164cb342dc4dbb02786, type: 2}
-  experienceReward: 750
+  - {fileID: 11400000, guid: 36542ef9296a5b91ba142089ef68b495, type: 2}
+  - {fileID: 11400000, guid: 9d65a8fc1b6f563988515e17883ead2f, type: 2}
+  - {fileID: 11400000, guid: 5a87d4bdab8c5ebf8bb1d40e03fdc507, type: 2}
+  - {fileID: 11400000, guid: b3674cf9c0a659d79812c74dfa8abcbd, type: 2}
+  essenceReward: 750
   positionPreference: 4
   EnemyPortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 080000000b000000
