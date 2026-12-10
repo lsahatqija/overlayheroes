@@ -59,9 +59,6 @@ MonoBehaviour:
     type: 0
     buildup: 0
     tickDamage: 0
-    tickInterval: 0.5
-    duration: 10
-    diminishingDamageFactor: 0.5
   casterRestoration:
     healthFromDamage: 0
   vfx:

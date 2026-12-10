@@ -133,9 +133,6 @@ namespace OverlayHeroes.Runtime
         public bool scaleBuildupWithAbility = true;
         [Min(0f), Tooltip("For Bleed, this is a percentage of current HP per tick and does not scale with ability power.")]
         public float tickDamage;
-        [Min(0.01f)] public float tickInterval = 1f;
-        [Min(0.01f)] public float duration = 5f;
-        [Range(0f, 1f)] public float diminishingDamageFactor = .5f;
     }
 
     [Serializable]
@@ -272,9 +269,9 @@ namespace OverlayHeroes.Runtime
                     float tickDamage = ability.status.type == StatusEffectType.Bleed
                         ? ability.status.tickDamage : ability.status.tickDamage * power;
                     CombatCommands.ApplyStatus(new StatusEffectInfo(owner, target, ability.status.type,
-                        tickDamage, ability.status.duration * strength,
-                        ability.status.tickInterval * strength,
-                        buildup, ability.status.diminishingDamageFactor) { LogAbility = new LogAbility(ability) });
+                        tickDamage, Constants.STATUS_EFFECT_DURATION_SECONDS,
+                        Constants.STATUS_EFFECT_TICK_INTERVAL_SECONDS,
+                        buildup) { LogAbility = new LogAbility(ability) });
                 }
 
                 if (ability.timedModifiers.enabled)

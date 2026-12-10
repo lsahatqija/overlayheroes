@@ -211,10 +211,12 @@ namespace OverlayHeroes.Combat
                 default: baseValue = 0f; break;
             }
             float value = Modifiers.Evaluate(stat, baseValue);
+            if (stat == CombatStat.AttackSpeed)
+                value = Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier, value);
             if (!stats.UsesProgressionRatings) return value;
             return stat switch
             {
-                CombatStat.AttackSpeed => Clamp(Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier, value), .01f, 2.9999998f),
+                CombatStat.AttackSpeed => Clamp(value, 0f, 2.9999998f),
                 CombatStat.CriticalChance => Clamp(value, 0f, .79999995f),
                 CombatStat.DodgeChance => Clamp(value, 0f, .79999995f),
                 CombatStat.Discovery => StatCurves.Bounded(value, 0f, .5f, 40f),

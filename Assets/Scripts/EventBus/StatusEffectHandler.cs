@@ -135,13 +135,13 @@ public class StatusEffectHandler : MonoBehaviour
             int stacks = 1;
             if (activeEffects.TryGetValue(effect.EffectType, out ActiveStatus existing))
             {
-                stacks = existing.Stacks + 1;
+                if (effect.EffectType != StatusEffectType.Freeze)
+                    stacks = existing.Stacks + 1;
                 StopCoroutine(existing.Routine);
                 existing.Dispose();
             }
 
-            if (effect.EffectType != StatusEffectType.Bleed)
-                effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
+            effect.Magnitude *= DiminishingStackMultiplier(stacks);
             effect.AppliedStacks = stacks;
             CombatEvents.StatusActivated.Publish(effect);
             if (!self.IsAlive)
@@ -156,7 +156,7 @@ public class StatusEffectHandler : MonoBehaviour
     {
         float elapsedTime = 0f;
 
-        ProcessEffect(effect);
+        ProcessEffect(effect, status);
         if (!self.IsAlive)
             yield break;
         while (elapsedTime < effect.Duration)
@@ -170,11 +170,11 @@ public class StatusEffectHandler : MonoBehaviour
                 if (!self.IsDialogueActive)
                     remaining -= Time.deltaTime;
             } while (remaining > 0f || self.IsDialogueActive);
+            elapsedTime += tickDelay;
             if (tickDelay >= effect.TickInterval)
-                ProcessEffectTick(effect);
+                ProcessEffectTick(effect, status, elapsedTime);
             if (!self.IsAlive)
                 yield break;
-            elapsedTime += tickDelay;
         }
 
         EndEffect(effect, status);
@@ -185,7 +185,7 @@ public class StatusEffectHandler : MonoBehaviour
             activeEffects.Remove(effect.EffectType);
     }
 
-    private void ProcessEffect(StatusEffectInfo effect)
+    private void ProcessEffect(StatusEffectInfo effect, ActiveStatus status)
     {
         switch (effect.EffectType)
         {
@@ -193,7 +193,7 @@ public class StatusEffectHandler : MonoBehaviour
                 ApplyPoison(effect);
                 break;
             case StatusEffectType.Freeze:
-                ApplyFreeze(effect);
+                ApplyFreeze(effect, status);
                 break;
             case StatusEffectType.Curse:
                 ApplyCurse(effect);
@@ -204,7 +204,7 @@ public class StatusEffectHandler : MonoBehaviour
         }
     }
 
-    private void ProcessEffectTick(StatusEffectInfo effect)
+    private void ProcessEffectTick(StatusEffectInfo effect, ActiveStatus status, float elapsedTime)
     {
         switch (effect.EffectType)
         {
@@ -212,7 +212,9 @@ public class StatusEffectHandler : MonoBehaviour
                 PoisonTick(effect);
                 break;
             case StatusEffectType.Freeze:
-                FreezeTick(effect);
+                status.FreezeSpeedModifier?.Dispose();
+                float speed = .75f * Mathf.Clamp01(elapsedTime / 15f);
+                status.FreezeSpeedModifier = ApplyStatusModifier(effect, CombatStat.ActionSpeedMultiplier, speed);
                 break;
             case StatusEffectType.Curse:
                 CurseTick(effect);
@@ -239,18 +241,14 @@ public class StatusEffectHandler : MonoBehaviour
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Poison, false) { StatusEffect = effect });
         self.ProcessStamina(effect.Magnitude * .25f);   // deal stamina damage as well
     }
-    private void ApplyFreeze(StatusEffectInfo effect)
+    private void ApplyFreeze(StatusEffectInfo effect, ActiveStatus status)
     {
         Logging.Instance.Log($"{effect.Target.name} is Frozen!", LoggingLevel.Verbose);
-        AddModifier(effect, CombatStat.ActionSpeedMultiplier, .1f);
+        status.FreezeSpeedModifier = ApplyStatusModifier(effect, CombatStat.ActionSpeedMultiplier, 0f);
         AddModifier(effect, CombatStat.DodgeChance, .1f);
         AddModifier(effect, CombatStat.PhysicalResistance, .5f);
         self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false) { StatusEffect = effect });
         m_FreezeMeter = 0f; // Reset freeze meter
-    }
-    private void FreezeTick(StatusEffectInfo effect)
-    {
-        //self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, effect.Magnitude, 0f, 1f, DamageType.Freeze, false));
     }
     private void ApplyCurse(StatusEffectInfo effect)
     {
@@ -279,16 +277,25 @@ public class StatusEffectHandler : MonoBehaviour
     private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {
         if (!self.IsAlive || !activeEffects.TryGetValue(effect.EffectType, out ActiveStatus status)) return;
-        string group = "status:" + effect.EffectType;
-        status.Handles.Add(self.ApplyModifier(new CombatModifier(group, stat, ModifierOperation.Multiply,
-            multiplier, group, ModifierStackingPolicy.Replace)));
+        status.Handles.Add(ApplyStatusModifier(effect, stat, multiplier));
     }
 
-    private static float DiminishingStackMultiplier(int stacks, float factor)
+    private IDisposable ApplyStatusModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
+    {
+        string group = "status:" + effect.EffectType;
+        return self.ApplyModifier(new CombatModifier(group, stat, ModifierOperation.Multiply,
+            multiplier, group, ModifierStackingPolicy.Replace));
+    }
+
+    private static float DiminishingStackMultiplier(int stacks)
     {
         float total = 0f;
         float contribution = 1f;
-        for (int i = 0; i < stacks; i++) { total += contribution; contribution *= Mathf.Clamp01(factor); }
+        for (int i = 0; i < stacks; i++)
+        {
+            total += contribution;
+            contribution /= Constants.STATUS_EFFECT_DIMINISHING_DAMAGE_FACTOR;
+        }
         return total;
     }
 
@@ -309,9 +316,12 @@ public class StatusEffectHandler : MonoBehaviour
         public ActiveStatus(int stacks) => Stacks = stacks;
         public int Stacks { get; }
         public Coroutine Routine { get; set; }
+        public IDisposable FreezeSpeedModifier { get; set; }
         public List<IDisposable> Handles { get; } = new List<IDisposable>();
         public void Dispose()
         {
+            FreezeSpeedModifier?.Dispose();
+            FreezeSpeedModifier = null;
             foreach (IDisposable handle in Handles) handle.Dispose();
             Handles.Clear();
         }

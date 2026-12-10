@@ -62,10 +62,7 @@ MonoBehaviour:
     type: 4
     buildup: 18
     scaleBuildupWithAbility: 1
-    tickDamage: 0.5
-    tickInterval: 0.5
-    duration: 10
-    diminishingDamageFactor: 0.5
+    tickDamage: 0.1
   timedModifiers:
     enabled: 0
     duration: 5

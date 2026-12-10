@@ -114,8 +114,6 @@ namespace OverlayHeroes.Phase0.Tests
             ability.status.enabled = true;
             ability.status.type = StatusEffectType.Curse;
             ability.status.buildup = 30f;
-            ability.status.duration = 5f;
-            ability.status.tickInterval = 1f;
 
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
             ability.animation = (AbilityAnimation)99;

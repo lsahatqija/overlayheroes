@@ -20,6 +20,9 @@ public class Constants
     
     
     public const float ABILITY_TOKEN_RESET_TIME = .5f; // Time in seconds to reset the ability token
+    public const float STATUS_EFFECT_DURATION_SECONDS = 20f;
+    public const float STATUS_EFFECT_TICK_INTERVAL_SECONDS = 1f;
+    public const float STATUS_EFFECT_DIMINISHING_DAMAGE_FACTOR = 2f;
 
     public const float CHARACTER_SIZE_MIN = 0.1f;
     public const float CHARACTER_SIZE_MAX = 2.0f;
