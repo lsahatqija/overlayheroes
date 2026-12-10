@@ -59,8 +59,8 @@ MonoBehaviour:
     scaleWithAbility: 0
   status:
     enabled: 0
-    type: 4
-    buildup: 15
+    type: 3
+    buildup: 22
     scaleBuildupWithAbility: 1
     tickDamage: 0.5
     tickInterval: 0.5
@@ -84,6 +84,6 @@ MonoBehaviour:
   animation: 0
   power: 1
   scalingAttribute: 4
-  scalingRank: 2
+  scalingRank: 3
   isUseable: 0
   icon: {fileID: 0}

@@ -43,7 +43,7 @@ MonoBehaviour:
   damage:
     enabled: 1
     amount: 6
-    type: 0
+    type: 1
     canCritical: 1
     canBeDodged: 1
     bonusBelowTargetHealthPercent: 0
