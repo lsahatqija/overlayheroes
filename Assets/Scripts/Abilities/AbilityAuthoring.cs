@@ -134,8 +134,9 @@ namespace OverlayHeroes.Runtime
         [Min(0f), Tooltip("For Bleed, this is a percentage of current HP per tick and does not scale with ability power.")]
         public float tickDamage;
         [Min(0.01f)] public float tickInterval = 1f;
-        [Min(0.01f)] public float duration = 5f;
-        [Range(0f, 1f)] public float diminishingDamageFactor = .5f;
+        [Min(0.01f)] public float duration = 20f;
+        [Min(1f), Tooltip("Divides each additional stack's damage contribution by this value. Freeze replaces its active stack.")]
+        public float diminishingDamageFactor = StatusEffectInfo.DefaultDiminishingDamageFactor;
     }
 
     [Serializable]

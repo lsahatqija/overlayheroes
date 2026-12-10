@@ -56,7 +56,7 @@ MonoBehaviour:
     tickDamage: 4
     tickInterval: 1
     duration: 20
-    diminishingDamageFactor: 0.5
+    diminishingDamageFactor: 2
   vfx:
     prefab: {fileID: 4365864182934703594, guid: ffbec1b4818bc1e4aa50356fe5c5ef02, type: 3}
     offset: {x: 0, y: 1, z: 0}

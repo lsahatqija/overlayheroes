@@ -5,6 +5,8 @@ namespace OverlayHeroes.Runtime
 
 public class StatusEffectInfo
 {
+    internal const float DefaultDiminishingDamageFactor = 2f;
+
     public Actor Caster;      // Who applied the effect
     public Actor Target;      // Who is affected
     public StatusEffectType EffectType;
@@ -19,7 +21,7 @@ public class StatusEffectInfo
 
     public StatusEffectInfo(Actor caster, Actor target, StatusEffectType effectType, float magnitude, float duration,
         float tickInterval, float buildup)
-        : this(caster, target, effectType, magnitude, duration, tickInterval, buildup, .5f)
+        : this(caster, target, effectType, magnitude, duration, tickInterval, buildup, DefaultDiminishingDamageFactor)
     {
     }
 

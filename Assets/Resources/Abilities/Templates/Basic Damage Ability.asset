@@ -63,8 +63,8 @@ MonoBehaviour:
     buildup: 0
     tickDamage: 0
     tickInterval: 1
-    duration: 5
-    diminishingDamageFactor: 0.5
+    duration: 20
+    diminishingDamageFactor: 2
   casterRestoration:
     health: 0
     stamina: 0

@@ -55,8 +55,8 @@ MonoBehaviour:
     buildup: 50
     tickDamage: 5
     tickInterval: 1
-    duration: 10
-    diminishingDamageFactor: 0.5
+    duration: 20
+    diminishingDamageFactor: 2
   vfx:
     prefab: {fileID: 5824670795371433373, guid: 160a23095029d734bb3eeae2743b456f, type: 3}
     offset: {x: 0, y: 1, z: 0}

@@ -1545,6 +1545,41 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(hero.CombatantState.Health, Is.EqualTo(42.5f).Within(.0001f));
             yield return new WaitForSeconds(.65f);
             Assert.That(hero.CombatantState.Health, Is.EqualTo(42.4575f).Within(.0001f));
+
+            hero.GetComponent<StatusEffectHandler>().ApplyMeter(
+                new StatusEffectInfo(hero, hero, StatusEffectType.Bleed, .1f, 2f, 1f, 200f));
+            float healthAfterBurst = 42.4575f * .85f;
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(healthAfterBurst).Within(.0001f));
+            yield return new WaitForSeconds(1.15f);
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(healthAfterBurst * .9985f).Within(.0001f));
+        }
+
+        [UnityTest]
+        public IEnumerator FreezeRestoresSpeedAtEachTickAndReapplicationReplacesTheStack()
+        {
+            Hero template = Template<Hero>("Frozen hero");
+            template.gameObject.AddComponent<StatusEffectHandler>();
+            HeroData data = Asset<HeroData>();
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.baseStats.s_AttackSpeed = .75f;
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            FinishIntro(hero);
+            var statuses = hero.GetComponent<StatusEffectHandler>();
+            float speed = hero.CombatantState.GetStat(CombatStat.AttackSpeed);
+
+            statuses.ApplyMeter(new StatusEffectInfo(hero, hero, StatusEffectType.Freeze, 1f, 20f, 1f, 200f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.Zero);
+            yield return new WaitForSeconds(1.15f);
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.EqualTo(speed * .05f).Within(.0001f));
+
+            float health = hero.CombatantState.Health;
+            statuses.ApplyMeter(new StatusEffectInfo(hero, hero, StatusEffectType.Freeze, 1f, 20f, 1f, 200f));
+            Assert.That(hero.CombatantState.GetStat(CombatStat.AttackSpeed), Is.Zero);
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(health - 1f).Within(.0001f));
         }
 
         [UnityTest]

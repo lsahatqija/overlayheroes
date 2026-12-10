@@ -60,8 +60,8 @@ MonoBehaviour:
     buildup: 10
     tickDamage: 0.1
     tickInterval: 1
-    duration: 15
-    diminishingDamageFactor: 0.5
+    duration: 20
+    diminishingDamageFactor: 2
   casterRestoration:
     healthFromDamage: 0
   vfx:

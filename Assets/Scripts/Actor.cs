@@ -253,13 +253,17 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             m_Busy || pendingCast != null || castTime < recoveryUntil)
             return;
 
+        float attackSpeed = CombatantState.GetStat(CombatStat.AttackSpeed);
+        if (attackSpeed <= 0f)
+            return;
+
         foreach (var ability in m_Abilities)
         {
             List<Actor> targets = ability.LockTargets(out var piercingSources);
             if (targets == null)
                 continue;
 
-            float actionTime = 1f / Mathf.Max(.01f, CombatantState.GetStat(CombatStat.AttackSpeed));
+            float actionTime = 1f / Mathf.Max(.01f, attackSpeed);
             float staminaBefore = CombatantState.Stamina;
             CastAnimation = ability.animation;
             recoveryUntil = castTime + actionTime + 1f;
