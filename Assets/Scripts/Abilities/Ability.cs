@@ -136,8 +136,6 @@ public sealed class Ability : ScriptableObject
         if (healing.enabled && healing.amount <= 0f) errors.Add("Healing amount must be positive.");
         if (status.enabled && status.type == StatusEffectType.None) errors.Add("Enabled status requires a type.");
         if (status.enabled && status.buildup <= 0f) errors.Add("Enabled status requires positive buildup.");
-        if (status.enabled && (status.duration <= 0f || status.tickInterval <= 0f))
-            errors.Add("Status duration and tick interval must be positive.");
         if (timedModifiers.enabled && (!(timedModifiers.duration > 0f) || float.IsInfinity(timedModifiers.duration) ||
             timedModifiers.modifiers.Count == 0))
             errors.Add("Timed stat modifiers require a finite positive duration and at least one modifier.");

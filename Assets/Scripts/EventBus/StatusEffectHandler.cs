@@ -141,7 +141,7 @@ public class StatusEffectHandler : MonoBehaviour
                 existing.Dispose();
             }
 
-            effect.Magnitude *= DiminishingStackMultiplier(stacks, effect.DiminishingDamageFactor);
+            effect.Magnitude *= DiminishingStackMultiplier(stacks);
             effect.AppliedStacks = stacks;
             CombatEvents.StatusActivated.Publish(effect);
             if (!self.IsAlive)
@@ -287,16 +287,14 @@ public class StatusEffectHandler : MonoBehaviour
             multiplier, group, ModifierStackingPolicy.Replace));
     }
 
-    private static float DiminishingStackMultiplier(int stacks, float factor)
+    private static float DiminishingStackMultiplier(int stacks)
     {
         float total = 0f;
         float contribution = 1f;
-        // Older serialized abilities stored the multiplier rather than its reciprocal.
-        float falloff = factor >= 1f ? 1f / factor : Mathf.Clamp01(factor);
         for (int i = 0; i < stacks; i++)
         {
             total += contribution;
-            contribution *= falloff;
+            contribution /= Constants.STATUS_EFFECT_DIMINISHING_DAMAGE_FACTOR;
         }
         return total;
     }

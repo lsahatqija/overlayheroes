@@ -54,9 +54,6 @@ MonoBehaviour:
     buildup: 8
     scaleBuildupWithAbility: 0
     tickDamage: 0
-    tickInterval: 1
-    duration: 20
-    diminishingDamageFactor: 2
   vfx:
     prefab: {fileID: 2174375014773410936, guid: b5e978ab7b74ee141a19744f4d9b860a, type: 3}
     offset: {x: 0, y: 1, z: 0}

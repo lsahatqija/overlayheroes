@@ -1529,8 +1529,6 @@ namespace OverlayHeroes.Phase0.Tests
             authored.status.type = StatusEffectType.Bleed;
             authored.status.buildup = 100f;
             authored.status.tickDamage = .1f;
-            authored.status.tickInterval = 1f;
-            authored.status.duration = 2f;
             data.abilities = new List<Ability> { authored };
             SetField(template, "m_heroData", data);
             heroes.RecruitHeroAtLevel(template.gameObject, 1);
