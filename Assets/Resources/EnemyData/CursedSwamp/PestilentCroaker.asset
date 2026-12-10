@@ -17,9 +17,9 @@ MonoBehaviour:
   EnemyType: 2
   baseStats:
     s_MaximumHealth: 750
-    s_HealthRegeneration: 1
+    s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1

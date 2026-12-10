@@ -20,6 +20,8 @@ MonoBehaviour:
     position4: 0
     statePreference: 0
     maximumTargets: 2
+    affectedNeighbors: 0
+    piercing: 0
     requireAlive: 1
     requireTargetable: 1
     excludeOwner: 1
@@ -31,6 +33,8 @@ MonoBehaviour:
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
     requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
   cost:
     stamina: 12.5
     requireFullStamina: 0
@@ -42,20 +46,47 @@ MonoBehaviour:
     type: 0
     canCritical: 1
     canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
   healing:
     enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
   staminaEffect:
     enabled: 1
     amount: 20
     scaleWithAbility: 1
   status:
     enabled: 0
+    type: 0
+    buildup: 0
+    scaleBuildupWithAbility: 1
+    tickDamage: 0
+    tickInterval: 1
+    duration: 5
+    diminishingDamageFactor: 0.5
+  timedModifiers:
+    enabled: 1
+    duration: 5
+    refreshGroup: 
+    modifiers:
+    - stat: 3
+      operation: 1
+      value: 0.8
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 3286184312766171272, guid: ad535ba57db640e48a6dc1c468875df7, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Shield Bash
   animation: 0
+  power: 0
   scalingAttribute: 1
-  scalingFactor: 0.14
+  scalingFactor: 0.12
+  isUseable: 0
   icon: {fileID: 0}

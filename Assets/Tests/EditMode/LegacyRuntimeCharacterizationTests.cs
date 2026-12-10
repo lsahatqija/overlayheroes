@@ -62,7 +62,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(GetField<float>(result, "s_MaximumHealth"), Is.EqualTo(125f).Within(0.0001f));
             Assert.That(GetField<float>(result, "s_AttackDamage"), Is.EqualTo(2.3f).Within(0.0001f));
             Assert.That(GetField<float>(result, "s_DodgeChance"), Is.EqualTo(0.10f).Within(0.0001f));
-            Assert.That(GetField<float>(result, "s_PhysicalResistance"), Is.EqualTo(11.5f).Within(0.0001f));
+            Assert.That(GetField<float>(result, "s_PhysicalResistance"), Is.EqualTo(10f));
         }
 
         [Test]
@@ -231,11 +231,11 @@ namespace OverlayHeroes.Phase0.Tests
                     object attackTargets = Invoke(attack, "LockTargets", new object[] { null });
                     Assert.That(attackTargets, Is.Not.Null);
                     Invoke(attack, "ResolveEffect", attackTargets, null);
-                    Assert.That(CurrentHealth(defender), Is.EqualTo(80f));
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(76f).Within(.0001f));
                     object composedTargets = Invoke(composed, "LockTargets", new object[] { null });
                     Assert.That(composedTargets, Is.Not.Null);
                     Invoke(composed, "ResolveEffect", composedTargets, null);
-                    Assert.That(CurrentHealth(defender), Is.EqualTo(5f));
+                    Assert.That(CurrentHealth(defender), Is.EqualTo(10f).Within(.0001f));
                 }
             }
             finally

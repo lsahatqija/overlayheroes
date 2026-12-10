@@ -110,8 +110,10 @@ MonoBehaviour:
   m_BaseActorStats:
     s_MaximumHealth: 100
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
     s_StaminaRegeneration: 1
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.01
@@ -132,8 +134,10 @@ MonoBehaviour:
   m_CurrentActorStats:
     s_MaximumHealth: 0
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 0
     s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 0
     s_AttackSpeed: 0
     s_CriticalChance: 0

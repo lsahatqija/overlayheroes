@@ -36,4 +36,4 @@ MonoBehaviour:
     canBeDodged: 0
   power: 2
   scalingAttribute: 7
-  scalingFactor: 0.14
+  scalingFactor: 0.06

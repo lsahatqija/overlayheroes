@@ -35,7 +35,7 @@ public sealed class Ability : ScriptableObject
     public AbilityPower power = AbilityPower.Attack;
 
     internal float ScaleAmount(float amount) =>
-        amount * PowerMultiplier() * (1f + AttributeValue() * scalingFactor);
+        amount * (PowerMultiplier() + AttributeValue() * scalingFactor);
 
     internal float ScaleDirectDamage(float amount)
     {
@@ -59,7 +59,7 @@ public sealed class Ability : ScriptableObject
         return Mathf.Max(0f, owner.CombatantState.GetStat(stat));
     }
     public AttributeList scalingAttribute;
-    public float scalingFactor = .06f;
+    public float scalingFactor = .03f;
 
     public bool isUseable;
 

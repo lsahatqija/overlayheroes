@@ -7,7 +7,7 @@ namespace OverlayHeroes.Runtime
     internal static class ActorProgression
     {
         internal const int ReferencePoints = Constants.IdealAllocationPoints;
-        private const float OffensivePowerPerPoint = .012f;
+        private const float OffensivePowerPerPoint = .024f;
 
         internal static int[] Weights(Attributes starting, Attributes ideal)
         {
@@ -88,17 +88,18 @@ namespace OverlayHeroes.Runtime
             int luck = current.Luck - starting.Luck;
 
             ActorStats stats = authored.Copy();
-            stats.s_MaximumHealth += 8f * vitality;
+            stats.s_MaximumHealth += 4f * (level - 1) + 4f * vitality + willpower + endurance + constitution;
             stats.s_MaximumStamina += 2f * endurance;
             // This logarithmic curve reaches half its cap at level 100 and its cap at 500.
             const double regenScale = 9801d / 301d;
             double regenProgress = Math.Log(1d + (Math.Min(level, 500) - 1) / regenScale) /
                 Math.Log(1d + 499d / regenScale);
             float regenRate = (float)(.05d * regenProgress);
-            stats.s_HealthRegeneration = stats.s_MaximumHealth * regenRate;
-            stats.s_StaminaRegeneration = level <= 100
+            stats.s_HealthRegeneration = stats.s_MaximumHealth * regenRate * Math.Max(0f, authored.s_HealthRegenerationMultiplier);
+            float staminaRegeneration = level <= 100
                 ? 1f + (stats.s_MaximumStamina * .025f - 1f) * (float)(2d * regenProgress)
                 : stats.s_MaximumStamina * regenRate;
+            stats.s_StaminaRegeneration = staminaRegeneration * Math.Max(0f, authored.s_StaminaRegenerationMultiplier);
             stats.s_AttackDamage += OffensivePowerPerPoint * strength;
             stats.s_ArcaneEfficiency += OffensivePowerPerPoint * intelligence;
             stats.s_HolyPower += OffensivePowerPerPoint * faith;
@@ -107,13 +108,6 @@ namespace OverlayHeroes.Runtime
             stats.s_AttackSpeed = StatCurves.Bounded(.5f * dexterity, authored.s_AttackSpeed, 3f, 25f);
             stats.s_DodgeChance = StatCurves.Bounded(.5f * dexterity + .25f * luck, authored.s_DodgeChance, .8f, 40f);
             stats.s_CriticalChance = StatCurves.Bounded(luck, authored.s_CriticalChance, .8f, 30f);
-            stats.s_PhysicalResistance += 1.5f * strength + .5f * constitution + .25f * willpower;
-            stats.s_ArcaneResistance += intelligence + .5f * willpower + .25f * constitution;
-            stats.s_MiracleResistance += faith + .5f * willpower + .25f * constitution;
-            stats.s_ResistancePoison += constitution + .5f * endurance;
-            stats.s_ResistanceFreeze += .75f * constitution + .5f * endurance + .25f * willpower;
-            stats.s_ResistanceCurse += willpower + .5f * faith;
-            stats.s_ResistanceBleed += .75f * constitution + .5f * vitality + .25f * dexterity;
             stats.s_ItemDropChance = Math.Max(0f, authored.s_ItemDropChance - 1f) + luck;
             return stats;
         }

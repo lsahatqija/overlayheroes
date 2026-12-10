@@ -131,13 +131,13 @@ public class HeroDetailAbility : MonoBehaviour
         }
 
         string scalingFactor = "D";
-        if (ability.scalingFactor >= 0.3f)
+        if (ability.scalingFactor >= 0.12f)
             scalingFactor = "S";
-        else if (ability.scalingFactor >= 0.22f)
+        else if (ability.scalingFactor >= 0.09f)
             scalingFactor = "A";
-        else if (ability.scalingFactor >= 0.14f)
-            scalingFactor = "B";
         else if (ability.scalingFactor >= 0.06f)
+            scalingFactor = "B";
+        else if (ability.scalingFactor >= 0.03f)
             scalingFactor = "C";
 
         return $"{scalingAttribute}\n{scalingFactor}";

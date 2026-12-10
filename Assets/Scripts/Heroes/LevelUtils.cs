@@ -40,14 +40,13 @@ public class LevelUtils
 
         curStats.s_AlchemyEfficiency = baseStats.s_AlchemyEfficiency + .05f * heroAttributes.Willpower;
 
-        curStats.s_PhysicalResistance = baseStats.s_PhysicalResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Strength;     // divide incoming physical damage by this
-        curStats.s_ArcaneResistance = baseStats.s_ArcaneResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Intelligence;        // divide incoming magical damage by this
-        curStats.s_MiracleResistance = baseStats.s_MiracleResistance + 1f * heroAttributes.Willpower + .25f * heroAttributes.Faith;         // divide incoming holy damage by this
-
-        curStats.s_ResistanceCurse = baseStats.s_ResistanceCurse + 0.5f * heroAttributes.Intelligence + 1.5f * heroAttributes.Constitution;
-        curStats.s_ResistanceBleed = baseStats.s_ResistanceBleed + 0.5f * heroAttributes.Faith + 1.5f * heroAttributes.Constitution;
-        curStats.s_ResistancePoison = baseStats.s_ResistancePoison + 0.5f * heroAttributes.Strength + 1.5f * heroAttributes.Constitution;
-        curStats.s_ResistanceFreeze = baseStats.s_ResistanceFreeze + 0.5f * heroAttributes.Dexterity + 1.5f * heroAttributes.Constitution;
+        curStats.s_PhysicalResistance = baseStats.s_PhysicalResistance;
+        curStats.s_ArcaneResistance = baseStats.s_ArcaneResistance;
+        curStats.s_MiracleResistance = baseStats.s_MiracleResistance;
+        curStats.s_ResistanceCurse = baseStats.s_ResistanceCurse;
+        curStats.s_ResistanceBleed = baseStats.s_ResistanceBleed;
+        curStats.s_ResistancePoison = baseStats.s_ResistancePoison;
+        curStats.s_ResistanceFreeze = baseStats.s_ResistanceFreeze;
 
         curStats.s_ItemDropChance = baseStats.s_ItemDropChance + .25f * heroAttributes.Luck;
 

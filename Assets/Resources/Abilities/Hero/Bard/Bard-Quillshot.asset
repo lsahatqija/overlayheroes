@@ -64,5 +64,5 @@ MonoBehaviour:
   abilityName: Quillshot
   animation: 0
   scalingAttribute: 3
-  scalingFactor: 0.14
+  scalingFactor: 0.06
   icon: {fileID: 0}

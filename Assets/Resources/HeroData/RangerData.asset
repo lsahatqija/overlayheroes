@@ -17,9 +17,9 @@ MonoBehaviour:
   HeroTitle: Sylvethine Guardian
   baseStats:
     s_MaximumHealth: 75
-    s_HealthRegeneration: 1
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 2
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1

@@ -17,9 +17,9 @@ MonoBehaviour:
   HeroTitle: The Mother's Shield
   baseStats:
     s_MaximumHealth: 50
-    s_HealthRegeneration: 2
+    s_HealthRegenerationMultiplier: 1
     s_MaximumStamina: 100
-    s_StaminaRegeneration: 1
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.05
