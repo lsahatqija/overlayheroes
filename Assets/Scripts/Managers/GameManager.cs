@@ -65,7 +65,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     }
 
     IGameMode CreateCampaign() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
-        m_EconomyManager, progressionDelays);
+        m_EconomyManager, progressionDelays, moduleAsset: RuntimeAssets.Catalog?.campaignModule);
 
     IGameMode EnsureMode()
     {

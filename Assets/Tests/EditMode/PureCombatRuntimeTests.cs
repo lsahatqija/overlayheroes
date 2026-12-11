@@ -22,6 +22,26 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(result.Outcome, Is.EqualTo(expected));
         }
 
+        [Test]
+        public void FixedDamageBypassesCombatModifiersAndClampsToRemainingHealth()
+        {
+            var stats = Stats(100f, 10f);
+            stats.DodgeChance = 1f;
+            stats.PhysicalResistance = 100f;
+            var target = new CombatantState("target", CombatFaction.Enemies, stats, 1.5f);
+            var resolver = new CombatResolver(new SeededRandomSource(1), new ManualCombatClock());
+            var request = new DamageRequest(null, target, 1f, 1f, 10f, DamageType.Physical, fixedAmount: true);
+
+            var first = resolver.Damage(request);
+            Assert.That(first.Amount, Is.EqualTo(1f));
+            Assert.That(first.Critical, Is.False);
+            Assert.That(first.Killed, Is.False);
+
+            var last = resolver.Damage(request);
+            Assert.That(last.Amount, Is.EqualTo(.5f));
+            Assert.That(last.Killed, Is.True);
+        }
+
         [TestCase(CombatActivity.Normal, 1f, .5f)]
         [TestCase(CombatActivity.Recovering, .5f, 1f)]
         [TestCase(CombatActivity.Resting, 1f, 2f)]

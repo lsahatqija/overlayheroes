@@ -17,6 +17,8 @@ internal sealed class CampaignGameMode : IGameMode
     readonly EconomyManager economy;
     readonly ProgressionPresentationDelays progressionDelays;
     readonly CampaignCheckpoint checkpoint;
+    readonly GameModeModuleAsset moduleAsset;
+    IGameModeModule module;
     bool loadingSave;
     CampaignSaveDto savedProgression;
     IGameModeHost host;
@@ -24,7 +26,8 @@ internal sealed class CampaignGameMode : IGameMode
     GameState CurrentGameState => host.CurrentGameState;
 
     internal CampaignGameMode(LevelManager levels, HeroManager heroes, EnemyManager enemies,
-        EconomyManager economy, ProgressionPresentationDelays delays, CampaignCheckpoint checkpoint = null)
+        EconomyManager economy, ProgressionPresentationDelays delays, CampaignCheckpoint checkpoint = null,
+        GameModeModuleAsset moduleAsset = null)
     {
         m_LevelManager = levels;
         m_HeroManager = heroes;
@@ -32,6 +35,7 @@ internal sealed class CampaignGameMode : IGameMode
         this.economy = economy;
         progressionDelays = delays;
         this.checkpoint = checkpoint ?? new CampaignCheckpoint();
+        this.moduleAsset = moduleAsset;
     }
 
     public void Start(IGameModeHost host)
@@ -40,11 +44,14 @@ internal sealed class CampaignGameMode : IGameMode
         if (m_LevelManager != null && m_LevelManager.zones.Count > 0)
             m_LevelManager.RestartCampaign();
         running = true;
+        module = moduleAsset != null ? moduleAsset.Create(m_EnemyManager, IsCombatActive) : null;
     }
 
     public void Stop(bool restarting)
     {
         running = false;
+        module?.Dispose();
+        module = null;
         bool hadEncounter = encounterLifetime != EncounterLifetime.Cancelled;
         CancelWaveCountdown();
         m_HeroManager?.CancelPendingCasts();
@@ -123,6 +130,8 @@ internal sealed class CampaignGameMode : IGameMode
     bool waitingForNextWave;
     enum EncounterLifetime { Cancelled, Preparing, Spawning, Active, Completed }
     EncounterLifetime encounterLifetime;
+    bool IsCombatActive() => running && CurrentGameState == GameState.Fight &&
+        encounterLifetime == EncounterLifetime.Active && !m_HeroManager.IsDialogueActive;
     EnemyWave pendingWave;
     Guid pendingEncounter;
     Guid activeEncounter;
@@ -170,6 +179,7 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void Tick(float elapsed)
     {
+        module?.Tick();
         if (encounterLifetime != EncounterLifetime.Preparing || m_HeroManager.IsDialogueActive)
             return;
 
