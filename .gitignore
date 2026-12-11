@@ -96,4 +96,8 @@ crashlytics-build.properties
 !/Assets/Resources/Abilities/Hero/Cleric/Cleric-Sundering Light.asset.meta
 !/Assets/Resources/Abilities/Enemy/*/*.asset.meta
 
+# The campaign catalog references this module asset and its script by GUID.
+!/Assets/Resources/Settings/ClickDamageModule.asset.meta
+!/Assets/Scripts/Managers/ClickDamageModuleAsset.cs.meta
+
 /.agents/skills

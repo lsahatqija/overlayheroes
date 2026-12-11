@@ -263,7 +263,7 @@ namespace OverlayHeroes.Combat
     public readonly struct DamageRequest
     {
         public DamageRequest(CombatantState source, CombatantState target, float amount, float criticalChance,
-            float criticalMultiplier, DamageType damageType, bool canBeDodged = true)
+            float criticalMultiplier, DamageType damageType, bool canBeDodged = true, bool fixedAmount = false)
         {
             Source = source;
             Target = target;
@@ -272,6 +272,7 @@ namespace OverlayHeroes.Combat
             CriticalMultiplier = criticalMultiplier;
             DamageType = damageType;
             CanBeDodged = canBeDodged;
+            FixedAmount = fixedAmount;
         }
 
         public CombatantState Source { get; }
@@ -281,6 +282,7 @@ namespace OverlayHeroes.Combat
         public float CriticalMultiplier { get; }
         public DamageType DamageType { get; }
         public bool CanBeDodged { get; }
+        public bool FixedAmount { get; }
     }
 
     public enum DamageOutcome { Hit, Miss, Dodge }
@@ -339,19 +341,24 @@ namespace OverlayHeroes.Combat
             if (target == null || !target.IsAlive || !target.IsTargetable || request.Amount <= 0f)
                 return new DamageResult(0f, false, DamageOutcome.Miss, false);
 
-            if (request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
+            if (!request.FixedAmount && request.CanBeDodged && random.NextUnit() < Clamp01(target.GetStat(CombatStat.DodgeChance)))
             {
                 Record(CombatTraceKind.Miss, request.Source, target, 0f);
                 return new DamageResult(0f, false, DamageOutcome.Dodge, false);
             }
 
-            bool critical = random.NextUnit() < Clamp01(request.CriticalChance);
-            float damage = request.Amount * (critical ? Math.Max(0f, request.CriticalMultiplier) : 1f);
-            damage *= 1f - StatCurves.DamageReduction(target.Resistance(request.DamageType));
-            damage = Math.Max(0f, damage);
+            bool critical = false;
+            float damage = request.Amount;
+            if (!request.FixedAmount)
+            {
+                critical = random.NextUnit() < Clamp01(request.CriticalChance);
+                damage *= critical ? Math.Max(0f, request.CriticalMultiplier) : 1f;
+                damage *= 1f - StatCurves.DamageReduction(target.Resistance(request.DamageType));
+                damage = Math.Max(0f, damage);
 
-            if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
-                damage = Math.Max(0f, target.Health - 1f);
+                if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
+                    damage = Math.Max(0f, target.Health - 1f);
+            }
 
             float before = target.Health;
             target.ApplyDamage(damage);

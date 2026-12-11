@@ -25,6 +25,7 @@ namespace OverlayHeroes.Runtime
         public ItemCatalogAsset items;
         public GameObject damageNumberPrefab;
         public VisualFXSettingsSO visualFxSettings;
+        public GameModeModuleAsset campaignModule;
         public List<ZoneSO> zones = new List<ZoneSO>();
 
         public VisualTreeAsset GetUi(string name)
