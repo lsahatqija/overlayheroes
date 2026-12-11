@@ -499,6 +499,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: HeroCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
