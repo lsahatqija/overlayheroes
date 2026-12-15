@@ -70,9 +70,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 005271a0d0b9ee940a16b922a3c5197e, type: 2}
   - {fileID: 11400000, guid: 1d914967f7293814bbdbf0f0ae0867f1, type: 2}
   positionPreference: 1
-  heroPortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
-  detailArt: {fileID: 0}
-  heroCard: {fileID: 21300000, guid: 778e1436324c4984890566be3a3095ea, type: 3}
+  heroPortrait: {fileID: 21300000, guid: 327d4eaa39962be4eb51bdfb95fd0c55, type: 3}
+  detailArt: {fileID: 21300000, guid: c1e861c4dbfd7db479f0e0cd5d392bbf, type: 3}
+  heroCard: {fileID: 21300000, guid: c1e861c4dbfd7db479f0e0cd5d392bbf, type: 3}
   spawnQuip:
   - Steel and sun, I march
   levelupQuip:
