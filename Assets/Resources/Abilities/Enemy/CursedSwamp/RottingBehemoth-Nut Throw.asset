@@ -78,7 +78,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Nut Throw
-  animation: 0
+  animation: 1
   power: 0
   scalingAttribute: 2
   scalingRank: 2

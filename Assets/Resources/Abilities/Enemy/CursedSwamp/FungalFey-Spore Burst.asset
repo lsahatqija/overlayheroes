@@ -78,7 +78,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Spore Burst
-  animation: 0
+  animation: 2
   power: 3
   scalingAttribute: 7
   scalingRank: 2

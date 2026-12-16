@@ -129,8 +129,8 @@ MonoBehaviour:
     idle: {fileID: 21300000, guid: 55e44f9ec709c9b4ca0b0ecb0eb8716e, type: 3}
     death: {fileID: 21300000, guid: 764a87b77c4b8bf4a900da8840811d77, type: 3}
     attack: {fileID: 21300000, guid: 3c32650f935648140b4f6d785056a2dd, type: 3}
-    ability: {fileID: 21300000, guid: d1abc664c1cd4944cad2a182c56bc65b, type: 3}
-    ultimate: {fileID: 21300000, guid: eee317208c9fa084882bccc8bf3bb7e4, type: 3}
+    ability: {fileID: 21300000, guid: eee317208c9fa084882bccc8bf3bb7e4, type: 3}
+    ultimate: {fileID: 21300000, guid: d1abc664c1cd4944cad2a182c56bc65b, type: 3}
     levelup: {fileID: 0}
     recovery: {fileID: 21300000, guid: 0e8b4035b961a254fac1eb10d524de87, type: 3}
     resting: {fileID: 0}
