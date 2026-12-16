@@ -32,6 +32,7 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
@@ -54,20 +55,32 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 0
     type: 0
     buildup: 0
+    scaleBuildupWithAbility: 1
     tickDamage: 0
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0.5
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 8771843008146740409, guid: 2383a527199c80b4a86fab84198075ed, type: 3}
     offset: {x: 0, y: 0, z: 0}
     lifetime: 2
   abilityName: Sacred Mending
-  animation: 0
+  animation: 1
   power: 2
   scalingAttribute: 5
   scalingRank: 3
+  isUseable: 0
   icon: {fileID: 0}

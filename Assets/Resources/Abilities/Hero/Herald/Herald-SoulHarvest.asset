@@ -20,6 +20,8 @@ MonoBehaviour:
     position4: 0
     statePreference: 0
     maximumTargets: 4
+    affectedNeighbors: 0
+    piercing: 0
     requireAlive: 1
     requireTargetable: 1
     excludeOwner: 1
@@ -30,6 +32,9 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
   cost:
     stamina: 18
     requireFullStamina: 0
@@ -41,6 +46,8 @@ MonoBehaviour:
     type: 1
     canCritical: 1
     canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
   healing:
     enabled: 0
     amount: 10
@@ -49,18 +56,31 @@ MonoBehaviour:
   staminaEffect:
     enabled: 0
     amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 1
     type: 3
     buildup: 50
+    scaleBuildupWithAbility: 1
     tickDamage: 5
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 5824670795371433373, guid: 160a23095029d734bb3eeae2743b456f, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Soul Harvest
-  animation: 0
+  animation: 2
   power: 2
   scalingAttribute: 7
   scalingRank: 3
+  isUseable: 0
   icon: {fileID: 0}
