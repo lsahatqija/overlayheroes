@@ -129,14 +129,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 8399854824814511222}
   sprites:
-    idle: {fileID: 21300000, guid: a9886bf1871c7ad489003a3b8fa3a1bd, type: 3}
-    death: {fileID: 21300000, guid: b7c2fa0b2c95d144a9964c97c21737e0, type: 3}
-    attack: {fileID: 21300000, guid: df0da50ba86d3c84e853a0d793584015, type: 3}
-    ability: {fileID: 0}
-    ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: 4746c7c5982c0264a9504b9a0f7d15e9, type: 3}
-    recovery: {fileID: 0}
-    resting: {fileID: 0}
+    idle: {fileID: 21300000, guid: 157441a94098b354ca9176bd2c77aa0b, type: 3}
+    death: {fileID: 21300000, guid: 6454f08722acf1d468f06bbf89fc8dd7, type: 3}
+    attack: {fileID: 21300000, guid: cb9ab95d4ace1254199d3b9f1aabe332, type: 3}
+    ability: {fileID: 21300000, guid: b58d335868af45140a485f247540a287, type: 3}
+    ultimate: {fileID: 21300000, guid: 9def67486fa6abc4c921d13deb09c805, type: 3}
+    levelup: {fileID: 21300000, guid: dab61cfaf43d93144b8e0530ce20778e, type: 3}
+    recovery: {fileID: 21300000, guid: 3ae7e51b8ec563d408de10c7c822fb1a, type: 3}
+    resting: {fileID: 21300000, guid: b8f853c44179e24479236221152ee494, type: 3}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,7 +267,7 @@ Transform:
   m_GameObject: {fileID: 4419786423277181088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.005, y: 2.89, z: 0}
+  m_LocalPosition: {x: -0.005, y: 3.39, z: 0}
   m_LocalScale: {x: 0.45, y: 0.45, z: 0.45}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -322,12 +322,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a9886bf1871c7ad489003a3b8fa3a1bd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 157441a94098b354ca9176bd2c77aa0b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 10.24, y: 10.24}
+  m_Size: {x: 15.36, y: 15.36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -498,6 +498,38 @@ PrefabInstance:
     - target: {fileID: 6806760626858904305, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
       propertyPath: m_Name
       value: HeroCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

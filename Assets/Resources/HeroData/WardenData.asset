@@ -70,8 +70,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7397c42bdec509d4483f37be11299598, type: 2}
   positionPreference: 2
   heroPortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
-  detailArt: {fileID: 0}
-  heroCard: {fileID: 21300000, guid: 742aef587f2366948a531b015db27895, type: 3}
+  detailArt: {fileID: 21300000, guid: 584ff1ffb7e76f846a48baa730a532ee, type: 3}
+  heroCard: {fileID: 21300000, guid: 584ff1ffb7e76f846a48baa730a532ee, type: 3}
   spawnQuip:
   - The mines forged me for this
   levelupQuip:

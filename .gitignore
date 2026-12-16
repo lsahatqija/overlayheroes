@@ -96,6 +96,26 @@ crashlytics-build.properties
 !/Assets/Resources/Abilities/Hero/Cleric/Cleric-Sundering Light.asset.meta
 !/Assets/Resources/Abilities/Enemy/*/*.asset.meta
 
+# Preserve the GUIDs of the new Cursed Swamp enemy assets.
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/BogZombie.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/Drowner.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalHorror.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalMage.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalThrall.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/PlagueRat.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/RottingBehemoth.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/SwampHag.prefab.meta
+!/Assets/Resources/Prefabs/Enemies/CursedSwamp/ZombieBara.prefab.meta
+!/Assets/Resources/EnemyData/CursedSwamp/BogZombie.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/Drowner.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/FungalHorror.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/FungalMage.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/FungalThrall.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/PlagueRat.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/RottingBehemoth.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/SwampHag.asset.meta
+!/Assets/Resources/EnemyData/CursedSwamp/ZombieBara.asset.meta
+
 # The campaign catalog references this module asset and its script by GUID.
 !/Assets/Resources/Settings/ClickDamageModule.asset.meta
 !/Assets/Scripts/Managers/ClickDamageModuleAsset.cs.meta

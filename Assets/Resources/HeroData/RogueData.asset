@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 6
   HeroName: Velkann Hollowstep
-  logColor: {r: 0, g: 0, b: 0, a: 0}
+  logColor: {r: 0.3773585, g: 0.15927847, b: 0.033819854, a: 1}
   HeroTitle: The Black Vial
   baseStats:
     s_MaximumHealth: 75
@@ -71,8 +71,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5f348724b20c9ef408e9ca90ce4d1d31, type: 2}
   positionPreference: 6
   heroPortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-  detailArt: {fileID: 0}
-  heroCard: {fileID: 21300000, guid: 969be637f80573648a54af9e9e915a88, type: 3}
+  detailArt: {fileID: 21300000, guid: be27c5d5feb40f64a8236ad25d839bdb, type: 3}
+  heroCard: {fileID: 21300000, guid: be27c5d5feb40f64a8236ad25d839bdb, type: 3}
   spawnQuip:
   - In shadows, I strike
   levelupQuip:

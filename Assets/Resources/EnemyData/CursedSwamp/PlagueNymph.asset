@@ -14,11 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 25
   EnemyName: Plague Nymph
-  EnemyType: 1
+  logColor: {r: 0, g: 0, b: 0, a: 0}
+  EnemyType: 2
   baseStats:
     s_MaximumHealth: 1050
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
@@ -26,15 +29,16 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 0
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 2
     s_PhysicalResistance: 0
     s_ArcaneResistance: 25
     s_MiracleResistance: 50
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 85
-    s_ResistanceBleed: 50
+    s_ResistanceCurse: 60
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 80
+    s_ResistanceBleed: 20
     s_ItemDropChance: 1
   enemyAttributes:
     Vitality: 1
@@ -47,18 +51,20 @@ MonoBehaviour:
     Constitution: 1
     Luck: 1
   idealAllocation:
-    Vitality: 20
+    Vitality: 9
     Strength: 4
-    Dexterity: 16
-    Intelligence: 10
+    Dexterity: 17
+    Intelligence: 17
     Faith: 4
     Endurance: 14
-    Willpower: 24
+    Willpower: 27
     Constitution: 12
     Luck: 4
   abilities:
   - {fileID: 11400000, guid: ed75c9712583528a80b2c991996a508e, type: 2}
-  experienceReward: 750
+  - {fileID: 11400000, guid: f78d99a2198acd44c9ba3fe05434e507, type: 2}
+  essenceReward: 750
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 0300000000000000

@@ -19,8 +19,8 @@ MonoBehaviour:
     position3: 0
     position4: 0
     statePreference: 1
-    maximumTargets: 1
-    affectedNeighbors: 1
+    maximumTargets: 4
+    affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
     requireTargetable: 1
@@ -36,10 +36,10 @@ MonoBehaviour:
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
-    stamina: 12.5
+    stamina: 50
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 10
+    seconds: 15
   damage:
     enabled: 1
     amount: 5
@@ -78,7 +78,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Spore Burst
-  animation: 0
+  animation: 2
   power: 3
   scalingAttribute: 7
   scalingRank: 2

@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
+  m_Name: DemonMatron-Brooding
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
+  targeting:
+    side: 0
+    position1: 0
+    position2: 0
+    position3: 0
+    position4: 0
+    statePreference: 0
+    maximumTargets: 4
+    affectedNeighbors: 0
+    piercing: 0
+    requireAlive: 1
+    requireTargetable: 1
+    excludeOwner: 1
+    minimumHealthPercent: 0
+    maximumHealthPercent: 1
+  conditions:
+    minimumValidTargets: 1
+    minimumOwnerHealthPercent: 0
+    maximumOwnerHealthPercent: 1
+    minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
+    targetHealthStates: 0
+    requiredAllyHealthStates: 0
+  cost:
+    stamina: 10
+    requireFullStamina: 0
+  cooldownDefinition:
+    seconds: 30
+  damage:
+    enabled: 0
+    amount: 5
+    type: 3
+    canCritical: 1
+    canBeDodged: 1
+    bonusBelowTargetHealthPercent: 0
+    lowHealthMultiplier: 1
+  healing:
+    enabled: 0
+    amount: 10
+    canCritical: 1
+    canBeDodged: 1
+  staminaEffect:
+    enabled: 0
+    amount: 0
+    scaleWithAbility: 0
+  status:
+    enabled: 0
+    type: 0
+    buildup: 0
+    scaleBuildupWithAbility: 1
+    tickDamage: 0
+  timedModifiers:
+    enabled: 1
+    duration: 10
+    refreshGroup: 
+    modifiers:
+    - stat: 4
+      operation: 0
+      value: 1
+  casterRestoration:
+    health: 0
+    stamina: 0
+    healthFromDamage: 0
+    staminaFromDamage: 0
+  vfx:
+    prefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    lifetime: 2
+  abilityName: Brood Flare
+  animation: 0
+  power: 1
+  scalingAttribute: 7
+  scalingRank: 2
+  isUseable: 0
+  icon: {fileID: 0}

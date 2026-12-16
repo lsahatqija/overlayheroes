@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 1
   HeroName: Caldrin Solveil
-  logColor: {r: 0, g: 0, b: 0, a: 0}
+  logColor: {r: 0.36391956, g: 0.67899483, b: 0.8867924, a: 1}
   HeroTitle: Kirathean Dawnsinger
   baseStats:
     s_MaximumHealth: 50
@@ -71,8 +71,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4693ab810fd68fd43bea0ea2938204ff, type: 2}
   positionPreference: 13
   heroPortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-  detailArt: {fileID: 0}
-  heroCard: {fileID: 21300000, guid: 64e5c3ada435f904799c8f8dd502e8aa, type: 3}
+  detailArt: {fileID: 21300000, guid: 636bd323af132ef48a0f0ce4d3ce1122, type: 3}
+  heroCard: {fileID: 21300000, guid: aedfc15f0736eca4d80ebcfab540c516, type: 3}
   spawnQuip:
   - Every verse begins with a fight
   levelupQuip:

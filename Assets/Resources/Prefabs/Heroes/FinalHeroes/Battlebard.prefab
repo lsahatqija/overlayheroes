@@ -184,14 +184,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 96483686568330654}
   sprites:
-    idle: {fileID: 21300000, guid: 58e7979897b5f0543a8f9586bec9817b, type: 3}
-    death: {fileID: 21300000, guid: ecdb561952e6b1740b10d7bd0e9c89c9, type: 3}
-    attack: {fileID: 21300000, guid: 8f52fee280ff127419fc5b52814a7a63, type: 3}
-    ability: {fileID: 0}
-    ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: 83292e26578c83748a1f86a220aecf2e, type: 3}
-    recovery: {fileID: 0}
-    resting: {fileID: 0}
+    idle: {fileID: 21300000, guid: 96b9c67705a5ac544aa71da1e5f5e246, type: 3}
+    death: {fileID: 21300000, guid: b8f0c0d3d16d2184184fb34e48f31b89, type: 3}
+    attack: {fileID: 21300000, guid: 025628f7ffe349f4c8a32752b0183cf4, type: 3}
+    ability: {fileID: 21300000, guid: 636bd323af132ef48a0f0ce4d3ce1122, type: 3}
+    ultimate: {fileID: 21300000, guid: b8c96735e6d89b0449bae738a997b6b7, type: 3}
+    levelup: {fileID: 21300000, guid: aedfc15f0736eca4d80ebcfab540c516, type: 3}
+    recovery: {fileID: 21300000, guid: 564004cdd86ca6e4cb3dd84d3868c8f9, type: 3}
+    resting: {fileID: 21300000, guid: 4071c165fc1032f408b8c526fd4b3240, type: 3}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,7 +385,7 @@ SpriteRenderer:
   m_Size: {x: 15.359999, y: 15.359999}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &1369875441888792875
 PrefabInstance:
@@ -498,6 +498,38 @@ PrefabInstance:
     - target: {fileID: 6806760626858904305, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
       propertyPath: m_Name
       value: HeroCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7033467037750251171, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724932112570329895, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839011327614777752, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9153469498791405598, guid: 45b3f00b58413934ebaad6fa6aa8ee7c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

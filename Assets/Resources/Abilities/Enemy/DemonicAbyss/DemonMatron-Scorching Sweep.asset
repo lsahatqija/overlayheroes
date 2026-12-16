@@ -36,10 +36,10 @@ MonoBehaviour:
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
-    stamina: 20
+    stamina: 22
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 13
+    seconds: 16
   damage:
     enabled: 1
     amount: 7

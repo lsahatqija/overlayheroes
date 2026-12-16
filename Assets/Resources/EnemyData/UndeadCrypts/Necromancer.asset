@@ -15,7 +15,7 @@ MonoBehaviour:
   EnemyClass: 7
   EnemyName: Necromancer
   logColor: {r: 0, g: 0, b: 0, a: 0}
-  EnemyType: 1
+  EnemyType: 2
   baseStats:
     s_MaximumHealth: 600
     s_HealthRegeneration: 0

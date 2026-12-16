@@ -78,7 +78,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Overlord Bolt
-  animation: 0
+  animation: 2
   power: 1
   scalingAttribute: 4
   scalingRank: 2

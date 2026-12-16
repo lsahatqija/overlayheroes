@@ -63,8 +63,9 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 0ee30420366f5a5ab2e98f2a0a282d66, type: 2}
   - {fileID: 11400000, guid: 8ec25001fb865f1a8d9a4b20d945f242, type: 2}
+  - {fileID: 11400000, guid: 5db0087b34788484d96dd1b44aa89c90, type: 2}
   essenceReward: 500
   positionPreference: 2
   EnemyPortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
   DetailArt: {fileID: 0}
-  enemyTags: 08000000
+  enemyTags: 080000000a000000

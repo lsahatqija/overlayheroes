@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 5
   HeroName: Nythera Virelle
-  logColor: {r: 0, g: 0, b: 0, a: 0}
+  logColor: {r: 0.4343702, g: 0.6981132, b: 0.33259168, a: 1}
   HeroTitle: Sylvethine Guardian
   baseStats:
     s_MaximumHealth: 75
@@ -71,8 +71,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6a7bf65da765a6d45be6b5b53f698f0e, type: 2}
   positionPreference: 9
   heroPortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-  detailArt: {fileID: 0}
-  heroCard: {fileID: 21300000, guid: 7b0b1cc6378b7e94ebe1c36536e15f2d, type: 3}
+  detailArt: {fileID: 21300000, guid: 9def67486fa6abc4c921d13deb09c805, type: 3}
+  heroCard: {fileID: 21300000, guid: 9def67486fa6abc4c921d13deb09c805, type: 3}
   spawnQuip:
   - The forest watches through me
   levelupQuip:

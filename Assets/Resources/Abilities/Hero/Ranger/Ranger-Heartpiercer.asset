@@ -32,6 +32,7 @@ MonoBehaviour:
     minimumOwnerHealthPercent: 0
     maximumOwnerHealthPercent: 1
     minimumOwnerStaminaPercent: 0
+    requireAboveMinimumOwnerStamina: 0
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
@@ -54,19 +55,32 @@ MonoBehaviour:
     canBeDodged: 1
   staminaEffect:
     enabled: 0
+    amount: 0
+    scaleWithAbility: 0
   status:
     enabled: 1
     type: 4
     buildup: 10
+    scaleBuildupWithAbility: 1
     tickDamage: 0.1
+  timedModifiers:
+    enabled: 0
+    duration: 5
+    refreshGroup: 
+    modifiers: []
   casterRestoration:
+    health: 0
+    stamina: 0
     healthFromDamage: 0
+    staminaFromDamage: 0
   vfx:
     prefab: {fileID: 3440437423129685215, guid: f73ef999ae2ab8a4aaaa6008b3173df4, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Heartpierce
   animation: 0
+  power: 0
   scalingAttribute: 3
   scalingRank: 1
+  isUseable: 0
   icon: {fileID: 0}

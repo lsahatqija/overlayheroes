@@ -64,6 +64,15 @@ public enum EnemyClass
     PestilentCroaker = 26,
     HollowcapSentinel = 27,
     FungalFey = 28,
+    RottingBehemoth = 29,
+    BogZombie = 30,
+    Drowner = 31,
+    FungalHorror = 32,
+    FungalMage = 33,
+    FungalThrall = 34,
+    PlagueRat = 35,
+    SwampHag = 36,
+    ZombieBara = 37,
 }
 
 public enum EnemyRank
