@@ -59,7 +59,7 @@ MonoBehaviour:
     scaleWithAbility: 0
   status:
     enabled: 1
-    type: 1
+    type: 3
     buildup: 17
     scaleBuildupWithAbility: 1
     tickDamage: 0.4

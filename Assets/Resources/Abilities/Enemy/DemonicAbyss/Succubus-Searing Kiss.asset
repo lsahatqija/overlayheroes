@@ -36,10 +36,10 @@ MonoBehaviour:
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
-    stamina: 22.5
+    stamina: 27
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 11
+    seconds: 22
   damage:
     enabled: 1
     amount: 6
@@ -58,9 +58,9 @@ MonoBehaviour:
     amount: 0
     scaleWithAbility: 0
   status:
-    enabled: 0
-    type: 0
-    buildup: 0
+    enabled: 1
+    type: 3
+    buildup: 16
     scaleBuildupWithAbility: 1
     tickDamage: 0
   timedModifiers:
@@ -78,7 +78,7 @@ MonoBehaviour:
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
   abilityName: Searing Kiss
-  animation: 0
+  animation: 2
   power: 1
   scalingAttribute: 4
   scalingRank: 2

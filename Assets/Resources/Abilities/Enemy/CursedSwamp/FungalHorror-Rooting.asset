@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
-  m_Name: HollowcapSentinel-Cap Sweep
+  m_Name: FungalHorror-Rooting
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
   targeting:
     side: 2
@@ -19,7 +19,7 @@ MonoBehaviour:
     position3: 0
     position4: 0
     statePreference: 0
-    maximumTargets: 2
+    maximumTargets: 1
     affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
@@ -39,10 +39,10 @@ MonoBehaviour:
     stamina: 20
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 13
+    seconds: 22
   damage:
     enabled: 1
-    amount: 7
+    amount: 2
     type: 0
     canCritical: 1
     canBeDodged: 1
@@ -54,20 +54,23 @@ MonoBehaviour:
     canCritical: 1
     canBeDodged: 1
   staminaEffect:
-    enabled: 0
-    amount: 0
+    enabled: 1
+    amount: 80
     scaleWithAbility: 0
   status:
-    enabled: 1
+    enabled: 0
     type: 1
     buildup: 8
     scaleBuildupWithAbility: 1
     tickDamage: 0.4
   timedModifiers:
-    enabled: 0
+    enabled: 1
     duration: 5
     refreshGroup: 
-    modifiers: []
+    modifiers:
+    - stat: 3
+      operation: 2
+      value: 0
   casterRestoration:
     health: 0
     stamina: 0
@@ -77,8 +80,8 @@ MonoBehaviour:
     prefab: {fileID: 2868740758732539259, guid: 8b019e72cf61878429cc361f183cebdd, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
-  abilityName: Cap Sweep
-  animation: 0
+  abilityName: Rooting
+  animation: 1
   power: 0
   scalingAttribute: 2
   scalingRank: 2

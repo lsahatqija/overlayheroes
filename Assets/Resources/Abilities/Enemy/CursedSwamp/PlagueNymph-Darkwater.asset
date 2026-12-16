@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
-  m_Name: PlagueNymph-Blight Dart
+  m_Name: PlagueNymph-Darkwater
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
   targeting:
     side: 2
-    position1: 0
-    position2: 0
-    position3: 0
+    position1: 1
+    position2: 1
+    position3: 1
     position4: 0
     statePreference: 1
     maximumTargets: 1
     affectedNeighbors: 1
-    piercing: 0
+    piercing: 1
     requireAlive: 1
     requireTargetable: 1
     excludeOwner: 1
@@ -42,7 +42,7 @@ MonoBehaviour:
     seconds: 8
   damage:
     enabled: 1
-    amount: 8
+    amount: 11
     type: 3
     canCritical: 1
     canBeDodged: 1
@@ -60,7 +60,7 @@ MonoBehaviour:
   status:
     enabled: 1
     type: 1
-    buildup: 23
+    buildup: 14
     scaleBuildupWithAbility: 1
     tickDamage: 0.4
   timedModifiers:
@@ -77,8 +77,8 @@ MonoBehaviour:
     prefab: {fileID: 6979612770039270837, guid: acc306b2f65bc144588cba33ca871e02, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
-  abilityName: Blight Dart
-  animation: 0
+  abilityName: Darkwater
+  animation: 1
   power: 3
   scalingAttribute: 7
   scalingRank: 2

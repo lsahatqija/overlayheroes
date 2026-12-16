@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6043364e39686cd4eb23dbfe27e8b737, type: 3}
-  m_Name: HollowcapSentinel-Spore Eruption
+  m_Name: Drowner-Electric Burst
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.Ability
   targeting:
     side: 2
-    position1: 0
-    position2: 0
+    position1: 1
+    position2: 1
     position3: 0
     position4: 0
     statePreference: 0
-    maximumTargets: 4
+    maximumTargets: 2
     affectedNeighbors: 0
     piercing: 0
     requireAlive: 1
@@ -36,14 +36,14 @@ MonoBehaviour:
     targetHealthStates: 0
     requiredAllyHealthStates: 0
   cost:
-    stamina: 25
+    stamina: 30
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 15
+    seconds: 18
   damage:
     enabled: 1
-    amount: 5
-    type: 3
+    amount: 8
+    type: 2
     canCritical: 1
     canBeDodged: 1
     bonusBelowTargetHealthPercent: 0
@@ -54,33 +54,36 @@ MonoBehaviour:
     canCritical: 1
     canBeDodged: 1
   staminaEffect:
-    enabled: 0
-    amount: 0
+    enabled: 1
+    amount: 30
     scaleWithAbility: 0
   status:
-    enabled: 1
+    enabled: 0
     type: 1
-    buildup: 10
+    buildup: 8
     scaleBuildupWithAbility: 1
     tickDamage: 0.4
   timedModifiers:
     enabled: 0
     duration: 5
     refreshGroup: 
-    modifiers: []
+    modifiers:
+    - stat: 0
+      operation: 0
+      value: 0
   casterRestoration:
     health: 0
     stamina: 0
     healthFromDamage: 0
     staminaFromDamage: 0
   vfx:
-    prefab: {fileID: 4792314946727229683, guid: 3677769088793d943b99f11840144866, type: 3}
+    prefab: {fileID: 2868740758732539259, guid: 8b019e72cf61878429cc361f183cebdd, type: 3}
     offset: {x: 0, y: 1, z: 0}
     lifetime: 2
-  abilityName: Spore Eruption
+  abilityName: Electric Burst
   animation: 0
-  power: 3
-  scalingAttribute: 7
-  scalingRank: 1
+  power: 0
+  scalingAttribute: 5
+  scalingRank: 2
   isUseable: 0
   icon: {fileID: 0}

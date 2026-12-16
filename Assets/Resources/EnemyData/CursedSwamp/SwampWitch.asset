@@ -14,11 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 24
   EnemyName: Swamp Witch
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 1
   baseStats:
     s_MaximumHealth: 190
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
@@ -26,6 +29,7 @@ MonoBehaviour:
     s_CriticalDamageMultiplier: 1.5
     s_DodgeChance: 0.15
     s_ArcaneEfficiency: 1.5
+    s_HolyPower: 1
     s_MiracleEfficiency: 0
     s_AlchemyEfficiency: 1.5
     s_PhysicalResistance: 0
@@ -59,7 +63,8 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: d0fc0a6bffb75522ab7b97394f3d9a84, type: 2}
   - {fileID: 11400000, guid: 4e0947d0382f5cc49c1c29af3f50fa1f, type: 2}
-  experienceReward: 125
+  essenceReward: 300
   positionPreference: 3
   EnemyPortrait: {fileID: 21300000, guid: 6c83b006a215fc147aa96581806fe5c3, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 03000000

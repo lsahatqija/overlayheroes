@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba1eaba70692a8943b1dc47fa7cae3a5, type: 3}
+  m_Name: RottingBehemoth
+  m_EditorClassIdentifier: 
+  EnemyClass: 29
+  EnemyName: Rotting Behemoth
+  logColor: {r: 0, g: 0, b: 0, a: 0}
+  EnemyType: 3
+  baseStats:
+    s_MaximumHealth: 3500
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
+    s_MaximumStamina: 200
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 0
+    s_AttackDamage: 2
+    s_AttackSpeed: 0.5
+    s_CriticalChance: 0.1
+    s_CriticalDamageMultiplier: 1.5
+    s_DodgeChance: 0
+    s_ArcaneEfficiency: 0
+    s_HolyPower: 1
+    s_MiracleEfficiency: 0
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 40
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 0
+    s_ResistanceCurse: 100
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 40
+    s_ResistanceBleed: 100
+    s_ItemDropChance: 1
+  enemyAttributes:
+    Vitality: 1
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
+  idealAllocation:
+    Vitality: 25
+    Strength: 18
+    Dexterity: 10
+    Intelligence: 1
+    Faith: 1
+    Endurance: 23
+    Willpower: 10
+    Constitution: 13
+    Luck: 7
+  abilities:
+  - {fileID: 11400000, guid: 74b509d18ce34d19894269081e23303a, type: 2}
+  - {fileID: 11400000, guid: b8d89d648261bd7498cda96e21fb85fd, type: 2}
+  - {fileID: 11400000, guid: b8d89d648261bd7498cda96e21fb85fd, type: 2}
+  essenceReward: 125
+  positionPreference: 2
+  EnemyPortrait: {fileID: 21300000, guid: 2c259657327705b4d93b8029a4836acc, type: 3}
+  DetailArt: {fileID: 0}
+  enemyTags: 0600000005000000

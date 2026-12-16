@@ -21,7 +21,7 @@ MonoBehaviour:
     statePreference: 1
     maximumTargets: 1
     affectedNeighbors: 1
-    piercing: 0
+    piercing: 1
     requireAlive: 1
     requireTargetable: 1
     excludeOwner: 1
@@ -39,7 +39,7 @@ MonoBehaviour:
     stamina: 12.5
     requireFullStamina: 0
   cooldownDefinition:
-    seconds: 10
+    seconds: 15
   damage:
     enabled: 1
     amount: 6

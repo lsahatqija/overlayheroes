@@ -53,57 +53,64 @@ MonoBehaviour:
   m_BaseActorStats:
     s_MaximumHealth: 750
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
+    s_MaximumStamina: 100
+    s_StaminaRegeneration: 10
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
-    s_ArmorPenetration: 0
     s_AttackSpeed: 1
     s_CriticalChance: 0.2
     s_CriticalDamageMultiplier: 2
     s_DodgeChance: 0.15
-    s_MagicEfficiency: 1
-    s_HealingEfficiency: 1
-    s_MaximumStamina: 100
-    s_StaminaRegeneration: 10
-    s_BuffDuration: 60
-    s_PhysicalDamageResistance: 1
-    s_MagicDamageResistance: 1
-    s_HolyDamageResistance: 1
+    s_ArcaneEfficiency: 1
+    s_HolyPower: 1
+    s_MiracleEfficiency: 0
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 0
     s_ResistanceCurse: 1
     s_ResistanceFreeze: 1
     s_ResistancePoison: 1
-    s_ResistanceBurn: 1
-    s_ResistanceShock: 1
     s_ResistanceBleed: 1
     s_ItemDropChance: 1
   m_CurrentActorStats:
     s_MaximumHealth: 0
     s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 1
+    s_MaximumStamina: 0
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 0
-    s_ArmorPenetration: 0
     s_AttackSpeed: 0
     s_CriticalChance: 0
     s_CriticalDamageMultiplier: 0
     s_DodgeChance: 0
-    s_MagicEfficiency: 0
-    s_HealingEfficiency: 0
-    s_MaximumStamina: 0
-    s_StaminaRegeneration: 0
-    s_BuffDuration: 0
-    s_PhysicalDamageResistance: 0
-    s_MagicDamageResistance: 0
-    s_HolyDamageResistance: 0
+    s_ArcaneEfficiency: 1
+    s_HolyPower: 1
+    s_MiracleEfficiency: 0
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 0
     s_ResistanceCurse: 0
     s_ResistanceFreeze: 0
     s_ResistancePoison: 0
-    s_ResistanceBurn: 0
-    s_ResistanceShock: 0
     s_ResistanceBleed: 0
     s_ItemDropChance: 0
+  m_CurrentAttributes:
+    Vitality: 1
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
   PreventOneShot: 0
-  m_Targetable: 0
-  m_IsAlive: 0
-  m_HealthBar: {fileID: 8935663289835525941}
-  m_StaminaBar: {fileID: 418586821672694980}
-  xpValue: 100
+  ascendingDuration: 3
+  essenceValue: 100
   m_enemyData: {fileID: 11400000, guid: 8d68a0b71120efe42aa85a1c9c07d011, type: 2}
 --- !u!114 &3912685644719395411
 MonoBehaviour:
@@ -115,17 +122,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3912a6f999b944fbb160bd6cf86a51bf, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   animator: {fileID: 7507782900777872946}
   sprites:
     idle: {fileID: 21300000, guid: a718f09366a9d04419e6a52187f1be89, type: 3}
     death: {fileID: 21300000, guid: 136d52e940aada64d81713f4acf4988b, type: 3}
     attack: {fileID: 21300000, guid: cd294c51d5cbdce43b801532a9c69b3a, type: 3}
-    ability: {fileID: 0}
-    ultimate: {fileID: 0}
+    ability: {fileID: 21300000, guid: 45cb5516d13aa4e47be3d26e8a4ec328, type: 3}
+    ultimate: {fileID: 21300000, guid: cd5d7cc9e9013f840b2b13fe6310da54, type: 3}
     levelup: {fileID: 0}
-    recovery: {fileID: 0}
+    recovery: {fileID: 21300000, guid: cfdf2ab44d90fb148aea6f0f590c24dd, type: 3}
     resting: {fileID: 0}
 --- !u!114 &1084309490704328933
 MonoBehaviour:
@@ -286,6 +293,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5569358533681365708
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -304,6 +312,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -325,9 +335,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a718f09366a9d04419e6a52187f1be89, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -337,7 +349,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &7361922443985008027
 PrefabInstance:
@@ -347,6 +358,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1808798287249788687}
     m_Modifications:
+    - target: {fileID: 4518921552034126095, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518921552034126095, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5178312155059104423, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -355,11 +374,27 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6555761697105379237, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6555761697105379237, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6717829073005533143, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6717829073005533143, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7695096721474680324, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7695096721474680324, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -443,6 +478,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8440247755524788934, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8440247755524788934, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8642072648698799471, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
       propertyPath: m_Name
       value: EnemyCanvas
@@ -452,30 +495,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
---- !u!114 &418586821672694980 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7198391620210147679, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
-  m_PrefabInstance: {fileID: 7361922443985008027}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &731660693754320519 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7786069492263822108, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
   m_PrefabInstance: {fileID: 7361922443985008027}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8935663289835525941 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1885626286980113070, guid: 59e8713a94f6edf48aa05d263380feda, type: 3}
-  m_PrefabInstance: {fileID: 7361922443985008027}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

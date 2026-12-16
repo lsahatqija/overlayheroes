@@ -14,27 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 26
   EnemyName: Pestilent Croaker
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 2
   baseStats:
-    s_MaximumHealth: 1100
+    s_MaximumHealth: 1250
+    s_HealthRegeneration: 0
     s_HealthRegenerationMultiplier: 0
     s_MaximumStamina: 100
+    s_StaminaRegeneration: 0
     s_StaminaRegenerationMultiplier: 1
     s_AttackDamage: 1
     s_AttackSpeed: 1
     s_CriticalChance: 0.1
     s_CriticalDamageMultiplier: 1.5
-    s_DodgeChance: 0.15
+    s_DodgeChance: 0.05
     s_ArcaneEfficiency: 0
+    s_HolyPower: 0
     s_MiracleEfficiency: 0
-    s_AlchemyEfficiency: 2
-    s_PhysicalResistance: 35
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 60
     s_ArcaneResistance: 0
-    s_MiracleResistance: 50
-    s_ResistanceCurse: 1
-    s_ResistanceFreeze: 1
-    s_ResistancePoison: 85
-    s_ResistanceBleed: 1
+    s_MiracleResistance: 0
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 120
+    s_ResistanceBleed: 0
     s_ItemDropChance: 1
   enemyAttributes:
     Vitality: 1
@@ -59,7 +63,8 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 0f2b5f1608a75f489b89bdbf8ca4be05, type: 2}
   - {fileID: 11400000, guid: 18ab50e59b4b547689d218b999151819, type: 2}
-  experienceReward: 1000
+  essenceReward: 1000
   positionPreference: 5
   EnemyPortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
+  DetailArt: {fileID: 0}
   enemyTags: 02000000
