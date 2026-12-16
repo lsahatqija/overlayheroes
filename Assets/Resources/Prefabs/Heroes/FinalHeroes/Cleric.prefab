@@ -184,14 +184,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 96483686568330654}
   sprites:
-    idle: {fileID: 21300000, guid: bd02de4c677e75a41baaa36412187749, type: 3}
+    idle: {fileID: 21300000, guid: 7679166da3e4f32429096c738b567cf8, type: 3}
     death: {fileID: 21300000, guid: 84e7be9d7e4c7924a9cdee4ec697c044, type: 3}
-    attack: {fileID: 21300000, guid: 932ae4de188ace640a8c4a253bcd7bab, type: 3}
-    ability: {fileID: 0}
-    ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: 685d17583efcb5d4c9f5574f1ef0a196, type: 3}
-    recovery: {fileID: 0}
-    resting: {fileID: 0}
+    attack: {fileID: -508897048304624218, guid: 932ae4de188ace640a8c4a253bcd7bab, type: 3}
+    ability: {fileID: 21300000, guid: e292ec476427b7b4ab4222114ecdee6f, type: 3}
+    ultimate: {fileID: -508897048304624218, guid: 932ae4de188ace640a8c4a253bcd7bab, type: 3}
+    levelup: {fileID: 3508989008431216204, guid: 673d71711bcf6e148bbe479ffc9ee0a4, type: 3}
+    recovery: {fileID: 21300000, guid: c72a3e5c42e352347a273f0924e8e398, type: 3}
+    resting: {fileID: 21300000, guid: 258b108f76b702744a4964ca676047c3, type: 3}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377,15 +377,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bd02de4c677e75a41baaa36412187749, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7679166da3e4f32429096c738b567cf8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 15.359999, y: 15.359999}
+  m_Size: {x: 15.36, y: 15.36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!1001 &1369875441888792875
 PrefabInstance:

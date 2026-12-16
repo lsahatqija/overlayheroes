@@ -187,11 +187,11 @@ MonoBehaviour:
     idle: {fileID: 21300000, guid: 02d199da1fe17c1499fbb29f254aeba8, type: 3}
     death: {fileID: 21300000, guid: 95fbef908a9e35843ace9ae4b71b7cef, type: 3}
     attack: {fileID: 21300000, guid: 358d1af0ac4c6ac42a5950f58aa62c84, type: 3}
-    ability: {fileID: 21300000, guid: 9cca52bd4a16cf64c8843948c2839b8e, type: 3}
-    ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: da0ed5c9d6c3dee4ea43ad40dce6415c, type: 3}
-    recovery: {fileID: 0}
-    resting: {fileID: 0}
+    ability: {fileID: 21300000, guid: 358d1af0ac4c6ac42a5950f58aa62c84, type: 3}
+    ultimate: {fileID: 21300000, guid: fce1e77af42bce743a6edd0ac615fb12, type: 3}
+    levelup: {fileID: 21300000, guid: e9ece312d8914c74bbd3a4974a292007, type: 3}
+    recovery: {fileID: 21300000, guid: c02782fe58440f8439aa4111499aea4a, type: 3}
+    resting: {fileID: 21300000, guid: 9607095c2b55bfd4fad5b9c2818b0f77, type: 3}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,7 +322,7 @@ Transform:
   m_GameObject: {fileID: 4419786423277181088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.006, y: 3.21, z: 0}
+  m_LocalPosition: {x: -0.006, y: 3.3, z: 0}
   m_LocalScale: {x: 0.45, y: 0.45, z: 0.45}
   m_ConstrainProportionsScale: 1
   m_Children: []

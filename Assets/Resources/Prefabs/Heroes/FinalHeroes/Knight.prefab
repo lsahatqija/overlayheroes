@@ -186,12 +186,12 @@ MonoBehaviour:
   sprites:
     idle: {fileID: 21300000, guid: 437415e3d1fa592449e872126ba0bd9b, type: 3}
     death: {fileID: 21300000, guid: 45d15bf2c17269a4cbd87ab295d9368b, type: 3}
-    attack: {fileID: 21300000, guid: 3cd46de36c82ab54e952d7d0eaabca00, type: 3}
-    ability: {fileID: 21300000, guid: 87473144930563b46b4874fafb81e9e1, type: 3}
-    ultimate: {fileID: 0}
-    levelup: {fileID: 21300000, guid: 2146d8459de7f2e40b8c761e2003ec06, type: 3}
-    recovery: {fileID: 0}
-    resting: {fileID: 0}
+    attack: {fileID: 21300000, guid: 4f1bac96ff511d44497f4e95539797cf, type: 3}
+    ability: {fileID: 21300000, guid: 159ad0a68e84a4a40999ca3fa52c067c, type: 3}
+    ultimate: {fileID: 21300000, guid: 3df00903d48817c40a6a0d54020918e3, type: 3}
+    levelup: {fileID: 4590325832194899130, guid: 8daaa0e60158b734e9eefb2fc8a3aed3, type: 3}
+    recovery: {fileID: 21300000, guid: 1914049b02057744dbc14e025db54bc4, type: 3}
+    resting: {fileID: 21300000, guid: dd0a9bf57c0651f44acfbec156c55900, type: 3}
 --- !u!114 &6657935806017373384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,8 +322,8 @@ Transform:
   m_GameObject: {fileID: 4419786423277181088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.06, y: 3.03, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalPosition: {x: 0.06, y: 3.33, z: 0}
+  m_LocalScale: {x: 0.45000002, y: 0.45000002, z: 0.45000002}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3915908889296584256}
