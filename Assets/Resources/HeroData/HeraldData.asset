@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HeroClass: 3
   HeroName: Mavros Thren
-  logColor: {r: 0, g: 0, b: 0, a: 0}
+  logColor: {r: 0.46431112, g: 0.8867924, b: 0.873273, a: 1}
   HeroTitle: Scythebound of Varoshen
   baseStats:
     s_MaximumHealth: 50
@@ -70,9 +70,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3cc841becbbc51642b80a93dbb35aa34, type: 2}
   - {fileID: 11400000, guid: 38c93cf34be9b2b449493a7d511e152f, type: 2}
   positionPreference: 6
-  heroPortrait: {fileID: 21300000, guid: 45c90ba3f5d531e4da4cecd5425625e6, type: 3}
-  detailArt: {fileID: 21300000, guid: 681832c05e8983d4f8227050eb8bd678, type: 3}
-  heroCard: {fileID: 21300000, guid: 681832c05e8983d4f8227050eb8bd678, type: 3}
+  heroPortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+  detailArt: {fileID: 21300000, guid: 3364e927911f4e746b2afe25b9aee99d, type: 3}
+  heroCard: {fileID: 21300000, guid: 3364e927911f4e746b2afe25b9aee99d, type: 3}
   spawnQuip:
   - Souls, heed my lantern
   levelupQuip:
