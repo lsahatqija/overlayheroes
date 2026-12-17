@@ -266,7 +266,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         if (!hero.CanLevelUp)
             return string.Empty;
         AttributeList attribute = choice == AttributeList.None ? LevelingService.Recommend(hero) : choice;
-        var before = new System.Collections.Generic.List<(string Name, string Value, string Help)>(
+        var before = new System.Collections.Generic.List<(string Name, string Value, string Help, string Icon)>(
             StatDisplay.Rows(hero.GetCurrentStats()));
         var lines = new System.Collections.Generic.List<string> { StatDisplay.AttributeHelp(attribute) };
         int index = 0;

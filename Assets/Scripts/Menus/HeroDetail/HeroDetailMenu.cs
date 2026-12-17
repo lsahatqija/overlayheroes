@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System;
@@ -20,6 +19,7 @@ public class HeroDetailMenu : Menu
         heroClass = m_root.Q<Label>("heroClass"); heroName = m_root.Q<Label>("heroName");
         heroTitle = m_root.Q<Label>("heroTitle"); heroPortrait = m_root.Q("heroPortrait");
         attributes = m_root.Q("attributes"); stats = m_root.Q("stats"); abilities = m_root.Q("abilities");
+        ActorDetailDisplay.BindTabs(m_root);
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         inspectSubscription = RuntimeEvents.HeroInspect.Subscribe(OpenHero);
         ToolkitView.SetOpen(m_root, false);
@@ -53,40 +53,12 @@ public class HeroDetailMenu : Menu
             SetHeroAttributes(hero.GetAttributes());
             SetHeroStats(hero.GetCurrentStats());
         }
-        SetAbilities(data.abilities);
+        ActorDetailDisplay.ShowAbilities(abilities, data.abilities);
     }
 
     void SetHeroAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
 
     void SetHeroStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
-
-        void SetAbilities(List<Ability> values)
-    {
-        abilities.Clear();
-        foreach (Ability ability in values)
-        {
-            VisualElement row = new VisualElement(); row.AddToClassList("hero-ability");
-            VisualElement icon = new VisualElement(); icon.AddToClassList("ability-icon"); ToolkitView.SetSprite(icon, ability.icon);
-            string effect = ability.damage.enabled ? $"{ability.damage.type} {ability.damage.amount}"
-                : ability.healing.enabled ? $"Heal {ability.healing.amount}" : ability.status.type.ToString();
-            if (ability.timedModifiers.enabled)
-            {
-                string modifiers = ability.timedModifiers.Describe();
-                effect = ability.damage.enabled || ability.healing.enabled ? $"{effect}\n{modifiers}" : modifiers;
-            }
-            row.Add(icon);
-            bool scalesWithAttribute = ability.scalingAttribute != AttributeList.None && ability.scalingRank != AbilityScalingRank.None;
-            string scaling = ability.timedModifiers.enabled && !ability.damage.enabled && !ability.healing.enabled
-                ? "" : $"\n{ability.power} Power{(scalesWithAttribute ? $" + {ability.scalingAttribute} ({ability.scalingRank})" : "")}";
-            row.Add(new Label($"{ability.abilityName}\n{effect}{scaling}"));
-            abilities.Add(row);
-        }
-    }
-
-    static void Add(VisualElement parent, params string[] values)
-    {
-        foreach (string value in values) { Label label = new Label(value); label.AddToClassList("stat"); parent.Add(label); }
-    }
 
     void OpenHeroLeveledUp(Hero hero)
     {
