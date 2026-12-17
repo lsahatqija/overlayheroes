@@ -34,6 +34,7 @@ public class GameSettings : MonoBehaviour
             return false;
 
         gameSettings = Instantiate(defaults);
+        gameSettings.ShowStartup = PlayerPrefs.GetInt(nameof(GameSettingsSO.ShowStartup), gameSettings.ShowStartup ? 1 : 0) != 0;
         CurrentDialogueMode = gameSettings.Dialogue = (DialogueMode)Mathf.Clamp(PlayerPrefs.GetInt(nameof(DialogueMode), (int)gameSettings.Dialogue), 0, 2);
         int saved = PlayerPrefs.GetInt(LevelingPreference, (int)gameSettings.Leveling);
         if (saved >= (int)LevelingMethod.Manual && saved <= (int)LevelingMethod.Automatic)
@@ -140,6 +141,14 @@ public class GameSettings : MonoBehaviour
         if (gameSettings == null) return;
         gameSettings.AFKMode = enabled;
         gameSettings.SaveSettings();
+    }
+
+    public void SetShowStartup(bool enabled)
+    {
+        if (gameSettings == null) return;
+        gameSettings.ShowStartup = enabled;
+        PlayerPrefs.SetInt(nameof(GameSettingsSO.ShowStartup), enabled ? 1 : 0);
+        PlayerPrefs.Save();
     }
 
     public static DialogueMode CurrentDialogueMode { get; private set; } = DialogueMode.Full;

@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement name="startupLogo" picking-mode="Ignore" style="flex-grow: 1; align-items: center; justify-content: center;">
+    <ui:VisualElement name="logo" picking-mode="Ignore" style="width: 80%; max-width: 500px; height: 70%; max-height: 900px; background-size: contain; background-position: center; background-repeat: no-repeat;" />
+  </ui:VisualElement>
+</ui:UXML>

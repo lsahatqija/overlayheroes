@@ -19,6 +19,7 @@ public class GameSettingsSO : ScriptableObject
     [Range(PartySpacingMin, PartySpacingMax)] public float PartySpacing = 13.15f;
     public float Volume = 1f;
     public bool AFKMode = false;
+    public bool ShowStartup = true;
     public DialogueMode Dialogue = DialogueMode.Full;
 
     public LevelingMethod Leveling = LevelingMethod.Manual;

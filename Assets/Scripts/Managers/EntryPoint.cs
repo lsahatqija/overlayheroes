@@ -39,6 +39,9 @@ namespace OverlayHeroes.Runtime
             // Let the independently mounted scene views finish binding before opening gameplay.
             yield return null;
             Retry();
+
+            if (failurePanel == null && settings?.gameSettings?.ShowStartup == true)
+                yield return StartupLogo.Play(this);
         }
 
         internal void Retry() => TryStart(RuntimeAssets.Catalog);

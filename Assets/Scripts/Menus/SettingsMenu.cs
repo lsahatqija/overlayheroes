@@ -71,6 +71,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         });
         m_volumeSlider.RegisterValueChangedCallback(evt => SetVolume(evt.newValue));
         m_root.Q<Toggle>("afkMode").RegisterValueChangedCallback(evt => m_GameSettings.SetAfkMode(evt.newValue));
+        m_root.Q<Toggle>("showStartup").RegisterValueChangedCallback(evt => m_GameSettings.SetShowStartup(evt.newValue));
         var dialogue = m_root.Q<DropdownField>("showDialogue");
         dialogue.choices = new System.Collections.Generic.List<string> { "Off", "Quips", "Full" };
         dialogue.RegisterValueChangedCallback(_ => m_GameSettings.SetDialogueMode((DialogueMode)dialogue.index));
@@ -115,6 +116,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_volumeSlider.SetValueWithoutNotify(m_GameSettings.gameSettings.Volume);
         m_volumeValue.text = $"{m_volumeSlider.value * 100f:F0}%";
         m_root.Q<Toggle>("afkMode").value = m_GameSettings.gameSettings.AFKMode;
+        m_root.Q<Toggle>("showStartup").SetValueWithoutNotify(m_GameSettings.gameSettings.ShowStartup);
         m_root.Q<DropdownField>("showDialogue").index = (int)m_GameSettings.gameSettings.Dialogue;
         m_root.Q<DropdownField>("language").value = m_GameSettings.gameSettings.Language.ToString();
     }

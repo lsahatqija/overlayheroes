@@ -17,6 +17,7 @@
           <ui:VisualElement class="setting-row"><ui:Label text="PARTY HEIGHT" class="setting-label" /><ui:Slider name="partyHeight" low-value="-10" high-value="10" class="rpg-slider" /><ui:Label name="partyHeightValue" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="PARTY SPACING" class="setting-label" /><ui:Slider name="partySpacing" low-value="0" high-value="20" class="rpg-slider" /><ui:Label name="partySpacingValue" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="Show Startup" class="setting-label" /><ui:Toggle name="showStartup" class="rpg-toggle" /></ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="LEVELING" class="setting-label" /><ui:DropdownField name="leveling" class="rpg-dropdown" /></ui:VisualElement>
