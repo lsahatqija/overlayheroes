@@ -18,6 +18,7 @@
           <ui:VisualElement class="setting-row"><ui:Label text="LEVELING" class="setting-label" /><ui:DropdownField name="leveling" class="rpg-dropdown" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="LANGUAGE" class="setting-label" /><ui:DropdownField name="language" class="rpg-dropdown" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:DropdownField name="showDialogue" class="rpg-dropdown" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="MENU PLACEMENT" class="setting-label" /><ui:DropdownField name="menuPlacement" class="rpg-dropdown" /></ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement name="quitConfirmation" class="quit-confirmation rpg-panel is-hidden">

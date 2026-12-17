@@ -72,6 +72,7 @@ namespace OverlayHeroes.Runtime
         public static readonly Signal<float> CharacterSizeChanged = new Signal<float>();
         public static readonly Signal<float> CharacterSpacingChanged = new Signal<float>();
         public static readonly Signal<Unit> SettingsReady = new Signal<Unit>();
+        internal static readonly Signal<MenuPlacement> MenuPlacementChanged = new Signal<MenuPlacement>();
         public static readonly Signal<DialogueMode> DialogueModeChanged = new Signal<DialogueMode>();
     }
 }

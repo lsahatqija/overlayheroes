@@ -79,6 +79,10 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         DropdownField leveling = m_root.Q<DropdownField>("leveling");
         leveling.choices = new System.Collections.Generic.List<string> { "Manual", "Semi-automatic", "Automatic" };
         leveling.RegisterValueChangedCallback(_ => m_GameSettings.SetLevelingMethod((LevelingMethod)leveling.index));
+        DropdownField menuPlacement = m_root.Q<DropdownField>("menuPlacement");
+        menuPlacement.choices = Enum.GetNames(typeof(MenuPlacement)).ToList();
+        menuPlacement.SetValueWithoutNotify(GameSettings.CurrentMenuPlacement.ToString());
+        menuPlacement.RegisterValueChangedCallback(_ => GameSettings.SetMenuPlacement((MenuPlacement)menuPlacement.index));
         settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
     }

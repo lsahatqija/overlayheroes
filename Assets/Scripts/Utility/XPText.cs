@@ -10,6 +10,7 @@ public class XPText : MonoBehaviour<EconomyManager>
 {
     EconomyManager m_EconomyManager;
     Label m_xpText;
+    System.IDisposable menuPlacementSubscription;
 
     protected override void Init(EconomyManager economyManager)
     {
@@ -21,6 +22,10 @@ public class XPText : MonoBehaviour<EconomyManager>
     {
         m_EconomyManager.Essence.OnValueChanged += UpdateText;
         VisualElement hud = ToolkitView.Mount(this, "Hud", 101f);
+        VisualElement controls = hud.Q("root");
+        controls.EnableInClassList("hud-controls-top", GameSettings.CurrentMenuPlacement == MenuPlacement.Top);
+        menuPlacementSubscription = RuntimeEvents.MenuPlacementChanged.Subscribe(
+            placement => controls.EnableInClassList("hud-controls-top", placement == MenuPlacement.Top));
         m_xpText = hud.Q<Label>("essence");
         hud.Q<Button>("inventoryButton").SetEnabled(false);
         BindMenuButtons(hud);
@@ -53,6 +58,7 @@ public class XPText : MonoBehaviour<EconomyManager>
 
     void OnDestroy()
     {
+        menuPlacementSubscription?.Dispose();
         if (m_EconomyManager != null) m_EconomyManager.Essence.OnValueChanged -= UpdateText;
     }
 }

@@ -4,6 +4,8 @@ using UnityEngine;
 namespace OverlayHeroes.Runtime
 {
 
+internal enum MenuPlacement { Bottom, Top }
+
 [Service]
 public class GameSettings : MonoBehaviour
 {
@@ -11,6 +13,18 @@ public class GameSettings : MonoBehaviour
     private HeroSpawnPositionService heroPositions;
     private EnemySpawnPositionService enemyPositions;
     public GameSettingsSO gameSettings { get; private set; }
+
+    internal static MenuPlacement CurrentMenuPlacement =>
+        PlayerPrefs.GetInt(nameof(MenuPlacement)) == (int)MenuPlacement.Top
+            ? MenuPlacement.Top
+            : MenuPlacement.Bottom;
+
+    internal static void SetMenuPlacement(MenuPlacement placement)
+    {
+        PlayerPrefs.SetInt(nameof(MenuPlacement), (int)placement);
+        PlayerPrefs.Save();
+        RuntimeEvents.MenuPlacementChanged.Publish(placement);
+    }
 
     internal bool TryInitialize(GameSettingsSO defaults)
     {

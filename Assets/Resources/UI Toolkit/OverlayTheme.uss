@@ -1481,6 +1481,11 @@
     align-items: center;
 }
 
+.hud-controls-top {
+    top: 2px;
+    bottom: auto;
+}
+
 .hud-button,
 .essence-hud {
     width: 42px;
@@ -1572,6 +1577,11 @@
 
 .essence-hud:hover > .essence-tooltip {
     display: flex;
+}
+
+.hud-controls-top .essence-tooltip {
+    top: 42px;
+    bottom: auto;
 }
 
 .unity-text-element {
