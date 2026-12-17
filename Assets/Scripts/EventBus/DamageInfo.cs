@@ -13,6 +13,7 @@ public class DamageInfo
     public DamageType DamageType; // Physical, Fire, Poison, etc.
     public bool CanBeDodged;
     internal bool FixedAmount;
+    internal float MinimumAmount;
     internal Ability Ability;
     internal StatusEffectInfo StatusEffect;
 

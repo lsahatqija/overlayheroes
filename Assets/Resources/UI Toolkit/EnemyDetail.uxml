@@ -8,18 +8,22 @@
       </ui:VisualElement>
       <ui:VisualElement class="detail-page detail-right">
         <ui:Button name="closeButton" tooltip="Close" class="close-button" />
+        <ui:VisualElement class="actor-detail-tabs">
+          <ui:Button name="abilitiesTab" tooltip="Abilities" class="actor-detail-tab actor-detail-tab-abilities" />
+          <ui:Button name="attributesTab" tooltip="Attributes" class="actor-detail-tab actor-detail-tab-attributes" />
+          <ui:Button name="statsTab" tooltip="Stats" class="actor-detail-tab actor-detail-tab-stats" />
+        </ui:VisualElement>
         <ui:Label name="enemyRank" class="rpg-heading" />
         <ui:Label name="enemyTags" class="rpg-subtitle" />
         <ui:VisualElement class="rule" />
-        <ui:ScrollView class="detail-scroll">
-          <ui:Label text="ABILITIES" class="rpg-heading" />
+        <ui:ScrollView name="abilitiesPage" class="detail-scroll">
           <ui:VisualElement name="abilities" />
-          <ui:VisualElement class="rule" />
-          <ui:Label text="ATTRIBUTES" class="rpg-heading" />
-          <ui:VisualElement name="attributes" class="stats-grid" />
-          <ui:VisualElement class="rule" />
-          <ui:Label text="STATS" class="rpg-heading" />
-          <ui:VisualElement name="stats" class="stats-grid" />
+        </ui:ScrollView>
+        <ui:ScrollView name="attributesPage" class="detail-scroll is-hidden">
+          <ui:VisualElement name="attributes" />
+        </ui:ScrollView>
+        <ui:ScrollView name="statsPage" class="detail-scroll is-hidden">
+          <ui:VisualElement name="stats" />
         </ui:ScrollView>
       </ui:VisualElement>
     </ui:VisualElement>

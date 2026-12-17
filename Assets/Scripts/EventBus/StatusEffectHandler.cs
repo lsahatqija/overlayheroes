@@ -272,7 +272,12 @@ public class StatusEffectHandler : MonoBehaviour
     }
     private void BleedTick(StatusEffectInfo effect)
     {
-        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, self.GetCombatantState().Health * effect.Magnitude * .01f, 0f, 1f, DamageType.Bleed, false) { StatusEffect = effect });
+        float damage = self.GetCombatantState().Health * effect.Magnitude * .01f;
+        self.TakeDamage(new DamageInfo(effect.Caster, effect.Target, damage, 0f, 1f, DamageType.Bleed, false)
+        {
+            StatusEffect = effect,
+            MinimumAmount = 1f
+        });
     }
     private void AddModifier(StatusEffectInfo effect, CombatStat stat, float multiplier)
     {

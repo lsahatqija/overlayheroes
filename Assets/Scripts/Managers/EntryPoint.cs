@@ -39,6 +39,9 @@ namespace OverlayHeroes.Runtime
             // Let the independently mounted scene views finish binding before opening gameplay.
             yield return null;
             Retry();
+
+            if (failurePanel == null && settings?.gameSettings?.ShowStartup == true)
+                yield return StartupLogo.Play(this);
         }
 
         internal void Retry() => TryStart(RuntimeAssets.Catalog);
@@ -104,6 +107,7 @@ namespace OverlayHeroes.Runtime
             if (recruiter.RecruitCatalog == null)
                 return Fail("Recruitment content could not be loaded.", out error);
 
+            settings.BindPartyPositions(heroPositions, enemyPositions);
             heroes = gameObject.AddComponent<HeroManager, GameSettings, HeroSpawnPositionService>(settings, heroPositions);
             enemies = gameObject.AddComponent<EnemyManager, GameSettings, EnemySpawnPositionService>(settings, enemyPositions);
             Service.AddFor(Clients.InScene, heroes, this);

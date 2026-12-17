@@ -1,14 +1,20 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="actor-hud" picking-mode="Position">
-    <ui:Button name="menuButton" tooltip="Hero actions" class="hero-menu-button hero-menu-icon" />
-    <ui:VisualElement name="actions" class="actor-actions row is-hidden">
-      <ui:VisualElement name="levelUpControl" class="level-up-control">
-        <ui:Label name="levelCost" class="actor-cost is-hidden" />
-        <ui:Button name="levelUp" tooltip="Level up hero" class="round-action level-up-icon" />
+  <ui:VisualElement name="root" class="actor-hud" picking-mode="Ignore">
+    <ui:VisualElement class="hero-action-row row" picking-mode="Ignore">
+      <ui:Button name="menuButton" tooltip="Hero actions" class="round-action hero-menu-button" picking-mode="Ignore" />
+      <ui:VisualElement name="actions" class="actor-actions row is-hidden" picking-mode="Ignore">
+        <ui:VisualElement name="levelUpControl" class="level-up-control" picking-mode="Ignore">
+          <ui:Label name="levelCost" class="actor-cost is-hidden" picking-mode="Ignore" />
+          <ui:Button name="levelUp" tooltip="Level up hero" class="round-action level-up-icon" />
+        </ui:VisualElement>
+        <ui:Button name="inspect" class="round-action inventory-action">
+          <ui:Label text="Info" class="actor-action-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="dismiss" class="round-action dismiss-action">
+          <ui:Label text="Dismiss?" class="actor-action-label" picking-mode="Ignore" />
+        </ui:Button>
       </ui:VisualElement>
-      <ui:Button name="inspect" tooltip="Hero inventory and details" class="round-action inventory-action" />
-      <ui:Button name="dismiss" tooltip="Dismiss hero" class="round-action dismiss-action" />
     </ui:VisualElement>
     <ui:VisualElement name="dismissConfirmation" class="dismiss-confirmation rpg-panel is-hidden">
       <ui:Label text="Dismiss this hero?" class="dismiss-prompt" />

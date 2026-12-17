@@ -7,6 +7,9 @@ namespace OverlayHeroes.Runtime
 {
     public static class LevelingService
     {
+        private const int MaxHeroLevelCostMultiplier = 4;
+        private const int HeroLevelAtMaxCostMultiplier = 10;
+
         internal static (Attributes Attributes, ActorStats Stats, BigInteger NextCost) CalculateHero(HeroData data, int level,
             Attributes current = null, int currentLevel = 1, AttributeList choice = AttributeList.None)
         {
@@ -16,7 +19,11 @@ namespace OverlayHeroes.Runtime
                 throw new ArgumentOutOfRangeException(nameof(level));
 
             Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level, current, currentLevel, choice);
-            return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level), ActorProgression.Cost(level));
+            const int rampSteps = HeroLevelAtMaxCostMultiplier - 1;
+            int steps = Math.Min(level - 1, rampSteps);
+            int multiplierNumerator = rampSteps + steps * (MaxHeroLevelCostMultiplier - 1);
+            BigInteger nextCost = ActorProgression.Cost(level) * multiplierNumerator / rampSteps;
+            return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level), nextCost);
         }
 
         internal static (Attributes Attributes, ActorStats Stats, BigInteger Reward) CalculateEnemy(EnemyData data, int level, float difficulty)

@@ -29,6 +29,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     [SerializeField] TextMeshProUGUI m_xpText;
     IDisposable enemyDefeatedSubscription;
     IDisposable characterSizeSubscription;
+    IDisposable characterSpacingSubscription;
 
     protected override void Init(GameSettings gameSettings, HeroSpawnPositionService spawnPositionService)
     {
@@ -45,8 +46,10 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
         enemyDefeatedSubscription?.Dispose();
         characterSizeSubscription?.Dispose();
+        characterSpacingSubscription?.Dispose();
         enemyDefeatedSubscription = CombatEvents.EnemyDefeated.Subscribe(SetKillQuip);
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeHeroes);
+        characterSpacingSubscription = RuntimeEvents.CharacterSpacingChanged.Subscribe(_ => MovePartyToSlots());
 
         StartCoroutine(ResetAbilityToken());
 
@@ -59,6 +62,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         enemyDefeatedSubscription?.Dispose();
         characterSizeSubscription?.Dispose();
+        characterSpacingSubscription?.Dispose();
     }
 
     private void OnDisable()
@@ -255,6 +259,11 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             }
         }
 
+        MovePartyToSlots();
+    }
+
+    void MovePartyToSlots()
+    {
         // Assign every slot before the movement coroutine reads them.
         for (int i = 0; i < party.Count; i++)
             party[i].currentPosition = i;

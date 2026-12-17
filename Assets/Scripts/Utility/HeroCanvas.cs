@@ -24,11 +24,14 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     VisualElement m_FreezeBar, m_FreezeFill;
     VisualElement m_BleedBar, m_BleedFill;
     VisualElement m_Root;
+    ActorModifierGrid m_Modifiers;
 
     private void Start()
     {
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
+        ToolkitView.SetHierarchyPicking(m_Root, false);
+        m_Modifiers = new ActorModifierGrid(root.Q("modifiers"));
         levelText = root.Q<Label>("level");
         quipText = root.Q<Label>("quip");
         m_HealthFill = root.Q("healthFill");
@@ -50,6 +53,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
 
     void LateUpdate()
     {
+        m_Modifiers.Update(m_Hero.GetCombatantState());
         ToolkitView.PositionAtWorld(m_Root, m_Hero.transform.position, new Vector2(0f, -12f));
         if (quipText.text != m_Hero.CurrentQuip)
         {
@@ -71,7 +75,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     {
         if (levelText != null)
         {
-            levelText.text = $"Lv {level}";
+            levelText.text = level.ToString();
         }
     }
 
@@ -92,7 +96,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     static void SetMeter(VisualElement meter, VisualElement fill, float value)
     {
         if (meter == null) return;
-        ToolkitView.SetPercentFill(fill, value / 100f);
+        ToolkitView.SetVerticalPercentFill(fill, value / 100f);
         ToolkitView.SetVisible(meter, value > 0f);
     }
 }

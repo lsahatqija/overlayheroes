@@ -142,29 +142,6 @@
     scale: 0.94 0.94;
 }
 
-.drawer-tab {
-    position: absolute;
-    height: 38px;
-    min-width: 98px;
-    padding: 4px 12px;
-    background-color: rgb(58, 37, 27);
-    color: var(--ivory);
-    border-width: 2px;
-    border-color: var(--gold);
-    -unity-font-style: bold;
-    transition-duration: 0.12s;
-}
-
-.drawer-tab:hover {
-    background-color: rgb(96, 67, 44);
-    -unity-background-image-tint-color: rgb(242, 200, 121);
-}
-
-.drawer-tab:active {
-    background-color: rgb(36, 23, 17);
-    scale: 0.97 0.97;
-}
-
 .side-drawer {
     position: absolute;
     top: 25%;
@@ -181,22 +158,12 @@
     left: 0;
 }
 
-.drawer-left > .drawer-tab {
-    right: -42px;
-    top: 0;
-}
-
 .drawer-right {
     right: -330px;
 }
 
 .drawer-right.is-open {
     right: 0;
-}
-
-.drawer-right > .drawer-tab {
-    left: -42px;
-    top: 0;
 }
 
 .bottom-drawer {
@@ -212,42 +179,20 @@
     top: 66.6667%;
 }
 
-.bottom-drawer > .drawer-tab {
-    top: -40px;
-    left: 0;
+.drawer-close-actions {
+    position: absolute;
+    left: 24px;
+    top: 24px;
 }
 
-.bottom-drawer > .tarot-tab {
-    left: 0;
-}
-
-.bottom-drawer > .settings-tab {
-    left: 35%;
-}
-
-.bottom-drawer > .quit-tab {
-    left: 45%;
-}
-
-.bottom-drawer > .hide-tab {
-    left: 55%;
-}
-
-.icon-tab {
-    min-width: 42px;
-    width: 42px;
-    padding: 0;
-    font-size: 22px;
+.drawer-close-actions .rpg-button {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
 }
 
 .recruit-icon {
     background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_guild.png?fileID=21300000&guid=44442b1b876e08c46bf2129b077b3c66&type=3#Mini_guild");
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.drawer-right > .encounter-log-icon {
-    top: 40px;
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Icons/Quest.png?fileID=21300000&guid=7db1923eb587c3345bdbe7f985d43b60&type=3#Quest");
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -317,23 +262,27 @@
 }
 
 .enemy-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_guild_t.png?fileID=21300000&guid=44d5db64522a0494aa9e2bf1731136ec&type=3#Mini_guild_t");
-    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_skull.png?fileID=3957415593753588444&guid=dc77fa42682611746a7286e851acc2cd&type=3#Mini_skull_0");
+}
+
+.encounter-log-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_scroll.png?fileID=6402496948627515742&guid=2dd1359300db2b84590726daea85a057&type=3#Mini_scroll_0");
 }
 
 .tarot-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_arrow_top2.png?fileID=21300000&guid=3d3caea25b70a1d46ac362bf6139680f&type=3#Mini_arrow_top2");
-    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_playing_card.png?fileID=2651227837749818388&guid=b0973a3b94de6234f9035d6b41fdf3cd&type=3#Mini_playing_card_0");
+}
+
+.inventory-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_backpack.png?fileID=8188135655903698355&guid=6e7a0fad834f27d4ba007f580b3bb5ec&type=3#Mini_backpack_0");
 }
 
 .settings-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_help.png?fileID=21300000&guid=3b6381a976d2a1c46b8ad6108faf1ff7&type=3#Mini_help");
-    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_gear.png?fileID=-5902058486241727829&guid=84f6db72e31782c4ba07ba80558fd297&type=3#Mini_gear_0");
 }
 
 .hide-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_arrow_bot2.png?fileID=21300000&guid=53960e9a9a2d4014d84fe451519f4e13&type=3#Mini_arrow_bot2");
-    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_eye.png?fileID=-601971723886754768&guid=c98294faad9765241afce1f70aa69c64&type=3#Mini_eye_0");
 }
 
 .quit-icon {
@@ -567,7 +516,7 @@
 
 .actor-hud {
     position: absolute;
-    width: 110px;
+    width: 136px;
     height: 80px;
 }
 
@@ -578,9 +527,17 @@
     translate: -65px -130px;
 }
 
+.actor-overhead {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 180px;
+    height: 0;
+}
+
 .actor-quip {
     position: absolute;
-    bottom: 146px;
+    bottom: 0;
     left: -50px;
     right: -50px;
     overflow: visible;
@@ -592,51 +549,207 @@
     -unity-text-outline-color: rgb(32, 20, 15);
 }
 
-.actor-level {
+.actor-footer {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 37px;
+    left: 15px;
+    right: 15px;
+    bottom: 0;
+}
+
+.actor-vitals-row {
+    flex-direction: row;
+    height: 35px;
+}
+
+.actor-level-box {
+    width: 35%;
+    justify-content: center;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/info_window.png?fileID=21300000&guid=4cd9629e210f77e43835d58fe29886f4&type=3#info_window");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 16;
+    -unity-slice-right: 16;
+    -unity-slice-top: 16;
+    -unity-slice-bottom: 16;
+    -unity-slice-scale: 0.15px;
+}
+
+.actor-level {
+    margin: 0;
+    padding: 0;
     color: rgb(231, 194, 116);
-    font-size: 18px;
+    font-size: 19px;
     -unity-text-align: middle-center;
     -unity-text-outline-width: 1px;
     -unity-text-outline-color: rgb(32, 20, 15);
 }
 
 .actor-vitals {
+    width: 65%;
+    padding-left: 2px;
+    justify-content: center;
+}
+
+.actor-modifiers {
     position: absolute;
-    left: 27px;
-    right: 27px;
-    bottom: 0;
+    left: -31px;
+    right: -31px;
+    top: 2px;
+}
+
+.actor-modifier-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.actor-modifier-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    margin: 0 1px 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-modifier-buff,
+.actor-modifier-debuff {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.actor-modifier-buff {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Icon_Buff.png?fileID=2847361364497142969&guid=8000cd758450c804290a6468771eb1fb&type=3#Icon_Buff_0");
+    left: 57.8125%;
+    top: 7.421875%;
+    width: 31.25%;
+    height: 31.640625%;
+}
+
+.actor-modifier-debuff {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Icon_Debuff.png?fileID=-8964915063141183520&guid=ccbb23309782fa546a60ad0b4e6ac668&type=3#Icon_Debuff_0");
+    left: 58.59375%;
+    top: 70.703125%;
+    width: 30.46875%;
+    height: 11.328125%;
+}
+
+.actor-modifier-health_regeneration {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/health_regeneration.png?fileID=2800000&guid=463c2e605cd48ac41b7eeb20d773ddc2&type=3#health_regeneration");
+}
+
+.actor-modifier-stamina_regeneration {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/stamina_regeneration.png?fileID=2800000&guid=58814214e64cb794aaa0645aa0b4b3d4&type=3#stamina_regeneration");
+}
+
+.actor-modifier-attack_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/attack_power.png?fileID=2800000&guid=83735d8ecc7578c46abeec1405b240c1&type=3#attack_power");
+}
+
+.actor-modifier-arcane_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/arcane_power.png?fileID=2800000&guid=f7d45642f2417ea4b9fb0e941eba9229&type=3#arcane_power");
+}
+
+.actor-modifier-holy_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/holy_power.png?fileID=2800000&guid=fa2841ef3ef383542a02dc5fe29a3059&type=3#holy_power");
+}
+
+.actor-modifier-alchemy_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/alchemy_power.png?fileID=2800000&guid=714020e1efc077249a5b24e2862d92bf&type=3#alchemy_power");
+}
+
+.actor-modifier-healing_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/healing_power.png?fileID=2800000&guid=8b6186d1ed460f442a8c503f29d147be&type=3#healing_power");
+}
+
+.actor-modifier-speed {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/speed.png?fileID=2800000&guid=8d4679074893bcf49a22245f566eac4d&type=3#speed");
+}
+
+.actor-modifier-critical_chance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/critical_chance.png?fileID=2800000&guid=b6e8e47eafbab4f46bd7083972d2d140&type=3#critical_chance");
+}
+
+.actor-modifier-critical_damage {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/critical_damage.png?fileID=2800000&guid=ef82b13085d089b48b0eca2b0b1190ac&type=3#critical_damage");
+}
+
+.actor-modifier-dodge_chance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/dodge_chance.png?fileID=2800000&guid=3d85f8932ee667544ba068536e6ab4b4&type=3#dodge_chance");
+}
+
+.actor-modifier-discovery {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/discovery.png?fileID=2800000&guid=24897af958bda9745902c7d9808ca418&type=3#discovery");
+}
+
+.actor-modifier-armor {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/armor.png?fileID=2800000&guid=992e51fb7ac3978418664e5b72913023&type=3#armor");
+}
+
+.actor-modifier-arcane_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/arcane_resistance.png?fileID=2800000&guid=81865209dfbc1bc4c9dfa89e6893f31c&type=3#arcane_resistance");
+}
+
+.actor-modifier-holy_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/holy_resistance.png?fileID=2800000&guid=2224fb38cc8161140bff18f3d406a569&type=3#holy_resistance");
+}
+
+.actor-modifier-poison_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/poison_resistance.png?fileID=2800000&guid=2d15c61af505e6641bcb976f8b5db6b2&type=3#poison_resistance");
+}
+
+.actor-modifier-freeze_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/freeze_resistance.png?fileID=2800000&guid=4812917878e29ba40b68ae604fd7f810&type=3#freeze_resistance");
+}
+
+.actor-modifier-curse_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/curse_resistance.png?fileID=2800000&guid=a6b46ee9578feef4ca50b6b088d8599d&type=3#curse_resistance");
+}
+
+.actor-modifier-bleed_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/bleed_resistance.png?fileID=2800000&guid=4f4696d638c03454bbfd1344644313d2&type=3#bleed_resistance");
 }
 
 .actor-statuses {
-    position: absolute;
-    left: 27px;
-    right: 27px;
-    top: 0;
+    flex-direction: row;
+    justify-content: center;
+    margin-left: -4px;
+    margin-right: -4px;
 }
 
-.enemy-status-hud > .actor-statuses {
-    top: -42px;
+.actor-status-icon {
+    --actor-status-icon-size: 23px;
+    width: var(--actor-status-icon-size);
+    height: var(--actor-status-icon-size);
+    margin: 0 2px 3px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-status-fill-clip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.actor-status-fill-icon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--actor-status-icon-size);
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .actor-meter {
     position: relative;
-    height: 8px;
-    min-height: 8px;
+    height: 5px;
+    min-height: 5px;
     margin-top: 1px;
     margin-bottom: 1px;
     overflow: hidden;
     background-color: rgb(23, 18, 16);
     border-width: 1px;
     border-color: rgb(58, 37, 27);
-}
-
-.actor-vitals > .actor-meter {
-    height: 9px;
-    min-height: 9px;
 }
 
 .actor-meter-fill {
@@ -654,46 +767,40 @@
     background-color: rgb(36, 115, 60);
 }
 
-.poison > .actor-meter-fill {
-    background-color: rgb(113, 151, 43);
+.actor-status-icon.poison {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Dark_Icons/Mini_water_drop.png?fileID=2029948963230450421&guid=81342d5a3a2d7f74988a1cd845d784e7&type=3#Mini_water_drop_0");
 }
 
-.curse > .actor-meter-fill {
-    background-color: rgb(125, 49, 142);
+.poison .actor-status-fill-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Light_Icons/Mini_water_drop.png?fileID=2029948963230450421&guid=c24b5ce72d7388a408530c1b7fe0499c&type=3#Mini_water_drop_0");
+    -unity-background-image-tint-color: rgb(113, 151, 43);
 }
 
-.freeze > .actor-meter-fill {
-    background-color: rgb(67, 160, 185);
+.actor-status-icon.bleed {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Dark_Icons/Mini_slash_and_drop.png?fileID=4906211886834349734&guid=6cf8963fa781c1247acac0b01433c3d6&type=3#Mini_slash_and_drop_0");
 }
 
-.bleed > .actor-meter-fill {
-    background-color: rgb(189, 44, 44);
+.bleed .actor-status-fill-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Light_Icons/Mini_slash_and_drop.png?fileID=4906211886834349734&guid=4f0db0b49a8d41746936aeb6ee095f96&type=3#Mini_slash_and_drop_0");
+    -unity-background-image-tint-color: rgb(189, 44, 44);
 }
 
-.hero-menu-button {
-    position: absolute;
-    left: 39px;
-    top: 0;
-    width: 30px;
-    height: 28px;
-    padding: 0;
-    font-size: 17px;
-    color: var(--ivory);
-    background-color: rgb(58, 37, 27);
-    border-width: 2px;
-    border-color: var(--gold);
-    -unity-background-scale-mode: scale-to-fit;
-    opacity: 0;
-    transition-duration: 0.12s;
+.actor-status-icon.freeze {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Dark_Icons/Mini_snowflake.png?fileID=-4315921314828676289&guid=c4469d68bbfa42a4193a54edce46005d&type=3#Mini_snowflake_0");
 }
 
-.actor-hud:hover > .hero-menu-button,
-.actor-hud.is-actor-hovered > .hero-menu-button {
-    opacity: 1;
+.freeze .actor-status-fill-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Light_Icons/Mini_snowflake.png?fileID=-4315921314828676289&guid=dde74e38d69e98d4a8d762792697fd58&type=3#Mini_snowflake_0");
+    -unity-background-image-tint-color: rgb(67, 160, 185);
 }
 
-.hero-menu-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_speak.png?fileID=21300000&guid=7d341234dbc2e854caec9cdeb02f9ed3&type=3#Mini_speak");
+.actor-status-icon.curse {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Dark_Icons/Mini_pentagram.png?fileID=-590789979735728945&guid=586f6aec4bd26cf479a4ae1d46ec3fb2&type=3#Mini_pentagram_0");
+}
+
+.curse .actor-status-fill-icon {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Light_Icons/Mini_pentagram.png?fileID=-590789979735728945&guid=f1ec95932074e9e429efe89d5ab44520&type=3#Mini_pentagram_0");
+    -unity-background-image-tint-color: rgb(125, 49, 142);
 }
 
 .attribute-allocation {
@@ -758,12 +865,23 @@
     padding: 0 16px;
 }
 
-.actor-actions {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 30px;
-    justify-content: center;
+.hero-action-row {
+    align-items: center;
+}
+
+.hero-action-row .round-action {
+    flex-shrink: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+
+.hero-menu-button {
+    opacity: 0;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Mini_vertical_ellipsis.png?fileID=-2376381466338335971&guid=8f526b5d52ca82640b84143707897445&type=3#Mini_vertical_ellipsis_0");
+}
+
+.actor-hud.is-actor-hovered .hero-menu-button {
+    opacity: 1;
 }
 
 .round-action {
@@ -791,15 +909,19 @@
 }
 
 .level-up-icon {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_arrow_top2.png?fileID=21300000&guid=3d3caea25b70a1d46ac362bf6139680f&type=3#Mini_arrow_top2");
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_upward_arrow_circle.png?fileID=5457874338637990682&guid=dad5e7c19e29c8b44a3d4b0c1672ee49&type=3#Mini_upward_arrow_circle_0");
 }
 
 .dismiss-action {
     background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_skip.png?fileID=21300000&guid=9b7bb5737921da1498889a2ecfc60581&type=3#Mini_skip");
 }
 
+.actor-actions .dismiss-action {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_enter_door.png?fileID=-6639635746608989851&guid=d818b43d48e68f4418e99284c015518b&type=3#Mini_enter_door_0");
+}
+
 .inventory-action {
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_help.png?fileID=21300000&guid=3b6381a976d2a1c46b8ad6108faf1ff7&type=3#Mini_help");
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_scroll.png?fileID=6402496948627515742&guid=2dd1359300db2b84590726daea85a057&type=3#Mini_scroll_0");
 }
 
 .action-glyph {
@@ -815,16 +937,30 @@
     align-items: center;
 }
 
-.actor-cost {
+.actor-cost,
+.actor-action-label {
     position: absolute;
-    width: 150px;
-    left: -47px;
     top: -23px;
     white-space: nowrap;
     -unity-text-align: middle-center;
     color: var(--ivory);
     -unity-text-outline-width: 1px;
     -unity-text-outline-color: rgb(32, 20, 15);
+}
+
+.actor-cost {
+    width: 150px;
+    left: -47px;
+}
+
+.actor-action-label {
+    display: none;
+    left: -36px;
+    right: -36px;
+}
+
+.round-action:hover > .actor-action-label {
+    display: flex;
 }
 
 .dismiss-confirmation {
@@ -904,58 +1040,221 @@
 
 .detail-scroll {
     flex-grow: 1;
+    min-height: 0;
 }
 
-.stats-grid {
-    flex-direction: row;
-    flex-wrap: wrap;
+.actor-detail-tabs {
+    position: absolute;
+    right: -38px;
+    top: 52px;
 }
 
-.stat {
-    width: 48%;
-    font-size: 13px;
+.actor-detail-tab {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border-width: 2px;
+    border-color: rgb(27, 17, 16);
+    background-color: rgb(75, 36, 28);
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.ability-row {
-    height: 45px;
+.actor-detail-tab-abilities {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_playing_card.png?fileID=2651227837749818388&guid=b0973a3b94de6234f9035d6b41fdf3cd&type=3#Mini_playing_card_0");
+}
+
+.actor-detail-tab-attributes {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_star.png?fileID=7153904762968171056&guid=d97ecf19737228542ab421445be3ba54&type=3#Mini_star_0");
+}
+
+.actor-detail-tab-stats {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_scroll.png?fileID=6402496948627515742&guid=2dd1359300db2b84590726daea85a057&type=3#Mini_scroll_0");
+}
+
+.actor-detail-tab:hover, .actor-detail-tab:focus {
+    background-color: rgb(119, 65, 45);
+    border-color: var(--gold);
+}
+
+.actor-detail-tab.is-selected {
+    background-color: rgb(154, 106, 50);
+    border-color: var(--ivory);
+}
+
+.actor-detail-row {
     flex-direction: row;
     align-items: center;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.actor-detail-row-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-detail-row-with-icon .actor-detail-row-value {
+    -unity-font-style: bold;
+}
+
+#attributes .actor-detail-row {
+    font-size: 16px;
+}
+
+#attributes .actor-detail-row-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.actor-detail-constitution {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/constitution.png?fileID=2800000&guid=74ef07aab476e2b4088468f3fedee710&type=3#constitution");
+}
+
+.actor-detail-dexterity {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/dexterity.png?fileID=2800000&guid=b5802cdf52a66eb4eb7a3e270d0e8472&type=3#dexterity");
+}
+
+.actor-detail-endurance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/endurance.png?fileID=2800000&guid=874f08b4814905f4b93627ce4f9eecb1&type=3#endurance");
+}
+
+.actor-detail-faith {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/faith.png?fileID=2800000&guid=dd10ae53e90a06f46817d9850feb5c35&type=3#faith");
+}
+
+.actor-detail-intelligence {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/intelligence.png?fileID=2800000&guid=f5c60294b4992fa4a907364984ed4f95&type=3#intelligence");
+}
+
+.actor-detail-luck {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/luck.png?fileID=2800000&guid=bd7a59ffdc971054a8cd5dcbc77a0be0&type=3#luck");
+}
+
+.actor-detail-strength {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/strength.png?fileID=2800000&guid=4a6ed34739de24848a1bafdda9f13cb1&type=3#strength");
+}
+
+.actor-detail-vitality {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/vitality.png?fileID=2800000&guid=dc21b82870f6eee458342bba6e5a9e6d&type=3#vitality");
+}
+
+.actor-detail-willpower {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/attributes/willpower.png?fileID=2800000&guid=9ce4a0f03be6f5144ae115046f5a07ee&type=3#willpower");
+}
+
+.actor-modifier-health {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/health.png?fileID=2800000&guid=a652d70a6713065469c2863e5d4aa1cb&type=3#health");
+}
+
+.actor-modifier-stamina {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/stamina.png?fileID=2800000&guid=b445eb24481815846a30d43a494bb97c&type=3#stamina");
+}
+
+.actor-detail-row-name {
+    -unity-font-style: bold;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.actor-detail-row-leader {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    overflow: hidden;
+    margin-left: 4px;
+    margin-right: 4px;
+    opacity: 0.5;
+    white-space: nowrap;
+    text-overflow: clip;
+}
+
+.actor-detail-row-value {
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-right;
+}
+
+.actor-detail-ability {
+    padding: 8px;
+    background-color: rgba(101, 63, 31, 0.09);
+}
+
+.actor-detail-ability-divider {
+    height: 1px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: rgba(101, 63, 31, 0.45);
+}
+
+.actor-detail-ability-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
 }
 
 .ability-icon {
     width: 38px;
     height: 38px;
+    flex-shrink: 0;
     margin-right: 8px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.hero-abilities {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.hero-ability {
-    width: 30%;
-    min-width: 95px;
-    align-items: center;
-    margin: 3px;
-}
-
-.hero-ability > .ability-icon {
-    margin-right: 0;
-}
-
-.hero-ability > Label {
+.actor-detail-ability-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
     white-space: normal;
-    -unity-text-align: middle-center;
-    font-size: 12px;
+}
+
+.actor-detail-targeting {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.actor-detail-target-box {
+    width: 17px;
+    height: 17px;
+    margin-right: 2px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/inventory_frame_little.png?fileID=21300000&guid=2b0b3110512b68f4796b67f4c9c4f837&type=3#inventory_frame_little");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-detail-target-check {
+    width: 13.2px;
+    height: 13.2px;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/option_button.png?fileID=21300000&guid=fbe9d9fb14d8f3246a383f126a3b8406&type=3#option_button");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-detail-target-count {
+    margin-right: 5px;
+    -unity-font-style: bold;
+    white-space: nowrap;
 }
 
 .tarot-copy-section {
     flex-grow: 1;
     flex-basis: 0;
     overflow: hidden;
+}
+
+.settings-drawer {
+    left: 20.6%;
+    right: 20.6%;
 }
 
 .settings-grid {
@@ -965,7 +1264,9 @@
 
 .settings-column {
     flex-grow: 1;
-    padding: 8px 18px;
+    flex-basis: 0;
+    min-width: 0;
+    padding: 8px 10px;
 }
 
 .setting-row {
@@ -976,11 +1277,13 @@
 
 .setting-label {
     width: 150px;
+    white-space: normal;
     font-size: 16px;
 }
 
-.rpg-slider {
-    flex-grow: 1;
+.settings-drawer .rpg-slider {
+    width: 145px;
+    min-width: 60px;
 }
 
 .rpg-slider .unity-base-slider__tracker {
@@ -1029,10 +1332,51 @@
 }
 
 .rpg-dropdown {
-    flex-grow: 1;
+    width: 160px;
+    min-width: 90px;
     height: 32px;
+}
+
+.rpg-dropdown .unity-base-popup-field__input {
     background-color: rgb(43, 29, 25);
+    border-color: rgb(111, 77, 49);
+}
+
+.rpg-dropdown .unity-base-popup-field__text {
     color: var(--ivory);
+}
+
+.rpg-dropdown .unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: var(--ivory);
+}
+
+.unity-base-dropdown__container-outer {
+    background-color: rgb(43, 29, 25);
+    border-width: 1px;
+    border-color: rgb(111, 77, 49);
+}
+
+.unity-base-dropdown__item {
+    min-height: 26px;
+    background-color: rgb(43, 29, 25);
+}
+
+.unity-base-dropdown__item:checked {
+    background-color: rgb(72, 49, 34);
+}
+
+.unity-base-dropdown__item:hover,
+.unity-base-dropdown__item:focus {
+    background-color: rgb(95, 65, 43);
+}
+
+.unity-base-dropdown__label {
+    color: rgb(243, 231, 210);
+    font-size: 16px;
+}
+
+.unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: rgb(216, 187, 148);
 }
 
 .tarot-drawer {
@@ -1139,25 +1483,157 @@
     flex-direction: row;
 }
 
-.essence-hud {
+.hud-controls {
     position: absolute;
-    right: 12px;
-    top: 12px;
-    width: 190px;
-    height: 52px;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/mid_bar.png?fileID=21300000&guid=c4c1268eec6a9c545bdc4268955eba95&type=3#mid_bar");
+}
+
+.hud-controls-top {
+    top: 2px;
+    bottom: auto;
+}
+
+.hud-button,
+.essence-hud {
+    width: 42px;
+    height: 38px;
+    min-width: 0;
+    margin: 0 1px;
+    padding: 0;
+    border-width: 0;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.essence-text {
+.hud-button {
+    background-color: rgb(58, 37, 27);
+    overflow: visible;
+}
+
+.side-drawer > .drawer-tab {
+    position: absolute;
+    top: 0;
+    margin: 0;
+}
+
+.drawer-left > .drawer-tab {
+    right: -42px;
+}
+
+.drawer-right > .drawer-tab {
+    left: -42px;
+}
+
+.drawer-right > .encounter-log-icon {
+    top: 40px;
+}
+
+.hud-button:hover {
+    background-color: rgb(96, 67, 44);
+    -unity-background-image-tint-color: rgb(242, 200, 121);
+}
+
+.hud-button:active {
+    background-color: rgb(36, 23, 17);
+    scale: 0.97 0.97;
+}
+
+.essence-hud {
+    width: auto;
+    min-width: 100px;
+    padding: 0 5px;
+    flex-direction: row;
+    align-items: center;
+    -unity-background-scale-mode: stretch-to-fill;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/mid_bar.png?fileID=21300000&guid=c4c1268eec6a9c545bdc4268955eba95&type=3#mid_bar");
+}
+
+.essence-icon {
+    width: 24px;
+    height: 24px;
+    scale: 1.5 1.5;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Mini_spark.png?fileID=-481802554432022031&guid=08752b9278b3f1148becc856ce1657a5&type=3#Mini_spark_3");
+}
+
+.essence-amount,
+.essence-tooltip,
+.hud-tooltip {
+    margin: 0;
+    padding: 0;
     color: var(--ivory);
     font-size: 17px;
     -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.essence-amount {
+    flex-grow: 1;
+    margin-left: 4px;
+    -unity-text-align: middle-right;
+}
+
+.essence-tooltip {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 42px;
+    padding: 4px 8px;
+    -unity-text-align: middle-center;
+}
+
+.essence-hud:hover > .essence-tooltip {
+    display: flex;
+}
+
+.hud-controls-top .essence-tooltip {
+    top: 42px;
+    bottom: auto;
+}
+
+.hud-tooltip {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    width: 120px;
+    translate: -50% 0;
     -unity-text-align: middle-center;
     -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgb(32, 20, 15);
+    -unity-text-outline-color: var(--iron);
+}
+
+.hud-button:hover > .hud-tooltip,
+.inventory-control:hover > .hud-tooltip {
+    display: flex;
+}
+
+.hud-controls-top .hud-tooltip {
+    top: 42px;
+    bottom: auto;
+}
+
+.side-drawer .hud-tooltip {
+    top: 0;
+    bottom: 0;
+    translate: 0 0;
+}
+
+.drawer-left .hud-tooltip {
+    left: 46px;
+    -unity-text-align: middle-left;
+}
+
+.drawer-right .hud-tooltip {
+    left: auto;
+    right: 46px;
+    -unity-text-align: middle-right;
 }
 
 .unity-text-element {

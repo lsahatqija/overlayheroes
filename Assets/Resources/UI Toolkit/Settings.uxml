@@ -1,25 +1,29 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
-    <ui:VisualElement name="drawer" class="bottom-drawer rpg-panel">
-      <ui:Button name="toggleButton" tooltip="Settings" class="drawer-tab settings-tab icon-tab settings-icon" />
-      <ui:Button name="hideButton" tooltip="Hide actors" class="drawer-tab hide-tab icon-tab hide-icon" />
-      <ui:Button name="quitButton" tooltip="Quit" class="drawer-tab quit-tab icon-tab quit-icon" />
+    <ui:VisualElement name="drawer" class="bottom-drawer settings-drawer rpg-panel">
       <ui:Label text="SETTINGS" class="rpg-title" />
+      <ui:VisualElement class="row drawer-close-actions" picking-mode="Ignore">
+        <ui:Button name="closeMenuButton" text="CLOSE" class="rpg-button" />
+        <ui:Button name="closeAllButton" text="CLOSE ALL" class="rpg-button" />
+      </ui:VisualElement>
       <ui:VisualElement class="settings-grid">
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="ACTOR SIZE" class="setting-label" /><ui:Slider name="characterSize" low-value="0.25" high-value="3" class="rpg-slider" /><ui:Label name="characterSizeValue" /></ui:VisualElement>
-          <ui:VisualElement class="setting-row"><ui:Label text="MASTER VOLUME" class="setting-label" /><ui:Slider name="masterVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="masterVolumeValue" /></ui:VisualElement>
-          <ui:VisualElement class="setting-row"><ui:Label text="SOUNDS VOLUME" class="setting-label" /><ui:Slider name="soundsVolume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="soundsVolumeValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="CHARACTER SPACING" class="setting-label" /><ui:Slider name="characterSpacing" low-value="0.5" high-value="3" class="rpg-slider" /><ui:Label name="characterSpacingValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="VOLUME" class="setting-label" /><ui:Slider name="volume" low-value="0" high-value="1" class="rpg-slider" /><ui:Label name="volumeValue" /></ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="settings-column">
+          <ui:VisualElement class="setting-row"><ui:Label text="PARTY HEIGHT" class="setting-label" /><ui:Slider name="partyHeight" low-value="-10" high-value="10" class="rpg-slider" /><ui:Label name="partyHeightValue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="PARTY SPACING" class="setting-label" /><ui:Slider name="partySpacing" low-value="0" high-value="20" class="rpg-slider" /><ui:Label name="partySpacingValue" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="AFK MODE" class="setting-label" /><ui:Toggle name="afkMode" class="rpg-toggle" /></ui:VisualElement>
-          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:DropdownField name="showDialogue" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="Show Startup" class="setting-label" /><ui:Toggle name="showStartup" class="rpg-toggle" /></ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="LEVELING" class="setting-label" /><ui:DropdownField name="leveling" class="rpg-dropdown" /></ui:VisualElement>
-          <ui:VisualElement class="setting-row"><ui:Button name="sellLoot" text="Sell loot" class="rpg-button" /><ui:Label name="lootValue" /></ui:VisualElement>
           <ui:VisualElement class="setting-row"><ui:Label text="LANGUAGE" class="setting-label" /><ui:DropdownField name="language" class="rpg-dropdown" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="SHOW DIALOGUE" class="setting-label" /><ui:DropdownField name="showDialogue" class="rpg-dropdown" /></ui:VisualElement>
+          <ui:VisualElement class="setting-row"><ui:Label text="MENU PLACEMENT" class="setting-label" /><ui:DropdownField name="menuPlacement" class="rpg-dropdown" /></ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement name="quitConfirmation" class="quit-confirmation rpg-panel is-hidden">

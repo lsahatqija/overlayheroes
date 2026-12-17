@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -30,6 +29,7 @@ namespace OverlayHeroes.Runtime
             attributes = root.Q("attributes");
             stats = root.Q("stats");
             abilities = root.Q("abilities");
+            ActorDetailDisplay.BindTabs(root);
             root.Q<Button>("closeButton").clicked += Close;
             inspectSubscription = RuntimeEvents.EnemyInspect.Subscribe(Open);
             ToolkitView.SetOpen(root, false);
@@ -48,7 +48,7 @@ namespace OverlayHeroes.Runtime
             ToolkitView.SetSprite(portrait, data.DetailArt != null ? data.DetailArt : fallback);
             FillAttributes(enemy.GetAttributes());
             FillStats(enemy.GetCurrentStats());
-            FillAbilities(data.abilities);
+            ActorDetailDisplay.ShowAbilities(abilities, data.abilities);
             ToolkitView.SetOpen(root, true);
             ToolkitView.SetHierarchyPicking(detailBook, true);
             root.pickingMode = PickingMode.Ignore;
@@ -61,39 +61,15 @@ namespace OverlayHeroes.Runtime
             root.pickingMode = PickingMode.Ignore;
         }
 
-        public void CloseMenu() => Close();
+        public void CloseMenu()
+        {
+            if (root?.ClassListContains("is-open") == true)
+                Close();
+        }
 
         void FillAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
 
         void FillStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
-
-                void FillAbilities(List<Ability> values)
-        {
-            abilities.Clear();
-            foreach (Ability ability in values)
-            {
-                VisualElement row = new VisualElement();
-                row.AddToClassList("ability-row");
-                VisualElement icon = new VisualElement();
-                icon.AddToClassList("ability-icon");
-                ToolkitView.SetSprite(icon, ability.icon);
-                row.Add(icon);
-                string effect = ability.damage.enabled ? $"{ability.damage.type} {ability.damage.amount}"
-                    : ability.healing.enabled ? $"Heal {ability.healing.amount}" : ability.status.type.ToString();
-                row.Add(new Label($"{ability.abilityName}  ·  {effect}"));
-                abilities.Add(row);
-            }
-        }
-
-        static void Add(VisualElement parent, params string[] values)
-        {
-            foreach (string value in values)
-            {
-                Label label = new Label(value);
-                label.AddToClassList("stat");
-                parent.Add(label);
-            }
-        }
 
         void OnDestroy() => inspectSubscription?.Dispose();
     }

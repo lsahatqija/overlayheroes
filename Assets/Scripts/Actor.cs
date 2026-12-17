@@ -340,7 +340,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             Actor attacker = damage.Attacker;
             DamageResult result = m_CombatResolver.Damage(new DamageRequest(
                 attacker != null ? attacker.GetCombatantState() : null, CombatantState, damage.DamageAmount,
-                damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged, damage.FixedAmount));
+                damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged, damage.FixedAmount,
+                damage.MinimumAmount));
 
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
                 result.Critical, result.Outcome, damage.DamageType);

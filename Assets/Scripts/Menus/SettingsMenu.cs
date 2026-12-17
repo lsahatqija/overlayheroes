@@ -16,11 +16,15 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     IDisposable settingsReadySubscription;
 
     Slider m_characterSizeSlider;
-    Slider m_masterVolumeSlider;
-    Slider m_soundsVolumeSlider;
+    Slider m_characterSpacingSlider;
+    Slider m_partyHeightSlider;
+    Slider m_partySpacingSlider;
+    Slider m_volumeSlider;
     Label m_characterSizeValue;
-    Label m_masterVolumeValue;
-    Label m_soundsVolumeValue;
+    Label m_characterSpacingValue;
+    Label m_partyHeightValue;
+    Label m_partySpacingValue;
+    Label m_volumeValue;
 
     public void Init(GameManager gameManager, GameSettings gameSettings)
     {
@@ -34,23 +38,40 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "Settings", 100f).Q("root");
-        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
-        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
-        m_root.Q<Button>("hideButton").clicked += () => RuntimeEvents.ToggleGameVisibility.Publish(Unit.Value);
+        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        BindCloseButtons();
         VisualElement quitConfirmation = m_root.Q("quitConfirmation");
-        m_root.Q<Button>("quitButton").clicked += () => ToolkitView.SetVisible(quitConfirmation, true);
         m_root.Q<Button>("cancelQuit").clicked += () => ToolkitView.SetVisible(quitConfirmation, false);
         m_root.Q<Button>("confirmQuit").clicked += Application.Quit;
         m_characterSizeSlider = m_root.Q<Slider>("characterSize");
         m_characterSizeValue = m_root.Q<Label>("characterSizeValue");
-        m_masterVolumeSlider = m_root.Q<Slider>("masterVolume");
-        m_masterVolumeValue = m_root.Q<Label>("masterVolumeValue");
-        m_soundsVolumeSlider = m_root.Q<Slider>("soundsVolume");
-        m_soundsVolumeValue = m_root.Q<Label>("soundsVolumeValue");
+        m_characterSpacingSlider = m_root.Q<Slider>("characterSpacing");
+        m_characterSpacingValue = m_root.Q<Label>("characterSpacingValue");
+        m_partyHeightSlider = m_root.Q<Slider>("partyHeight");
+        m_partyHeightValue = m_root.Q<Label>("partyHeightValue");
+        m_partySpacingSlider = m_root.Q<Slider>("partySpacing");
+        m_partySpacingValue = m_root.Q<Label>("partySpacingValue");
+        m_volumeSlider = m_root.Q<Slider>("volume");
+        m_volumeValue = m_root.Q<Label>("volumeValue");
         m_characterSizeSlider.RegisterValueChangedCallback(evt => SetCharacterSize(evt.newValue));
-        m_masterVolumeSlider.RegisterValueChangedCallback(evt => SetMasterVolume(evt.newValue));
-        m_soundsVolumeSlider.RegisterValueChangedCallback(evt => SetSoundsVolume(evt.newValue));
+        m_characterSpacingSlider.RegisterValueChangedCallback(evt =>
+        {
+            m_GameSettings.SetCharacterSpacing(evt.newValue);
+            m_characterSpacingValue.text = evt.newValue.ToString("F2");
+        });
+        m_partyHeightSlider.RegisterValueChangedCallback(evt =>
+        {
+            m_GameSettings.SetPartyHeight(evt.newValue);
+            m_partyHeightValue.text = evt.newValue.ToString("F2");
+        });
+        m_partySpacingSlider.RegisterValueChangedCallback(evt =>
+        {
+            m_GameSettings.SetPartySpacing(evt.newValue);
+            m_partySpacingValue.text = evt.newValue.ToString("F2");
+        });
+        m_volumeSlider.RegisterValueChangedCallback(evt => SetVolume(evt.newValue));
         m_root.Q<Toggle>("afkMode").RegisterValueChangedCallback(evt => m_GameSettings.SetAfkMode(evt.newValue));
+        m_root.Q<Toggle>("showStartup").RegisterValueChangedCallback(evt => m_GameSettings.SetShowStartup(evt.newValue));
         var dialogue = m_root.Q<DropdownField>("showDialogue");
         dialogue.choices = new System.Collections.Generic.List<string> { "Off", "Quips", "Full" };
         dialogue.RegisterValueChangedCallback(_ => m_GameSettings.SetDialogueMode((DialogueMode)dialogue.index));
@@ -60,19 +81,20 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         DropdownField leveling = m_root.Q<DropdownField>("leveling");
         leveling.choices = new System.Collections.Generic.List<string> { "Manual", "Semi-automatic", "Automatic" };
         leveling.RegisterValueChangedCallback(_ => m_GameSettings.SetLevelingMethod((LevelingMethod)leveling.index));
-        Button sell = m_root.Q<Button>("sellLoot");
-        sell.clicked += () =>
-        {
-            var economy = m_GameManager?.Economy;
-            if (economy == null)
-                return;
-            var items = new System.Collections.Generic.List<FoundItem>(economy.Items);
-            foreach (FoundItem item in items)
-                economy.TrySellItem(item);
-            m_root.Q<Label>("lootValue").text = items.Count == 0 ? "No loot to sell" : $"Sold {items.Count} item{(items.Count == 1 ? "" : "s")}";
-        };
+        DropdownField menuPlacement = m_root.Q<DropdownField>("menuPlacement");
+        menuPlacement.choices = Enum.GetNames(typeof(MenuPlacement)).ToList();
+        menuPlacement.SetValueWithoutNotify(GameSettings.CurrentMenuPlacement.ToString());
+        menuPlacement.RegisterValueChangedCallback(_ => GameSettings.SetMenuPlacement((MenuPlacement)menuPlacement.index));
         settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
+    }
+
+    internal void ShowQuitConfirmation() => ToolkitView.SetVisible(m_root.Q("quitConfirmation"), true);
+
+    public override void CloseMenu()
+    {
+        base.CloseMenu();
+        ToolkitView.SetVisible(m_root?.Q("quitConfirmation"), false);
     }
 
     void OnDestroy() => settingsReadySubscription?.Dispose();
@@ -85,11 +107,16 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
             m_root.Q<DropdownField>("leveling").choices[(int)m_GameSettings.gameSettings.Leveling]);
         m_characterSizeSlider.value = m_GameSettings.gameSettings.CharacterSize;
         m_characterSizeValue.text = m_characterSizeSlider.value.ToString("F2");
-        m_masterVolumeSlider.value = m_GameSettings.gameSettings.Volume;
-        m_masterVolumeValue.text = $"{m_masterVolumeSlider.value * 100f:F0}%";
-        m_soundsVolumeSlider.value = m_GameSettings.gameSettings.SoundsVolume;
-        m_soundsVolumeValue.text = $"{m_soundsVolumeSlider.value * 100f:F0}%";
+        m_characterSpacingSlider.SetValueWithoutNotify(m_GameSettings.gameSettings.CharacterSpacing);
+        m_characterSpacingValue.text = m_characterSpacingSlider.value.ToString("F2");
+        m_partyHeightSlider.SetValueWithoutNotify(m_GameSettings.gameSettings.PartyHeight);
+        m_partyHeightValue.text = m_partyHeightSlider.value.ToString("F2");
+        m_partySpacingSlider.SetValueWithoutNotify(m_GameSettings.gameSettings.PartySpacing);
+        m_partySpacingValue.text = m_partySpacingSlider.value.ToString("F2");
+        m_volumeSlider.SetValueWithoutNotify(m_GameSettings.gameSettings.Volume);
+        m_volumeValue.text = $"{m_volumeSlider.value * 100f:F0}%";
         m_root.Q<Toggle>("afkMode").value = m_GameSettings.gameSettings.AFKMode;
+        m_root.Q<Toggle>("showStartup").SetValueWithoutNotify(m_GameSettings.gameSettings.ShowStartup);
         m_root.Q<DropdownField>("showDialogue").index = (int)m_GameSettings.gameSettings.Dialogue;
         m_root.Q<DropdownField>("language").value = m_GameSettings.gameSettings.Language.ToString();
     }
@@ -100,16 +127,10 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         m_characterSizeValue.text = value.ToString("F2");
     }
 
-    void SetMasterVolume(float value)
+    void SetVolume(float value)
     {
         m_GameSettings.SetVolume(value);
-        m_masterVolumeValue.text = $"{value * 100f:F0}%";
-    }
-
-    void SetSoundsVolume(float value)
-    {
-        m_GameSettings.SetSoundsVolume(value);
-        m_soundsVolumeValue.text = $"{value * 100f:F0}%";
+        m_volumeValue.text = $"{value * 100f:F0}%";
     }
 }
 }

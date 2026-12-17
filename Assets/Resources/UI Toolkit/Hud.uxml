@@ -1,6 +1,26 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="essence-hud" picking-mode="Ignore">
-    <ui:Label name="essence" class="essence-text" picking-mode="Ignore" />
+  <ui:VisualElement name="root" class="hud-controls" picking-mode="Ignore">
+    <ui:VisualElement name="essenceBox" class="essence-hud">
+      <ui:VisualElement class="essence-icon" picking-mode="Ignore" />
+      <ui:Label name="essence" class="essence-amount" picking-mode="Ignore" />
+      <ui:Label text="Essence" class="essence-tooltip" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:Button name="tarotButton" class="hud-button tarot-icon">
+      <ui:Label text="Tarot" class="hud-tooltip" picking-mode="Ignore" />
+    </ui:Button>
+    <ui:VisualElement class="inventory-control">
+      <ui:Button name="inventoryButton" focusable="false" class="hud-button inventory-icon" picking-mode="Ignore" />
+      <ui:Label text="Items" class="hud-tooltip" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:Button name="settingsButton" class="hud-button settings-icon">
+      <ui:Label text="Settings" class="hud-tooltip" picking-mode="Ignore" />
+    </ui:Button>
+    <ui:Button name="hideButton" class="hud-button hide-icon">
+      <ui:Label name="hideTooltip" class="hud-tooltip" picking-mode="Ignore" />
+    </ui:Button>
+    <ui:Button name="quitButton" class="hud-button quit-icon">
+      <ui:Label text="Quit" class="hud-tooltip" picking-mode="Ignore" />
+    </ui:Button>
   </ui:VisualElement>
 </ui:UXML>
