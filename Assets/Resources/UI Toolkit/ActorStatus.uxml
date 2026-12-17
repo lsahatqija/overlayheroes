@@ -1,28 +1,42 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Resources/UI%20Toolkit/OverlayTheme.uss?fileID=7433441132597879392&amp;guid=96a876a951db46248be8b12e8bcb9713&amp;type=3#OverlayTheme"/>
     <ui:VisualElement name="root" class="actor-status-hud" style="opacity: 1;">
-        <ui:Label name="quip" picking-mode="Ignore" text="quip text" class="actor-quip is-hidden" style="-unity-text-align: upper-center; left: -30px; right: -30px; top: auto; bottom: 210px; font-size: 22px;"/>
-        <ui:VisualElement class="actor-statuses">
-            <ui:VisualElement name="poison" class="actor-meter poison is-hidden">
-                <ui:VisualElement name="poisonFill" class="actor-meter-fill"/>
+        <ui:Label name="quip" picking-mode="Ignore" text="quip text" class="actor-quip is-hidden" style="-unity-text-align: upper-center; left: -30px; right: -30px; top: auto; bottom: 180px; font-size: 14px; display: none; -unity-font-style: bold; -unity-text-outline-width: 0.5px;"/>
+        <ui:VisualElement class="actor-footer">
+            <ui:VisualElement class="actor-statuses">
+                <ui:VisualElement name="poison" class="actor-status-icon poison is-hidden" style="width: 20px; height: 20px;">
+                    <ui:VisualElement name="poisonFill" class="actor-status-fill-clip" style="display: flex;">
+                        <ui:VisualElement class="actor-status-fill-icon" style="-unity-slice-left: 0; -unity-slice-top: 0; -unity-slice-right: 0; -unity-slice-bottom: 0; height: 20px; -unity-background-image-tint-color: rgb(146, 185, 74);"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="bleed" class="actor-status-icon bleed is-hidden" style="width: 20px; height: 20px;">
+                    <ui:VisualElement name="bleedFill" class="actor-status-fill-clip">
+                        <ui:VisualElement class="actor-status-fill-icon" style="height: 20px; -unity-background-image-tint-color: rgb(214, 82, 82);"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="freeze" class="actor-status-icon freeze is-hidden" style="width: 20px; height: 20px;">
+                    <ui:VisualElement name="freezeFill" class="actor-status-fill-clip">
+                        <ui:VisualElement class="actor-status-fill-icon" style="height: 20px; -unity-background-image-tint-color: rgb(104, 191, 214);"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="curse" class="actor-status-icon curse is-hidden" style="width: 20px; height: 20px;">
+                    <ui:VisualElement name="curseFill" class="actor-status-fill-clip">
+                        <ui:VisualElement class="actor-status-fill-icon" style="height: 20px; -unity-background-image-tint-color: rgb(165, 87, 183);"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="curse" class="actor-meter curse is-hidden">
-                <ui:VisualElement name="curseFill" class="actor-meter-fill"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="freeze" class="actor-meter freeze is-hidden">
-                <ui:VisualElement name="freezeFill" class="actor-meter-fill"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="bleed" class="actor-meter bleed is-hidden">
-                <ui:VisualElement name="bleedFill" class="actor-meter-fill"/>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:Label name="level" class="actor-level"/>
-        <ui:VisualElement class="actor-vitals">
-            <ui:VisualElement name="health" class="actor-meter health">
-                <ui:VisualElement name="healthFill" class="actor-meter-fill"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="stamina" class="actor-meter stamina">
-                <ui:VisualElement name="staminaFill" class="actor-meter-fill"/>
+            <ui:VisualElement class="actor-vitals-row" style="height: 25px;">
+                <ui:VisualElement name="LevelBox" class="actor-level-box" style="width: 25%; height: 25px;">
+                    <ui:Label name="level" text="42069" class="actor-level" style="-unity-text-outline-width: 0; font-size: 12px; -unity-text-align: middle-center; white-space: nowrap; text-overflow: clip;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="HealthStamina" class="actor-vitals">
+                    <ui:VisualElement name="health" class="actor-meter health" style="height: 6px; min-height: 6px;">
+                        <ui:VisualElement name="healthFill" class="actor-meter-fill"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="stamina" class="actor-meter stamina" style="height: 6px; min-height: 6px;">
+                        <ui:VisualElement name="staminaFill" class="actor-meter-fill"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

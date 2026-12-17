@@ -59,7 +59,7 @@ public class EnemyCanvas : MonoBehaviour
     {
         if (levelText != null)
         {
-            levelText.text = $"Lv {level}";
+            levelText.text = level.ToString();
         }
     }
 
@@ -80,7 +80,7 @@ public class EnemyCanvas : MonoBehaviour
     static void SetMeter(VisualElement meter, VisualElement fill, float value)
     {
         if (meter == null) return;
-        ToolkitView.SetPercentFill(fill, value / 100f);
+        ToolkitView.SetVerticalPercentFill(fill, value / 100f);
         ToolkitView.SetVisible(meter, value > 0f);
     }
 

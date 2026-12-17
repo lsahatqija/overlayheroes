@@ -101,5 +101,11 @@ namespace OverlayHeroes.Runtime
             if (fill != null)
                 fill.style.width = Length.Percent(Mathf.Clamp01(normalizedValue) * 100f);
         }
+
+        public static void SetVerticalPercentFill(VisualElement fill, float normalizedValue)
+        {
+            if (fill != null)
+                fill.style.height = Length.Percent(Mathf.Clamp01(normalizedValue) * 100f);
+        }
     }
 }
