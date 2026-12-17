@@ -30,6 +30,9 @@ namespace OverlayHeroes.Combat
     public enum ModifierOperation { Add, Multiply, Override }
     public enum ModifierStackingPolicy { Stack, Replace, Refresh }
 
+    [Flags]
+    public enum ModifierDirection { None = 0, Buff = 1, Debuff = 2 }
+
     public readonly struct CombatModifier
     {
         public CombatModifier(string sourceId, CombatStat stat, ModifierOperation operation, float value,
@@ -54,6 +57,7 @@ namespace OverlayHeroes.Combat
     public sealed class ModifierSet
     {
         private readonly List<Entry> entries = new List<Entry>();
+        public uint Version { get; private set; }
 
         public IDisposable Apply(CombatModifier modifier)
         {
@@ -62,7 +66,31 @@ namespace OverlayHeroes.Combat
 
             var entry = new Entry(Guid.NewGuid(), modifier);
             entries.Add(entry);
+            Version++;
             return new Handle(this, entry.Id);
+        }
+
+        public ModifierDirection GetDirections(CombatStat stat, float baseValue)
+        {
+            ModifierDirection directions = ModifierDirection.None;
+            foreach (Entry entry in entries)
+            {
+                CombatModifier modifier = entry.Modifier;
+                if (modifier.Stat != stat)
+                    continue;
+
+                float neutral = modifier.Operation switch
+                {
+                    ModifierOperation.Multiply => 1f,
+                    ModifierOperation.Override => baseValue,
+                    _ => 0f
+                };
+                if (modifier.Value > neutral)
+                    directions |= ModifierDirection.Buff;
+                else if (modifier.Value < neutral)
+                    directions |= ModifierDirection.Debuff;
+            }
+            return directions;
         }
 
         public float Evaluate(CombatStat stat, float baseValue)
@@ -83,7 +111,11 @@ namespace OverlayHeroes.Combat
         private void RemoveGroup(CombatStat stat, string group) =>
             entries.RemoveAll(entry => entry.Modifier.Stat == stat && entry.Modifier.StackingGroup == group);
 
-        private void Remove(Guid id) => entries.RemoveAll(entry => entry.Id == id);
+        private void Remove(Guid id)
+        {
+            if (entries.RemoveAll(entry => entry.Id == id) > 0)
+                Version++;
+        }
 
         private readonly struct Entry
         {

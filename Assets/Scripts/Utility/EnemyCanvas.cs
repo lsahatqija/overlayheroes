@@ -17,6 +17,7 @@ public class EnemyCanvas : MonoBehaviour
     VisualElement m_FreezeBar, m_FreezeFill;
     VisualElement m_BleedBar, m_BleedFill;
     VisualElement m_Root;
+    ActorModifierGrid m_Modifiers;
 
     private void Start()
     {
@@ -32,6 +33,7 @@ public class EnemyCanvas : MonoBehaviour
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
         ToolkitView.SetHierarchyPicking(m_Root, false);
+        m_Modifiers = new ActorModifierGrid(root.Q("modifiers"));
         levelText = root.Q<Label>("level");
         m_HealthFill = root.Q("healthFill");
         m_StaminaFill = root.Q("staminaFill");
@@ -53,7 +55,11 @@ public class EnemyCanvas : MonoBehaviour
         }
     }
 
-    void LateUpdate() => ToolkitView.PositionAtWorld(m_Root, m_Enemy.transform.position, new Vector2(0f, -12f));
+    void LateUpdate()
+    {
+        m_Modifiers.Update(m_Enemy.GetCombatantState());
+        ToolkitView.PositionAtWorld(m_Root, m_Enemy.transform.position, new Vector2(0f, -12f));
+    }
 
     void UpdateLevelText(int level)
     {

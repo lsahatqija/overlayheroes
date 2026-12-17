@@ -161,6 +161,7 @@ namespace OverlayHeroes.Combat
         public bool IsTargetable { get; private set; }
         public bool PreventOneShot { get; }
         public ModifierSet Modifiers { get; }
+        public uint BaseStatsVersion { get; private set; }
 
         public void UpdateBaseStats(CombatStats baseStats, bool refillResources = false)
         {
@@ -174,6 +175,7 @@ namespace OverlayHeroes.Combat
         public void UpdateBaseStatsAndResources(CombatStats baseStats, float health, float stamina)
         {
             stats = baseStats?.Copy() ?? throw new ArgumentNullException(nameof(baseStats));
+            BaseStatsVersion++;
             Health = Clamp(IsAlive ? health : Health, 0f, MaximumHealth);
             Stamina = Clamp(IsAlive ? stamina : Stamina, 0f, MaximumStamina);
             if (Health <= 0f)
@@ -186,31 +188,7 @@ namespace OverlayHeroes.Combat
         public float GetStat(CombatStat stat, CombatStats preview = null)
         {
             CombatStats stats = preview ?? this.stats;
-            float baseValue;
-            switch (stat)
-            {
-                case CombatStat.HealthRegeneration: baseValue = stats.HealthRegeneration; break;
-                case CombatStat.StaminaRegeneration: baseValue = stats.StaminaRegeneration; break;
-                case CombatStat.AttackDamage: baseValue = stats.AttackDamage; break;
-                case CombatStat.ArcanePower: baseValue = stats.ArcanePower; break;
-                case CombatStat.HolyPower: baseValue = stats.HolyPower; break;
-                case CombatStat.Discovery: baseValue = stats.Discovery; break;
-                case CombatStat.CriticalChance: baseValue = stats.CriticalChance; break;
-                case CombatStat.CriticalDamage: baseValue = stats.CriticalMultiplier; break;
-                case CombatStat.AttackSpeed: baseValue = stats.AttackSpeed; break;
-                case CombatStat.AlchemyEfficiency: baseValue = stats.AlchemyEfficiency; break;
-                case CombatStat.DodgeChance: baseValue = stats.DodgeChance; break;
-                case CombatStat.HealingEfficiency: baseValue = stats.HealingEfficiency; break;
-                case CombatStat.PhysicalResistance: baseValue = stats.PhysicalResistance; break;
-                case CombatStat.ArcaneResistance: baseValue = stats.ArcaneResistance; break;
-                case CombatStat.HolyResistance: baseValue = stats.HolyResistance; break;
-                case CombatStat.PoisonResistance: baseValue = stats.PoisonResistance; break;
-                case CombatStat.FreezeResistance: baseValue = stats.FreezeResistance; break;
-                case CombatStat.CurseResistance: baseValue = stats.CurseResistance; break;
-                case CombatStat.BleedResistance: baseValue = stats.BleedResistance; break;
-                default: baseValue = 0f; break;
-            }
-            float value = Modifiers.Evaluate(stat, baseValue);
+            float value = Modifiers.Evaluate(stat, BaseStat(stat, stats));
             if (stat == CombatStat.AttackSpeed)
                 value = Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier, value);
             if (!stats.UsesProgressionRatings) return value;
@@ -224,6 +202,39 @@ namespace OverlayHeroes.Combat
                 _ => value
             };
         }
+
+        public ModifierDirection GetModifierDirections(CombatStat stat)
+        {
+            float baseline = BaseStat(stat, stats);
+            ModifierDirection directions = Modifiers.GetDirections(stat, baseline);
+            if (stat == CombatStat.AttackSpeed)
+                directions |= Modifiers.GetDirections(CombatStat.ActionSpeedMultiplier, baseline);
+            return directions;
+        }
+
+        private static float BaseStat(CombatStat stat, CombatStats stats) => stat switch
+        {
+            CombatStat.HealthRegeneration => stats.HealthRegeneration,
+            CombatStat.StaminaRegeneration => stats.StaminaRegeneration,
+            CombatStat.AttackDamage => stats.AttackDamage,
+            CombatStat.ArcanePower => stats.ArcanePower,
+            CombatStat.HolyPower => stats.HolyPower,
+            CombatStat.Discovery => stats.Discovery,
+            CombatStat.CriticalChance => stats.CriticalChance,
+            CombatStat.CriticalDamage => stats.CriticalMultiplier,
+            CombatStat.AttackSpeed => stats.AttackSpeed,
+            CombatStat.AlchemyEfficiency => stats.AlchemyEfficiency,
+            CombatStat.DodgeChance => stats.DodgeChance,
+            CombatStat.HealingEfficiency => stats.HealingEfficiency,
+            CombatStat.PhysicalResistance => stats.PhysicalResistance,
+            CombatStat.ArcaneResistance => stats.ArcaneResistance,
+            CombatStat.HolyResistance => stats.HolyResistance,
+            CombatStat.PoisonResistance => stats.PoisonResistance,
+            CombatStat.FreezeResistance => stats.FreezeResistance,
+            CombatStat.CurseResistance => stats.CurseResistance,
+            CombatStat.BleedResistance => stats.BleedResistance,
+            _ => 0f
+        };
 
         public float Resistance(DamageType type)
         {

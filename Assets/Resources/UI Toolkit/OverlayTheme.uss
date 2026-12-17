@@ -578,9 +578,17 @@
     translate: -65px -130px;
 }
 
+.actor-overhead {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 180px;
+    height: 0;
+}
+
 .actor-quip {
     position: absolute;
-    bottom: 146px;
+    bottom: 0;
     left: -50px;
     right: -50px;
     overflow: visible;
@@ -630,6 +638,124 @@
     width: 65%;
     padding-left: 2px;
     justify-content: center;
+}
+
+.actor-modifiers {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: 2px;
+}
+
+.actor-modifier-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.actor-modifier-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0 1px 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-modifier-buff,
+.actor-modifier-debuff {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.actor-modifier-buff {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Icon_Buff.png?fileID=2847361364497142969&guid=8000cd758450c804290a6468771eb1fb&type=3#Icon_Buff_0");
+    left: 57.8125%;
+    top: 7.421875%;
+    width: 31.25%;
+    height: 31.640625%;
+}
+
+.actor-modifier-debuff {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Icon_Debuff.png?fileID=-8964915063141183520&guid=ccbb23309782fa546a60ad0b4e6ac668&type=3#Icon_Debuff_0");
+    left: 58.59375%;
+    top: 70.703125%;
+    width: 30.46875%;
+    height: 11.328125%;
+}
+
+.actor-modifier-health_regeneration {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/health_regeneration.png?fileID=2800000&guid=463c2e605cd48ac41b7eeb20d773ddc2&type=3#health_regeneration");
+}
+
+.actor-modifier-stamina_regeneration {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/stamina_regeneration.png?fileID=2800000&guid=58814214e64cb794aaa0645aa0b4b3d4&type=3#stamina_regeneration");
+}
+
+.actor-modifier-attack_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/attack_power.png?fileID=2800000&guid=83735d8ecc7578c46abeec1405b240c1&type=3#attack_power");
+}
+
+.actor-modifier-arcane_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/arcane_power.png?fileID=2800000&guid=f7d45642f2417ea4b9fb0e941eba9229&type=3#arcane_power");
+}
+
+.actor-modifier-holy_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/holy_power.png?fileID=2800000&guid=fa2841ef3ef383542a02dc5fe29a3059&type=3#holy_power");
+}
+
+.actor-modifier-alchemy_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/alchemy_power.png?fileID=2800000&guid=714020e1efc077249a5b24e2862d92bf&type=3#alchemy_power");
+}
+
+.actor-modifier-healing_power {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/healing_power.png?fileID=2800000&guid=8b6186d1ed460f442a8c503f29d147be&type=3#healing_power");
+}
+
+.actor-modifier-speed {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/speed.png?fileID=2800000&guid=8d4679074893bcf49a22245f566eac4d&type=3#speed");
+}
+
+.actor-modifier-critical_chance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/critical_chance.png?fileID=2800000&guid=b6e8e47eafbab4f46bd7083972d2d140&type=3#critical_chance");
+}
+
+.actor-modifier-critical_damage {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/critical_damage.png?fileID=2800000&guid=ef82b13085d089b48b0eca2b0b1190ac&type=3#critical_damage");
+}
+
+.actor-modifier-dodge_chance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/dodge_chance.png?fileID=2800000&guid=3d85f8932ee667544ba068536e6ab4b4&type=3#dodge_chance");
+}
+
+.actor-modifier-discovery {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/discovery.png?fileID=2800000&guid=24897af958bda9745902c7d9808ca418&type=3#discovery");
+}
+
+.actor-modifier-armor {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/armor.png?fileID=2800000&guid=992e51fb7ac3978418664e5b72913023&type=3#armor");
+}
+
+.actor-modifier-arcane_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/arcane_resistance.png?fileID=2800000&guid=81865209dfbc1bc4c9dfa89e6893f31c&type=3#arcane_resistance");
+}
+
+.actor-modifier-holy_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/holy_resistance.png?fileID=2800000&guid=2224fb38cc8161140bff18f3d406a569&type=3#holy_resistance");
+}
+
+.actor-modifier-poison_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/poison_resistance.png?fileID=2800000&guid=2d15c61af505e6641bcb976f8b5db6b2&type=3#poison_resistance");
+}
+
+.actor-modifier-freeze_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/freeze_resistance.png?fileID=2800000&guid=4812917878e29ba40b68ae604fd7f810&type=3#freeze_resistance");
+}
+
+.actor-modifier-curse_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/curse_resistance.png?fileID=2800000&guid=a6b46ee9578feef4ca50b6b088d8599d&type=3#curse_resistance");
+}
+
+.actor-modifier-bleed_resistance {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Attribute_Statistic_Icons/statistics/bleed_resistance.png?fileID=2800000&guid=4f4696d638c03454bbfd1344644313d2&type=3#bleed_resistance");
 }
 
 .actor-statuses {
