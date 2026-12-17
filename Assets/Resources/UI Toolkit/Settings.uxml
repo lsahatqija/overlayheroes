@@ -2,9 +2,6 @@
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="bottom-drawer settings-drawer rpg-panel">
-      <ui:Button name="toggleButton" tooltip="Settings" class="drawer-tab settings-tab icon-tab settings-icon" />
-      <ui:Button name="hideButton" tooltip="Hide actors" class="drawer-tab hide-tab icon-tab hide-icon" />
-      <ui:Button name="quitButton" tooltip="Quit" class="drawer-tab quit-tab icon-tab quit-icon" />
       <ui:Label text="SETTINGS" class="rpg-title" />
       <ui:VisualElement class="settings-grid">
         <ui:VisualElement class="settings-column">

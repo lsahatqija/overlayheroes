@@ -1,6 +1,15 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="essence-hud" picking-mode="Ignore">
-    <ui:Label name="essence" class="essence-text" picking-mode="Ignore" />
+  <ui:VisualElement name="root" class="hud-controls" picking-mode="Ignore">
+    <ui:VisualElement name="essenceBox" class="essence-hud">
+      <ui:VisualElement class="essence-icon" picking-mode="Ignore" />
+      <ui:Label name="essence" class="essence-amount" picking-mode="Ignore" />
+      <ui:Label text="Essence" class="essence-tooltip" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:Button name="tarotButton" tooltip="Tarot" class="hud-button tarot-icon" />
+    <ui:Button name="inventoryButton" tooltip="Inventory (coming soon)" focusable="false" class="hud-button inventory-icon" />
+    <ui:Button name="settingsButton" tooltip="Settings" class="hud-button settings-icon" />
+    <ui:Button name="hideButton" tooltip="Hide actors" class="hud-button hide-icon" />
+    <ui:Button name="quitButton" tooltip="Quit" class="hud-button quit-icon" />
   </ui:VisualElement>
 </ui:UXML>

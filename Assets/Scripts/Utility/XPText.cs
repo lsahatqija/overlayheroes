@@ -1,6 +1,7 @@
 using UnityEngine;
 using Sisus.Init;
 using UnityEngine.UIElements;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -19,15 +20,34 @@ public class XPText : MonoBehaviour<EconomyManager>
     void Start()
     {
         m_EconomyManager.Essence.OnValueChanged += UpdateText;
-        m_xpText = ToolkitView.Mount(this, "Hud", 10f).Q<Label>("essence");
+        VisualElement hud = ToolkitView.Mount(this, "Hud", 101f);
+        m_xpText = hud.Q<Label>("essence");
+        hud.Q<Button>("inventoryButton").SetEnabled(false);
+        BindMenuButtons(hud);
         UpdateText(m_EconomyManager.Essence.Value);
+    }
+
+    void BindMenuButtons(VisualElement hud)
+    {
+        var tarotMenu = FindFirstObjectByType<TarotMenu>();
+        var settingsMenu = FindFirstObjectByType<SettingsMenu>();
+
+        if (tarotMenu != null)
+            hud.Q<Button>("tarotButton").clicked += tarotMenu.ToggleMenu;
+        if (settingsMenu != null)
+        {
+            hud.Q<Button>("settingsButton").clicked += settingsMenu.ToggleMenu;
+            hud.Q<Button>("quitButton").clicked += settingsMenu.ShowQuitConfirmation;
+        }
+
+        hud.Q<Button>("hideButton").clicked += () => RuntimeEvents.ToggleGameVisibility.Publish(Unit.Value);
     }
 
     void UpdateText(System.Numerics.BigInteger essence)
     {
         if (m_xpText != null)
         {
-            m_xpText.text = $"Essence: {essence}";
+            m_xpText.text = essence.ToString();
         }
     }
 

@@ -2,8 +2,8 @@
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="side-drawer drawer-right rpg-panel">
-      <ui:Button name="toggleButton" tooltip="Enemies" class="drawer-tab icon-tab enemy-icon" />
-      <ui:Button name="logToggle" tooltip="Encounter Log" class="drawer-tab icon-tab encounter-log-icon" />
+      <ui:Button name="toggleButton" tooltip="Enemies" class="drawer-tab hud-button enemy-icon" />
+      <ui:Button name="logToggle" tooltip="Encounter Log" class="drawer-tab hud-button encounter-log-icon" />
       <ui:VisualElement name="enemyContent" class="drawer-content">
         <ui:Label name="zoneName" text="ZONE NAME" class="rpg-title" />
         <ui:Label name="levelName" text="LEVEL NAME" class="rpg-heading" />

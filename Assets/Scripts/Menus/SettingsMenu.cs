@@ -38,11 +38,8 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "Settings", 100f).Q("root");
-        ToolkitView.SetDrawerOpen(m_root.Q("drawer"), m_menuOpen);
-        m_root.Q<Button>("toggleButton").clicked += ToggleMenu;
-        m_root.Q<Button>("hideButton").clicked += () => RuntimeEvents.ToggleGameVisibility.Publish(Unit.Value);
+        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
         VisualElement quitConfirmation = m_root.Q("quitConfirmation");
-        m_root.Q<Button>("quitButton").clicked += () => ToolkitView.SetVisible(quitConfirmation, true);
         m_root.Q<Button>("cancelQuit").clicked += () => ToolkitView.SetVisible(quitConfirmation, false);
         m_root.Q<Button>("confirmQuit").clicked += Application.Quit;
         m_characterSizeSlider = m_root.Q<Slider>("characterSize");
@@ -85,6 +82,8 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
     }
+
+    internal void ShowQuitConfirmation() => ToolkitView.SetVisible(m_root.Q("quitConfirmation"), true);
 
     void OnDestroy() => settingsReadySubscription?.Dispose();
 

@@ -1473,7 +1473,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8557804f85ce0ac48bc15e1f7fee0b22, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.EntryPoint
 --- !u!4 &1799241999
 Transform:
@@ -3070,6 +3070,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5224059801198452766, guid: 865258f0099be8440a0e918a284ed2bc, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
     - target: {fileID: 7221392100550240577, guid: 865258f0099be8440a0e918a284ed2bc, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -392.34
