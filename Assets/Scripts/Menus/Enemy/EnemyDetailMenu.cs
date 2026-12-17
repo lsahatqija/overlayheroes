@@ -61,7 +61,11 @@ namespace OverlayHeroes.Runtime
             root.pickingMode = PickingMode.Ignore;
         }
 
-        public void CloseMenu() => Close();
+        public void CloseMenu()
+        {
+            if (root?.ClassListContains("is-open") == true)
+                Close();
+        }
 
         void FillAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
 

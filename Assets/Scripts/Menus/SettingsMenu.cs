@@ -39,6 +39,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         base.Start();
         m_root = ToolkitView.Mount(this, "Settings", 100f).Q("root");
         ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        BindCloseButtons();
         VisualElement quitConfirmation = m_root.Q("quitConfirmation");
         m_root.Q<Button>("cancelQuit").clicked += () => ToolkitView.SetVisible(quitConfirmation, false);
         m_root.Q<Button>("confirmQuit").clicked += Application.Quit;
@@ -88,6 +89,12 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
     }
 
     internal void ShowQuitConfirmation() => ToolkitView.SetVisible(m_root.Q("quitConfirmation"), true);
+
+    public override void CloseMenu()
+    {
+        base.CloseMenu();
+        ToolkitView.SetVisible(m_root?.Q("quitConfirmation"), false);
+    }
 
     void OnDestroy() => settingsReadySubscription?.Dispose();
 

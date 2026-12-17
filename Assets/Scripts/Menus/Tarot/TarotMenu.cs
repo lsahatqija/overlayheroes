@@ -25,6 +25,7 @@ public class TarotMenu : Menu
         base.Start();
         m_root = ToolkitView.Mount(this, "TarotMenu").Q("root");
         ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        BindCloseButtons();
         equippedContainer = m_root.Q("equippedCards");
         cardList = m_root.Q("cardList");
         cardListContent = m_root.Q<ScrollView>("cardScroll");

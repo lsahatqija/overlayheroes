@@ -179,6 +179,18 @@
     top: 66.6667%;
 }
 
+.drawer-close-actions {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+}
+
+.drawer-close-actions .rpg-button {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
 .recruit-icon {
     background-image: url("project://database/Assets/Classic_RPG_GUI/Parts/Mini_guild.png?fileID=21300000&guid=44442b1b876e08c46bf2129b077b3c66&type=3#Mini_guild");
     -unity-background-scale-mode: scale-to-fit;
@@ -1499,6 +1511,7 @@
 
 .hud-button {
     background-color: rgb(58, 37, 27);
+    overflow: visible;
 }
 
 .side-drawer > .drawer-tab {
@@ -1549,7 +1562,8 @@
 }
 
 .essence-amount,
-.essence-tooltip {
+.essence-tooltip,
+.hud-tooltip {
     margin: 0;
     padding: 0;
     color: var(--ivory);
@@ -1571,7 +1585,6 @@
     right: 0;
     bottom: 42px;
     padding: 4px 8px;
-    background-color: rgb(58, 37, 27);
     -unity-text-align: middle-center;
 }
 
@@ -1582,6 +1595,45 @@
 .hud-controls-top .essence-tooltip {
     top: 42px;
     bottom: auto;
+}
+
+.hud-tooltip {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    width: 120px;
+    translate: -50% 0;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--iron);
+}
+
+.hud-button:hover > .hud-tooltip,
+.inventory-control:hover > .hud-tooltip {
+    display: flex;
+}
+
+.hud-controls-top .hud-tooltip {
+    top: 42px;
+    bottom: auto;
+}
+
+.side-drawer .hud-tooltip {
+    top: 0;
+    bottom: 0;
+    translate: 0 0;
+}
+
+.drawer-left .hud-tooltip {
+    left: 46px;
+    -unity-text-align: middle-left;
+}
+
+.drawer-right .hud-tooltip {
+    left: auto;
+    right: 46px;
+    -unity-text-align: middle-right;
 }
 
 .unity-text-element {

@@ -28,6 +28,7 @@ public class XPText : MonoBehaviour<EconomyManager>
             placement => controls.EnableInClassList("hud-controls-top", placement == MenuPlacement.Top));
         m_xpText = hud.Q<Label>("essence");
         hud.Q<Button>("inventoryButton").SetEnabled(false);
+        hud.Q<Label>("hideTooltip").text = $"Hide ({HideBehavior.Shortcut})";
         BindMenuButtons(hud);
         UpdateText(m_EconomyManager.Essence.Value);
     }

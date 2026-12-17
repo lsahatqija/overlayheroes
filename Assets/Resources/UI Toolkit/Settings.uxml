@@ -3,6 +3,10 @@
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
     <ui:VisualElement name="drawer" class="bottom-drawer settings-drawer rpg-panel">
       <ui:Label text="SETTINGS" class="rpg-title" />
+      <ui:VisualElement class="row drawer-close-actions" picking-mode="Ignore">
+        <ui:Button name="closeMenuButton" text="CLOSE" class="rpg-button" />
+        <ui:Button name="closeAllButton" text="CLOSE ALL" class="rpg-button" />
+      </ui:VisualElement>
       <ui:VisualElement class="settings-grid">
         <ui:VisualElement class="settings-column">
           <ui:VisualElement class="setting-row"><ui:Label text="ACTOR SIZE" class="setting-label" /><ui:Slider name="characterSize" low-value="0.25" high-value="3" class="rpg-slider" /><ui:Label name="characterSizeValue" /></ui:VisualElement>

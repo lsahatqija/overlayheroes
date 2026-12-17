@@ -28,10 +28,25 @@ public class Menu : MonoBehaviour<GameManager>
         ToolkitView.SetDrawerOpen(drawer, m_menuOpen);
     }
 
-    public void CloseMenu()
+    public virtual void CloseMenu()
     {
         if (m_menuOpen)
             ToggleMenu();
+    }
+
+    protected void BindCloseButtons()
+    {
+        m_root.Q<Button>("closeMenuButton").clicked += CloseMenu;
+        m_root.Q<Button>("closeAllButton").clicked += CloseAllMenus;
+    }
+
+    static void CloseAllMenus()
+    {
+        foreach (Menu menu in FindObjectsByType<Menu>(FindObjectsSortMode.None))
+            menu.CloseMenu();
+
+        foreach (EnemyDetailMenu menu in FindObjectsByType<EnemyDetailMenu>(FindObjectsSortMode.None))
+            menu.CloseMenu();
     }
 
     protected override void Init(GameManager gameManager)

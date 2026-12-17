@@ -7,6 +7,10 @@
     </ui:VisualElement>
     <ui:VisualElement name="drawer" class="bottom-drawer tarot-drawer rpg-panel">
       <ui:Label text="EQUIPPED TAROT" class="rpg-title" />
+      <ui:VisualElement class="row drawer-close-actions" picking-mode="Ignore">
+        <ui:Button name="closeMenuButton" text="CLOSE" class="rpg-button" />
+        <ui:Button name="closeAllButton" text="CLOSE ALL" class="rpg-button" />
+      </ui:VisualElement>
       <ui:VisualElement name="equippedCards" class="tarot-equipped" />
       <ui:Label name="itemName" class="rpg-heading" />
       <ui:Button name="cardListButton" text="CARDS ▲" tooltip="Open card collection" class="rpg-button card-list-button" />
