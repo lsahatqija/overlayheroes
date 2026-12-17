@@ -53,7 +53,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         levelUpControl.RegisterCallback<PointerLeaveEvent>(_ => ToolkitView.SetVisible(levelCost, false));
         button.clicked += OnButtonClicked;
         root.Q<Button>("inspect").clicked += () => RuntimeEvents.HeroInspect.Publish(hero);
-        root.Q<Button>("dismiss").clicked += () => ToolkitView.SetVisible(confirmation, true);
+        root.Q<Button>("dismiss").clicked += ShowDismissConfirmation;
         root.Q<Button>("cancelDismiss").clicked += () => ToolkitView.SetVisible(confirmation, false);
         root.Q<Button>("confirmDismiss").clicked += ConfirmDismiss;
         SetActionsOpen(false);
@@ -72,7 +72,7 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         }
 
         RefreshUpgradeButton();
-        ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
+        ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-68f, verticalPixelOffset));
         bool showMenuButton = IsPointerOverActionArea() || IsPointerOverActor();
         root.EnableInClassList("is-actor-hovered", showMenuButton);
         menuButton.pickingMode = showMenuButton ? PickingMode.Position : PickingMode.Ignore;
@@ -138,10 +138,10 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     void SetActionsOpen(bool open)
     {
+        actions?.SetEnabled(open);
         ToolkitView.SetVisible(actions, open);
         if (!open)
         {
-            ToolkitView.SetVisible(confirmation, false);
             ToolkitView.SetVisible(levelCost, false);
             ToolkitView.SetVisible(allocation, false);
         }
@@ -152,8 +152,16 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
     void OnDisable() => CloseMenu();
 
+    void ShowDismissConfirmation()
+    {
+        ToolkitView.SetVisible(allocation, false);
+        confirmation.BringToFront();
+        ToolkitView.SetVisible(confirmation, true);
+    }
+
     void ConfirmDismiss()
     {
+        ToolkitView.SetVisible(confirmation, false);
         if (dismissButton == null)
         {
             Debug.LogError("Hero is missing its DismissButton component.", hero);
@@ -167,7 +175,6 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         switch (hero.m_HeroManager.Leveling)
         {
             case LevelingMethod.Manual:
-                ToolkitView.SetVisible(confirmation, false);
                 ToolkitView.SetVisible(allocation, allocation.ClassListContains("is-hidden"));
                 RefreshAllocationPanel();
                 break;
