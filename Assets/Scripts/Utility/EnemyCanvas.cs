@@ -31,7 +31,7 @@ public class EnemyCanvas : MonoBehaviour
 
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
-        m_Root.AddToClassList("enemy-status-hud");
+        ToolkitView.SetHierarchyPicking(m_Root, false);
         levelText = root.Q<Label>("level");
         m_HealthFill = root.Q("healthFill");
         m_StaminaFill = root.Q("staminaFill");

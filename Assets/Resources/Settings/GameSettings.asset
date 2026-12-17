@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSettingsSO
   StartingGold: 100
   CharacterSize: 0.7
+  CharacterSpacing: 2.1
+  PartyHeight: -9
+  PartySpacing: 13.15
   Volume: 1
   AFKMode: 0
   Dialogue: 2

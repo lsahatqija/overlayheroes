@@ -70,11 +70,7 @@ namespace OverlayHeroes.Runtime
                     return false;
 
                 Vector2 point = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
-                for (VisualElement hit = panel.Pick(point); hit != null; hit = hit.parent)
-                    if (hit == hitSurface || hit.ClassListContains("enemy-status-hud"))
-                        return true;
-
-                return false;
+                return panel.Pick(point) == hitSurface;
             }
 
             Enemy FindTarget(Vector2 screen)
@@ -94,8 +90,12 @@ namespace OverlayHeroes.Runtime
                         continue;
 
                     SpriteRenderer sprite = candidate.GetComponentInChildren<SpriteRenderer>();
-                    int layer = sprite != null ? SortingLayer.GetLayerValueFromID(sprite.sortingLayerID) : 0;
-                    int order = sprite != null ? sprite.sortingOrder : 0;
+                    if (sprite == null || !sprite.enabled || sprite.forceRenderingOff ||
+                        (camera.cullingMask & (1 << sprite.gameObject.layer)) == 0)
+                        continue;
+
+                    int layer = SortingLayer.GetLayerValueFromID(sprite.sortingLayerID);
+                    int order = sprite.sortingOrder;
                     if (target != null && (layer < bestLayer || (layer == bestLayer && order <= bestOrder)))
                         continue;
 

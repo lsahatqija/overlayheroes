@@ -687,7 +687,6 @@
     transition-duration: 0.12s;
 }
 
-.actor-hud:hover > .hero-menu-button,
 .actor-hud.is-actor-hovered > .hero-menu-button {
     opacity: 1;
 }
@@ -958,6 +957,11 @@
     overflow: hidden;
 }
 
+.settings-drawer {
+    left: 20.6%;
+    right: 20.6%;
+}
+
 .settings-grid {
     flex-grow: 1;
     flex-direction: row;
@@ -965,7 +969,9 @@
 
 .settings-column {
     flex-grow: 1;
-    padding: 8px 18px;
+    flex-basis: 0;
+    min-width: 0;
+    padding: 8px 10px;
 }
 
 .setting-row {
@@ -976,11 +982,13 @@
 
 .setting-label {
     width: 150px;
+    white-space: normal;
     font-size: 16px;
 }
 
-.rpg-slider {
-    flex-grow: 1;
+.settings-drawer .rpg-slider {
+    width: 145px;
+    min-width: 60px;
 }
 
 .rpg-slider .unity-base-slider__tracker {
@@ -1029,10 +1037,51 @@
 }
 
 .rpg-dropdown {
-    flex-grow: 1;
+    width: 160px;
+    min-width: 90px;
     height: 32px;
+}
+
+.rpg-dropdown .unity-base-popup-field__input {
     background-color: rgb(43, 29, 25);
+    border-color: rgb(111, 77, 49);
+}
+
+.rpg-dropdown .unity-base-popup-field__text {
     color: var(--ivory);
+}
+
+.rpg-dropdown .unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: var(--ivory);
+}
+
+.unity-base-dropdown__container-outer {
+    background-color: rgb(43, 29, 25);
+    border-width: 1px;
+    border-color: rgb(111, 77, 49);
+}
+
+.unity-base-dropdown__item {
+    min-height: 26px;
+    background-color: rgb(43, 29, 25);
+}
+
+.unity-base-dropdown__item:checked {
+    background-color: rgb(72, 49, 34);
+}
+
+.unity-base-dropdown__item:hover,
+.unity-base-dropdown__item:focus {
+    background-color: rgb(95, 65, 43);
+}
+
+.unity-base-dropdown__label {
+    color: rgb(243, 231, 210);
+    font-size: 16px;
+}
+
+.unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: rgb(216, 187, 148);
 }
 
 .tarot-drawer {

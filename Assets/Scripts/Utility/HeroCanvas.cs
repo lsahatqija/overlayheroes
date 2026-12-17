@@ -29,6 +29,7 @@ public class HeroCanvas : MonoBehaviour<Hero, StatusEffectHandler>
     {
         VisualElement root = ToolkitView.Mount(this, "ActorStatus", 10f);
         m_Root = root.Q("root");
+        ToolkitView.SetHierarchyPicking(m_Root, false);
         levelText = root.Q<Label>("level");
         quipText = root.Q<Label>("quip");
         m_HealthFill = root.Q("healthFill");

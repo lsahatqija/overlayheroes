@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="actor-hud" picking-mode="Position">
-    <ui:Button name="menuButton" tooltip="Hero actions" class="hero-menu-button hero-menu-icon" />
+  <ui:VisualElement name="root" class="actor-hud" picking-mode="Ignore">
+    <ui:Button name="menuButton" tooltip="Hero actions" class="hero-menu-button hero-menu-icon" picking-mode="Ignore" />
     <ui:VisualElement name="actions" class="actor-actions row is-hidden">
       <ui:VisualElement name="levelUpControl" class="level-up-control">
         <ui:Label name="levelCost" class="actor-cost is-hidden" />

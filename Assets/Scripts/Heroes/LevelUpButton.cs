@@ -73,7 +73,9 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
 
         RefreshUpgradeButton();
         ToolkitView.PositionAtWorld(root, hero.transform.position + anchorOffset, new Vector2(-55f, verticalPixelOffset));
-        root.EnableInClassList("is-actor-hovered", IsPointerOverActor());
+        bool showMenuButton = IsPointerOverActionArea() || IsPointerOverActor();
+        root.EnableInClassList("is-actor-hovered", showMenuButton);
+        menuButton.pickingMode = showMenuButton ? PickingMode.Position : PickingMode.Ignore;
         if (openMenu == this && !IsMenuButtonVisible())
             CloseMenu();
         else if (!allocation.ClassListContains("is-hidden"))
@@ -87,6 +89,15 @@ public class LevelUpButton : MonoBehaviour<EconomyManager, Hero>
         menuButton.worldBound.Overlaps(menuButton.panel.visualTree.worldBound);
 
     void RefreshAnchor() => anchorOffset = ToolkitView.ActorTop(hero) - hero.transform.position;
+
+    bool IsPointerOverActionArea()
+    {
+        if (root.panel == null) return false;
+
+        Vector2 screen = Input.mousePosition;
+        Vector2 point = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screen.x, Screen.height - screen.y));
+        return root.worldBound.Contains(point);
+    }
 
     bool IsPointerOverActor()
     {

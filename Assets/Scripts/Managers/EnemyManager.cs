@@ -24,6 +24,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     GameManager m_GameManager;
     EnemySpawnPositionService m_SpawnPositionService;
     IDisposable characterSizeSubscription;
+    IDisposable characterSpacingSubscription;
     Guid rosterEncounter;
     PresentationExpiry pendingWipe;
 
@@ -41,7 +42,9 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
         MaxPartySize = maxEnemiesInParty;
 
         characterSizeSubscription?.Dispose();
+        characterSpacingSubscription?.Dispose();
         characterSizeSubscription = RuntimeEvents.CharacterSizeChanged.Subscribe(ResizeEnemies);
+        characterSpacingSubscription = RuntimeEvents.CharacterSpacingChanged.Subscribe(_ => PlaceEnemiesInSlots());
 
         enemySpawnSlots = m_SpawnPositionService?.spawnSlots;
         m_EnemyContainer = enemySpawnSlots != null && enemySpawnSlots.Count > 0 && enemySpawnSlots[0] != null
@@ -51,6 +54,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     private void OnDestroy()
     {
         characterSizeSubscription?.Dispose();
+        characterSpacingSubscription?.Dispose();
         pendingWipe = null;
     }
 
@@ -233,7 +237,11 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             }
         }
 
-        // set hero positions
+        PlaceEnemiesInSlots();
+    }
+
+    void PlaceEnemiesInSlots()
+    {
         for (int i = 0; i < enemies.Count; i++)
         {
             enemies[i].transform.position = enemySpawnSlots[i].position;

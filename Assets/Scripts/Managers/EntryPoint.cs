@@ -104,6 +104,7 @@ namespace OverlayHeroes.Runtime
             if (recruiter.RecruitCatalog == null)
                 return Fail("Recruitment content could not be loaded.", out error);
 
+            settings.BindPartyPositions(heroPositions, enemyPositions);
             heroes = gameObject.AddComponent<HeroManager, GameSettings, HeroSpawnPositionService>(settings, heroPositions);
             enemies = gameObject.AddComponent<EnemyManager, GameSettings, EnemySpawnPositionService>(settings, enemyPositions);
             Service.AddFor(Clients.InScene, heroes, this);
