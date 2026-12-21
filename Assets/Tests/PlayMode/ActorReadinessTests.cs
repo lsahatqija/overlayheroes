@@ -649,6 +649,134 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void ConfirmedModeSwitchSavesTheOutgoingRunAndResetsGameplayInPlace()
+        {
+            var template = Template<Hero>("Switching knight");
+            var data = Asset<HeroData>();
+            data.HeroClass = HeroClass.Knight;
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+
+            var wave = new EnemyWave
+            {
+                m_Enemies = new List<GameObject> { EnemyTemplate("Switching enemy", 1).gameObject }
+            };
+            var level = Asset<LevelSO>();
+            level.preBossWaveCount = 1;
+            level.Waves = new List<EnemyWave> { wave };
+            level.bossWave = wave;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+
+            const string modePreference = "overlayheroes.gameMode";
+            int previousMode = PlayerPrefs.GetInt(modePreference, -1);
+            string checkpointKey = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            var checkpoint = new CampaignCheckpoint(checkpointKey);
+            try
+            {
+                game.RequestGameStateChange(GameState.Menu);
+                Assert.That(game.ReplaceMode(() => new CampaignGameMode(levels, heroes, enemies, economy,
+                    new ProgressionPresentationDelays(), checkpoint)), Is.True);
+                heroes.AddHeroToParty(template.gameObject);
+                game.AdvanceWaveCountdown(5f);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+                Assert.That(enemies.m_Enemies, Has.Count.EqualTo(1));
+                economy.CreditEssence(125);
+
+                var scene = game.gameObject.scene;
+                Assert.That(game.TrySelectMode(GameModeSelection.Chaos), Is.True);
+                Assert.That(game.gameObject.scene, Is.EqualTo(scene));
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+                Assert.That(game.SelectedMode, Is.EqualTo(GameModeSelection.Chaos));
+                Assert.That(heroes.GetHeroParty(), Is.Empty);
+                Assert.That(enemies.m_Enemies, Is.Empty);
+                Assert.That(economy.Essence.Value, Is.EqualTo(BigInteger.Zero));
+                Assert.That(levels.CaptureCampaignCheckpoint().chaosSeed, Is.Positive);
+                Assert.That(checkpoint.TryRead(out var saved, out var essence, out _), Is.True);
+                Assert.That(saved.progression.chaosSeed, Is.Zero);
+                Assert.That(saved.heroes.Single().heroClass, Is.EqualTo(HeroClass.Knight));
+                Assert.That(essence, Is.EqualTo(new BigInteger(125)));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(checkpointKey);
+                if (previousMode < 0)
+                    PlayerPrefs.DeleteKey(modePreference);
+                else
+                    PlayerPrefs.SetInt(modePreference, previousMode);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void ChaosKeepsItsBossCadenceAndResumesTheShuffledOrder()
+        {
+            var wave = new EnemyWave
+            {
+                m_Enemies = new List<GameObject> { EnemyTemplate("Chaos enemy", 1).gameObject }
+            };
+            var zones = new List<ZoneSO>();
+            for (int index = 0; index < 2; index++)
+            {
+                var level = Asset<LevelSO>();
+                level.LevelName = $"Boss level {index + 1}";
+                level.preBossWaveCount = 3;
+                level.Waves = index == 0 ? new List<EnemyWave> { wave, wave, wave } : new List<EnemyWave>();
+                level.bossWave = wave;
+                var zone = Asset<ZoneSO>();
+                zone.levels = new List<LevelSO> { level };
+                zones.Add(zone);
+            }
+
+            Assert.That(levels.TryInitializeLevelManager(zones, 2), Is.True);
+            levels.RestartCampaign(chaos: true);
+            var bosses = new HashSet<EnemyWave>();
+            var ordinary = new HashSet<EnemyWave>();
+            var expected = new List<(string Zone, string Level, EnemyWave Wave, bool Boss)>();
+            CampaignSaveDto save = null;
+            string blockLevel = null;
+            for (int waveNumber = 1; waveNumber <= 20; waveNumber++)
+            {
+                if (waveNumber % 5 == 1)
+                    blockLevel = levels.CurrentLevelName;
+                if (waveNumber == 8)
+                    save = JsonUtility.FromJson<CampaignSaveDto>(JsonUtility.ToJson(levels.CaptureCampaignCheckpoint()));
+
+                EnemyWave waveInBlock = levels.GetCurrentWave();
+                Assert.That(waveInBlock, Is.Not.Null);
+                Assert.That(levels.GetCurrentWave(), Is.SameAs(waveInBlock));
+                Assert.That(levels.inBossWave, Is.EqualTo(waveNumber % 5 == 0));
+                Assert.That(levels.CurrentZoneName, Is.EqualTo($"[Chaos Zone {(waveNumber - 1) / 10 + 1}]"));
+                Assert.That(levels.CurrentLevelName, Is.EqualTo(blockLevel));
+                if (levels.inBossWave)
+                {
+                    Assert.That(bosses.Add(waveInBlock), Is.True);
+                    Assert.That(levels.GetCurrentLevel().LevelName, Is.EqualTo(blockLevel));
+                }
+                else
+                    ordinary.Add(waveInBlock);
+                if (waveNumber % 10 == 0)
+                    bosses.Clear();
+                if (waveNumber >= 8)
+                    expected.Add((levels.CurrentZoneName, blockLevel, waveInBlock, levels.inBossWave));
+                levels.CompleteEncounter();
+            }
+            Assert.That(ordinary.Count, Is.LessThanOrEqualTo(3));
+
+            levels.RestartCampaign(chaos: true);
+            levels.SetCampaign(levels.ReadCampaign(save), save.chaosSeed);
+            foreach (var encounter in expected)
+            {
+                Assert.That((levels.CurrentZoneName, levels.CurrentLevelName, levels.GetCurrentWave(), levels.inBossWave),
+                    Is.EqualTo(encounter));
+                levels.CompleteEncounter();
+            }
+        }
+
+        [Test]
         public void InvalidContentWarnsAndSinglePhaseLevelsStillAdvanceAndSave()
         {
             var enemy = EnemyTemplate("Valid enemy", 1).gameObject;

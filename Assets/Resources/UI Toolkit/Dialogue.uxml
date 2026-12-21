@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Resources/UI%20Toolkit/OverlayTheme.uss?fileID=7433441132597879392&amp;guid=96a876a951db46248be8b12e8bcb9713&amp;type=3#OverlayTheme"/>
-    <ui:VisualElement name="root" class="dialogue-root" style="display: flex; visibility: visible; opacity: 0;">
+    <ui:VisualElement name="root" class="dialogue-root">
         <ui:VisualElement name="dialogueBox" class="dialogue-box" style="opacity: 1;">
             <ui:Label name="speaker" text="" class="dialogue-speaker" style="font-size: 22px;"/>
             <ui:Label name="dialogueText" view-data-key="" text="" class="dialogue-line" style="font-size: 16px; -unity-font-style: bold;"/>

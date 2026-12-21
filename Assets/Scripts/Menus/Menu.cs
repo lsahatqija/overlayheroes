@@ -40,7 +40,7 @@ public class Menu : MonoBehaviour<GameManager>
         m_root.Q<Button>("closeAllButton").clicked += CloseAllMenus;
     }
 
-    static void CloseAllMenus()
+    protected static void CloseAllMenus()
     {
         foreach (Menu menu in FindObjectsByType<Menu>(FindObjectsSortMode.None))
             menu.CloseMenu();

@@ -2,8 +2,10 @@
     <Style src="project://database/Assets/Resources/UI%20Toolkit/OverlayTheme.uss?fileID=7433441132597879392&amp;guid=96a876a951db46248be8b12e8bcb9713&amp;type=3#OverlayTheme"/>
     <ui:VisualElement name="root" class="actor-status-hud" style="opacity: 1;">
         <ui:VisualElement class="actor-overhead">
-            <ui:Label name="quip" picking-mode="Ignore" text="quip text" class="actor-quip is-hidden" style="-unity-text-align: upper-center; left: -30px; right: -30px; top: auto; bottom: 0; font-size: 14px; -unity-font-style: bold; -unity-text-outline-width: 0.5px;"/>
-            <ui:VisualElement name="modifiers" class="actor-modifiers is-hidden" picking-mode="Ignore"/>
+            <ui:Label name="quip" picking-mode="Ignore" class="actor-quip is-hidden"/>
+            <ui:VisualElement class="actor-modifier-area" picking-mode="Ignore">
+                <ui:VisualElement name="modifiers" class="actor-modifiers is-hidden" picking-mode="Ignore"/>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="actor-footer">
             <ui:VisualElement class="actor-statuses">
