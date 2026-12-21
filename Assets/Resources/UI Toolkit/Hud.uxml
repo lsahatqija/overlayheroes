@@ -5,6 +5,7 @@
       <ui:VisualElement class="essence-icon" picking-mode="Ignore" />
       <ui:Label name="essence" class="essence-amount" picking-mode="Ignore" />
       <ui:Label text="Essence" class="essence-tooltip" picking-mode="Ignore" />
+      <ui:VisualElement name="essenceChanges" class="essence-changes" picking-mode="Ignore" />
     </ui:VisualElement>
     <ui:Button name="tarotButton" class="hud-button tarot-icon">
       <ui:Label text="Tarot" class="hud-tooltip" picking-mode="Ignore" />

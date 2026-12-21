@@ -140,12 +140,13 @@ namespace OverlayHeroes.Runtime
             hero.LevelingInProgress = true;
             try
             {
-                if (economy != null && !economy.TryCommitEssenceCharge(hero.requiredEssence))
+                BigInteger cost = hero.requiredEssence;
+                if (economy != null && !economy.TryCommitEssenceCharge(cost))
                     return false;
 
                 hero.ApplyLevelUp(targetLevel, result.Attributes, result.Stats, result.NextCost);
                 hero.m_GameManager.HeroLevelCommitted();
-                economy?.Essence.NotifyCommittedValue();
+                economy?.NotifyEssenceTransaction(-cost);
                 hero.NotifyLevelUp();
                 return true;
             }

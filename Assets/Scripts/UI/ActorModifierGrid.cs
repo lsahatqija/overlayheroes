@@ -5,7 +5,7 @@ namespace OverlayHeroes.Runtime
 {
     internal sealed class ActorModifierGrid
     {
-        private const int IconsPerRow = 6;
+        private const int IconsPerRow = 4;
 
         private static readonly (CombatStat Stat, string Icon)[] Icons =
         {

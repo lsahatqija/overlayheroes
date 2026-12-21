@@ -593,12 +593,15 @@
     position: absolute;
     left: -31px;
     right: -31px;
-    top: 2px;
+    bottom: -34px;
+    flex-direction: column-reverse;
 }
 
 .actor-modifier-row {
     flex-direction: row;
     justify-content: center;
+    min-height: 32px;
+    flex-shrink: 0;
 }
 
 .actor-modifier-icon {
@@ -1545,6 +1548,7 @@
 .essence-hud {
     width: auto;
     min-width: 100px;
+    overflow: visible;
     padding: 0 5px;
     flex-direction: row;
     align-items: center;
@@ -1595,6 +1599,55 @@
 .hud-controls-top .essence-tooltip {
     top: 42px;
     bottom: auto;
+}
+
+.essence-changes {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+.hud-controls-top .essence-changes {
+    top: 48px;
+    bottom: auto;
+    flex-direction: column;
+}
+
+.essence-change {
+    translate: 0 0;
+    transition-duration: 2s;
+    transition-timing-function: linear;
+}
+
+.essence-change-floating {
+    translate: 0 -8px;
+}
+
+.essence-change-amount {
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+    color: var(--ivory);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--iron);
+    white-space: nowrap;
+    transition-duration: 1s;
+    transition-delay: 1s;
+    transition-timing-function: linear;
+}
+
+.essence-change-amount.essence-change-spent {
+    color: rgb(255, 171, 146);
+}
+
+.essence-change-floating > .essence-change-amount {
+    opacity: 0;
 }
 
 .hud-tooltip {

@@ -125,7 +125,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         OrderHeroes();
 
         if (cost > 0)
-            economy.Essence.NotifyCommittedValue();
+            economy.NotifyEssenceTransaction(-cost);
         if (!EncounterLog.Active)
             EncounterLog.Begin();
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
