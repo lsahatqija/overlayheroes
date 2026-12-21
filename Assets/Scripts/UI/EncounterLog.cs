@@ -188,8 +188,8 @@ namespace OverlayHeroes.Runtime
 
         internal static void Spawn(LevelManager manager, IReadOnlyList<Enemy> enemies)
         {
-            string nextZone = manager.GetCurrentZone().ZoneName;
-            string nextLevel = manager.GetCurrentLevel().LevelName;
+            string nextZone = manager.CurrentZoneName;
+            string nextLevel = manager.CurrentLevelName;
             if (zone != nextZone)
             {
                 Add(EncounterEvent.Progress, $"Entered {EncounterLogEntry.Safe(nextZone)}.");

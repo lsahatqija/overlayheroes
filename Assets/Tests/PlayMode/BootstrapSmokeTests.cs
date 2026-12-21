@@ -57,6 +57,61 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator GameModeDropdownCanCancelAndConfirmDuringGameplay()
+        {
+            const string preference = "overlayheroes.gameMode";
+            int previous = PlayerPrefs.GetInt(preference, -1);
+            PlayerPrefs.SetInt(preference, (int)GameModeSelection.Adventure);
+            try
+            {
+                yield return LoadMainScene();
+                RecruitFirstHero();
+                var settings = UnityEngine.Object.FindFirstObjectByType<SettingsMenu>();
+                settings.ToggleMenu();
+                var game = settings.m_GameManager;
+                var root = settings.GetComponent<UIDocument>().rootVisualElement;
+                var dropdown = root.Q<DropdownField>("gameMode");
+                var confirmation = root.Q("gameModeConfirmation");
+                Assert.That(dropdown.choices, Is.EqualTo(new[] { "Adventure", "Chaos" }));
+                Assert.That(dropdown.enabledInHierarchy, Is.True);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+
+                dropdown.value = "Chaos";
+                Assert.That(confirmation.ClassListContains("is-hidden"), Is.False);
+                Assert.That(game.SelectedMode, Is.EqualTo(GameModeSelection.Adventure));
+                Click(root.Q<Button>("cancelGameMode"));
+                Assert.That(confirmation.ClassListContains("is-hidden"), Is.True);
+                Assert.That(dropdown.value, Is.EqualTo("Adventure"));
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+
+                dropdown.value = "Chaos";
+                Click(root.Q<Button>("confirmGameMode"));
+                Assert.That(confirmation.ClassListContains("is-hidden"), Is.True);
+                Assert.That(dropdown.value, Is.EqualTo("Chaos"));
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+            }
+            finally
+            {
+                if (previous < 0)
+                    PlayerPrefs.DeleteKey(preference);
+                else
+                    PlayerPrefs.SetInt(preference, previous);
+                PlayerPrefs.Save();
+            }
+        }
+
+        static void Click(Button button)
+        {
+            Assert.That(button.enabledInHierarchy, Is.True);
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var invoke = typeof(Clickable).GetMethod("Invoke", flags);
+            Assert.That(invoke, Is.Not.Null);
+            using var submit = NavigationSubmitEvent.GetPooled();
+            invoke.Invoke(button.clickable, new object[] { submit });
+        }
+
+        [UnityTest]
         public IEnumerator AuthoredZoneAndWaveContentIsReachableAtRuntime()
         {
             yield return LoadMainScene();
@@ -229,17 +284,6 @@ namespace OverlayHeroes.Phase0.Tests
                 var price = hero.requiredEssence;
                 game.Economy.Essence.Value = price;
                 yield return null;
-
-                const System.Reflection.BindingFlags callbacks =
-                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                void Click(Button button)
-                {
-                    Assert.That(button.enabledInHierarchy, Is.True);
-                    var invoke = typeof(Clickable).GetMethod("Invoke", callbacks);
-                    Assert.That(invoke, Is.Not.Null);
-                    using var submit = NavigationSubmitEvent.GetPooled();
-                    invoke.Invoke(button.clickable, new object[] { submit });
-                }
 
                 Click(root.Q<Button>("levelUp"));
                 Assert.That(panel.ClassListContains("is-hidden"), Is.False);

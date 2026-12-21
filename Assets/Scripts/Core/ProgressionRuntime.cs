@@ -189,6 +189,8 @@ namespace OverlayHeroes.Progression
         public int wave;
         public EncounterPhase phase;
         public long essence;
+        public int chaosSeed;
+        public bool chaosUsesBossDeck;
     }
 
     public static class CampaignSaveData

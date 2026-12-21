@@ -7,8 +7,11 @@ using System.Collections.Generic;
 namespace OverlayHeroes.Runtime
 {
 
+internal enum GameModeSelection { Adventure, Chaos }
+
 public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameModeHost
 {
+    const string GameModePreference = "overlayheroes.gameMode";
     LevelManager m_LevelManager;
     HeroManager m_HeroManager;
     EnemyManager m_EnemyManager;
@@ -31,6 +34,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     bool publishMenuAfterTick;
 
     internal bool StartupReady => startupReady;
+    internal static bool DevelopmentModesAvailable => Application.isEditor || Debug.isDebugBuild;
+    internal bool ChaosAvailable => startupReady && DevelopmentModesAvailable && m_LevelManager?.SupportsChaos == true;
+    internal GameModeSelection SelectedMode { get; private set; }
     internal HeroManager Heroes => m_HeroManager;
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
@@ -67,6 +73,37 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     IGameMode CreateCampaign() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
         m_EconomyManager, progressionDelays, moduleAsset: RuntimeAssets.Catalog?.campaignModule);
 
+    IGameMode CreateChaos() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
+        m_EconomyManager, progressionDelays, new CampaignCheckpoint("overlayheroes.modes.chaos.checkpoint"),
+        RuntimeAssets.Catalog?.campaignModule, chaos: true);
+
+    internal bool TrySelectMode(GameModeSelection selection)
+    {
+        if (!ChaosAvailable || switchingMode || modeDisabled || selection == SelectedMode)
+            return false;
+        if (activeMode is CampaignGameMode campaign && !campaign.SaveBeforeSwitch())
+            return false;
+
+        GameModeSelection previousSelection = SelectedMode;
+        SelectedMode = selection;
+        if (!SwitchMode(selection == GameModeSelection.Chaos ? CreateChaos : CreateCampaign,
+                restarting: false, resetRun: true))
+        {
+            SelectedMode = previousSelection;
+            return false;
+        }
+        try
+        {
+            PlayerPrefs.SetInt(GameModePreference, (int)selection);
+            PlayerPrefs.Save();
+        }
+        catch (PlayerPrefsException exception)
+        {
+            Debug.LogWarning($"Game mode selection could not be saved. {exception.Message}");
+        }
+        return true;
+    }
+
     IGameMode EnsureMode()
     {
         if (startupReady && activeMode == null && !switchingMode && !modeDisabled)
@@ -87,7 +124,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
         return SwitchMode(factory, restarting: false);
     }
 
-    bool SwitchMode(Func<IGameMode> factory, bool restarting)
+    bool SwitchMode(Func<IGameMode> factory, bool restarting, bool resetRun = false)
     {
         if (switchingMode || modeDisabled)
             return false;
@@ -98,12 +135,17 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
             StopMode(restarting);
             if (modeDisabled)
                 return false;
+            if (resetRun)
+            {
+                m_HeroManager.ClearParty();
+                m_EconomyManager.InitializeEconomyManager();
+            }
             modeFactory = factory;
             if (tickingMode)
             {
                 // Tick may still be rolling back staged actors after the mode loses authority.
                 startAfterTick = true;
-                publishMenuAfterTick = restarting;
+                publishMenuAfterTick = restarting || resetRun;
                 return true;
             }
             StartSelectedMode();
@@ -116,7 +158,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
         if (activeMode == null || modeDisabled)
             return false;
-        if (restarting || CurrentGameState != GameState.Menu)
+        if (restarting || resetRun || CurrentGameState != GameState.Menu)
             PublishGameState(GameState.Menu);
         return true;
     }
@@ -225,7 +267,10 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     internal void ActivateInitialMode()
     {
-        modeFactory = CreateCampaign;
+        if (DevelopmentModesAvailable && m_LevelManager.SupportsChaos &&
+            PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)
+            SelectedMode = GameModeSelection.Chaos;
+        modeFactory = SelectedMode == GameModeSelection.Chaos ? CreateChaos : CreateCampaign;
         var mode = modeFactory();
         mode.Start(this);
         activeMode = mode;

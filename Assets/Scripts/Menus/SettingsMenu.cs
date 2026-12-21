@@ -14,6 +14,11 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
 
     internal bool HasStartupView => m_characterSizeSlider?.panel != null;
     IDisposable settingsReadySubscription;
+    IDisposable gameStateSubscription;
+    DropdownField gameMode;
+    VisualElement gameModeConfirmation;
+    Label gameModeQuestion;
+    GameModeSelection pendingMode;
 
     Slider m_characterSizeSlider;
     Slider m_characterSpacingSlider;
@@ -85,19 +90,79 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         menuPlacement.choices = Enum.GetNames(typeof(MenuPlacement)).ToList();
         menuPlacement.SetValueWithoutNotify(GameSettings.CurrentMenuPlacement.ToString());
         menuPlacement.RegisterValueChangedCallback(_ => GameSettings.SetMenuPlacement((MenuPlacement)menuPlacement.index));
+        if (GameManager.DevelopmentModesAvailable)
+            BindGameMode();
         settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
     }
 
-    internal void ShowQuitConfirmation() => ToolkitView.SetVisible(m_root.Q("quitConfirmation"), true);
-
-    public override void CloseMenu()
+    void BindGameMode()
     {
-        base.CloseMenu();
-        ToolkitView.SetVisible(m_root?.Q("quitConfirmation"), false);
+        ToolkitView.SetVisible(m_root.Q("gameModeRow"), true);
+        gameMode = m_root.Q<DropdownField>("gameMode");
+        gameMode.choices = Enum.GetNames(typeof(GameModeSelection)).ToList();
+        gameModeConfirmation = m_root.Q("gameModeConfirmation");
+        gameModeQuestion = m_root.Q<Label>("gameModeQuestion");
+        Button cancel = m_root.Q<Button>("cancelGameMode");
+        cancel.clicked += () =>
+        {
+            ToolkitView.SetVisible(gameModeConfirmation, false);
+            gameMode.Focus();
+        };
+        m_root.Q<Button>("confirmGameMode").clicked += () =>
+        {
+            if (m_GameManager.TrySelectMode(pendingMode))
+                CloseAllMenus();
+            else
+                gameModeQuestion.text = $"Could not switch to {pendingMode}.";
+        };
+        gameMode.RegisterValueChangedCallback(evt =>
+        {
+            RefreshGameMode();
+            if (!Enum.TryParse(evt.newValue, out GameModeSelection selection) || selection == m_GameManager.SelectedMode)
+                return;
+            if (m_GameManager.CurrentGameState == GameState.Menu)
+            {
+                m_GameManager.TrySelectMode(selection);
+                return;
+            }
+
+            pendingMode = selection;
+            gameModeQuestion.text = $"Switch to {selection}? Your current progress will be saved.";
+            ToolkitView.SetVisible(m_root.Q("quitConfirmation"), false);
+            ToolkitView.SetVisible(gameModeConfirmation, true);
+            cancel.Focus();
+        });
+        gameStateSubscription = RuntimeEvents.GameStateChanged.Subscribe(_ => RefreshGameMode());
+        RefreshGameMode();
     }
 
-    void OnDestroy() => settingsReadySubscription?.Dispose();
+    void RefreshGameMode()
+    {
+        gameMode.SetValueWithoutNotify(m_GameManager.SelectedMode.ToString());
+        gameMode.SetEnabled(m_GameManager.ChaosAvailable);
+    }
+
+    internal void ShowQuitConfirmation()
+    {
+        ToolkitView.SetVisible(gameModeConfirmation, false);
+        ToolkitView.SetVisible(m_root.Q("quitConfirmation"), true);
+    }
+
+    public override void ToggleMenu()
+    {
+        base.ToggleMenu();
+        if (m_menuOpen)
+            return;
+        ToolkitView.SetVisible(m_root?.Q("quitConfirmation"), false);
+        ToolkitView.SetVisible(gameModeConfirmation, false);
+    }
+
+    void OnDestroy()
+    {
+        settingsReadySubscription?.Dispose();
+        gameStateSubscription?.Dispose();
+    }
 
     void InitializeValues()
     {

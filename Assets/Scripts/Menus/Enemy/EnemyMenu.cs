@@ -29,7 +29,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
     VisualElement zoneProgressFill;
     Label levelProgressText;
     Label zoneProgressText;
-    IDisposable spawnedSubscription, spawnedProgressSubscription, wipedProgressSubscription;
+    IDisposable spawnedSubscription, spawnedProgressSubscription, wipedProgressSubscription, gameStateSubscription;
 
     protected override void Start()
     {
@@ -99,6 +99,14 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         spawnedSubscription = RuntimeEvents.EnemyRosterSpawned.Subscribe(OnEnemySpawned);
         spawnedProgressSubscription = RuntimeEvents.EnemyRosterSpawned.Subscribe(_ => UpdateProgress());
         wipedProgressSubscription = RuntimeEvents.EnemyPartyWiped.Subscribe(_ => UpdateProgress());
+        gameStateSubscription = RuntimeEvents.GameStateChanged.Subscribe(state =>
+        {
+            if (state != GameState.Menu)
+                return;
+            cardHolder.Clear();
+            SetLevelName("", "");
+            UpdateProgress();
+        });
 
         zoneNameText.text = "";
         levelNameText.text = "";
@@ -111,6 +119,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
         spawnedSubscription?.Dispose();
         spawnedProgressSubscription?.Dispose();
         wipedProgressSubscription?.Dispose();
+        gameStateSubscription?.Dispose();
     }
 
     private void OnEnemySpawned(IReadOnlyList<Enemy> enemies)
@@ -119,7 +128,7 @@ public class EnemyMenu : Menu, IInitializable<GameManager, LevelManager>
 
         PopulateEnemyCards(enemies);
 
-        SetLevelName(m_LevelManager.GetCurrentZone().ZoneName, m_LevelManager.GetCurrentLevel().LevelName);
+        SetLevelName(m_LevelManager.CurrentZoneName, m_LevelManager.CurrentLevelName);
     }
 
     private void UpdateProgress()

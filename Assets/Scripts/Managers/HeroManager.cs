@@ -190,6 +190,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
     }
 
+    internal void ClearParty() => ReplaceParty(System.Array.Empty<Hero>());
+
     void ReplaceParty(IEnumerable<Hero> replacement)
     {
         Hero[] previous = party.ToArray();

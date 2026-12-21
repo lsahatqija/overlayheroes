@@ -18,6 +18,7 @@ internal sealed class CampaignGameMode : IGameMode
     readonly ProgressionPresentationDelays progressionDelays;
     readonly CampaignCheckpoint checkpoint;
     readonly GameModeModuleAsset moduleAsset;
+    readonly bool chaos;
     IGameModeModule module;
     bool loadingSave;
     CampaignSaveDto savedProgression;
@@ -27,7 +28,7 @@ internal sealed class CampaignGameMode : IGameMode
 
     internal CampaignGameMode(LevelManager levels, HeroManager heroes, EnemyManager enemies,
         EconomyManager economy, ProgressionPresentationDelays delays, CampaignCheckpoint checkpoint = null,
-        GameModeModuleAsset moduleAsset = null)
+        GameModeModuleAsset moduleAsset = null, bool chaos = false)
     {
         m_LevelManager = levels;
         m_HeroManager = heroes;
@@ -36,13 +37,14 @@ internal sealed class CampaignGameMode : IGameMode
         progressionDelays = delays;
         this.checkpoint = checkpoint ?? new CampaignCheckpoint();
         this.moduleAsset = moduleAsset;
+        this.chaos = chaos;
     }
 
     public void Start(IGameModeHost host)
     {
         this.host = host;
         if (m_LevelManager != null && m_LevelManager.zones.Count > 0)
-            m_LevelManager.RestartCampaign();
+            m_LevelManager.RestartCampaign(chaos);
         running = true;
         module = moduleAsset != null ? moduleAsset.Create(m_EnemyManager, IsCombatActive) : null;
     }
@@ -327,7 +329,7 @@ internal sealed class CampaignGameMode : IGameMode
         {
             if (!m_HeroManager.TryRestoreParty(save.heroes, () => CanStartRun))
                 return false;
-            m_LevelManager.SetCampaign(progression);
+            m_LevelManager.SetCampaign(progression, save.progression.chaosSeed);
             economy.RestoreEssence(essence, earned);
             if (!CanStartRun)
                 return false;
@@ -384,10 +386,19 @@ internal sealed class CampaignGameMode : IGameMode
             RuntimeEvents.GameStarted.PublishSafely(Unit.Value, Debug.LogException);
     }
 
-    void SaveParty()
+    internal bool SaveBeforeSwitch()
+    {
+        if (!running || CurrentGameState == GameState.Menu)
+            return true;
+
+        savedProgression = m_LevelManager.CaptureCampaignCheckpoint();
+        return SaveParty();
+    }
+
+    bool SaveParty()
     {
         if (!running || savedProgression == null)
-            return;
+            return true;
 
         HeroSave[] party = m_HeroManager.GetHeroParty().Where(hero => hero != null && hero.IsAlive)
             .Select(hero => new HeroSave
@@ -397,9 +408,9 @@ internal sealed class CampaignGameMode : IGameMode
                 attributes = hero.GetAttributes()
             }).ToArray();
         if (party.Length == 0)
-            return;
+            return true;
 
-        checkpoint.Save(new CampaignRunSave
+        return checkpoint.Save(new CampaignRunSave
         {
             version = CampaignRunSave.CurrentVersion,
             progression = savedProgression,
@@ -464,7 +475,7 @@ internal sealed class CampaignGameMode : IGameMode
             savedProgression = m_LevelManager.CaptureCampaignCheckpoint();
             SaveParty();
         }
-        ScheduleFollowingWave(result, true, reward);
+        ScheduleFollowingWave(result, completedLevel, true, reward);
     }
 
     private void SkipFailedWave(EnemyWave wave, Guid encounter)
@@ -479,13 +490,12 @@ internal sealed class CampaignGameMode : IGameMode
             return;
 
         ProgressionResult result = m_LevelManager.SkipFailedWave(wave);
-        ScheduleFollowingWave(result, false);
+        ScheduleFollowingWave(result, level, false);
     }
 
-    private void ScheduleFollowingWave(ProgressionResult result, bool defeated,
+    private void ScheduleFollowingWave(ProgressionResult result, LevelSO completedLevel, bool defeated,
         WaveRewardQuality reward = WaveRewardQuality.None)
     {
-        LevelSO completedLevel = m_LevelManager.GetLevel(result.CompletedEncounter);
         bool zoneCompleted = result.Step == ProgressionStep.ZoneCompleted || result.Step == ProgressionStep.CycleCompleted;
         bool levelCompleted = zoneCompleted || result.Step == ProgressionStep.LevelCompleted;
         float delay = result.Step switch
