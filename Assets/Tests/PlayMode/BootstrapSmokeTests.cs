@@ -5,6 +5,7 @@ using System.Linq;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Core;
+using OverlayHeroes.Dialogue;
 using OverlayHeroes.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -109,6 +110,67 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(invoke, Is.Not.Null);
             using var submit = NavigationSubmitEvent.GetPooled();
             invoke.Invoke(button.clickable, new object[] { submit });
+        }
+
+        [UnityTest]
+        public IEnumerator DialogueBoxBecomesVisibleWheneverDialogueStarts()
+        {
+            yield return LoadMainScene();
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            var queue = box.GetComponent<DialogueCoordinatorService>().Queue;
+            var root = box.GetComponent<UIDocument>().rootVisualElement.Q("root");
+            Assert.That(root.resolvedStyle.opacity, Is.EqualTo(0f).Within(0.01f));
+
+            foreach (string text in new[] { "The boss appears.", "The boss returns." })
+            {
+                queue.Enqueue(new DialogueLine<Sprite>(new LocalizedText("test.boss", "Boss"),
+                    new LocalizedText("test.line", text), null, true));
+                yield return new WaitForSecondsRealtime(0.4f);
+                Assert.That(root.Q<Label>("dialogueText").text, Is.EqualTo(text));
+                Assert.That(root.resolvedStyle.opacity, Is.EqualTo(1f).Within(0.01f));
+
+                queue.Advance();
+                yield return new WaitForSecondsRealtime(0.4f);
+                Assert.That(root.resolvedStyle.opacity, Is.EqualTo(0f).Within(0.01f));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator LevelUpQuipAppearsAboveActiveModifierRows()
+        {
+            yield return LoadMainScene();
+            var dialogueMode = typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode));
+            var previousMode = GameSettings.CurrentDialogueMode;
+            var modifiers = new List<IDisposable>();
+            try
+            {
+                dialogueMode.SetValue(null, DialogueMode.Quips);
+                RecruitFirstHero();
+                var hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
+                foreach (var stat in new[] { CombatStat.AttackDamage, CombatStat.ArcanePower, CombatStat.HolyPower,
+                             CombatStat.HealingEfficiency, CombatStat.StaminaRegeneration })
+                    modifiers.Add(hero.ApplyModifier(new CombatModifier("quip-test", stat, ModifierOperation.Add,
+                        10f, "quip-test", ModifierStackingPolicy.Stack)));
+
+                yield return null;
+                Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
+                yield return null;
+                yield return null;
+
+                var root = hero.GetComponentInChildren<HeroCanvas>().GetComponent<UIDocument>().rootVisualElement;
+                var label = root.Q<Label>("quip");
+                var grid = root.Q("modifiers");
+                Assert.That(hero.GetHeroData().levelupQuip, Does.Contain(label.text));
+                Assert.That(label.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(grid.Query<VisualElement>(className: "actor-modifier-icon").ToList(), Has.Count.EqualTo(5));
+                Assert.That(label.worldBound.yMax, Is.LessThanOrEqualTo(grid.worldBound.yMin));
+            }
+            finally
+            {
+                foreach (var modifier in modifiers)
+                    modifier.Dispose();
+                dialogueMode.SetValue(null, previousMode);
+            }
         }
 
         [UnityTest]
