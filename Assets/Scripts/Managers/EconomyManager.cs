@@ -4,6 +4,7 @@ using System.Numerics;
 using System.Collections.Generic;
 using UnityEngine;
 using OverlayHeroes.Progression;
+using OverlayHeroes.Core;
 
 namespace OverlayHeroes.Runtime
 {
@@ -16,6 +17,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
     public ActionStat<int> Gold { get; private set; } = new ActionStat<int>();
     public ActionStat<BigInteger> Essence { get; } = new ActionStat<BigInteger>();
     public BigInteger EssenceEarned { get; private set; }
+    internal Signal<BigInteger> EssenceChanged { get; } = new Signal<BigInteger>();
     private readonly List<FoundItem> items = new List<FoundItem>();
     public IReadOnlyList<FoundItem> Items => items.AsReadOnly();
     public float EssenceScaling { get; private set; } = 1f;
@@ -92,15 +94,22 @@ public class EconomyManager : MonoBehaviour<GameSettings>
 
         EssenceEarned += amount;
         Essence.SetWithoutNotify(Essence.Value + amount);
-        Essence.NotifyCommittedValue();
+        NotifyEssenceTransaction(amount);
     }
 
     public bool TrySpendEssence(BigInteger amount)
     {
         if (!TryCommitEssenceCharge(amount))
             return false;
-        Essence.NotifyCommittedValue();
+        NotifyEssenceTransaction(-amount);
         return true;
+    }
+
+    internal void NotifyEssenceTransaction(BigInteger change)
+    {
+        Essence.NotifyCommittedValue();
+        if (!change.IsZero)
+            EssenceChanged.PublishSafely(change, Debug.LogException);
     }
 
     public bool TryLevelUp(Hero hero) => TryLevelUp(hero, AttributeList.None);

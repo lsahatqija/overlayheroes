@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using OverlayHeroes.Combat;
 using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
@@ -51,7 +52,8 @@ namespace OverlayHeroes.Runtime
                 parent.Add(new Label("No abilities"));
         }
 
-        internal static VisualElement CreateValueRow(string name, string value, string iconClass = null)
+        internal static VisualElement CreateValueRow(string name, string value, string iconClass = null,
+            ModifierDirection directions = ModifierDirection.None)
         {
             var row = new VisualElement();
             row.AddToClassList("actor-detail-row");
@@ -60,8 +62,19 @@ namespace OverlayHeroes.Runtime
                 var icon = new VisualElement();
                 icon.AddToClassList("actor-detail-row-icon");
                 icon.AddToClassList(iconClass);
+                if ((directions & ModifierDirection.Buff) != 0)
+                    AddBadge("actor-modifier-buff");
+                if ((directions & ModifierDirection.Debuff) != 0)
+                    AddBadge("actor-modifier-debuff");
                 row.Add(icon);
                 row.AddToClassList("actor-detail-row-with-icon");
+
+                void AddBadge(string className)
+                {
+                    var badge = new VisualElement { pickingMode = PickingMode.Ignore };
+                    badge.AddToClassList(className);
+                    icon.Add(badge);
+                }
             }
             var nameLabel = new Label(name);
             nameLabel.AddToClassList("actor-detail-row-name");
@@ -69,6 +82,8 @@ namespace OverlayHeroes.Runtime
             leader.AddToClassList("actor-detail-row-leader");
             var valueLabel = new Label(value);
             valueLabel.AddToClassList("actor-detail-row-value");
+            if (directions != ModifierDirection.None)
+                valueLabel.AddToClassList("actor-detail-row-value-modified");
             row.Add(nameLabel);
             row.Add(leader);
             row.Add(valueLabel);

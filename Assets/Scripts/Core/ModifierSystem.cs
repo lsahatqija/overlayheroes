@@ -24,7 +24,18 @@ namespace OverlayHeroes.Combat
         CriticalChance,
         Discovery,
         CriticalDamage,
-        ActionSpeedMultiplier
+        ActionSpeedMultiplier,
+        MaximumHealth,
+        MaximumStamina,
+        Vitality,
+        Strength,
+        Dexterity,
+        Intelligence,
+        Faith,
+        Endurance,
+        Willpower,
+        Constitution,
+        Luck
     }
 
     public enum ModifierOperation { Add, Multiply, Override }
@@ -32,6 +43,28 @@ namespace OverlayHeroes.Combat
 
     [Flags]
     public enum ModifierDirection { None = 0, Buff = 1, Debuff = 2 }
+
+    public struct ModifierTotals
+    {
+        public float BuffAdd { get; internal set; }
+        public float DebuffAdd { get; internal set; }
+        public float BuffMultiplier { get; internal set; }
+        public float DebuffMultiplier { get; internal set; }
+
+        public static ModifierTotals Neutral => new ModifierTotals
+        {
+            BuffMultiplier = 1f,
+            DebuffMultiplier = 1f
+        };
+
+        internal void Add(float amount)
+        {
+            if (amount > 0f)
+                BuffAdd += amount;
+            else
+                DebuffAdd += amount;
+        }
+    }
 
     public readonly struct CombatModifier
     {
@@ -58,6 +91,7 @@ namespace OverlayHeroes.Combat
     {
         private readonly List<Entry> entries = new List<Entry>();
         public uint Version { get; private set; }
+        internal event Action<CombatStat> Changed;
 
         public IDisposable Apply(CombatModifier modifier)
         {
@@ -67,7 +101,8 @@ namespace OverlayHeroes.Combat
             var entry = new Entry(Guid.NewGuid(), modifier);
             entries.Add(entry);
             Version++;
-            return new Handle(this, entry.Id);
+            Changed?.Invoke(modifier.Stat);
+            return new Handle(this, entry.Id, modifier.Stat);
         }
 
         public ModifierDirection GetDirections(CombatStat stat, float baseValue)
@@ -108,13 +143,53 @@ namespace OverlayHeroes.Combat
             return value;
         }
 
+        public ModifierTotals GetTotals(CombatStat stat, float baseline)
+        {
+            ModifierTotals totals = ModifierTotals.Neutral;
+            AccumulateTotals(stat, baseline, ref totals);
+            return totals;
+        }
+
+        internal void AccumulateTotals(CombatStat stat, float baseline, ref ModifierTotals totals)
+        {
+            float? replacement = null;
+            foreach (Entry entry in entries)
+            {
+                CombatModifier modifier = entry.Modifier;
+                if (modifier.Stat != stat)
+                    continue;
+
+                switch (modifier.Operation)
+                {
+                    case ModifierOperation.Add:
+                        totals.Add(modifier.Value);
+                        break;
+                    case ModifierOperation.Multiply when modifier.Value > 1f:
+                        totals.BuffMultiplier *= modifier.Value;
+                        break;
+                    case ModifierOperation.Multiply when modifier.Value < 1f:
+                        totals.DebuffMultiplier *= modifier.Value;
+                        break;
+                    case ModifierOperation.Override:
+                        replacement = modifier.Value;
+                        break;
+                }
+            }
+
+            if (replacement.HasValue)
+                totals.Add(replacement.Value - baseline);
+        }
+
         private void RemoveGroup(CombatStat stat, string group) =>
             entries.RemoveAll(entry => entry.Modifier.Stat == stat && entry.Modifier.StackingGroup == group);
 
-        private void Remove(Guid id)
+        private void Remove(Guid id, CombatStat stat)
         {
             if (entries.RemoveAll(entry => entry.Id == id) > 0)
+            {
                 Version++;
+                Changed?.Invoke(stat);
+            }
         }
 
         private readonly struct Entry
@@ -128,11 +203,19 @@ namespace OverlayHeroes.Combat
         {
             private ModifierSet owner;
             private readonly Guid id;
-            public Handle(ModifierSet owner, Guid id) { this.owner = owner; this.id = id; }
+            private readonly CombatStat stat;
+
+            public Handle(ModifierSet owner, Guid id, CombatStat stat)
+            {
+                this.owner = owner;
+                this.id = id;
+                this.stat = stat;
+            }
+
             public void Dispose()
             {
                 if (owner == null) return;
-                owner.Remove(id);
+                owner.Remove(id, stat);
                 owner = null;
             }
         }

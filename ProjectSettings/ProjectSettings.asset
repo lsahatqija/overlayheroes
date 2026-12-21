@@ -150,7 +150,6 @@ PlayerSettings:
   bundleVersion: 0.2
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -304,7 +303,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 7b9657f4ab78ce144a65e59652d132d5, type: 3}
+      m_Icon: {fileID: 2800000, guid: 53f193d9eaa1d4440a7828b8eee81d6a, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

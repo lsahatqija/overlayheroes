@@ -488,11 +488,11 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             return snapshot;
 
         float Get(CombatStat stat) => state.GetStat(stat, preview);
-        snapshot.s_MaximumHealth = preview?.MaximumHealth ?? state.MaximumHealth;
+        snapshot.s_MaximumHealth = Get(CombatStat.MaximumHealth);
         snapshot.s_ArcaneEfficiency = Get(CombatStat.ArcanePower);
         snapshot.s_HolyPower = Get(CombatStat.HolyPower);
         snapshot.s_ItemDropChance = Get(CombatStat.Discovery);
-        snapshot.s_MaximumStamina = preview?.MaximumStamina ?? state.MaximumStamina;
+        snapshot.s_MaximumStamina = Get(CombatStat.MaximumStamina);
         snapshot.s_CriticalChance = Get(CombatStat.CriticalChance);
         snapshot.s_CriticalDamageMultiplier = Get(CombatStat.CriticalDamage);
         snapshot.s_HealthRegeneration = Get(CombatStat.HealthRegeneration);
