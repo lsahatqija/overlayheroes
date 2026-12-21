@@ -147,12 +147,13 @@ namespace OverlayHeroes.Combat
             IsAlive = Health > 0f;
             IsTargetable = IsAlive;
             Modifiers = new ModifierSet();
+            Modifiers.Changed += ClampModifiedResource;
         }
 
         public string Id { get; }
         public CombatFaction Faction { get; }
-        public float MaximumHealth => stats.MaximumHealth;
-        public float MaximumStamina => stats.MaximumStamina;
+        public float MaximumHealth => GetStat(CombatStat.MaximumHealth);
+        public float MaximumStamina => GetStat(CombatStat.MaximumStamina);
         public float CriticalChance => GetStat(CombatStat.CriticalChance);
         public float CriticalMultiplier => GetStat(CombatStat.CriticalDamage);
         public float Health { get; private set; }
@@ -162,6 +163,20 @@ namespace OverlayHeroes.Combat
         public bool PreventOneShot { get; }
         public ModifierSet Modifiers { get; }
         public uint BaseStatsVersion { get; private set; }
+
+        private void ClampModifiedResource(CombatStat stat)
+        {
+            if (stat == CombatStat.MaximumHealth)
+            {
+                Health = Math.Min(Health, MaximumHealth);
+                if (Health <= 0f)
+                    Retire();
+            }
+            else if (stat == CombatStat.MaximumStamina)
+            {
+                Stamina = Math.Min(Stamina, MaximumStamina);
+            }
+        }
 
         public void UpdateBaseStats(CombatStats baseStats, bool refillResources = false)
         {
@@ -191,6 +206,8 @@ namespace OverlayHeroes.Combat
             float value = Modifiers.Evaluate(stat, BaseStat(stat, stats));
             if (stat == CombatStat.AttackSpeed)
                 value = Modifiers.Evaluate(CombatStat.ActionSpeedMultiplier, value);
+            if (stat == CombatStat.MaximumHealth || stat == CombatStat.MaximumStamina)
+                return Math.Max(0f, value);
             if (!stats.UsesProgressionRatings) return value;
             return stat switch
             {
@@ -212,8 +229,20 @@ namespace OverlayHeroes.Combat
             return directions;
         }
 
+        public ModifierTotals GetModifierTotals(CombatStat stat)
+        {
+            float baseline = BaseStat(stat, stats);
+            ModifierTotals totals = ModifierTotals.Neutral;
+            Modifiers.AccumulateTotals(stat, baseline, ref totals);
+            if (stat == CombatStat.AttackSpeed)
+                Modifiers.AccumulateTotals(CombatStat.ActionSpeedMultiplier, Modifiers.Evaluate(stat, baseline), ref totals);
+            return totals;
+        }
+
         private static float BaseStat(CombatStat stat, CombatStats stats) => stat switch
         {
+            CombatStat.MaximumHealth => stats.MaximumHealth,
+            CombatStat.MaximumStamina => stats.MaximumStamina,
             CombatStat.HealthRegeneration => stats.HealthRegeneration,
             CombatStat.StaminaRegeneration => stats.StaminaRegeneration,
             CombatStat.AttackDamage => stats.AttackDamage,

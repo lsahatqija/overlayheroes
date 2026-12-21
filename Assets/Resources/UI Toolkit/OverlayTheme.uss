@@ -1104,6 +1104,24 @@
     -unity-font-style: bold;
 }
 
+.actor-detail-row-icon .actor-modifier-buff,
+.actor-detail-row-icon .actor-modifier-debuff {
+    left: auto;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.actor-detail-row-icon .actor-modifier-buff {
+    top: 0;
+}
+
+.actor-detail-row-icon .actor-modifier-debuff {
+    top: auto;
+    bottom: 0;
+}
+
 #attributes .actor-detail-row {
     font-size: 16px;
 }
@@ -1182,6 +1200,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     -unity-text-align: middle-right;
+}
+
+.actor-detail-row-value-modified {
+    white-space: normal;
 }
 
 .actor-detail-ability {

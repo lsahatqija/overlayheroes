@@ -24,6 +24,9 @@ public class Constants
     public const float STATUS_EFFECT_TICK_INTERVAL_SECONDS = 1f;
     public const float STATUS_EFFECT_DIMINISHING_DAMAGE_FACTOR = 2f;
 
+    public const string ACTOR_INSPECT_BUFF_TEXT_COLOR = "#4dac5a";
+    public const string ACTOR_INSPECT_DEBUFF_TEXT_COLOR = "#d6574e";
+
     public const float CHARACTER_SIZE_MIN = 0.1f;
     public const float CHARACTER_SIZE_MAX = 2.0f;
     public const float CHARACTER_SIZE_DEFAULT = 0.7f;

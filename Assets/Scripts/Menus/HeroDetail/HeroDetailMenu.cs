@@ -7,6 +7,7 @@ namespace OverlayHeroes.Runtime
 public class HeroDetailMenu : Menu
 {
     Hero displayedHero;
+    ActorDetailStats detailStats;
     Label heroClass, heroName, heroTitle;
     VisualElement detailBook, heroPortrait, attributes, stats, abilities;
     IDisposable inspectSubscription, leveledUpSubscription;
@@ -19,6 +20,7 @@ public class HeroDetailMenu : Menu
         heroClass = m_root.Q<Label>("heroClass"); heroName = m_root.Q<Label>("heroName");
         heroTitle = m_root.Q<Label>("heroTitle"); heroPortrait = m_root.Q("heroPortrait");
         attributes = m_root.Q("attributes"); stats = m_root.Q("stats"); abilities = m_root.Q("abilities");
+        detailStats = new ActorDetailStats(attributes, stats);
         ActorDetailDisplay.BindTabs(m_root);
         m_root.Q<Button>("closeButton").clicked += ToggleMenu;
         inspectSubscription = RuntimeEvents.HeroInspect.Subscribe(OpenHero);
@@ -45,24 +47,25 @@ public class HeroDetailMenu : Menu
         if (hero.CombatantState == null)
         {
             var starting = LevelingService.CalculateHero(data, 1);
-            SetHeroAttributes(starting.Attributes);
-            SetHeroStats(hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(starting.Stats), starting.Stats));
+            StatDisplay.ShowAttributes(attributes, starting.Attributes);
+            StatDisplay.ShowStats(stats, hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(starting.Stats), starting.Stats));
         }
         else
         {
-            SetHeroAttributes(hero.GetAttributes());
-            SetHeroStats(hero.GetCurrentStats());
+            detailStats.Refresh(hero, force: true);
         }
         ActorDetailDisplay.ShowAbilities(abilities, data.abilities);
     }
 
-    void SetHeroAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
-
-    void SetHeroStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
+    void LateUpdate()
+    {
+        if (m_menuOpen && displayedHero != null)
+            detailStats.Refresh(displayedHero);
+    }
 
     void OpenHeroLeveledUp(Hero hero)
     {
-        if (hero == displayedHero) { SetHeroAttributes(hero.GetAttributes()); SetHeroStats(hero.GetCurrentStats()); }
+        if (hero == displayedHero) detailStats.Refresh(hero, force: true);
     }
 
     public override void ToggleMenu()

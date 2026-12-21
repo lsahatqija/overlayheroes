@@ -13,8 +13,8 @@ namespace OverlayHeroes.Runtime
         Label enemyRank;
         Label enemyTags;
         VisualElement portrait;
-        VisualElement attributes;
-        VisualElement stats;
+        Enemy displayedEnemy;
+        ActorDetailStats detailStats;
         VisualElement abilities;
         IDisposable inspectSubscription;
 
@@ -26,8 +26,7 @@ namespace OverlayHeroes.Runtime
             enemyRank = root.Q<Label>("enemyRank");
             enemyTags = root.Q<Label>("enemyTags");
             portrait = root.Q("enemyPortrait");
-            attributes = root.Q("attributes");
-            stats = root.Q("stats");
+            detailStats = new ActorDetailStats(root.Q("attributes"), root.Q("stats"));
             abilities = root.Q("abilities");
             ActorDetailDisplay.BindTabs(root);
             root.Q<Button>("closeButton").clicked += Close;
@@ -46,8 +45,8 @@ namespace OverlayHeroes.Runtime
             enemyTags.text = string.Join(" · ", data.enemyTags.Select(tag => tag.ToString()));
             Sprite fallback = enemy.GetComponentInChildren<SpriteRenderer>()?.sprite;
             ToolkitView.SetSprite(portrait, data.DetailArt != null ? data.DetailArt : fallback);
-            FillAttributes(enemy.GetAttributes());
-            FillStats(enemy.GetCurrentStats());
+            displayedEnemy = enemy;
+            detailStats.Refresh(enemy, force: true);
             ActorDetailDisplay.ShowAbilities(abilities, data.abilities);
             ToolkitView.SetOpen(root, true);
             ToolkitView.SetHierarchyPicking(detailBook, true);
@@ -56,6 +55,7 @@ namespace OverlayHeroes.Runtime
 
         void Close()
         {
+            displayedEnemy = null;
             ToolkitView.SetOpen(root, false);
             ToolkitView.SetHierarchyPicking(detailBook, false);
             root.pickingMode = PickingMode.Ignore;
@@ -67,9 +67,11 @@ namespace OverlayHeroes.Runtime
                 Close();
         }
 
-        void FillAttributes(Attributes value) => StatDisplay.ShowAttributes(attributes, value);
-
-        void FillStats(ActorStats value) => StatDisplay.ShowStats(stats, value);
+        void LateUpdate()
+        {
+            if (displayedEnemy != null)
+                detailStats.Refresh(displayedEnemy);
+        }
 
         void OnDestroy() => inspectSubscription?.Dispose();
     }
