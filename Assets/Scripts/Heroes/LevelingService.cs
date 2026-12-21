@@ -7,8 +7,8 @@ namespace OverlayHeroes.Runtime
 {
     public static class LevelingService
     {
-        private const int MaxHeroLevelCostMultiplier = 4;
-        private const int HeroLevelAtMaxCostMultiplier = 10;
+        private const int MaxLevelCostMultiplier = 4;
+        private const int LevelAtMaxCostMultiplier = 10;
 
         internal static (Attributes Attributes, ActorStats Stats, BigInteger NextCost) CalculateHero(HeroData data, int level,
             Attributes current = null, int currentLevel = 1, AttributeList choice = AttributeList.None)
@@ -19,11 +19,18 @@ namespace OverlayHeroes.Runtime
                 throw new ArgumentOutOfRangeException(nameof(level));
 
             Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level, current, currentLevel, choice);
-            const int rampSteps = HeroLevelAtMaxCostMultiplier - 1;
-            int steps = Math.Min(level - 1, rampSteps);
-            int multiplierNumerator = rampSteps + steps * (MaxHeroLevelCostMultiplier - 1);
-            BigInteger nextCost = ActorProgression.Cost(level) * multiplierNumerator / rampSteps;
+            BigInteger nextCost = LevelUpCost(level);
             return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level), nextCost);
+
+            //return (attributes, ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level), ActorProgression.Cost(level));
+        }
+
+        private static BigInteger LevelUpCost(int level)
+        {
+            const int rampSteps = LevelAtMaxCostMultiplier - 1;
+            int steps = Math.Min(level - 1, rampSteps);
+            int multiplierNumerator = rampSteps + steps * (MaxLevelCostMultiplier - 1);
+            return ActorProgression.Cost(level) * multiplierNumerator / rampSteps;
         }
 
         internal static (Attributes Attributes, ActorStats Stats, BigInteger Reward) CalculateEnemy(EnemyData data, int level, float difficulty)
@@ -53,7 +60,7 @@ namespace OverlayHeroes.Runtime
             int additionalUpgrades = 0;
             while (level < int.MaxValue)
             {
-                BigInteger cost = ActorProgression.Cost(level);
+                BigInteger cost = LevelUpCost(level);
                 if (budget < cost)
                     break;
 
@@ -80,7 +87,7 @@ namespace OverlayHeroes.Runtime
         {
             BigInteger total = 0;
             for (int current = 1; current < level; current++)
-                total += ActorProgression.Cost(current);
+                total += LevelUpCost(current);
             return total;
         }
 

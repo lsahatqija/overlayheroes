@@ -134,8 +134,12 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             }
 
             int[] levels = LevelingService.AllocateWaveLevels(earnedEssence, staged.Count);
+            var party = m_GameManager.Heroes?.GetHeroParty();
+            int highestHeroLevel = party?.Where(hero => hero != null)
+                .Select(hero => hero.currentLevel.Value).DefaultIfEmpty(1).Max() ?? 1;
+            long maxEnemyLevel = Math.Min(int.MaxValue, highestHeroLevel + highestHeroLevel / 10L);
             int catchUp = 0;
-            if (Constants.EnablePartialEnemyCatchUp && m_GameManager.Heroes?.GetHeroParty() is { } party)
+            if (Constants.EnablePartialEnemyCatchUp && party != null)
             {
                 double heroLevel = party.Where(hero => hero != null && hero.IsAlive)
                     .Select(hero => (double)hero.currentLevel.Value).DefaultIfEmpty(1d).Average();
@@ -144,7 +148,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
 
             for (int i = 0; i < staged.Count; i++)
             {
-                int level = levels[i] + Math.Min(catchUp, int.MaxValue - levels[i]);
+                int level = (int)Math.Min(maxEnemyLevel, (long)levels[i] + catchUp);
                 if (level > 1)
                     staged[i].ApplySpawnLevel(level);
             }
