@@ -22,23 +22,23 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1007
-      DialogueId: dialogue.unkeyed.boss_intro
       RightPortrait: 1
       DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
-      DialogueText: The dead rise at my command!
+      DialogueText: "The living fear death because it takes everything from them. I gave it my life willingly\u2014and made my soul serve a greater purpose."
     Replies:
     - SpeakerId: 3
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
-      DialogueText: You profane what should be preserved
+      DialogueText: "You have chained your own soul. I will see it freed."
     - SpeakerId: 7
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
-      DialogueText: The arcane bends to me, not you
-    - SpeakerId: 4
-      DialogueId: dialogue.unkeyed.hero_reply
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "You call that purpose? You have made yourself fuel for your own ambition."
+    - SpeakerId: 2
       RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
-      DialogueText: "Then I\u2019ll cut your puppets down first"
+      DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+      DialogueText: "A life and a soul, squandered for power. There is nothing great in that."
+    - SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "You gave up your life for this? I hope you enjoyed the bargain while it lasted."

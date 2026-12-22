@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
+  m_Name: SwampLevel5
+  m_EditorClassIdentifier: 
+  LevelId: swamp.level5
+  LevelName: The Rotting Heart
+  Waves:
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
+    - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
+    - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+    - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
+  - IsBossWave: 0
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
+    - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+    - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
+  preBossWaveCount: 10
+  bossWave:
+    IsBossWave: 1
+    RewardQuality: 3
+    m_Enemies:
+    - {fileID: 14898160758735826, guid: c93d2a26cf594c60b5e1f6dc0570ae0a, type: 3}
+  Conversations:
+  - {fileID: 11400000, guid: 7284d6cd37e74db2a432ce785bc84527, type: 2}
+  - {fileID: 11400000, guid: 73f46a33290e4f95989e9b5aef40ac54, type: 2}

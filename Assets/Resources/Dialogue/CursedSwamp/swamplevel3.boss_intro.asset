@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: swamplevel3.boss_intro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: swamplevel3.boss_intro
+  RequireLevelReference: 1
+  Trigger: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1024
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 6c83b006a215fc147aa96581806fe5c3, type: 3}
+      DialogueText: "I found a place to take the swamp\u2019s gifts without being taken myself. And now you\u2019ve come to spoil it."
+    Replies:
+    - SpeakerId: 5
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "You draw on its corruption and call it a gift?"
+    - SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "You know what this power is, yet you use it anyway."
+    - SpeakerId: 6
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "You found something valuable and kept it for yourself. I can understand that."
+    - SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "We\u2019d have knocked, but your doorstep was rather difficult to find."

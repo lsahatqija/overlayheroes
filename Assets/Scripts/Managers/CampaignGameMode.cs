@@ -21,6 +21,7 @@ internal sealed class CampaignGameMode : IGameMode
     readonly bool chaos;
     IGameModeModule module;
     bool loadingSave;
+    string dialogueRunId;
     CampaignSaveDto savedProgression;
     IGameModeHost host;
     bool running;
@@ -43,6 +44,7 @@ internal sealed class CampaignGameMode : IGameMode
     public void Start(IGameModeHost host)
     {
         this.host = host;
+        SetDialogueRun(Guid.NewGuid().ToString("N"));
         if (m_LevelManager != null && m_LevelManager.zones.Count > 0)
             m_LevelManager.RestartCampaign(chaos);
         running = true;
@@ -120,6 +122,7 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void AwardEnemyDefeat(Enemy enemy, DamageInfo damage)
     {
+        DialogueCoordinatorService.RecordEnemyDefeat(enemy.GetEnemyData().EnemyClass);
         if (damage?.Attacker is Hero hero && hero.CombatantState != null && damage.Target == enemy)
             economy?.AwardEnemyDefeat(enemy, hero);
     }
@@ -333,6 +336,7 @@ internal sealed class CampaignGameMode : IGameMode
             economy.RestoreEssence(essence, earned);
             if (!CanStartRun)
                 return false;
+            SetDialogueRun(string.IsNullOrEmpty(save.dialogueRunId) ? dialogueRunId : save.dialogueRunId);
             savedProgression = save.progression;
             BeginRun();
             return true;
@@ -341,6 +345,13 @@ internal sealed class CampaignGameMode : IGameMode
         {
             loadingSave = false;
         }
+    }
+
+    void SetDialogueRun(string id)
+    {
+        dialogueRunId = id;
+        if (m_HeroManager?.DialogueCoordinator != null)
+            m_HeroManager.DialogueCoordinator.RunId = id;
     }
 
     public void StartGame(Hero _)
@@ -413,6 +424,7 @@ internal sealed class CampaignGameMode : IGameMode
         return checkpoint.Save(new CampaignRunSave
         {
             version = CampaignRunSave.CurrentVersion,
+            dialogueRunId = dialogueRunId,
             progression = savedProgression,
             heroes = party,
             essence = economy.Essence.Value.ToString(CultureInfo.InvariantCulture),
@@ -469,7 +481,10 @@ internal sealed class CampaignGameMode : IGameMode
         }
         if (CurrentGameState != GameState.Victory || encounterLifetime != EncounterLifetime.Completed)
             return;
+        ZoneSO completedZone = m_LevelManager.CurrentCampaignZone;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
+        if (completedZone != null && (result.Step is ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted))
+            DialogueCoordinatorService.RecordZoneCompletion(completedZone);
         if (savedProgression != null)
         {
             savedProgression = m_LevelManager.CaptureCampaignCheckpoint();

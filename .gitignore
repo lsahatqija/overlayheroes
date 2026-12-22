@@ -119,6 +119,7 @@ crashlytics-build.properties
 !/Assets/Resources/EnemyData/CursedSwamp/RottingBehemoth.asset.meta
 !/Assets/Resources/EnemyData/CursedSwamp/SwampHag.asset.meta
 !/Assets/Resources/EnemyData/CursedSwamp/ZombieBara.asset.meta
+!/Assets/Resources/Levels/CursedSwamp/SwampLevel[3-5].asset.meta
 
 # The campaign catalog references this module asset and its script by GUID.
 !/Assets/Resources/Settings/ClickDamageModule.asset.meta

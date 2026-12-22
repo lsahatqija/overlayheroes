@@ -22,9 +22,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1022
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
       DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
-      DialogueText: "Split me, carve me, hahahaha\u2014ohhh\u2026 empty\u2026"
+      DialogueText: "Ahahaha! Look at me! I\u2019m falling apart! Ahahaha!"
     Replies: []

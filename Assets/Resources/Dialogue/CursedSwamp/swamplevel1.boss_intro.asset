@@ -22,23 +22,23 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1026
-      DialogueId: dialogue.unkeyed.boss_intro
       RightPortrait: 1
       DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
-      DialogueText: "Croak, cough, choke \u2014 join my mire!"
+      DialogueText: "A deep, wet croak."
     Replies:
     - SpeakerId: 5
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-      DialogueText: "The swamp won\u2019t claim me"
+      DialogueText: "Poor creature. What has this swamp done to you?"
     - SpeakerId: 2
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
-      DialogueText: Your sickness ends with you
-    - SpeakerId: 6
-      DialogueId: dialogue.unkeyed.hero_reply
+      DialogueText: "That sickness has consumed it. Be careful."
+    - SpeakerId: 8
       RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-      DialogueText: "Keep croaking\u2014your throat\u2019s my next target"
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: "That\u2019s the biggest toad I\u2019ve ever seen. Let\u2019s hope it\u2019s the last."
+    - SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "A bold opening. I\u2019m eager to hear the rest of the song."

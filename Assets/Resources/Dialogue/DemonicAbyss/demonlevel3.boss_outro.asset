@@ -22,9 +22,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1016
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
       DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
-      DialogueText: "Snuffed\u2026 by mortal hands\u2026"
+      DialogueText: "Wait! You haven\u2019t seen the finale! I still have\u2014"
     Replies: []

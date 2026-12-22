@@ -23,10 +23,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1020
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
-      DialogueTextKey: 
       DialoguePortrait: {fileID: 21300000, guid: fa9c67d2f538f934a8fcff6fc15d5581, type: 3}
-      DialogueText: "Children\u2026 scatter\u2026"
+      DialogueText: "My children\u2026 hide yourselves\u2026"
     Replies: []

@@ -23,17 +23,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1013
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
-      DialogueTextKey: 
       DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
-      DialogueText: "The shell\u2026 shatters\u2026"
-    Replies:
-    - SpeakerId: 0
-      DialogueId: 
-      RightPortrait: 0
-      EncounterOutro: 0
-      DialogueTextKey: 
-      DialoguePortrait: {fileID: 0}
-      DialogueText: 
+      DialogueText: "No! Your mind\u2026 belongs to me!"
+    Replies: []

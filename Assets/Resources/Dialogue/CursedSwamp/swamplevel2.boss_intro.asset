@@ -22,23 +22,23 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1025
-      DialogueId: dialogue.unkeyed.boss_intro
       RightPortrait: 1
       DialoguePortrait: {fileID: 21300000, guid: 7de43c7ee04791544b2a308544c0c0e1, type: 3}
-      DialogueText: "Breathe deep \u2014 the sickness blossoms"
+      DialogueText: "This was once a beautiful lake. I remember its clear waters, even as I drowned beneath them. Now the waters are foul\u2026 and I will drag you down to join me."
     Replies:
-    - SpeakerId: 7
-      DialogueId: dialogue.unkeyed.hero_reply
-      RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
-      DialogueText: The stars will cleanse your rot
     - SpeakerId: 5
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-      DialogueText: The forest rejects your blight
+      DialogueText: "I\u2019m sorry for what happened to you. But I won\u2019t let you drown anyone else."
+    - SpeakerId: 2
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+      DialogueText: "You have suffered enough. May the Mother grant you peace."
+    - SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "You still remember what this place was. Can you not see what the curse has made of you?"
     - SpeakerId: 1
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-      DialogueText: Your bloom dies in silence
+      DialogueText: "A beautiful lake, you say? I wish we could have seen it together."

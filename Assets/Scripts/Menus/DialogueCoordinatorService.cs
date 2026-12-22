@@ -17,10 +17,11 @@ namespace OverlayHeroes.Runtime
         int lineStartedFrame;
         int completedWaves;
         float quipSecondsRemaining;
-        readonly Queue<(Hero Speaker, string Text)> quips = new Queue<(Hero, string)>();
+        readonly Queue<(Hero Speaker, string Text, Action OnShown)> quips = new Queue<(Hero, string, Action)>();
 
         public DialogueCoordinator<Sprite> Queue { get; private set; }
         internal bool BlocksGameplay { get; private set; }
+        internal string RunId { get; set; }
 
         void Awake() => InitializeViewState();
 
@@ -105,10 +106,11 @@ namespace OverlayHeroes.Runtime
         {
             while (quips.Count > 0)
             {
-                var (speaker, text) = quips.Dequeue();
+                var (speaker, text, onShown) = quips.Dequeue();
                 if (speaker == null || !speaker.IsAlive || !speaker.ShowQuip(text))
                     continue;
                 quipSecondsRemaining = Constants.QUIP_SECONDS;
+                onShown();
                 return;
             }
         }
@@ -143,6 +145,9 @@ namespace OverlayHeroes.Runtime
                     continue;
                 if (trigger == DialogueTrigger.Rest && entry.RestAfter != RestDialogueContext.AnyWave &&
                     entry.RestAfter != restAfter)
+                    continue;
+                if (trigger != DialogueTrigger.BossSpawned && trigger != DialogueTrigger.BossDefeated &&
+                    !ConditionsMet(entry, cycle))
                     continue;
 
                 string key = "dialogue.played." + entry.Id;
@@ -201,15 +206,71 @@ namespace OverlayHeroes.Runtime
             if (eligible.Count == 0)
                 return false;
             var selected = eligible[UnityEngine.Random.Range(0, eligible.Count)];
+            string runId = RunId;
             RecordPlay(selected.Asset, selected.Key);
             if (trigger == DialogueTrigger.SelfDeath)
-                return triggerHero.ShowQuip(selected.Quips[0].Text);
-            Queue.EnqueueRange(selected.Lines);
+            {
+                if (!triggerHero.ShowQuip(selected.Quips[0].Text))
+                    return false;
+                selected.Asset.MarkPlayedInCycle(runId, cycle);
+                return true;
+            }
+            void MarkShown() => selected.Asset.MarkPlayedInCycle(runId, cycle);
+            Queue.EnqueueRange(selected.Lines, MarkShown);
             foreach (var quip in selected.Quips)
-                quips.Enqueue(quip);
+                quips.Enqueue((quip.Speaker, quip.Text, MarkShown));
             if (quipSecondsRemaining <= 0f)
                 PlayNextQuip();
             return true;
+        }
+
+        bool ConditionsMet(DialogueAsset entry, long cycle)
+        {
+            foreach (DialogueCondition condition in entry.Conditions)
+            {
+                if (condition == null)
+                    return false;
+                bool met = condition.Type switch
+                {
+                    DialogueConditionType.DialoguePlayed =>
+                        condition.Dialogue != null && condition.Dialogue.HasPlayedInCycle(RunId, cycle),
+                    DialogueConditionType.EnemyDefeated =>
+                        condition.Enemy != EnemyClass.None && PlayerPrefs.HasKey(EnemyDefeatKey(condition.Enemy)),
+                    DialogueConditionType.LevelReached => PartyReachedLevel(Mathf.Max(1, condition.Level)),
+                    DialogueConditionType.ZoneCompleted =>
+                        condition.Zone != null && PlayerPrefs.HasKey(ZoneCompletionKey(condition.Zone)),
+                    _ => false
+                };
+                if (!met)
+                    return false;
+            }
+            return true;
+        }
+
+        bool PartyReachedLevel(int level)
+        {
+            var party = heroManager?.GetHeroParty();
+            if (party == null)
+                return false;
+            foreach (Hero hero in party)
+                if (hero != null && hero.currentLevel.Value >= level)
+                    return true;
+            return false;
+        }
+
+        internal static void RecordEnemyDefeat(EnemyClass enemy) => RecordMilestone(EnemyDefeatKey(enemy));
+
+        internal static void RecordZoneCompletion(ZoneSO zone) => RecordMilestone(ZoneCompletionKey(zone));
+
+        static string EnemyDefeatKey(EnemyClass enemy) => "dialogue.enemyDefeated." + (int)enemy;
+        static string ZoneCompletionKey(ZoneSO zone) => "dialogue.zoneCompleted." + zone.name;
+
+        static void RecordMilestone(string key)
+        {
+            if (PlayerPrefs.HasKey(key))
+                return;
+            PlayerPrefs.SetInt(key, 1);
+            PlayerPrefs.Save();
         }
 
         bool CanPlay(DialogueAsset entry, string key)

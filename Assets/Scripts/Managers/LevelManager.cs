@@ -237,6 +237,7 @@ namespace OverlayHeroes.Runtime
         public int GetLevelsCompleted() => progression.Campaign.CompletedLevels >= int.MaxValue
             ? int.MaxValue : (int)progression.Campaign.CompletedLevels;
         public ZoneSO GetCurrentZone() => zones[currentZone];
+        internal ZoneSO CurrentCampaignZone => chaosSeed == 0 ? GetCurrentZone() : null;
         public LevelSO GetCurrentLevel() => CurrentLevel;
         internal string CurrentZoneName => chaosSeed == 0 ? GetCurrentZone().ZoneName
             : $"[Chaos Zone {(ulong)progression.Campaign.Cycle + 1}]";

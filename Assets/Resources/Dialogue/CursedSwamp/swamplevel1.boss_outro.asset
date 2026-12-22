@@ -22,9 +22,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1026
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
       DialoguePortrait: {fileID: 21300000, guid: 37b92481f4891bd45a0e2568f75dd49a, type: 3}
-      DialogueText: "The swamp\u2026 swallows me\u2026"
+      DialogueText: "A long, fading croak."
     Replies: []

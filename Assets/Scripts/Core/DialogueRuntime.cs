@@ -28,7 +28,8 @@ namespace OverlayHeroes.Dialogue
 
     public sealed class DialogueCoordinator<TPortrait>
     {
-        private readonly Queue<DialogueLine<TPortrait>> queue = new Queue<DialogueLine<TPortrait>>();
+        private readonly Queue<(DialogueLine<TPortrait> Line, Action OnShown)> queue =
+            new Queue<(DialogueLine<TPortrait>, Action)>();
         private readonly Action<bool> setPaused;
 
         public DialogueCoordinator(Action<bool> setPaused) =>
@@ -40,14 +41,14 @@ namespace OverlayHeroes.Dialogue
 
         public void Enqueue(DialogueLine<TPortrait> line)
         {
-            queue.Enqueue(line);
+            queue.Enqueue((line, null));
             if (!Current.HasValue) ShowNext();
         }
 
-        public void EnqueueRange(IReadOnlyList<DialogueLine<TPortrait>> lines)
+        public void EnqueueRange(IReadOnlyList<DialogueLine<TPortrait>> lines, Action onFirstLineShown = null)
         {
             for (int i = 0; i < lines.Count; i++)
-                queue.Enqueue(lines[i]);
+                queue.Enqueue((lines[i], i == 0 ? onFirstLineShown : null));
             if (queue.Count > 0 && !Current.HasValue)
                 ShowNext();
         }
@@ -85,8 +86,10 @@ namespace OverlayHeroes.Dialogue
                 CurrentChanged.Publish(null);
                 return;
             }
-            Current = queue.Dequeue();
+            var (line, onShown) = queue.Dequeue();
+            Current = line;
             setPaused(true);
+            onShown?.Invoke();
             CurrentChanged.Publish(Current);
         }
     }

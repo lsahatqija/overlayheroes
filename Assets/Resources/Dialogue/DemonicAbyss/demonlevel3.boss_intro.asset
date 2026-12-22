@@ -22,23 +22,23 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1016
-      DialogueId: dialogue.unkeyed.boss_intro
       RightPortrait: 1
       DialoguePortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
-      DialogueText: Behold the abyssal flame!
+      DialogueText: "At last, an audience! Watch closely, mortals. You are about to witness a masterpiece of destruction!"
     Replies:
     - SpeakerId: 7
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: 013081a81ea829047989af0844338749, type: 3}
-      DialogueText: Your fire pales beside starlight
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "All that noise, and you haven\u2019t cast a single spell."
     - SpeakerId: 4
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
-      DialogueText: "Flame or steel, I\u2019ll cut through both"
+      DialogueText: "Then let us bring your performance to an end."
     - SpeakerId: 1
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
-      DialogueText: "I\u2019ll drown your fire in thunderous applause"
+      DialogueText: "You\u2019ve got the entrance, I\u2019ll give you that. Now let\u2019s see if the performance lives up to it."
+    - SpeakerId: 8
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: "If you\u2019re done talking, get on with it."

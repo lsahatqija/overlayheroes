@@ -22,24 +22,23 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1022
-      DialogueId: dialogue.unkeyed.boss_intro
       RightPortrait: 1
       DialoguePortrait: {fileID: 21300000, guid: a5246a837211ca249a9b09808d975d38, type: 3}
-      DialogueText: "Heeheehee\u2014skin! I smell your skin! It will look perfect on
-        me!"
+      DialogueText: "Oh, look at you! Such lovely parts! I do hope the hunt doesn\u2019t damage them!"
     Replies:
     - SpeakerId: 5
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
-      DialogueText: "You\u2019ll feed the soil, not your madness"
+      DialogueText: "You call this a hunt? You butcher for trophies and call it sport."
+    - SpeakerId: 2
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+      DialogueText: "Those limbs belonged to people. I will not let you take another."
     - SpeakerId: 8
-      DialogueId: dialogue.unkeyed.hero_reply
       RightPortrait: 0
       DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
-      DialogueText: The stone will grind you down, scrap by scrap
-    - SpeakerId: 6
-      DialogueId: dialogue.unkeyed.hero_reply
+      DialogueText: "You\u2019ll have to pull me apart yourself. Come and try."
+    - SpeakerId: 1
       RightPortrait: 0
-      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
-      DialogueText: "Try to touch me, and I\u2019ll carve first"
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "I think I preferred it when you were on the other side of the room."

@@ -22,9 +22,8 @@ MonoBehaviour:
   Exchanges:
   - Opening:
       SpeakerId: 1011
-      DialogueId: dialogue.unkeyed.boss_outro
       RightPortrait: 1
       EncounterOutro: 1
       DialoguePortrait: {fileID: 21300000, guid: 5e70fe034e6449e498ed6ffe71cbea22, type: 3}
-      DialogueText: "Chains\u2026 drag me down again\u2026"
+      DialogueText: "Even death\u2026 could not still my hunger\u2026"
     Replies: []
