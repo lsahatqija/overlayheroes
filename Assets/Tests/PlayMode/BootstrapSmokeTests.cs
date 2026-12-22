@@ -136,7 +136,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
-        public IEnumerator LevelUpQuipAppearsAboveActiveModifierRows()
+        public IEnumerator AscendQuipAppearsAboveActiveModifierRows()
         {
             yield return LoadMainScene();
             var dialogueMode = typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode));
@@ -161,10 +161,10 @@ namespace OverlayHeroes.Phase0.Tests
                 var root = hero.GetComponentInChildren<HeroCanvas>().GetComponent<UIDocument>().rootVisualElement;
                 var label = root.Q<Label>("quip");
                 var grid = root.Q("modifiers");
-                var levelUpQuips = Resources.LoadAll<QuipDialogue>("QuipDialogue")
-                    .Where(quip => quip.Actor == hero.GetHeroData().HeroClass && quip.Trigger == QuipTrigger.OnLevelUp)
+                var ascendQuips = Resources.LoadAll<QuipDialogue>(QuipDialogue.ResourcesPath)
+                    .Where(quip => quip.Actor == hero.GetHeroData().HeroClass && quip.Trigger == QuipTrigger.OnAscend)
                     .Select(quip => quip.Text);
-                Assert.That(levelUpQuips, Does.Contain(label.text));
+                Assert.That(ascendQuips, Does.Contain(label.text));
                 Assert.That(label.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 Assert.That(grid.Query<VisualElement>(className: "actor-modifier-icon").ToList(), Has.Count.EqualTo(5));
                 Assert.That(label.worldBound.yMax, Is.LessThanOrEqualTo(grid.worldBound.yMin));

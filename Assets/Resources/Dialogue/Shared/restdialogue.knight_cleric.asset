@@ -18,9 +18,12 @@ MonoBehaviour:
   TriggerHero: 0
   RequireLevelReference: 0
   RestAfter: 0
+  RequiredHero: 0
+  SecondRequiredHero: 0
   Quip: 0
   Repeat: 3
   CooldownWaves: 1
+  Conditions: []
   Exchanges:
   - Opening:
       DialogueId: dialogue.rest.knight.opening

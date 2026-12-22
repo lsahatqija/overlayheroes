@@ -4,7 +4,9 @@ namespace OverlayHeroes.Runtime
 {
     public enum QuipTrigger
     {
-        OnRecruit, OnLevelUp, OnAscend, OnDeath, OnKill, OnDamageDealt, OnDamageTaken,
+        OnRecruit = 0,
+        // Keep existing serialized trigger values after removing OnLevelUp.
+        OnAscend = 2, OnDeath, OnKill, OnDamageDealt, OnDamageTaken,
         OnAbilityUsed, OnHealed, OnHealingDealt, OnRecovery, OnRecovered
     }
 
@@ -13,6 +15,8 @@ namespace OverlayHeroes.Runtime
     [CreateAssetMenu(fileName = "QuipDialogue", menuName = "Overlay Heroes/Quip Dialogue")]
     public sealed class QuipDialogue : ScriptableObject
     {
+        public const string ResourcesPath = "Dialogue/QuipDialogue";
+
         public HeroClass Actor;
         public QuipTrigger Trigger;
         [TextArea] public string Text;

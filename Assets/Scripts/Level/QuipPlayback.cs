@@ -11,7 +11,7 @@ namespace OverlayHeroes.Runtime
 
         internal QuipPlayback()
         {
-            foreach (QuipDialogue quip in Resources.LoadAll<QuipDialogue>("QuipDialogue"))
+            foreach (QuipDialogue quip in Resources.LoadAll<QuipDialogue>(QuipDialogue.ResourcesPath))
             {
                 if (quip.Actor == HeroClass.None || string.IsNullOrWhiteSpace(quip.Text))
                     continue;

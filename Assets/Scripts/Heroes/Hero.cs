@@ -82,8 +82,8 @@ public class Hero : Actor
             {
                 bool playedDialogue = m_GameManager.PlayHeroQuip(DialogueTrigger.SelfAscending, this);
                 m_GameManager.PlayHeroQuip(DialogueTrigger.HeroAscending, this);
-                if (!playedDialogue && !m_HeroManager.TryPlayQuip(this, QuipTrigger.OnAscend))
-                    m_HeroManager.TryPlayQuip(this, QuipTrigger.OnLevelUp);
+                if (!playedDialogue)
+                    m_HeroManager.TryPlayQuip(this, QuipTrigger.OnAscend);
             }
         }
         catch (Exception exception)
