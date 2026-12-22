@@ -122,6 +122,13 @@ public enum DialogueSpeaker
     EnemyFungalFey = 1000 + (int)EnemyClass.FungalFey,
     EnemyFungalHorror = 1000 + (int)EnemyClass.FungalHorror,
     EnemyRottingBehemoth = 1000 + (int)EnemyClass.RottingBehemoth,
+    EnemyBogZombie = 1000 + (int)EnemyClass.BogZombie,
+    EnemyDrowner = 1000 + (int)EnemyClass.Drowner,
+    EnemyFungalMage = 1000 + (int)EnemyClass.FungalMage,
+    EnemyFungalThrall = 1000 + (int)EnemyClass.FungalThrall,
+    EnemyPlagueRat = 1000 + (int)EnemyClass.PlagueRat,
+    EnemySwampHag = 1000 + (int)EnemyClass.SwampHag,
+    EnemyZombieBara = 1000 + (int)EnemyClass.ZombieBara,
 }
 
 [Serializable]

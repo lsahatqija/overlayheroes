@@ -5,7 +5,7 @@ namespace OverlayHeroes.Runtime
 {
     internal sealed class QuipPlayback
     {
-        readonly Dictionary<(HeroClass, QuipTrigger), List<QuipDialogue>> catalog = new();
+        readonly Dictionary<(DialogueSpeaker, QuipTrigger), List<QuipDialogue>> catalog = new();
         readonly Dictionary<QuipDialogue, (double Time, long Wave)> lastPlayed = new();
         long completedWaves;
 
@@ -13,7 +13,7 @@ namespace OverlayHeroes.Runtime
         {
             foreach (QuipDialogue quip in Resources.LoadAll<QuipDialogue>(QuipDialogue.ResourcesPath))
             {
-                if (quip.Actor == HeroClass.None || string.IsNullOrWhiteSpace(quip.Text))
+                if (quip.Actor == DialogueSpeaker.None || string.IsNullOrWhiteSpace(quip.Text))
                     continue;
 
                 var key = (quip.Actor, quip.Trigger);
@@ -28,7 +28,7 @@ namespace OverlayHeroes.Runtime
         internal bool TryPlay(Hero hero, QuipTrigger trigger, float actorGap)
         {
             if (!hero.CanPlayStandaloneQuip(actorGap) ||
-                !catalog.TryGetValue((hero.GetHeroData().HeroClass, trigger), out var lines))
+                !catalog.TryGetValue(((DialogueSpeaker)(int)hero.GetHeroData().HeroClass, trigger), out var lines))
                 return false;
 
             double now = Time.unscaledTimeAsDouble;

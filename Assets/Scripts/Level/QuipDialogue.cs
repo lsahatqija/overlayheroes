@@ -7,7 +7,8 @@ namespace OverlayHeroes.Runtime
         OnRecruit = 0,
         // Keep existing serialized trigger values after removing OnLevelUp.
         OnAscend = 2, OnDeath, OnKill, OnDamageDealt, OnDamageTaken,
-        OnAbilityUsed, OnHealed, OnHealingDealt, OnRecovery, OnRecovered
+        OnAbilityUsed, OnHealed, OnHealingDealt, OnRecovery, OnRecovered,
+        OnSpawn, OnHeroDeath, OnDodge
     }
 
     public enum QuipCooldown { Seconds, Waves }
@@ -17,7 +18,8 @@ namespace OverlayHeroes.Runtime
     {
         public const string ResourcesPath = "Dialogue/QuipDialogue";
 
-        public HeroClass Actor;
+        [Tooltip("Hero or enemy identity that speaks this quip.")]
+        public DialogueSpeaker Actor;
         public QuipTrigger Trigger;
         [TextArea] public string Text;
         [Range(0f, 1f), Tooltip("Chance to play when this line is selected for an event.")]

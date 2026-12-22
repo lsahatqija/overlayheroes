@@ -162,7 +162,8 @@ namespace OverlayHeroes.Phase0.Tests
                 var label = root.Q<Label>("quip");
                 var grid = root.Q("modifiers");
                 var ascendQuips = Resources.LoadAll<QuipDialogue>(QuipDialogue.ResourcesPath)
-                    .Where(quip => quip.Actor == hero.GetHeroData().HeroClass && quip.Trigger == QuipTrigger.OnAscend)
+                    .Where(quip => quip.Actor == (DialogueSpeaker)(int)hero.GetHeroData().HeroClass &&
+                                   quip.Trigger == QuipTrigger.OnAscend)
                     .Select(quip => quip.Text);
                 Assert.That(ascendQuips, Does.Contain(label.text));
                 Assert.That(label.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
