@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.nh-2.the_voices
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.nh-2.the_voices
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 5
+  SecondRequiredHero: 3
+  Quip: 0
+  Repeat: 1
+  CooldownWaves: 1
+  Conditions:
+  - Type: 1
+    Enemy: 32
+  Exchanges:
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "It spoke with the voices of those it had consumed. Are they free now?"
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "Its hold on them was broken. I cannot tell you what became of every voice."
+    Replies: []
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "I wanted to be certain we had helped them."
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "We stopped it from taking more. That much is certain."
+    Replies: []

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.kn-1.tracks
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.kn-1.tracks
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 6
+  SecondRequiredHero: 5
+  Quip: 0
+  Repeat: 3
+  CooldownWaves: 5
+  Conditions: []
+  Exchanges:
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "You noticed those tracks before anyone else. What gave them away?"
+    Replies: []
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "Bent grass, disturbed soil. The usual signs."
+    Replies: []
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "I was hoping for a secret."
+    Replies: []
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "Look longer next time. That usually helps."
+    Replies: []

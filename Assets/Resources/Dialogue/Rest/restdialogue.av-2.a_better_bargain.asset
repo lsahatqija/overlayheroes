@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.av-2.a_better_bargain
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.av-2.a_better_bargain
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 7
+  SecondRequiredHero: 4
+  Quip: 0
+  Repeat: 1
+  CooldownWaves: 1
+  Conditions:
+  - Type: 0
+    Dialogue: {fileID: 11400000, guid: de2c49e6dd89410d99d3003a72db6ce3, type: 2}
+  Exchanges:
+  - Opening:
+      SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "You kept watch through my reading again. When did you sleep?"
+    Replies: []
+  - Opening:
+      SpeakerId: 4
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+      DialogueText: "I intended to, once everyone else had settled."
+    Replies: []
+  - Opening:
+      SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "Then I have a new bargain. I'll take the next watch, and you'll stop intending to sleep."
+    Replies: []
+  - Opening:
+      SpeakerId: 4
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+      DialogueText: "I see you've learned my tactics."
+    Replies: []

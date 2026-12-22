@@ -122,7 +122,8 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void AwardEnemyDefeat(Enemy enemy, DamageInfo damage)
     {
-        DialogueCoordinatorService.RecordEnemyDefeat(enemy.GetEnemyData().EnemyClass);
+        DialogueCoordinatorService.RecordEnemyDefeat(enemy.GetEnemyData().EnemyClass,
+            dialogueRunId, m_HeroManager.GetHeroParty());
         if (damage?.Attacker is Hero hero && hero.CombatantState != null && damage.Target == enemy)
             economy?.AwardEnemyDefeat(enemy, hero);
     }
@@ -484,7 +485,8 @@ internal sealed class CampaignGameMode : IGameMode
         ZoneSO completedZone = m_LevelManager.CurrentCampaignZone;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
         if (completedZone != null && (result.Step is ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted))
-            DialogueCoordinatorService.RecordZoneCompletion(completedZone);
+            DialogueCoordinatorService.RecordZoneCompletion(completedZone, dialogueRunId,
+                m_HeroManager.GetHeroParty());
         if (savedProgression != null)
         {
             savedProgression = m_LevelManager.CaptureCampaignCheckpoint();

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.an-2.trusting_the_watch
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.an-2.trusting_the_watch
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 5
+  SecondRequiredHero: 4
+  Quip: 0
+  Repeat: 1
+  CooldownWaves: 1
+  Conditions:
+  - Type: 0
+    Dialogue: {fileID: 11400000, guid: 353a2c2a79e94f37af65a9e79cd6c626, type: 2}
+  Exchanges:
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "Go back to the fire, Auren. I'll watch the path."
+    Replies: []
+  - Opening:
+      SpeakerId: 4
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+      DialogueText: "I thought you might prefer to be alone."
+    Replies: []
+  - Opening:
+      SpeakerId: 5
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 02ddf081ec6e19c4ea5bd8822969a306, type: 3}
+      DialogueText: "I do. That doesn't mean I won't wake you if there's trouble."
+    Replies: []
+  - Opening:
+      SpeakerId: 4
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
+      DialogueText: "Then I'll leave the path in capable hands."
+    Replies: []

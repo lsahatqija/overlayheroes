@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.kc-1.a_profitable_song
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.kc-1.a_profitable_song
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 1
+  SecondRequiredHero: 6
+  Quip: 0
+  Repeat: 3
+  CooldownWaves: 5
+  Conditions: []
+  Exchanges:
+  - Opening:
+      SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "I'm writing a song about a remarkably skilled rogue."
+    Replies: []
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "Does this rogue get a share of the earnings?"
+    Replies: []
+  - Opening:
+      SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "That depends. Is he willing to help with the verses?"
+    Replies: []
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "For a share, he might even tell you something true."
+    Replies: []

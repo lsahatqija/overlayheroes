@@ -22,7 +22,7 @@ public sealed class DialogueCondition
     public DialogueAsset Dialogue;
     [Tooltip("For Enemy Defeated, this enemy class must have been defeated.")]
     public EnemyClass Enemy;
-    [Min(1), Tooltip("For Level Reached, at least one hero in the party must be at this level or higher.")]
+    [Min(1), Tooltip("For Level Reached, both required heroes must meet this level if set. Otherwise, any party member can meet it.")]
     public int Level = 1;
     [Tooltip("For Zone Completed, this campaign zone must have been cleared.")]
     public ZoneSO Zone;
@@ -43,6 +43,9 @@ public sealed class DialogueAsset : ScriptableObject
     public bool RequireLevelReference;
     [Tooltip("Only used with the Rest trigger. Any Wave allows either wave type. Ordinary Wave and Boss Wave require that type of wave to have just been completed.")]
     public RestDialogueContext RestAfter;
+    [Tooltip("Both required heroes must be available to speak. Rest milestone conditions also apply to these heroes when both fields are set.")]
+    public HeroClass RequiredHero;
+    public HeroClass SecondRequiredHero;
     [Tooltip("Enable to show lines on the speaking hero's canvas while gameplay continues. Leave disabled to use the main dialogue box and pause gameplay.")]
     public bool Quip;
     [Tooltip("How often this can play: always when eligible, once per save, once per New Game Plus cycle, or after a cooldown measured in completed waves.")]
