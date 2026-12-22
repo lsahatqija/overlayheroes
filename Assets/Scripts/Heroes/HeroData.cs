@@ -31,10 +31,6 @@ public class HeroData : ScriptableObject
     public Sprite detailArt;
     public Sprite heroCard;
 
-    public List<string> spawnQuip;
-    public List<string> levelupQuip;
-    public List<string> killQuip;
-    public List<string> deathQuip;
 }
 
 public enum HeroType

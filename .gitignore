@@ -90,7 +90,11 @@ crashlytics-build.properties
 !Assets/Scripts/ActorPresentation.cs.meta
 !Assets/Scripts/Level/DialogueAsset.cs.meta
 !Assets/Resources/Dialogue.meta
-!Assets/Resources/Dialogue/*.asset.meta
+!Assets/Resources/Dialogue/**/*.meta
+!Assets/Scripts/Level/QuipDialogue.cs.meta
+!Assets/Scripts/Level/QuipPlayback.cs.meta
+!Assets/Resources/QuipDialogue.meta
+!Assets/Resources/QuipDialogue/**/*.meta
 !/Assets/Resources/Abilities/Hero/Knight/Knight-Field Dressing.asset.meta
 !/Assets/Resources/Abilities/Hero/Rogue/Rogue-Smoke Bomb.asset.meta
 !/Assets/Resources/Abilities/Hero/Cleric/Cleric-Sundering Light.asset.meta

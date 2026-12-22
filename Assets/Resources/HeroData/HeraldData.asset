@@ -73,18 +73,3 @@ MonoBehaviour:
   heroPortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
   detailArt: {fileID: 21300000, guid: 3364e927911f4e746b2afe25b9aee99d, type: 3}
   heroCard: {fileID: 21300000, guid: 3364e927911f4e746b2afe25b9aee99d, type: 3}
-  spawnQuip:
-  - Souls, heed my lantern
-  levelupQuip:
-  - The dead whisper louder
-  - Lantern swells with souls
-  - Their voices guide me stronger
-  - Every death makes me greater
-  killQuip:
-  - Your soul is mine to keep
-  - Another flame for the lantern
-  - Reaped and stored
-  - "You belong to Varosh\xEBn now"
-  - The silence accepts you
-  deathQuip:
-  - "Wisps\u2026 scatter\u2026"

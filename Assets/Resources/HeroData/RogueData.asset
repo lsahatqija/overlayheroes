@@ -73,18 +73,3 @@ MonoBehaviour:
   heroPortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
   detailArt: {fileID: 21300000, guid: bb71a1497a973fe48af6286d0eef35e2, type: 3}
   heroCard: {fileID: 21300000, guid: be27c5d5feb40f64a8236ad25d839bdb, type: 3}
-  spawnQuip:
-  - In shadows, I strike
-  levelupQuip:
-  - Sharper, swifter, deadlier
-  - The shadows sharpen their fangs
-  - Every step more silent, every strike more certain
-  - Even ghosts envy my stealth
-  killQuip:
-  - One less to stalk me
-  - Fell quiet, like the rest
-  - Another throat cut from the night
-  - The shadows feast
-  - Too slow
-  deathQuip:
-  - "Heh\u2026 caught at last\u2026"
