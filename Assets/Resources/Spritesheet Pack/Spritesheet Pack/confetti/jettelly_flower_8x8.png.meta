@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: d81cb33487447b048bb2b2793358eb87
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2276794326969667952
+    second: jettelly_flower_8x8_0
+  - first:
+      213: 7319993837701440588
+    second: jettelly_flower_8x8_1
+  - first:
+      213: 1074545888893366820
+    second: jettelly_flower_8x8_2
+  - first:
+      213: 1037554211667313792
+    second: jettelly_flower_8x8_3
+  - first:
+      213: -5179704153188358179
+    second: jettelly_flower_8x8_4
+  - first:
+      213: -3287652952703831892
+    second: jettelly_flower_8x8_5
+  - first:
+      213: 6965290285302914473
+    second: jettelly_flower_8x8_6
+  - first:
+      213: 52022200184331721
+    second: jettelly_flower_8x8_7
+  - first:
+      213: -8872198410515972003
+    second: jettelly_flower_8x8_8
+  - first:
+      213: -5181170431215959301
+    second: jettelly_flower_8x8_9
+  - first:
+      213: -4863714952526471712
+    second: jettelly_flower_8x8_10
+  - first:
+      213: 301857174978625052
+    second: jettelly_flower_8x8_11
+  - first:
+      213: -2994340344096277458
+    second: jettelly_flower_8x8_12
+  - first:
+      213: 2402893190879893079
+    second: jettelly_flower_8x8_13
+  - first:
+      213: 8186273741483464980
+    second: jettelly_flower_8x8_14
+  - first:
+      213: -6283625417047891278
+    second: jettelly_flower_8x8_15
+  - first:
+      213: 6883671405981665492
+    second: jettelly_flower_8x8_16
+  - first:
+      213: 4688021609408238216
+    second: jettelly_flower_8x8_17
+  - first:
+      213: 4202986552722045114
+    second: jettelly_flower_8x8_18
+  - first:
+      213: -653231242230856066
+    second: jettelly_flower_8x8_19
+  - first:
+      213: -5979998976136120117
+    second: jettelly_flower_8x8_20
+  - first:
+      213: -359452319842854319
+    second: jettelly_flower_8x8_21
+  - first:
+      213: 7182500902625390854
+    second: jettelly_flower_8x8_22
+  - first:
+      213: -2908612382190983740
+    second: jettelly_flower_8x8_23
+  - first:
+      213: 746276654761613925
+    second: jettelly_flower_8x8_24
+  - first:
+      213: -2653306297880430954
+    second: jettelly_flower_8x8_25
+  - first:
+      213: -5378951547552235248
+    second: jettelly_flower_8x8_26
+  - first:
+      213: 8653128942273048593
+    second: jettelly_flower_8x8_27
+  - first:
+      213: 4838346225099244738
+    second: jettelly_flower_8x8_28
+  - first:
+      213: 6754939828354251530
+    second: jettelly_flower_8x8_29
+  - first:
+      213: 4408551487691272801
+    second: jettelly_flower_8x8_30
+  - first:
+      213: 8174257095761078790
+    second: jettelly_flower_8x8_31
+  - first:
+      213: -3168648176610980181
+    second: jettelly_flower_8x8_32
+  - first:
+      213: -141033010577723412
+    second: jettelly_flower_8x8_33
+  - first:
+      213: -7219271592844746282
+    second: jettelly_flower_8x8_34
+  - first:
+      213: 6975381948670831388
+    second: jettelly_flower_8x8_35
+  - first:
+      213: -7502082464173496627
+    second: jettelly_flower_8x8_36
+  - first:
+      213: 2814856084819873115
+    second: jettelly_flower_8x8_37
+  - first:
+      213: -5984566406396581168
+    second: jettelly_flower_8x8_38
+  - first:
+      213: -2228694992063000453
+    second: jettelly_flower_8x8_39
+  - first:
+      213: 5657494004050076985
+    second: jettelly_flower_8x8_40
+  - first:
+      213: -2141541327285094383
+    second: jettelly_flower_8x8_41
+  - first:
+      213: -7154195525780221167
+    second: jettelly_flower_8x8_42
+  - first:
+      213: 5413754844648611862
+    second: jettelly_flower_8x8_43
+  - first:
+      213: 2694674396317625805
+    second: jettelly_flower_8x8_44
+  - first:
+      213: -5045667874732059967
+    second: jettelly_flower_8x8_45
+  - first:
+      213: -7668084912165240770
+    second: jettelly_flower_8x8_46
+  - first:
+      213: -837689590885708847
+    second: jettelly_flower_8x8_47
+  - first:
+      213: -2036756969995029985
+    second: jettelly_flower_8x8_48
+  - first:
+      213: -5764678310576945076
+    second: jettelly_flower_8x8_49
+  - first:
+      213: 5782372383627708611
+    second: jettelly_flower_8x8_50
+  - first:
+      213: -4594041139597417782
+    second: jettelly_flower_8x8_51
+  - first:
+      213: -2486813646930455141
+    second: jettelly_flower_8x8_52
+  - first:
+      213: -745616838713556452
+    second: jettelly_flower_8x8_53
+  - first:
+      213: -7563723021479213367
+    second: jettelly_flower_8x8_54
+  - first:
+      213: 7146757623305847144
+    second: jettelly_flower_8x8_55
+  - first:
+      213: 1276842880200750622
+    second: jettelly_flower_8x8_56
+  - first:
+      213: 2577881852637818834
+    second: jettelly_flower_8x8_57
+  - first:
+      213: 7496597812229434244
+    second: jettelly_flower_8x8_58
+  - first:
+      213: -5913243595128472217
+    second: jettelly_flower_8x8_59
+  - first:
+      213: 3023238280924468207
+    second: jettelly_flower_8x8_60
+  - first:
+      213: 4472731493749271930
+    second: jettelly_flower_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1835
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e29526f933760e0800000000000000
+      internalID: -2276794326969667952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1835
+        width: 169
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c442e36cc97d59560800000000000000
+      internalID: 7319993837701440588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 1836
+        width: 165
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4227852facd89ee00800000000000000
+      internalID: 1074545888893366820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1837
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08404adee02266e00800000000000000
+      internalID: 1037554211667313792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 1839
+        width: 149
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7a793148efd18b0800000000000000
+      internalID: -5179704153188358179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 1837
+        width: 146
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0f259ee09ef52d0800000000000000
+      internalID: -3287652952703831892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 1836
+        width: 141
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad95fc5c9ea9a060800000000000000
+      internalID: 6965290285302914473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 1835
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cddb6a5ae1d8b000800000000000000
+      internalID: 52022200184331721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1579
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5009647d8e9fd480800000000000000
+      internalID: -8872198410515972003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1579
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf28d9e91f8c818b0800000000000000
+      internalID: -5181170431215959301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1580
+        width: 95
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed57ed050d908cb0800000000000000
+      internalID: -4863714952526471712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 1581
+        width: 79
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ef0875089603400800000000000000
+      internalID: 301857174978625052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1583
+        width: 63
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c358d5257f176d0800000000000000
+      internalID: -2994340344096277458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 1581
+        width: 50
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756d99340aac85120800000000000000
+      internalID: 2402893190879893079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 1580
+        width: 35
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419da3b589c7b9170800000000000000
+      internalID: 8186273741483464980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1579
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2ae3ba9f31cc8a0800000000000000
+      internalID: -6283625417047891278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1323
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d80d082ca6b78f50800000000000000
+      internalID: 6883671405981665492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1324
+        width: 35
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8821228c0d23f0140800000000000000
+      internalID: 4688021609408238216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 1325
+        width: 50
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8bdb65002045a30800000000000000
+      internalID: 4202986552722045114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 1327
+        width: 63
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7684aa65a14fe6f0800000000000000
+      internalID: -653231242230856066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1325
+        width: 79
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8f4365d96c20da0800000000000000
+      internalID: -5979998976136120117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 1324
+        width: 95
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a93120508f20bf0800000000000000
+      internalID: -359452319842854319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 1323
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601b8e3348e5da360800000000000000
+      internalID: 7182500902625390854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1067
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5243ae27882a7d0800000000000000
+      internalID: -2908612382190983740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1067
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a9b3fd9ae4b5a00800000000000000
+      internalID: 746276654761613925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1068
+        width: 140
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696b78adaff8d2bd0800000000000000
+      internalID: -2653306297880430954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 1069
+        width: 146
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0118c1001102a55b0800000000000000
+      internalID: -5378951547552235248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 1071
+        width: 149
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11036df3de6161870800000000000000
+      internalID: 8653128942273048593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 1069
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4846fc142452340800000000000000
+      internalID: 4838346225099244738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 1068
+        width: 166
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b71341cfd5ebd50800000000000000
+      internalID: 6754939828354251530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 1067
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162bbd578325e2d30800000000000000
+      internalID: 4408551487691272801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 811
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a2e8ff48bc07170800000000000000
+      internalID: 8174257095761078790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 811
+        width: 169
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baec9e68543b604d0800000000000000
+      internalID: -3168648176610980181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 812
+        width: 165
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef29ee5933fa0ef0800000000000000
+      internalID: -141033010577723412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 813
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1ab635cbeffcb90800000000000000
+      internalID: -7219271592844746282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 815
+        width: 149
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b6237dce88dc060800000000000000
+      internalID: 6975381948670831388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 813
+        width: 146
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6604f1fbf33e790800000000000000
+      internalID: -7502082464173496627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 812
+        width: 141
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d098502b0601720800000000000000
+      internalID: 2814856084819873115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 811
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0daeefb9f8c82fca0800000000000000
+      internalID: -5984566406396581168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 555
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70946d76b51211e0800000000000000
+      internalID: -2228694992063000453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 555
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935ae4e62d4738e40800000000000000
+      internalID: 5657494004050076985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 556
+        width: 95
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1187a5b5287b742e0800000000000000
+      internalID: -2141541327285094383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 557
+        width: 79
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1135e28e21137bc90800000000000000
+      internalID: -7154195525780221167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 559
+        width: 63
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610a4501955812b40800000000000000
+      internalID: 5413754844648611862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 557
+        width: 50
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd2ad12618656520800000000000000
+      internalID: 2694674396317625805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 555
+        width: 35
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2deff0dcf2af9b0800000000000000
+      internalID: -5045667874732059967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 555
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30cbde466d759590800000000000000
+      internalID: -7668084912165240770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 299
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db073f51cdef54f0800000000000000
+      internalID: -837689590885708847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 300
+        width: 35
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1235a5b35cfbb3e0800000000000000
+      internalID: -2036756969995029985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 301
+        width: 50
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4889ad7e9fbfffa0800000000000000
+      internalID: -5764678310576945076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 303
+        width: 63
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8882deb0d1f3050800000000000000
+      internalID: 5782372383627708611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 301
+        width: 79
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2e3ce7cefae30c0800000000000000
+      internalID: -4594041139597417782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 300
+        width: 95
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95dd10f9201d7dd0800000000000000
+      internalID: -2486813646930455141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 299
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12cde58f6907a5f0800000000000000
+      internalID: -745616838713556452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 43
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6894d7cf1480790800000000000000
+      internalID: -7563723021479213367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 43
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861c5f871326e2360800000000000000
+      internalID: 7146757623305847144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 44
+        width: 140
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e163a54a5d148b110800000000000000
+      internalID: 1276842880200750622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 45
+        width: 146
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df276303e976c320800000000000000
+      internalID: 2577881852637818834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 47
+        width: 149
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48be7e5ddf3490860800000000000000
+      internalID: 7496597812229434244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 45
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d730aa740ffeda0800000000000000
+      internalID: -5913243595128472217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 44
+        width: 166
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe39dddd233b4f920800000000000000
+      internalID: 3023238280924468207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_flower_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 43
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7da0a49895521e30800000000000000
+      internalID: 4472731493749271930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_flower_8x8_0: -2276794326969667952
+      jettelly_flower_8x8_1: 7319993837701440588
+      jettelly_flower_8x8_10: -4863714952526471712
+      jettelly_flower_8x8_11: 301857174978625052
+      jettelly_flower_8x8_12: -2994340344096277458
+      jettelly_flower_8x8_13: 2402893190879893079
+      jettelly_flower_8x8_14: 8186273741483464980
+      jettelly_flower_8x8_15: -6283625417047891278
+      jettelly_flower_8x8_16: 6883671405981665492
+      jettelly_flower_8x8_17: 4688021609408238216
+      jettelly_flower_8x8_18: 4202986552722045114
+      jettelly_flower_8x8_19: -653231242230856066
+      jettelly_flower_8x8_2: 1074545888893366820
+      jettelly_flower_8x8_20: -5979998976136120117
+      jettelly_flower_8x8_21: -359452319842854319
+      jettelly_flower_8x8_22: 7182500902625390854
+      jettelly_flower_8x8_23: -2908612382190983740
+      jettelly_flower_8x8_24: 746276654761613925
+      jettelly_flower_8x8_25: -2653306297880430954
+      jettelly_flower_8x8_26: -5378951547552235248
+      jettelly_flower_8x8_27: 8653128942273048593
+      jettelly_flower_8x8_28: 4838346225099244738
+      jettelly_flower_8x8_29: 6754939828354251530
+      jettelly_flower_8x8_3: 1037554211667313792
+      jettelly_flower_8x8_30: 4408551487691272801
+      jettelly_flower_8x8_31: 8174257095761078790
+      jettelly_flower_8x8_32: -3168648176610980181
+      jettelly_flower_8x8_33: -141033010577723412
+      jettelly_flower_8x8_34: -7219271592844746282
+      jettelly_flower_8x8_35: 6975381948670831388
+      jettelly_flower_8x8_36: -7502082464173496627
+      jettelly_flower_8x8_37: 2814856084819873115
+      jettelly_flower_8x8_38: -5984566406396581168
+      jettelly_flower_8x8_39: -2228694992063000453
+      jettelly_flower_8x8_4: -5179704153188358179
+      jettelly_flower_8x8_40: 5657494004050076985
+      jettelly_flower_8x8_41: -2141541327285094383
+      jettelly_flower_8x8_42: -7154195525780221167
+      jettelly_flower_8x8_43: 5413754844648611862
+      jettelly_flower_8x8_44: 2694674396317625805
+      jettelly_flower_8x8_45: -5045667874732059967
+      jettelly_flower_8x8_46: -7668084912165240770
+      jettelly_flower_8x8_47: -837689590885708847
+      jettelly_flower_8x8_48: -2036756969995029985
+      jettelly_flower_8x8_49: -5764678310576945076
+      jettelly_flower_8x8_5: -3287652952703831892
+      jettelly_flower_8x8_50: 5782372383627708611
+      jettelly_flower_8x8_51: -4594041139597417782
+      jettelly_flower_8x8_52: -2486813646930455141
+      jettelly_flower_8x8_53: -745616838713556452
+      jettelly_flower_8x8_54: -7563723021479213367
+      jettelly_flower_8x8_55: 7146757623305847144
+      jettelly_flower_8x8_56: 1276842880200750622
+      jettelly_flower_8x8_57: 2577881852637818834
+      jettelly_flower_8x8_58: 7496597812229434244
+      jettelly_flower_8x8_59: -5913243595128472217
+      jettelly_flower_8x8_6: 6965290285302914473
+      jettelly_flower_8x8_60: 3023238280924468207
+      jettelly_flower_8x8_61: 4472731493749271930
+      jettelly_flower_8x8_7: 52022200184331721
+      jettelly_flower_8x8_8: -8872198410515972003
+      jettelly_flower_8x8_9: -5181170431215959301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

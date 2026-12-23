@@ -1,0 +1,2106 @@
+fileFormatVersion: 2
+guid: a317abc317174374c8882d43c9794f9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2011792184456195702
+    second: PlagueNymph-Recovery_0
+  - first:
+      213: -505367465255696742
+    second: PlagueNymph-Recovery_1
+  - first:
+      213: -8894564639457213986
+    second: PlagueNymph-Recovery_2
+  - first:
+      213: 6905202634939831436
+    second: PlagueNymph-Recovery_3
+  - first:
+      213: -1703972879259412485
+    second: PlagueNymph-Recovery_4
+  - first:
+      213: -1031513272672500803
+    second: PlagueNymph-Recovery_5
+  - first:
+      213: -8575128288126087885
+    second: PlagueNymph-Recovery_6
+  - first:
+      213: 3745780566264715704
+    second: PlagueNymph-Recovery_7
+  - first:
+      213: 8959839118705942410
+    second: PlagueNymph-Recovery_8
+  - first:
+      213: -3295458179467149881
+    second: PlagueNymph-Recovery_9
+  - first:
+      213: -5379651135261631015
+    second: PlagueNymph-Recovery_10
+  - first:
+      213: -5525810662776099078
+    second: PlagueNymph-Recovery_11
+  - first:
+      213: -4196608968838404425
+    second: PlagueNymph-Recovery_12
+  - first:
+      213: -1539616646365040270
+    second: PlagueNymph-Recovery_13
+  - first:
+      213: -2758896262331455861
+    second: PlagueNymph-Recovery_14
+  - first:
+      213: 1577584866399740702
+    second: PlagueNymph-Recovery_15
+  - first:
+      213: 6619418944599703968
+    second: PlagueNymph-Recovery_16
+  - first:
+      213: -5767513705558301778
+    second: PlagueNymph-Recovery_17
+  - first:
+      213: -8915486029394077103
+    second: PlagueNymph-Recovery_18
+  - first:
+      213: -1618020605738288320
+    second: PlagueNymph-Recovery_19
+  - first:
+      213: -1423956772805659079
+    second: PlagueNymph-Recovery_20
+  - first:
+      213: -7536740914500463472
+    second: PlagueNymph-Recovery_21
+  - first:
+      213: 4952473274685327500
+    second: PlagueNymph-Recovery_22
+  - first:
+      213: -1566745706360618572
+    second: PlagueNymph-Recovery_23
+  - first:
+      213: 1388629246921166324
+    second: PlagueNymph-Recovery_24
+  - first:
+      213: 3137384074334032973
+    second: PlagueNymph-Recovery_25
+  - first:
+      213: 2929958343140767529
+    second: PlagueNymph-Recovery_26
+  - first:
+      213: -2009830885189397399
+    second: PlagueNymph-Recovery_27
+  - first:
+      213: -2759589551663834957
+    second: PlagueNymph-Recovery_28
+  - first:
+      213: -6601963807169022427
+    second: PlagueNymph-Recovery_29
+  - first:
+      213: -2955159149574079586
+    second: PlagueNymph-Recovery_30
+  - first:
+      213: 1324282119293735221
+    second: PlagueNymph-Recovery_31
+  - first:
+      213: -9127059867897919984
+    second: PlagueNymph-Recovery_32
+  - first:
+      213: -1667717351687215817
+    second: PlagueNymph-Recovery_33
+  - first:
+      213: 7585100821031472720
+    second: PlagueNymph-Recovery_34
+  - first:
+      213: 2310194994294446676
+    second: PlagueNymph-Recovery_35
+  - first:
+      213: 1733209574132279495
+    second: PlagueNymph-Recovery_36
+  - first:
+      213: 6062728101467061632
+    second: PlagueNymph-Recovery_37
+  - first:
+      213: 5385099296436557861
+    second: PlagueNymph-Recovery_38
+  - first:
+      213: 2153888449619551225
+    second: PlagueNymph-Recovery_39
+  - first:
+      213: -3152202981962976487
+    second: PlagueNymph-Recovery_40
+  - first:
+      213: 3868325219062302002
+    second: PlagueNymph-Recovery_41
+  - first:
+      213: 1157505362776822342
+    second: PlagueNymph-Recovery_42
+  - first:
+      213: 5788269176721803210
+    second: PlagueNymph-Recovery_43
+  - first:
+      213: 1057771881966400795
+    second: PlagueNymph-Recovery_44
+  - first:
+      213: -8278767345909493666
+    second: PlagueNymph-Recovery_45
+  - first:
+      213: 1022749496684169600
+    second: PlagueNymph-Recovery_46
+  - first:
+      213: -5758208121770709935
+    second: PlagueNymph-Recovery_47
+  - first:
+      213: 7864847677962881803
+    second: PlagueNymph-Recovery_48
+  - first:
+      213: 2498475188862721734
+    second: PlagueNymph-Recovery_49
+  - first:
+      213: -7264400020502503685
+    second: PlagueNymph-Recovery_50
+  - first:
+      213: -1074371809010516244
+    second: PlagueNymph-Recovery_51
+  - first:
+      213: 6702392180155940821
+    second: PlagueNymph-Recovery_52
+  - first:
+      213: 4223982838159649162
+    second: PlagueNymph-Recovery_53
+  - first:
+      213: 4471702071005564748
+    second: PlagueNymph-Recovery_54
+  - first:
+      213: 6441123554750405338
+    second: PlagueNymph-Recovery_55
+  - first:
+      213: -2233461045426576325
+    second: PlagueNymph-Recovery_56
+  - first:
+      213: 3505584270495747484
+    second: PlagueNymph-Recovery_57
+  - first:
+      213: -8503488193018620121
+    second: PlagueNymph-Recovery_58
+  - first:
+      213: 2929018970357733864
+    second: PlagueNymph-Recovery_59
+  - first:
+      213: 4496219695664710394
+    second: PlagueNymph-Recovery_60
+  - first:
+      213: -4274950453793992622
+    second: PlagueNymph-Recovery_61
+  - first:
+      213: 2704845096565024411
+    second: PlagueNymph-Recovery_62
+  - first:
+      213: 1609137079876455554
+    second: PlagueNymph-Recovery_63
+  - first:
+      213: 4969180103882565841
+    second: PlagueNymph-Recovery_64
+  - first:
+      213: -3317281292085131542
+    second: PlagueNymph-Recovery_65
+  - first:
+      213: -8205178763665403101
+    second: PlagueNymph-Recovery_66
+  - first:
+      213: -7469415566775089268
+    second: PlagueNymph-Recovery_67
+  - first:
+      213: -863707583282401917
+    second: PlagueNymph-Recovery_68
+  - first:
+      213: -263412712195070757
+    second: PlagueNymph-Recovery_69
+  - first:
+      213: -4667953673047456049
+    second: PlagueNymph-Recovery_70
+  - first:
+      213: 302885757503967644
+    second: PlagueNymph-Recovery_71
+  - first:
+      213: -4034599201882780986
+    second: PlagueNymph-Recovery_72
+  - first:
+      213: 3477565326892901313
+    second: PlagueNymph-Recovery_73
+  - first:
+      213: 7310133608983942304
+    second: PlagueNymph-Recovery_74
+  - first:
+      213: 1032968004418170958
+    second: PlagueNymph-Recovery_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 34
+        width: 389
+        height: 1350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e2b6435525beb10800000000000000
+      internalID: 2011792184456195702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 791
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a960568c7f29cf8f0800000000000000
+      internalID: -505367465255696742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 797
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed10769f598209480800000000000000
+      internalID: -8894564639457213986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 1046
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c841ead063534df50800000000000000
+      internalID: 6905202634939831436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 583
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7d7d0c1b54a58e0800000000000000
+      internalID: -1703972879259412485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 575
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db34149c4245fa1f0800000000000000
+      internalID: -1031513272672500803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 652
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d47d241460ff880800000000000000
+      internalID: -8575128288126087885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 575
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b915ca349fabf330800000000000000
+      internalID: 3745780566264715704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 665
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8fdd1b053eb75c70800000000000000
+      internalID: 8959839118705942410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 667
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd74b0fe3e2442d0800000000000000
+      internalID: -3295458179467149881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 667
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd143b8bc3a755b0800000000000000
+      internalID: -5379651135261631015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 629
+        width: 40
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe2a2daa706053b0800000000000000
+      internalID: -5525810662776099078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 692
+        width: 565
+        height: 687
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b62b2f9066a2c5c0800000000000000
+      internalID: -4196608968838404425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 575
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271322f31de22aae0800000000000000
+      internalID: -1539616646365040270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 0
+        width: 649
+        height: 738
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86a497777e66b9d0800000000000000
+      internalID: -2758896262331455861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_15
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 791
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13e9ccd315b4e510800000000000000
+      internalID: 1577584866399740702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_16
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 753
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a14b5c7576ecdb50800000000000000
+      internalID: 6619418944599703968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_17
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1056
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea32007a7dca5ffa0800000000000000
+      internalID: -5767513705558301778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_18
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 770
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a120a41b4d54480800000000000000
+      internalID: -8915486029394077103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_19
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 805
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bf4bbe4d2ab89e0800000000000000
+      internalID: -1618020605738288320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_20
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 791
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936386d0cd61d3ce0800000000000000
+      internalID: -1423956772805659079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_21
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 815
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0941c03d11e186790800000000000000
+      internalID: -7536740914500463472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_22
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 829
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c880c393438bab440800000000000000
+      internalID: 4952473274685327500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_23
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 845
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1c10fb41dc14ae0800000000000000
+      internalID: -1566745706360618572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_24
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 889
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd447b51f6654310800000000000000
+      internalID: 1388629246921166324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_25
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 817
+        width: 47
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d5aa613a3a8b20800000000000000
+      internalID: 3137384074334032973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_26
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 812
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927f899e69d49a820800000000000000
+      internalID: 2929958343140767529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_27
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 703
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9645dad5575ab14e0800000000000000
+      internalID: -2009830885189397399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_28
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 852
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b892377ce7f3b9d0800000000000000
+      internalID: -2759589551663834957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_29
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 852
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52674b565ec1164a0800000000000000
+      internalID: -6601963807169022427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_30
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 859
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b34ea196a2df6d0800000000000000
+      internalID: -2955159149574079586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_31
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 827
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53197e6329bc06210800000000000000
+      internalID: 1324282119293735221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_32
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 848
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016883a486b265180800000000000000
+      internalID: -9127059867897919984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_33
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 829
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735ade297e31bd8e0800000000000000
+      internalID: -1667717351687215817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_34
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 835
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05eca175201b34960800000000000000
+      internalID: 7585100821031472720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_35
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 581
+        width: 458
+        height: 814
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a5ecc7b167f0020800000000000000
+      internalID: 2310194994294446676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_36
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 788
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8e57bbce89d0810800000000000000
+      internalID: 1733209574132279495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_37
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 766
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08df8b92613232450800000000000000
+      internalID: 6062728101467061632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_38
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 708
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5289e445747bbba40800000000000000
+      internalID: 5385099296436557861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_39
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 726
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f3e365122624ed10800000000000000
+      internalID: 2153888449619551225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_40
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 215
+        width: 158
+        height: 373
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9137b28c6102144d0800000000000000
+      internalID: -3152202981962976487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_41
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1049
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235c4ed9a4d0fa530800000000000000
+      internalID: 3868325219062302002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_42
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 1151
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6421ce5aef8401010800000000000000
+      internalID: 1157505362776822342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_43
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 1144
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac788de0620145050800000000000000
+      internalID: 5788269176721803210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_44
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1205
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15f00e1ce5fdae00800000000000000
+      internalID: 1057771881966400795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_45
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 581
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5016f036f8eb1d80800000000000000
+      internalID: -8278767345909493666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_46
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 574
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089c11c9f39813e00800000000000000
+      internalID: 1022749496684169600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_47
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1142
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c6617b83cb610b0800000000000000
+      internalID: -5758208121770709935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_48
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 566
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b88891b4d852d60800000000000000
+      internalID: 7864847677962881803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_49
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 548
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce1a4062fd5ca220800000000000000
+      internalID: 2498475188862721734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_50
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 559
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe9b977baaaf2b90800000000000000
+      internalID: -7264400020502503685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_51
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 539
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceefb3f28801711f0800000000000000
+      internalID: -1074371809010516244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_52
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 539
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dffc835d2ea30d50800000000000000
+      internalID: 6702392180155940821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_53
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 481
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a892addf20a9e9a30800000000000000
+      internalID: 4223982838159649162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_54
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 469
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f4aab675dae0e30800000000000000
+      internalID: 4471702071005564748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_55
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 465
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada9c4b1fb7736950800000000000000
+      internalID: 6441123554750405338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_56
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 452
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b342da733072101e0800000000000000
+      internalID: -2233461045426576325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_57
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 451
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d8815125656a030800000000000000
+      internalID: 3505584270495747484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_58
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 206
+        width: 157
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7279567ba8a8df980800000000000000
+      internalID: -8503488193018620121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_59
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 423
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e99d842c37f5a820800000000000000
+      internalID: 2929018970357733864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_60
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 422
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2c530cdf7c56e30800000000000000
+      internalID: 4496219695664710394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_61
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 425
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250d63146335ca4c0800000000000000
+      internalID: -4274950453793992622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_62
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 359
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b962731d84a898520800000000000000
+      internalID: 2704845096565024411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_63
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 188
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c02f806adc45610800000000000000
+      internalID: 1609137079876455554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_64
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 178
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8ebd40af216f440800000000000000
+      internalID: 4969180103882565841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_65
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 28
+        width: 253
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae687359d36a6f1d0800000000000000
+      internalID: -3317281292085131542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_66
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 141
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32315292369512e80800000000000000
+      internalID: -8205178763665403101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_67
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 124
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87099edd1e475890800000000000000
+      internalID: -7469415566775089268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_68
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 114
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d24a4778e7304f0800000000000000
+      internalID: -863707583282401917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_69
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 98
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd46a4ca88b285cf0800000000000000
+      internalID: -263412712195070757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_70
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 95
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6c602cdd8183fb0800000000000000
+      internalID: -4667953673047456049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_71
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 64
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c919c8fddf0143400800000000000000
+      internalID: 302885757503967644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_72
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 39
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cac3b0f6693208c0800000000000000
+      internalID: -4034599201882780986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_73
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 37
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3aaa86d3bc24030800000000000000
+      internalID: 3477565326892901313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_74
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 36
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4d12069cfc27560800000000000000
+      internalID: 7310133608983942304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Recovery_75
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 0
+        width: 61
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4070b75de6d55e00800000000000000
+      internalID: 1032968004418170958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlagueNymph-Recovery_0: 2011792184456195702
+      PlagueNymph-Recovery_1: -505367465255696742
+      PlagueNymph-Recovery_10: -5379651135261631015
+      PlagueNymph-Recovery_11: -5525810662776099078
+      PlagueNymph-Recovery_12: -4196608968838404425
+      PlagueNymph-Recovery_13: -1539616646365040270
+      PlagueNymph-Recovery_14: -2758896262331455861
+      PlagueNymph-Recovery_15: 1577584866399740702
+      PlagueNymph-Recovery_16: 6619418944599703968
+      PlagueNymph-Recovery_17: -5767513705558301778
+      PlagueNymph-Recovery_18: -8915486029394077103
+      PlagueNymph-Recovery_19: -1618020605738288320
+      PlagueNymph-Recovery_2: -8894564639457213986
+      PlagueNymph-Recovery_20: -1423956772805659079
+      PlagueNymph-Recovery_21: -7536740914500463472
+      PlagueNymph-Recovery_22: 4952473274685327500
+      PlagueNymph-Recovery_23: -1566745706360618572
+      PlagueNymph-Recovery_24: 1388629246921166324
+      PlagueNymph-Recovery_25: 3137384074334032973
+      PlagueNymph-Recovery_26: 2929958343140767529
+      PlagueNymph-Recovery_27: -2009830885189397399
+      PlagueNymph-Recovery_28: -2759589551663834957
+      PlagueNymph-Recovery_29: -6601963807169022427
+      PlagueNymph-Recovery_3: 6905202634939831436
+      PlagueNymph-Recovery_30: -2955159149574079586
+      PlagueNymph-Recovery_31: 1324282119293735221
+      PlagueNymph-Recovery_32: -9127059867897919984
+      PlagueNymph-Recovery_33: -1667717351687215817
+      PlagueNymph-Recovery_34: 7585100821031472720
+      PlagueNymph-Recovery_35: 2310194994294446676
+      PlagueNymph-Recovery_36: 1733209574132279495
+      PlagueNymph-Recovery_37: 6062728101467061632
+      PlagueNymph-Recovery_38: 5385099296436557861
+      PlagueNymph-Recovery_39: 2153888449619551225
+      PlagueNymph-Recovery_4: -1703972879259412485
+      PlagueNymph-Recovery_40: -3152202981962976487
+      PlagueNymph-Recovery_41: 3868325219062302002
+      PlagueNymph-Recovery_42: 1157505362776822342
+      PlagueNymph-Recovery_43: 5788269176721803210
+      PlagueNymph-Recovery_44: 1057771881966400795
+      PlagueNymph-Recovery_45: -8278767345909493666
+      PlagueNymph-Recovery_46: 1022749496684169600
+      PlagueNymph-Recovery_47: -5758208121770709935
+      PlagueNymph-Recovery_48: 7864847677962881803
+      PlagueNymph-Recovery_49: 2498475188862721734
+      PlagueNymph-Recovery_5: -1031513272672500803
+      PlagueNymph-Recovery_50: -7264400020502503685
+      PlagueNymph-Recovery_51: -1074371809010516244
+      PlagueNymph-Recovery_52: 6702392180155940821
+      PlagueNymph-Recovery_53: 4223982838159649162
+      PlagueNymph-Recovery_54: 4471702071005564748
+      PlagueNymph-Recovery_55: 6441123554750405338
+      PlagueNymph-Recovery_56: -2233461045426576325
+      PlagueNymph-Recovery_57: 3505584270495747484
+      PlagueNymph-Recovery_58: -8503488193018620121
+      PlagueNymph-Recovery_59: 2929018970357733864
+      PlagueNymph-Recovery_6: -8575128288126087885
+      PlagueNymph-Recovery_60: 4496219695664710394
+      PlagueNymph-Recovery_61: -4274950453793992622
+      PlagueNymph-Recovery_62: 2704845096565024411
+      PlagueNymph-Recovery_63: 1609137079876455554
+      PlagueNymph-Recovery_64: 4969180103882565841
+      PlagueNymph-Recovery_65: -3317281292085131542
+      PlagueNymph-Recovery_66: -8205178763665403101
+      PlagueNymph-Recovery_67: -7469415566775089268
+      PlagueNymph-Recovery_68: -863707583282401917
+      PlagueNymph-Recovery_69: -263412712195070757
+      PlagueNymph-Recovery_7: 3745780566264715704
+      PlagueNymph-Recovery_70: -4667953673047456049
+      PlagueNymph-Recovery_71: 302885757503967644
+      PlagueNymph-Recovery_72: -4034599201882780986
+      PlagueNymph-Recovery_73: 3477565326892901313
+      PlagueNymph-Recovery_74: 7310133608983942304
+      PlagueNymph-Recovery_75: 1032968004418170958
+      PlagueNymph-Recovery_8: 8959839118705942410
+      PlagueNymph-Recovery_9: -3295458179467149881
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

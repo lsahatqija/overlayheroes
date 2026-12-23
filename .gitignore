@@ -47,14 +47,10 @@ ExportedObj/
 *.opendb
 *.VC.db
 
-# Unity3D generated meta files
+# Metadata for generated debug symbol files
 *.pidb.meta
 *.pdb.meta
 *.mdb.meta
-*.meta
-
-*.png.meta
-*.jpg.meta
 
 # Unity3D generated file on crash reports
 sysinfo.txt
@@ -75,59 +71,14 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
-*.meta
 
-# Phase 6 source identities are referenced by serialized Unity assets.
-!Assets/Scripts/Core/DialogueRuntime.cs.meta
-!Assets/Scripts/Core/LoadoutSystem.cs.meta
-!Assets/Scripts/Menus/DialogueCoordinatorService.cs.meta
-!Assets/Scripts/Tarot/LoadoutAuthoring.cs.meta
-!Assets/Tests/EditMode/Phase6LoadoutDialogueTests.cs.meta
-!Assets/Scripts/Items.meta
-!Assets/Scripts/Items/ItemBaseAsset.cs.meta
-!Assets/Scripts/Items/ItemAffixAsset.cs.meta
-!Assets/Scripts/Items/ItemCatalogAsset.cs.meta
-!Assets/Scripts/ActorPresentation.cs.meta
-!Assets/Scripts/Level/DialogueAsset.cs.meta
-!Assets/Resources/Dialogue.meta
-!Assets/Resources/Dialogue/**/*.meta
-!Assets/Scripts/Level/QuipDialogue.cs.meta
-!Assets/Scripts/Level/QuipPlayback.cs.meta
-!Assets/Resources/QuipDialogue.meta
-!Assets/Resources/QuipDialogue/**/*.meta
-!/Assets/Resources/Abilities/Hero/Knight/Knight-Field Dressing.asset.meta
-!/Assets/Resources/Abilities/Hero/Rogue/Rogue-Smoke Bomb.asset.meta
-!/Assets/Resources/Abilities/Hero/Cleric/Cleric-Sundering Light.asset.meta
-!/Assets/Resources/Abilities/Enemy/*/*.asset.meta
-
-# Preserve the GUIDs of the new Cursed Swamp enemy assets.
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/BogZombie.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/Drowner.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalHorror.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalMage.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/FungalThrall.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/PlagueRat.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/RottingBehemoth.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/SwampHag.prefab.meta
-!/Assets/Resources/Prefabs/Enemies/CursedSwamp/ZombieBara.prefab.meta
-!/Assets/Resources/EnemyData/CursedSwamp/BogZombie.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/Drowner.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/FungalHorror.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/FungalMage.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/FungalThrall.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/PlagueRat.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/RottingBehemoth.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/SwampHag.asset.meta
-!/Assets/Resources/EnemyData/CursedSwamp/ZombieBara.asset.meta
-!/Assets/Resources/Levels/CursedSwamp/SwampLevel[3-5].asset.meta
-
-# The campaign catalog references this module asset and its script by GUID.
-!/Assets/Resources/Settings/ClickDamageModule.asset.meta
-!/Assets/Scripts/Managers/ClickDamageModuleAsset.cs.meta
-
-# Preserve JMO asset GUIDs and import settings across checkouts.
-!/Assets/JMO Assets.meta
-!/Assets/JMO Assets/**/*.meta
-/Assets/JMO Assets/Cartoon FX 4 (old legacy effects).unitypackage.meta
+# Unity .meta files for source assets are tracked with their assets.
+# These local folders have no versioned contents.
+/Packages/com.sisus.init-args/Add-Ons.meta
+/Assets/Scripts/Abilities/Hero/Battlebard.meta
+/Assets/Scripts/Abilities/Hero/Herald.meta
+/Assets/Scripts/Abilities/Hero/Ranger.meta
+/Assets/Scripts/Abilities/Hero/Warden.meta
+/Assets/Scripts/Abilities/Hero/_General.meta
 
 /.agents/skills

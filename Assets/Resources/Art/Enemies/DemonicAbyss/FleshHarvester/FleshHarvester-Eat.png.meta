@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: cd5d7cc9e9013f840b2b13fe6310da54
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1105258537669790097
+    second: FleshHarvester-Eat_0
+  - first:
+      213: 6164917464158896167
+    second: FleshHarvester-Eat_1
+  - first:
+      213: 5642735370598089567
+    second: FleshHarvester-Eat_2
+  - first:
+      213: -4767203625250156502
+    second: FleshHarvester-Eat_3
+  - first:
+      213: -3886074733230561318
+    second: FleshHarvester-Eat_4
+  - first:
+      213: -6170215997703741182
+    second: FleshHarvester-Eat_5
+  - first:
+      213: -94153514528390253
+    second: FleshHarvester-Eat_6
+  - first:
+      213: 4338393915484382952
+    second: FleshHarvester-Eat_7
+  - first:
+      213: 6063706940935452285
+    second: FleshHarvester-Eat_8
+  - first:
+      213: -8999733246129036034
+    second: FleshHarvester-Eat_9
+  - first:
+      213: 798923307548639360
+    second: FleshHarvester-Eat_10
+  - first:
+      213: -6663326116702092482
+    second: FleshHarvester-Eat_11
+  - first:
+      213: 6678478980014446265
+    second: FleshHarvester-Eat_12
+  - first:
+      213: 3157556188810572894
+    second: FleshHarvester-Eat_13
+  - first:
+      213: 833670433084255260
+    second: FleshHarvester-Eat_14
+  - first:
+      213: -5363116269866431411
+    second: FleshHarvester-Eat_15
+  - first:
+      213: -7324098864613114042
+    second: FleshHarvester-Eat_16
+  - first:
+      213: -6847766893923747332
+    second: FleshHarvester-Eat_17
+  - first:
+      213: 3337700574562865277
+    second: FleshHarvester-Eat_18
+  - first:
+      213: 2897539649404375828
+    second: FleshHarvester-Eat_19
+  - first:
+      213: -4945994119292578550
+    second: FleshHarvester-Eat_20
+  - first:
+      213: -4712602495053481607
+    second: FleshHarvester-Eat_21
+  - first:
+      213: 3701581345582827708
+    second: FleshHarvester-Eat_22
+  - first:
+      213: 7935902737446528909
+    second: FleshHarvester-Eat_23
+  - first:
+      213: 326624336196601758
+    second: FleshHarvester-Eat_24
+  - first:
+      213: -8157988721221828457
+    second: FleshHarvester-Eat_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_0
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 1236
+        height: 1255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f667935473559a0f0800000000000000
+      internalID: -1105258537669790097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_1
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1216
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7200bc045cf2e8550800000000000000
+      internalID: 6164917464158896167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_2
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1225
+        width: 43
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53080e4ce50f4e40800000000000000
+      internalID: 5642735370598089567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_3
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 893
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2092018f8d77ddb0800000000000000
+      internalID: -4767203625250156502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 825
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7eb239e93e11ac0800000000000000
+      internalID: -3886074733230561318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_5
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 819
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201af65cd3dfe5aa0800000000000000
+      internalID: -6170215997703741182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_6
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 831
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3934e2c90ef71bef0800000000000000
+      internalID: -94153514528390253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_7
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 821
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6a924c742153c30800000000000000
+      internalID: 4338393915484382952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_8
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 821
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76378cf55d962450800000000000000
+      internalID: 6063706940935452285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_9
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 742
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4a4379b468a1380800000000000000
+      internalID: -8999733246129036034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_10
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 729
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080873de388561b00800000000000000
+      internalID: 798923307548639360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_11
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 734
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33836f533c1783a0800000000000000
+      internalID: -6663326116702092482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_12
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 720
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b69cab8f39beac50800000000000000
+      internalID: 6678478980014446265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_13
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 677
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54f360df94e1db20800000000000000
+      internalID: 3157556188810572894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_14
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 615
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cabb787dac19b00800000000000000
+      internalID: 833670433084255260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_15
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 619
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c4e75ea226295b0800000000000000
+      internalID: -5363116269866431411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_16
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 519
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fb4ea23e29b5a90800000000000000
+      internalID: -7324098864613114042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_17
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 449
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9befe7a48d7f0a0800000000000000
+      internalID: -6847766893923747332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_18
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 351
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70df691df4e15e20800000000000000
+      internalID: 3337700574562865277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_19
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 200
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4139b5595f0263820800000000000000
+      internalID: 2897539649404375828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_20
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 188
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a051562bd8c4c5bb0800000000000000
+      internalID: -4945994119292578550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_21
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 166
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979b7bacff8799eb0800000000000000
+      internalID: -4712602495053481607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_22
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 152
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb84daa3f98ae5330800000000000000
+      internalID: 3701581345582827708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_23
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 146
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87ec855e7df12e60800000000000000
+      internalID: 7935902737446528909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_24
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 73
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e970ffd6a17688400800000000000000
+      internalID: 326624336196601758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Eat_25
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7900eed1b7009ce80800000000000000
+      internalID: -8157988721221828457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FleshHarvester-Eat_0: -1105258537669790097
+      FleshHarvester-Eat_1: 6164917464158896167
+      FleshHarvester-Eat_10: 798923307548639360
+      FleshHarvester-Eat_11: -6663326116702092482
+      FleshHarvester-Eat_12: 6678478980014446265
+      FleshHarvester-Eat_13: 3157556188810572894
+      FleshHarvester-Eat_14: 833670433084255260
+      FleshHarvester-Eat_15: -5363116269866431411
+      FleshHarvester-Eat_16: -7324098864613114042
+      FleshHarvester-Eat_17: -6847766893923747332
+      FleshHarvester-Eat_18: 3337700574562865277
+      FleshHarvester-Eat_19: 2897539649404375828
+      FleshHarvester-Eat_2: 5642735370598089567
+      FleshHarvester-Eat_20: -4945994119292578550
+      FleshHarvester-Eat_21: -4712602495053481607
+      FleshHarvester-Eat_22: 3701581345582827708
+      FleshHarvester-Eat_23: 7935902737446528909
+      FleshHarvester-Eat_24: 326624336196601758
+      FleshHarvester-Eat_25: -8157988721221828457
+      FleshHarvester-Eat_3: -4767203625250156502
+      FleshHarvester-Eat_4: -3886074733230561318
+      FleshHarvester-Eat_5: -6170215997703741182
+      FleshHarvester-Eat_6: -94153514528390253
+      FleshHarvester-Eat_7: 4338393915484382952
+      FleshHarvester-Eat_8: 6063706940935452285
+      FleshHarvester-Eat_9: -8999733246129036034
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

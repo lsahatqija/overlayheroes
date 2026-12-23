@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 6779a3455383fe84091c2565be6c7b36
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3895105204928795875
+    second: FungalHorror_Defeat_0
+  - first:
+      213: -7721847176412545884
+    second: FungalHorror_Defeat_1
+  - first:
+      213: 203110637272461034
+    second: FungalHorror_Defeat_2
+  - first:
+      213: 1682727864407962364
+    second: FungalHorror_Defeat_3
+  - first:
+      213: -8743207316443219082
+    second: FungalHorror_Defeat_4
+  - first:
+      213: -4811282547804207458
+    second: FungalHorror_Defeat_5
+  - first:
+      213: 746436714775131147
+    second: FungalHorror_Defeat_6
+  - first:
+      213: -238257849404385300
+    second: FungalHorror_Defeat_7
+  - first:
+      213: -7808192129935747584
+    second: FungalHorror_Defeat_8
+  - first:
+      213: 6384721286226181159
+    second: FungalHorror_Defeat_9
+  - first:
+      213: 4696889718095442064
+    second: FungalHorror_Defeat_10
+  - first:
+      213: 2609427048699788194
+    second: FungalHorror_Defeat_11
+  - first:
+      213: -3007182730962080727
+    second: FungalHorror_Defeat_12
+  - first:
+      213: 1065974463147082424
+    second: FungalHorror_Defeat_13
+  - first:
+      213: -7616544592980070542
+    second: FungalHorror_Defeat_14
+  - first:
+      213: 4094376332417542943
+    second: FungalHorror_Defeat_15
+  - first:
+      213: 5622633851636360317
+    second: FungalHorror_Defeat_16
+  - first:
+      213: 6890640985679809744
+    second: FungalHorror_Defeat_17
+  - first:
+      213: 506551374063175084
+    second: FungalHorror_Defeat_18
+  - first:
+      213: -4839605600471954576
+    second: FungalHorror_Defeat_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_0
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 712
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e45e86fb813e0630800000000000000
+      internalID: 3895105204928795875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_1
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 625
+        width: 155
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acb318b7ec76d490800000000000000
+      internalID: -7721847176412545884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1476
+        height: 631
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee6ab86c0891d200800000000000000
+      internalID: 203110637272461034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_3
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 628
+        width: 125
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf230b3c3104a5710800000000000000
+      internalID: 1682727864407962364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_4
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 662
+        width: 35
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b3ec9e443e9a680800000000000000
+      internalID: -8743207316443219082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_5
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 42
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9608189304ea3db0800000000000000
+      internalID: -4811282547804207458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_6
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 33
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b043b7fbc30eb5a00800000000000000
+      internalID: 746436714775131147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_7
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 53
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce79d419fb981bcf0800000000000000
+      internalID: -238257849404385300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_8
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 54
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006dd2d90aab3a390800000000000000
+      internalID: -7808192129935747584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_9
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 13
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72cf26f9e261b9850800000000000000
+      internalID: 6384721286226181159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_10
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 24
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090734c3054be2140800000000000000
+      internalID: 4696889718095442064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_11
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 14
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abfb01531c863420800000000000000
+      internalID: 2609427048699788194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 14
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ce05a2d375446d0800000000000000
+      internalID: -3007182730962080727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_13
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 26
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b2058f502a1bce00800000000000000
+      internalID: 1065974463147082424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_14
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 19
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f208ffb099c4690800000000000000
+      internalID: -7616544592980070542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_15
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 27
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ba386d49522d830800000000000000
+      internalID: 4094376332417542943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_16
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 12
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d742fd4b2bb970e40800000000000000
+      internalID: 5622633851636360317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_17
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 17
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc4132e77970af50800000000000000
+      internalID: 6890640985679809744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_18
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 11
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca585877ac1a70700800000000000000
+      internalID: 506551374063175084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FungalHorror_Defeat_19
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 12
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bc0e2095446dcb0800000000000000
+      internalID: -4839605600471954576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FungalHorror_Defeat_0: 3895105204928795875
+      FungalHorror_Defeat_1: -7721847176412545884
+      FungalHorror_Defeat_10: 4696889718095442064
+      FungalHorror_Defeat_11: 2609427048699788194
+      FungalHorror_Defeat_12: -3007182730962080727
+      FungalHorror_Defeat_13: 1065974463147082424
+      FungalHorror_Defeat_14: -7616544592980070542
+      FungalHorror_Defeat_15: 4094376332417542943
+      FungalHorror_Defeat_16: 5622633851636360317
+      FungalHorror_Defeat_17: 6890640985679809744
+      FungalHorror_Defeat_18: 506551374063175084
+      FungalHorror_Defeat_19: -4839605600471954576
+      FungalHorror_Defeat_2: 203110637272461034
+      FungalHorror_Defeat_3: 1682727864407962364
+      FungalHorror_Defeat_4: -8743207316443219082
+      FungalHorror_Defeat_5: -4811282547804207458
+      FungalHorror_Defeat_6: 746436714775131147
+      FungalHorror_Defeat_7: -238257849404385300
+      FungalHorror_Defeat_8: -7808192129935747584
+      FungalHorror_Defeat_9: 6384721286226181159
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

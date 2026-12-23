@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: ad2d3d1779f97794e891868e5f9cd052
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9100446675130008878
+    second: jettelly_cup_8x8_0
+  - first:
+      213: -3926187754894709686
+    second: jettelly_cup_8x8_1
+  - first:
+      213: -3384414496207006071
+    second: jettelly_cup_8x8_2
+  - first:
+      213: 5984743887731557488
+    second: jettelly_cup_8x8_3
+  - first:
+      213: -2845478435241961810
+    second: jettelly_cup_8x8_4
+  - first:
+      213: -6423999239017715164
+    second: jettelly_cup_8x8_5
+  - first:
+      213: 8063213118075491544
+    second: jettelly_cup_8x8_6
+  - first:
+      213: 1386356599552361100
+    second: jettelly_cup_8x8_7
+  - first:
+      213: 2871351556501782575
+    second: jettelly_cup_8x8_8
+  - first:
+      213: 296727621635881656
+    second: jettelly_cup_8x8_9
+  - first:
+      213: 4334341334991129483
+    second: jettelly_cup_8x8_10
+  - first:
+      213: 8526406842246180411
+    second: jettelly_cup_8x8_11
+  - first:
+      213: 2954900884936163599
+    second: jettelly_cup_8x8_12
+  - first:
+      213: -8036910538679421934
+    second: jettelly_cup_8x8_13
+  - first:
+      213: 7578708463074332916
+    second: jettelly_cup_8x8_14
+  - first:
+      213: -6196898488994738850
+    second: jettelly_cup_8x8_15
+  - first:
+      213: 4421694212317923815
+    second: jettelly_cup_8x8_16
+  - first:
+      213: 180663879918811588
+    second: jettelly_cup_8x8_17
+  - first:
+      213: 6762170377815441252
+    second: jettelly_cup_8x8_18
+  - first:
+      213: -867069105662948766
+    second: jettelly_cup_8x8_19
+  - first:
+      213: -3683994058653273641
+    second: jettelly_cup_8x8_20
+  - first:
+      213: 1862194751894380873
+    second: jettelly_cup_8x8_21
+  - first:
+      213: -13323801557188521
+    second: jettelly_cup_8x8_22
+  - first:
+      213: 7671027221075966442
+    second: jettelly_cup_8x8_23
+  - first:
+      213: 8093914199240916807
+    second: jettelly_cup_8x8_24
+  - first:
+      213: 6225774314552385078
+    second: jettelly_cup_8x8_25
+  - first:
+      213: 5854876747399272415
+    second: jettelly_cup_8x8_26
+  - first:
+      213: -2362506451954874443
+    second: jettelly_cup_8x8_27
+  - first:
+      213: -5242326067320541975
+    second: jettelly_cup_8x8_28
+  - first:
+      213: -3958775362435144573
+    second: jettelly_cup_8x8_29
+  - first:
+      213: -2101388719509518820
+    second: jettelly_cup_8x8_30
+  - first:
+      213: 2497484766629736563
+    second: jettelly_cup_8x8_31
+  - first:
+      213: -1379512729999570264
+    second: jettelly_cup_8x8_32
+  - first:
+      213: 1102171356869030369
+    second: jettelly_cup_8x8_33
+  - first:
+      213: -9142816253499545820
+    second: jettelly_cup_8x8_34
+  - first:
+      213: -8466205437305902895
+    second: jettelly_cup_8x8_35
+  - first:
+      213: 6761002688262852791
+    second: jettelly_cup_8x8_36
+  - first:
+      213: 6511861802073136355
+    second: jettelly_cup_8x8_37
+  - first:
+      213: -4060018712020722114
+    second: jettelly_cup_8x8_38
+  - first:
+      213: -354456304651382789
+    second: jettelly_cup_8x8_39
+  - first:
+      213: 6483433822901500719
+    second: jettelly_cup_8x8_40
+  - first:
+      213: -1378571753504119957
+    second: jettelly_cup_8x8_41
+  - first:
+      213: 7795022749525815642
+    second: jettelly_cup_8x8_42
+  - first:
+      213: 5021326802807184837
+    second: jettelly_cup_8x8_43
+  - first:
+      213: 6482250945193830667
+    second: jettelly_cup_8x8_44
+  - first:
+      213: 6857959059816688816
+    second: jettelly_cup_8x8_45
+  - first:
+      213: -846654385880741007
+    second: jettelly_cup_8x8_46
+  - first:
+      213: 7154862029438888773
+    second: jettelly_cup_8x8_47
+  - first:
+      213: 3157808539113035035
+    second: jettelly_cup_8x8_48
+  - first:
+      213: -1934379265848014641
+    second: jettelly_cup_8x8_49
+  - first:
+      213: -1519996426617543895
+    second: jettelly_cup_8x8_50
+  - first:
+      213: 1956813653350508600
+    second: jettelly_cup_8x8_51
+  - first:
+      213: 696996391717054129
+    second: jettelly_cup_8x8_52
+  - first:
+      213: 8172499282575977461
+    second: jettelly_cup_8x8_53
+  - first:
+      213: 1895605077689834889
+    second: jettelly_cup_8x8_54
+  - first:
+      213: 4905371691494102852
+    second: jettelly_cup_8x8_55
+  - first:
+      213: -553149115715165533
+    second: jettelly_cup_8x8_56
+  - first:
+      213: -3354628563262444439
+    second: jettelly_cup_8x8_57
+  - first:
+      213: 9086886378516576698
+    second: jettelly_cup_8x8_58
+  - first:
+      213: 3284747646189284453
+    second: jettelly_cup_8x8_59
+  - first:
+      213: 8942282041650857239
+    second: jettelly_cup_8x8_60
+  - first:
+      213: -7158209932164071936
+    second: jettelly_cup_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1836
+        width: 182
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dabd7717f7b4b180800000000000000
+      internalID: -9100446675130008878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1831
+        width: 181
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c230ce9016389c0800000000000000
+      internalID: -3926187754894709686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 1828
+        width: 176
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98616e472f42801d0800000000000000
+      internalID: -3384414496207006071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1825
+        width: 170
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0740eeb7bd41e0350800000000000000
+      internalID: 5984743887731557488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 1823
+        width: 164
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea65e5b6074d288d0800000000000000
+      internalID: -2845478435241961810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 1822
+        width: 161
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a28f85abe59d6a0800000000000000
+      internalID: -6423999239017715164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1822
+        width: 155
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4d8233c9946ef60800000000000000
+      internalID: 8063213118075491544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 1822
+        width: 146
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8246586bf35d3310800000000000000
+      internalID: 1386356599552361100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 1568
+        width: 135
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20cd8e070719d720800000000000000
+      internalID: 2871351556501782575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 1570
+        width: 124
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba37a223303e1400800000000000000
+      internalID: 296727621635881656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 1573
+        width: 109
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8b4077da7ca62c30800000000000000
+      internalID: 4334341334991129483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1577
+        width: 93
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e2b8229d1e35670800000000000000
+      internalID: 8526406842246180411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1582
+        width: 75
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f018b19f2bae10920800000000000000
+      internalID: 2954900884936163599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1583
+        width: 57
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2147b6a4278277090800000000000000
+      internalID: -8036910538679421934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1579
+        width: 38
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0dac5813bfc2960800000000000000
+      internalID: 7578708463074332916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1576
+        width: 20
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d405628a1300aa0800000000000000
+      internalID: -6196898488994738850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1315
+        width: 20
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e94c9e75730d5d30800000000000000
+      internalID: 4421694212317923815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1313
+        width: 38
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9fd4277d8d18200800000000000000
+      internalID: 180663879918811588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 1312
+        width: 57
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fbb50912e08dd50800000000000000
+      internalID: 6762170377815441252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1311
+        width: 75
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a8e390e3d87f3f0800000000000000
+      internalID: -867069105662948766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 1311
+        width: 93
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1725b1ce2dfdcc0800000000000000
+      internalID: -3683994058653273641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 1312
+        width: 110
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941e241b248d7d910800000000000000
+      internalID: 1862194751894380873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 1313
+        width: 124
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7504025b21aa0dff0800000000000000
+      internalID: -13323801557188521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 1057
+        width: 136
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9b59e5d96f47a60800000000000000
+      internalID: 7671027221075966442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1055
+        width: 146
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fbe30b41c535070800000000000000
+      internalID: 8093914199240916807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1055
+        width: 155
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e55a6e0c4666650800000000000000
+      internalID: 6225774314552385078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 1055
+        width: 162
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd79d6c9163b04150800000000000000
+      internalID: 5854876747399272415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 1056
+        width: 165
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b749a726e0b63fd0800000000000000
+      internalID: -2362506451954874443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1058
+        width: 169
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eca69087348f37b0800000000000000
+      internalID: -5242326067320541975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1061
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3842c7848ca9f09c0800000000000000
+      internalID: -3958775362435144573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 1065
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c164f9ed71e56d2e0800000000000000
+      internalID: -2101388719509518820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 813
+        width: 182
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3703aeab929d8a220800000000000000
+      internalID: 2497484766629736563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 809
+        width: 181
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa0f352b7cfadce0800000000000000
+      internalID: -1379512729999570264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 805
+        width: 176
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1f9cf6203bb4f00800000000000000
+      internalID: 1102171356869030369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 802
+        width: 170
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427ed73ee013e1180800000000000000
+      internalID: -9142816253499545820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 800
+        width: 164
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8a6e9b20ff18a80800000000000000
+      internalID: -8466205437305902895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 799
+        width: 161
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b05e57af18e3dd50800000000000000
+      internalID: 6761002688262852791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 799
+        width: 155
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec1103cec7ce5a50800000000000000
+      internalID: 6511861802073136355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 799
+        width: 146
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ed0980e7ae7a7c0800000000000000
+      internalID: -4060018712020722114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 545
+        width: 135
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff4bd07ed7b41bf0800000000000000
+      internalID: -354456304651382789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 545
+        width: 124
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bfbc216b8c9f950800000000000000
+      internalID: 6483433822901500719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 544
+        width: 109
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63effe4b445edce0800000000000000
+      internalID: -1378571753504119957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 543
+        width: 93
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51339114eb7d2c60800000000000000
+      internalID: 7795022749525815642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 543
+        width: 75
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd587e7f165fa540800000000000000
+      internalID: 5021326802807184837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 544
+        width: 57
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09e735e3e495f950800000000000000
+      internalID: 6482250945193830667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 545
+        width: 38
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcab8c0e6d5c2f50800000000000000
+      internalID: 6857959059816688816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 547
+        width: 20
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b4d0262541044f0800000000000000
+      internalID: -846654385880741007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 296
+        width: 20
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ba2a19b1d2b4360800000000000000
+      internalID: 7154862029438888773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 299
+        width: 38
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b151782b22ac2db20800000000000000
+      internalID: 3157808539113035035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 303
+        width: 57
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc88f367e44b725e0800000000000000
+      internalID: -1934379265848014641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 302
+        width: 75
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9232993ad43e7eae0800000000000000
+      internalID: -1519996426617543895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 297
+        width: 93
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838679b66aff72b10800000000000000
+      internalID: 1956813653350508600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 294
+        width: 110
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b62602868a3ca900800000000000000
+      internalID: 696996391717054129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 290
+        width: 124
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb63193ccc8a6170800000000000000
+      internalID: 8172499282575977461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 32
+        width: 136
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d112a56ca8e4a10800000000000000
+      internalID: 1895605077689834889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 31
+        width: 146
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44753ca4091631440800000000000000
+      internalID: 4905371691494102852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 30
+        width: 155
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2e9f95fc1d258f0800000000000000
+      internalID: -553149115715165533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 30
+        width: 162
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96cec556817f171d0800000000000000
+      internalID: -3354628563262444439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 31
+        width: 165
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab9f0d1540b1b1e70800000000000000
+      internalID: 9086886378516576698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 33
+        width: 169
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ca9e3b494c59d20800000000000000
+      internalID: 3284747646189284453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 36
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71544fd732e591c70800000000000000
+      internalID: 8942282041650857239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_cup_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 39
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00effa51efde8ac90800000000000000
+      internalID: -7158209932164071936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_cup_8x8_0: -9100446675130008878
+      jettelly_cup_8x8_1: -3926187754894709686
+      jettelly_cup_8x8_10: 4334341334991129483
+      jettelly_cup_8x8_11: 8526406842246180411
+      jettelly_cup_8x8_12: 2954900884936163599
+      jettelly_cup_8x8_13: -8036910538679421934
+      jettelly_cup_8x8_14: 7578708463074332916
+      jettelly_cup_8x8_15: -6196898488994738850
+      jettelly_cup_8x8_16: 4421694212317923815
+      jettelly_cup_8x8_17: 180663879918811588
+      jettelly_cup_8x8_18: 6762170377815441252
+      jettelly_cup_8x8_19: -867069105662948766
+      jettelly_cup_8x8_2: -3384414496207006071
+      jettelly_cup_8x8_20: -3683994058653273641
+      jettelly_cup_8x8_21: 1862194751894380873
+      jettelly_cup_8x8_22: -13323801557188521
+      jettelly_cup_8x8_23: 7671027221075966442
+      jettelly_cup_8x8_24: 8093914199240916807
+      jettelly_cup_8x8_25: 6225774314552385078
+      jettelly_cup_8x8_26: 5854876747399272415
+      jettelly_cup_8x8_27: -2362506451954874443
+      jettelly_cup_8x8_28: -5242326067320541975
+      jettelly_cup_8x8_29: -3958775362435144573
+      jettelly_cup_8x8_3: 5984743887731557488
+      jettelly_cup_8x8_30: -2101388719509518820
+      jettelly_cup_8x8_31: 2497484766629736563
+      jettelly_cup_8x8_32: -1379512729999570264
+      jettelly_cup_8x8_33: 1102171356869030369
+      jettelly_cup_8x8_34: -9142816253499545820
+      jettelly_cup_8x8_35: -8466205437305902895
+      jettelly_cup_8x8_36: 6761002688262852791
+      jettelly_cup_8x8_37: 6511861802073136355
+      jettelly_cup_8x8_38: -4060018712020722114
+      jettelly_cup_8x8_39: -354456304651382789
+      jettelly_cup_8x8_4: -2845478435241961810
+      jettelly_cup_8x8_40: 6483433822901500719
+      jettelly_cup_8x8_41: -1378571753504119957
+      jettelly_cup_8x8_42: 7795022749525815642
+      jettelly_cup_8x8_43: 5021326802807184837
+      jettelly_cup_8x8_44: 6482250945193830667
+      jettelly_cup_8x8_45: 6857959059816688816
+      jettelly_cup_8x8_46: -846654385880741007
+      jettelly_cup_8x8_47: 7154862029438888773
+      jettelly_cup_8x8_48: 3157808539113035035
+      jettelly_cup_8x8_49: -1934379265848014641
+      jettelly_cup_8x8_5: -6423999239017715164
+      jettelly_cup_8x8_50: -1519996426617543895
+      jettelly_cup_8x8_51: 1956813653350508600
+      jettelly_cup_8x8_52: 696996391717054129
+      jettelly_cup_8x8_53: 8172499282575977461
+      jettelly_cup_8x8_54: 1895605077689834889
+      jettelly_cup_8x8_55: 4905371691494102852
+      jettelly_cup_8x8_56: -553149115715165533
+      jettelly_cup_8x8_57: -3354628563262444439
+      jettelly_cup_8x8_58: 9086886378516576698
+      jettelly_cup_8x8_59: 3284747646189284453
+      jettelly_cup_8x8_6: 8063213118075491544
+      jettelly_cup_8x8_60: 8942282041650857239
+      jettelly_cup_8x8_61: -7158209932164071936
+      jettelly_cup_8x8_7: 1386356599552361100
+      jettelly_cup_8x8_8: 2871351556501782575
+      jettelly_cup_8x8_9: 296727621635881656
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

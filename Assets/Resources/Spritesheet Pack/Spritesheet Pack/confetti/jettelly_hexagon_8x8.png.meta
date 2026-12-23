@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 8b0df7625a9f11e46b55de9851d9fd33
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5672305012207345001
+    second: jettelly_hexagon_8x8_0
+  - first:
+      213: -3825642879476636183
+    second: jettelly_hexagon_8x8_1
+  - first:
+      213: -8841116141780964214
+    second: jettelly_hexagon_8x8_2
+  - first:
+      213: -6654718229217152715
+    second: jettelly_hexagon_8x8_3
+  - first:
+      213: 1895636802032716405
+    second: jettelly_hexagon_8x8_4
+  - first:
+      213: -7331091837502881193
+    second: jettelly_hexagon_8x8_5
+  - first:
+      213: -3221718733066711284
+    second: jettelly_hexagon_8x8_6
+  - first:
+      213: 7053450068417575515
+    second: jettelly_hexagon_8x8_7
+  - first:
+      213: 7714077443023084185
+    second: jettelly_hexagon_8x8_8
+  - first:
+      213: 6758418291170282531
+    second: jettelly_hexagon_8x8_9
+  - first:
+      213: -466539997270278937
+    second: jettelly_hexagon_8x8_10
+  - first:
+      213: 1137582584622544031
+    second: jettelly_hexagon_8x8_11
+  - first:
+      213: -4547259446005610626
+    second: jettelly_hexagon_8x8_12
+  - first:
+      213: -687872209686750362
+    second: jettelly_hexagon_8x8_13
+  - first:
+      213: 4617777732756382944
+    second: jettelly_hexagon_8x8_14
+  - first:
+      213: 1501099493424079614
+    second: jettelly_hexagon_8x8_15
+  - first:
+      213: 5644113031387393437
+    second: jettelly_hexagon_8x8_16
+  - first:
+      213: -3509250941183704434
+    second: jettelly_hexagon_8x8_17
+  - first:
+      213: -2600208497367710655
+    second: jettelly_hexagon_8x8_18
+  - first:
+      213: -4495377629021336527
+    second: jettelly_hexagon_8x8_19
+  - first:
+      213: 5774332739666804400
+    second: jettelly_hexagon_8x8_20
+  - first:
+      213: -3950145643865817855
+    second: jettelly_hexagon_8x8_21
+  - first:
+      213: 1625988495216653112
+    second: jettelly_hexagon_8x8_22
+  - first:
+      213: 8942174232431186484
+    second: jettelly_hexagon_8x8_23
+  - first:
+      213: -1875987302751262987
+    second: jettelly_hexagon_8x8_24
+  - first:
+      213: -8658445811136002469
+    second: jettelly_hexagon_8x8_25
+  - first:
+      213: -8890724646228645852
+    second: jettelly_hexagon_8x8_26
+  - first:
+      213: 833628822866462668
+    second: jettelly_hexagon_8x8_27
+  - first:
+      213: 6755243848821159428
+    second: jettelly_hexagon_8x8_28
+  - first:
+      213: -9127374779715933125
+    second: jettelly_hexagon_8x8_29
+  - first:
+      213: -3249335531134653580
+    second: jettelly_hexagon_8x8_30
+  - first:
+      213: -6005731128916422477
+    second: jettelly_hexagon_8x8_31
+  - first:
+      213: 6418275489198543132
+    second: jettelly_hexagon_8x8_32
+  - first:
+      213: -2233038182429830991
+    second: jettelly_hexagon_8x8_33
+  - first:
+      213: 8059126568847213968
+    second: jettelly_hexagon_8x8_34
+  - first:
+      213: 8365954756088059385
+    second: jettelly_hexagon_8x8_35
+  - first:
+      213: -2884587237683287521
+    second: jettelly_hexagon_8x8_36
+  - first:
+      213: 541529155920175919
+    second: jettelly_hexagon_8x8_37
+  - first:
+      213: -4393649032239286484
+    second: jettelly_hexagon_8x8_38
+  - first:
+      213: -408148087669648773
+    second: jettelly_hexagon_8x8_39
+  - first:
+      213: -984289063344042201
+    second: jettelly_hexagon_8x8_40
+  - first:
+      213: -4891672134705241472
+    second: jettelly_hexagon_8x8_41
+  - first:
+      213: -5524935918977207917
+    second: jettelly_hexagon_8x8_42
+  - first:
+      213: -4111569135346977593
+    second: jettelly_hexagon_8x8_43
+  - first:
+      213: 372646771987362777
+    second: jettelly_hexagon_8x8_44
+  - first:
+      213: 3246005717039783132
+    second: jettelly_hexagon_8x8_45
+  - first:
+      213: -3302089557471729300
+    second: jettelly_hexagon_8x8_46
+  - first:
+      213: -3632902265744016063
+    second: jettelly_hexagon_8x8_47
+  - first:
+      213: 1105921580631675416
+    second: jettelly_hexagon_8x8_48
+  - first:
+      213: 640005264833879406
+    second: jettelly_hexagon_8x8_49
+  - first:
+      213: 6216787485622379997
+    second: jettelly_hexagon_8x8_50
+  - first:
+      213: 5848103631618032600
+    second: jettelly_hexagon_8x8_51
+  - first:
+      213: -134769000695925778
+    second: jettelly_hexagon_8x8_52
+  - first:
+      213: 8448149160499141682
+    second: jettelly_hexagon_8x8_53
+  - first:
+      213: -8585953697119802421
+    second: jettelly_hexagon_8x8_54
+  - first:
+      213: -3625078463915497434
+    second: jettelly_hexagon_8x8_55
+  - first:
+      213: -8371091879925196660
+    second: jettelly_hexagon_8x8_56
+  - first:
+      213: 2099192884311968493
+    second: jettelly_hexagon_8x8_57
+  - first:
+      213: 512365561399348789
+    second: jettelly_hexagon_8x8_58
+  - first:
+      213: 2379379370263994795
+    second: jettelly_hexagon_8x8_59
+  - first:
+      213: 8783174946812414603
+    second: jettelly_hexagon_8x8_60
+  - first:
+      213: -8662877926681603544
+    second: jettelly_hexagon_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1837
+        width: 180
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792a6b105ace741b0800000000000000
+      internalID: -5672305012207345001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1834
+        width: 180
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5ea4bf11698eac0800000000000000
+      internalID: -3825642879476636183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1831
+        width: 174
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c6c2716bb0e4580800000000000000
+      internalID: -8841116141780964214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 1829
+        width: 167
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531f13b5701b5a3a0800000000000000
+      internalID: -6654718229217152715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 1827
+        width: 156
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a4150c0a7ae4a10800000000000000
+      internalID: 1895636802032716405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 1827
+        width: 143
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75200e9c0dab24a90800000000000000
+      internalID: -7331091837502881193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 1827
+        width: 140
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f4655b1e72a43d0800000000000000
+      internalID: -3221718733066711284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 1828
+        width: 135
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5afbf86773e2e160800000000000000
+      internalID: 7053450068417575515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1574
+        width: 128
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a9e314098ed0b60800000000000000
+      internalID: 7714077443023084185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1576
+        width: 117
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c05b0d0a9bacd50800000000000000
+      internalID: 6758418291170282531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 1580
+        width: 105
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec713528548689f0800000000000000
+      internalID: -466539997270278937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1583
+        width: 89
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94f813655189cf00800000000000000
+      internalID: 1137582584622544031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1580
+        width: 73
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77cb4350a3e4e0c0800000000000000
+      internalID: -4547259446005610626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 1577
+        width: 55
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b12caaedf2476f0800000000000000
+      internalID: -687872209686750362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1575
+        width: 37
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e427a4c164a51040800000000000000
+      internalID: 4617777732756382944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1574
+        width: 20
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2af0e390af4d410800000000000000
+      internalID: 1501099493424079614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1318
+        width: 20
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9daff3f5eae35e40800000000000000
+      internalID: 5644113031387393437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1319
+        width: 37
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e824a0f9cd2ac4fc0800000000000000
+      internalID: -3509250941183704434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 1321
+        width: 55
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144027ce5243aebd0800000000000000
+      internalID: -2600208497367710655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1323
+        width: 73
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c02fa2dd53d91c0800000000000000
+      internalID: -4495377629021336527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 1327
+        width: 89
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be7fb2780d822050800000000000000
+      internalID: 5774332739666804400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 1324
+        width: 105
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d325637734e29c0800000000000000
+      internalID: -3950145643865817855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 1321
+        width: 117
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833b24aebeba09610800000000000000
+      internalID: 1625988495216653112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1062
+        width: 128
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43256b3361cf81c70800000000000000
+      internalID: 8942174232431186484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1060
+        width: 135
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f62e50dc7727f5e0800000000000000
+      internalID: -1875987302751262987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1059
+        width: 140
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b560540c86507d780800000000000000
+      internalID: -8658445811136002469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1059
+        width: 143
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4282bb11a0dcd9480800000000000000
+      internalID: -8890724646228645852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 1059
+        width: 156
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc78b756ff4a19b00800000000000000
+      internalID: 833628822866462668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 1061
+        width: 167
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406b02c5d727fbd50800000000000000
+      internalID: 6755243848821159428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 1063
+        width: 174
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c2c2b2ffc055180800000000000000
+      internalID: -9127374779715933125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 1066
+        width: 180
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47be9a6dc8a08e2d0800000000000000
+      internalID: -3249335531134653580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 813
+        width: 180
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b05e64ab5b57aca0800000000000000
+      internalID: -6005731128916422477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 810
+        width: 180
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11964c4d8b421950800000000000000
+      internalID: 6418275489198543132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 807
+        width: 174
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0d26eaa97a201e0800000000000000
+      internalID: -2233038182429830991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 805
+        width: 167
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0950d005ae4c7df60800000000000000
+      internalID: 8059126568847213968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 803
+        width: 156
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f55e93a687d91470800000000000000
+      internalID: 8365954756088059385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 803
+        width: 143
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a2346c033e7f7d0800000000000000
+      internalID: -2884587237683287521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 803
+        width: 140
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23a32ee5e5e38700800000000000000
+      internalID: 541529155920175919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 804
+        width: 135
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2773a5db7f9603c0800000000000000
+      internalID: -4393649032239286484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 550
+        width: 128
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7212ba0a77f55af0800000000000000
+      internalID: -408148087669648773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 553
+        width: 117
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f8317df4a1752f0800000000000000
+      internalID: -984289063344042201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 556
+        width: 105
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082a7355c1a4d1cb0800000000000000
+      internalID: -4891672134705241472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 559
+        width: 89
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3913196dd0c7353b0800000000000000
+      internalID: -5524935918977207917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 555
+        width: 73
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c4fe2ac7a5c0f6c0800000000000000
+      internalID: -4111569135346977593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 553
+        width: 55
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3b007c348eb2500800000000000000
+      internalID: 372646771987362777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 551
+        width: 37
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc1b0760012c0d20800000000000000
+      internalID: 3246005717039783132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 550
+        width: 20
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69ee5eea0f9c22d0800000000000000
+      internalID: -3302089557471729300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 294
+        width: 20
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14dbd9223a6559dc0800000000000000
+      internalID: -3632902265744016063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 295
+        width: 37
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8125df271d5095f00800000000000000
+      internalID: 1105921580631675416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 297
+        width: 55
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d9dc0c561c1e800800000000000000
+      internalID: 640005264833879406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 300
+        width: 73
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5ad9cb747764650800000000000000
+      internalID: 6216787485622379997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 303
+        width: 89
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3c344b443a82150800000000000000
+      internalID: 5848103631618032600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 300
+        width: 105
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3f8c2de44312ef0800000000000000
+      internalID: -134769000695925778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 296
+        width: 117
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cd019b6eadd3570800000000000000
+      internalID: 8448149160499141682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 38
+        width: 128
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbe8315a9098d880800000000000000
+      internalID: -8585953697119802421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 36
+        width: 135
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628e563f75221bdc0800000000000000
+      internalID: -3625078463915497434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 35
+        width: 140
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88d6e28948e3db80800000000000000
+      internalID: -8371091879925196660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 35
+        width: 143
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea41786ec4d12d10800000000000000
+      internalID: 2099192884311968493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 35
+        width: 156
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e0a5273c94c1700800000000000000
+      internalID: 512365561399348789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 37
+        width: 167
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba16a764ee0450120800000000000000
+      internalID: 2379379370263994795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 39
+        width: 174
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a4dd0341b14e970800000000000000
+      internalID: 8783174946812414603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_hexagon_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 42
+        width: 180
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822129f6c6647c780800000000000000
+      internalID: -8662877926681603544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_hexagon_8x8_0: -5672305012207345001
+      jettelly_hexagon_8x8_1: -3825642879476636183
+      jettelly_hexagon_8x8_10: -466539997270278937
+      jettelly_hexagon_8x8_11: 1137582584622544031
+      jettelly_hexagon_8x8_12: -4547259446005610626
+      jettelly_hexagon_8x8_13: -687872209686750362
+      jettelly_hexagon_8x8_14: 4617777732756382944
+      jettelly_hexagon_8x8_15: 1501099493424079614
+      jettelly_hexagon_8x8_16: 5644113031387393437
+      jettelly_hexagon_8x8_17: -3509250941183704434
+      jettelly_hexagon_8x8_18: -2600208497367710655
+      jettelly_hexagon_8x8_19: -4495377629021336527
+      jettelly_hexagon_8x8_2: -8841116141780964214
+      jettelly_hexagon_8x8_20: 5774332739666804400
+      jettelly_hexagon_8x8_21: -3950145643865817855
+      jettelly_hexagon_8x8_22: 1625988495216653112
+      jettelly_hexagon_8x8_23: 8942174232431186484
+      jettelly_hexagon_8x8_24: -1875987302751262987
+      jettelly_hexagon_8x8_25: -8658445811136002469
+      jettelly_hexagon_8x8_26: -8890724646228645852
+      jettelly_hexagon_8x8_27: 833628822866462668
+      jettelly_hexagon_8x8_28: 6755243848821159428
+      jettelly_hexagon_8x8_29: -9127374779715933125
+      jettelly_hexagon_8x8_3: -6654718229217152715
+      jettelly_hexagon_8x8_30: -3249335531134653580
+      jettelly_hexagon_8x8_31: -6005731128916422477
+      jettelly_hexagon_8x8_32: 6418275489198543132
+      jettelly_hexagon_8x8_33: -2233038182429830991
+      jettelly_hexagon_8x8_34: 8059126568847213968
+      jettelly_hexagon_8x8_35: 8365954756088059385
+      jettelly_hexagon_8x8_36: -2884587237683287521
+      jettelly_hexagon_8x8_37: 541529155920175919
+      jettelly_hexagon_8x8_38: -4393649032239286484
+      jettelly_hexagon_8x8_39: -408148087669648773
+      jettelly_hexagon_8x8_4: 1895636802032716405
+      jettelly_hexagon_8x8_40: -984289063344042201
+      jettelly_hexagon_8x8_41: -4891672134705241472
+      jettelly_hexagon_8x8_42: -5524935918977207917
+      jettelly_hexagon_8x8_43: -4111569135346977593
+      jettelly_hexagon_8x8_44: 372646771987362777
+      jettelly_hexagon_8x8_45: 3246005717039783132
+      jettelly_hexagon_8x8_46: -3302089557471729300
+      jettelly_hexagon_8x8_47: -3632902265744016063
+      jettelly_hexagon_8x8_48: 1105921580631675416
+      jettelly_hexagon_8x8_49: 640005264833879406
+      jettelly_hexagon_8x8_5: -7331091837502881193
+      jettelly_hexagon_8x8_50: 6216787485622379997
+      jettelly_hexagon_8x8_51: 5848103631618032600
+      jettelly_hexagon_8x8_52: -134769000695925778
+      jettelly_hexagon_8x8_53: 8448149160499141682
+      jettelly_hexagon_8x8_54: -8585953697119802421
+      jettelly_hexagon_8x8_55: -3625078463915497434
+      jettelly_hexagon_8x8_56: -8371091879925196660
+      jettelly_hexagon_8x8_57: 2099192884311968493
+      jettelly_hexagon_8x8_58: 512365561399348789
+      jettelly_hexagon_8x8_59: 2379379370263994795
+      jettelly_hexagon_8x8_6: -3221718733066711284
+      jettelly_hexagon_8x8_60: 8783174946812414603
+      jettelly_hexagon_8x8_61: -8662877926681603544
+      jettelly_hexagon_8x8_7: 7053450068417575515
+      jettelly_hexagon_8x8_8: 7714077443023084185
+      jettelly_hexagon_8x8_9: 6758418291170282531
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

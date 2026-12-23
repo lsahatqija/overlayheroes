@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 9523063e8b1bd47448db70b5f91f3064
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5436478165415787309
+    second: jettelly_pumpkin_8x8_0
+  - first:
+      213: -1548322522001111588
+    second: jettelly_pumpkin_8x8_1
+  - first:
+      213: -2848752579452299185
+    second: jettelly_pumpkin_8x8_2
+  - first:
+      213: 4657351789638581958
+    second: jettelly_pumpkin_8x8_3
+  - first:
+      213: 3726936085823984332
+    second: jettelly_pumpkin_8x8_4
+  - first:
+      213: -3738661465533041053
+    second: jettelly_pumpkin_8x8_5
+  - first:
+      213: 7128631816476600401
+    second: jettelly_pumpkin_8x8_6
+  - first:
+      213: 5022837991938756453
+    second: jettelly_pumpkin_8x8_7
+  - first:
+      213: -3954932150657623401
+    second: jettelly_pumpkin_8x8_8
+  - first:
+      213: 5511671317371360437
+    second: jettelly_pumpkin_8x8_9
+  - first:
+      213: 8684985334431436755
+    second: jettelly_pumpkin_8x8_10
+  - first:
+      213: -782295129227536748
+    second: jettelly_pumpkin_8x8_11
+  - first:
+      213: 2900661552540742992
+    second: jettelly_pumpkin_8x8_12
+  - first:
+      213: 8075810018290871877
+    second: jettelly_pumpkin_8x8_13
+  - first:
+      213: 1036722329979766892
+    second: jettelly_pumpkin_8x8_14
+  - first:
+      213: -2466757509227028948
+    second: jettelly_pumpkin_8x8_15
+  - first:
+      213: -2616480529268692572
+    second: jettelly_pumpkin_8x8_16
+  - first:
+      213: -5371783355019041788
+    second: jettelly_pumpkin_8x8_17
+  - first:
+      213: 845219230435603459
+    second: jettelly_pumpkin_8x8_18
+  - first:
+      213: -8532066393969726501
+    second: jettelly_pumpkin_8x8_19
+  - first:
+      213: 6335369915716736121
+    second: jettelly_pumpkin_8x8_20
+  - first:
+      213: 8965171259414296883
+    second: jettelly_pumpkin_8x8_21
+  - first:
+      213: 2534813429426998974
+    second: jettelly_pumpkin_8x8_22
+  - first:
+      213: 3294850805463835392
+    second: jettelly_pumpkin_8x8_23
+  - first:
+      213: -6051646578383105588
+    second: jettelly_pumpkin_8x8_24
+  - first:
+      213: 3554843065619307670
+    second: jettelly_pumpkin_8x8_25
+  - first:
+      213: -4120499004869388403
+    second: jettelly_pumpkin_8x8_26
+  - first:
+      213: -5662704569008782306
+    second: jettelly_pumpkin_8x8_27
+  - first:
+      213: 5415040796499607870
+    second: jettelly_pumpkin_8x8_28
+  - first:
+      213: 4794018192345787172
+    second: jettelly_pumpkin_8x8_29
+  - first:
+      213: -5266317857129418356
+    second: jettelly_pumpkin_8x8_30
+  - first:
+      213: 1845397835770333370
+    second: jettelly_pumpkin_8x8_31
+  - first:
+      213: -754679497294553711
+    second: jettelly_pumpkin_8x8_32
+  - first:
+      213: 7653410301264208607
+    second: jettelly_pumpkin_8x8_33
+  - first:
+      213: 4324060568825465954
+    second: jettelly_pumpkin_8x8_34
+  - first:
+      213: -4396506906968731286
+    second: jettelly_pumpkin_8x8_35
+  - first:
+      213: 3504340541428977838
+    second: jettelly_pumpkin_8x8_36
+  - first:
+      213: -2948084021477341522
+    second: jettelly_pumpkin_8x8_37
+  - first:
+      213: 7594983117482746728
+    second: jettelly_pumpkin_8x8_38
+  - first:
+      213: 284381381973447990
+    second: jettelly_pumpkin_8x8_39
+  - first:
+      213: 5325581225337886158
+    second: jettelly_pumpkin_8x8_40
+  - first:
+      213: 466027025238272460
+    second: jettelly_pumpkin_8x8_41
+  - first:
+      213: 1868111214464572872
+    second: jettelly_pumpkin_8x8_42
+  - first:
+      213: -1354433017601566724
+    second: jettelly_pumpkin_8x8_43
+  - first:
+      213: 7449897652528070986
+    second: jettelly_pumpkin_8x8_44
+  - first:
+      213: -8822138475909705053
+    second: jettelly_pumpkin_8x8_45
+  - first:
+      213: 1937082923213541812
+    second: jettelly_pumpkin_8x8_46
+  - first:
+      213: -6214778968708599491
+    second: jettelly_pumpkin_8x8_47
+  - first:
+      213: 2766999072358105470
+    second: jettelly_pumpkin_8x8_48
+  - first:
+      213: -4843281435492349294
+    second: jettelly_pumpkin_8x8_49
+  - first:
+      213: 4642259517606367367
+    second: jettelly_pumpkin_8x8_50
+  - first:
+      213: -6523104472786364512
+    second: jettelly_pumpkin_8x8_51
+  - first:
+      213: -8115844611487890343
+    second: jettelly_pumpkin_8x8_52
+  - first:
+      213: 424635196093659848
+    second: jettelly_pumpkin_8x8_53
+  - first:
+      213: 4772237347070964783
+    second: jettelly_pumpkin_8x8_54
+  - first:
+      213: -2454212425571270382
+    second: jettelly_pumpkin_8x8_55
+  - first:
+      213: -268050083372038148
+    second: jettelly_pumpkin_8x8_56
+  - first:
+      213: 1120185172368209678
+    second: jettelly_pumpkin_8x8_57
+  - first:
+      213: 4138451972401852058
+    second: jettelly_pumpkin_8x8_58
+  - first:
+      213: -4351478286714052658
+    second: jettelly_pumpkin_8x8_59
+  - first:
+      213: 5272214738969731245
+    second: jettelly_pumpkin_8x8_60
+  - first:
+      213: 177259671448787927
+    second: jettelly_pumpkin_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1838
+        width: 174
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4893989efbd84b0800000000000000
+      internalID: -5436478165415787309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 1838
+        width: 173
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5036e9ed0438ae0800000000000000
+      internalID: -1548322522001111588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1838
+        width: 171
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4894c05f923778d0800000000000000
+      internalID: -2848752579452299185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 1836
+        width: 167
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ceff67e6cc32a040800000000000000
+      internalID: 4657351789638581958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1834
+        width: 160
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc29f18bf9cb8b330800000000000000
+      internalID: 3726936085823984332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1832
+        width: 152
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3663673943b9d1cc0800000000000000
+      internalID: -3738661465533041053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1831
+        width: 142
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158a2a33edcfde260800000000000000
+      internalID: 7128631816476600401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 1830
+        width: 131
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f88d1aa84b4b540800000000000000
+      internalID: 5022837991938756453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 1574
+        width: 118
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ad741c9224d19c0800000000000000
+      internalID: -3954932150657623401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 1573
+        width: 104
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b411ae6cd36d7c40800000000000000
+      internalID: 5511671317371360437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1573
+        width: 89
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df434a8524478870800000000000000
+      internalID: 8684985334431436755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1574
+        width: 78
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496dfd889bab425f0800000000000000
+      internalID: -782295129227536748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1574
+        width: 65
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055f2dc4058314820800000000000000
+      internalID: 2900661552540742992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 1574
+        width: 51
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ea4c59c6a031070800000000000000
+      internalID: 8075810018290871877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1575
+        width: 35
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68c821677d236e00800000000000000
+      internalID: 1036722329979766892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1576
+        width: 19
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ede736d1154cdd0800000000000000
+      internalID: -2466757509227028948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1321
+        width: 19
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9a63342d460bbd0800000000000000
+      internalID: -2616480529268692572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1322
+        width: 36
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404ebb1ef779375b0800000000000000
+      internalID: -5371783355019041788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 1323
+        width: 53
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30471737962dabb00800000000000000
+      internalID: 845219230435603459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1325
+        width: 69
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbe26bc1d2089980800000000000000
+      internalID: -8532066393969726501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 1326
+        width: 84
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9741ef24f51cbe750800000000000000
+      internalID: 6335369915716736121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 1328
+        width: 98
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3393eebc2cfaa6c70800000000000000
+      internalID: 8965171259414296883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 1330
+        width: 111
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebec2e052677d2320800000000000000
+      internalID: 2534813429426998974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1076
+        width: 121
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003e497c959a9bd20800000000000000
+      internalID: 3294850805463835392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 1079
+        width: 131
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1544dff7b340ca0800000000000000
+      internalID: -6051646578383105588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1082
+        width: 142
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cdf7e0fe6555130800000000000000
+      internalID: 3554843065619307670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1077
+        width: 152
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87d8658cfb01d6c0800000000000000
+      internalID: -4120499004869388403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 1073
+        width: 160
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14004062380a61b0800000000000000
+      internalID: -5662704569008782306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1069
+        width: 166
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e318b9f0ae6162b40800000000000000
+      internalID: 5415040796499607870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 1065
+        width: 171
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42be7896526c78240800000000000000
+      internalID: 4794018192345787172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 1063
+        width: 174
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c813183afc74ae6b0800000000000000
+      internalID: -5266317857129418356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 805
+        width: 174
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab88d56ed8b2c9910800000000000000
+      internalID: 1845397835770333370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 804
+        width: 173
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ddc74eef6d685f0800000000000000
+      internalID: -754679497294553711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 804
+        width: 171
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd22b279e10663a60800000000000000
+      internalID: 7653410301264208607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 804
+        width: 167
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c8d107d26220c30800000000000000
+      internalID: 4324060568825465954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 805
+        width: 160
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61d39503487cf2c0800000000000000
+      internalID: -4396506906968731286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 807
+        width: 152
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0dfd7d72be1a030800000000000000
+      internalID: 3504340541428977838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 810
+        width: 142
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea686dbb33d4617d0800000000000000
+      internalID: -2948084021477341522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 813
+        width: 131
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863e5a8c7ecc66960800000000000000
+      internalID: 7594983117482746728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 561
+        width: 118
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63513453c5352f300800000000000000
+      internalID: 284381381973447990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 562
+        width: 104
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec511c688e348e940800000000000000
+      internalID: 5325581225337886158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 560
+        width: 89
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc92f0f3c19a77600800000000000000
+      internalID: 466027025238272460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 558
+        width: 78
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd951b704ddce910800000000000000
+      internalID: 1868111214464572872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 557
+        width: 65
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf75cc9b856143de0800000000000000
+      internalID: -1354433017601566724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 555
+        width: 51
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41c3f7917a536760800000000000000
+      internalID: 7449897652528070986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 554
+        width: 35
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a298104cc7719580800000000000000
+      internalID: -8822138475909705053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 553
+        width: 19
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b15e92d7a6e1ea10800000000000000
+      internalID: 1937082923213541812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 296
+        width: 19
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d313e8c847ba0c9a0800000000000000
+      internalID: -6214778968708599491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 295
+        width: 36
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e718db10ffa566620800000000000000
+      internalID: 2766999072358105470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 294
+        width: 53
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a0c3af13539ccb0800000000000000
+      internalID: -4843281435492349294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 294
+        width: 69
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7809a1e7f6e9c6040800000000000000
+      internalID: 4642259517606367367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 294
+        width: 84
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a79ecafa074975a0800000000000000
+      internalID: -6523104472786364512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 293
+        width: 98
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9540fff435abe5f80800000000000000
+      internalID: -8115844611487890343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 293
+        width: 111
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca7a46067b94e500800000000000000
+      internalID: 424635196093659848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 38
+        width: 121
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24740035946a3240800000000000000
+      internalID: 4772237347070964783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 38
+        width: 131
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211897a4dc2e0fdd0800000000000000
+      internalID: -2454212425571270382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 39
+        width: 142
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7889e8ed1b74cf0800000000000000
+      internalID: -268050083372038148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 40
+        width: 152
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07baa1ba72bb8f00800000000000000
+      internalID: 1120185172368209678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 42
+        width: 160
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ee607742cbe6930800000000000000
+      internalID: 4138451972401852058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 44
+        width: 166
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf5598ad817c93c0800000000000000
+      internalID: -4351478286714052658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 46
+        width: 171
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0aed72f5baa2940800000000000000
+      internalID: 5272214738969731245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_pumpkin_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 46
+        width: 174
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db15b56bb0c57200800000000000000
+      internalID: 177259671448787927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_pumpkin_8x8_0: -5436478165415787309
+      jettelly_pumpkin_8x8_1: -1548322522001111588
+      jettelly_pumpkin_8x8_10: 8684985334431436755
+      jettelly_pumpkin_8x8_11: -782295129227536748
+      jettelly_pumpkin_8x8_12: 2900661552540742992
+      jettelly_pumpkin_8x8_13: 8075810018290871877
+      jettelly_pumpkin_8x8_14: 1036722329979766892
+      jettelly_pumpkin_8x8_15: -2466757509227028948
+      jettelly_pumpkin_8x8_16: -2616480529268692572
+      jettelly_pumpkin_8x8_17: -5371783355019041788
+      jettelly_pumpkin_8x8_18: 845219230435603459
+      jettelly_pumpkin_8x8_19: -8532066393969726501
+      jettelly_pumpkin_8x8_2: -2848752579452299185
+      jettelly_pumpkin_8x8_20: 6335369915716736121
+      jettelly_pumpkin_8x8_21: 8965171259414296883
+      jettelly_pumpkin_8x8_22: 2534813429426998974
+      jettelly_pumpkin_8x8_23: 3294850805463835392
+      jettelly_pumpkin_8x8_24: -6051646578383105588
+      jettelly_pumpkin_8x8_25: 3554843065619307670
+      jettelly_pumpkin_8x8_26: -4120499004869388403
+      jettelly_pumpkin_8x8_27: -5662704569008782306
+      jettelly_pumpkin_8x8_28: 5415040796499607870
+      jettelly_pumpkin_8x8_29: 4794018192345787172
+      jettelly_pumpkin_8x8_3: 4657351789638581958
+      jettelly_pumpkin_8x8_30: -5266317857129418356
+      jettelly_pumpkin_8x8_31: 1845397835770333370
+      jettelly_pumpkin_8x8_32: -754679497294553711
+      jettelly_pumpkin_8x8_33: 7653410301264208607
+      jettelly_pumpkin_8x8_34: 4324060568825465954
+      jettelly_pumpkin_8x8_35: -4396506906968731286
+      jettelly_pumpkin_8x8_36: 3504340541428977838
+      jettelly_pumpkin_8x8_37: -2948084021477341522
+      jettelly_pumpkin_8x8_38: 7594983117482746728
+      jettelly_pumpkin_8x8_39: 284381381973447990
+      jettelly_pumpkin_8x8_4: 3726936085823984332
+      jettelly_pumpkin_8x8_40: 5325581225337886158
+      jettelly_pumpkin_8x8_41: 466027025238272460
+      jettelly_pumpkin_8x8_42: 1868111214464572872
+      jettelly_pumpkin_8x8_43: -1354433017601566724
+      jettelly_pumpkin_8x8_44: 7449897652528070986
+      jettelly_pumpkin_8x8_45: -8822138475909705053
+      jettelly_pumpkin_8x8_46: 1937082923213541812
+      jettelly_pumpkin_8x8_47: -6214778968708599491
+      jettelly_pumpkin_8x8_48: 2766999072358105470
+      jettelly_pumpkin_8x8_49: -4843281435492349294
+      jettelly_pumpkin_8x8_5: -3738661465533041053
+      jettelly_pumpkin_8x8_50: 4642259517606367367
+      jettelly_pumpkin_8x8_51: -6523104472786364512
+      jettelly_pumpkin_8x8_52: -8115844611487890343
+      jettelly_pumpkin_8x8_53: 424635196093659848
+      jettelly_pumpkin_8x8_54: 4772237347070964783
+      jettelly_pumpkin_8x8_55: -2454212425571270382
+      jettelly_pumpkin_8x8_56: -268050083372038148
+      jettelly_pumpkin_8x8_57: 1120185172368209678
+      jettelly_pumpkin_8x8_58: 4138451972401852058
+      jettelly_pumpkin_8x8_59: -4351478286714052658
+      jettelly_pumpkin_8x8_6: 7128631816476600401
+      jettelly_pumpkin_8x8_60: 5272214738969731245
+      jettelly_pumpkin_8x8_61: 177259671448787927
+      jettelly_pumpkin_8x8_7: 5022837991938756453
+      jettelly_pumpkin_8x8_8: -3954932150657623401
+      jettelly_pumpkin_8x8_9: 5511671317371360437
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

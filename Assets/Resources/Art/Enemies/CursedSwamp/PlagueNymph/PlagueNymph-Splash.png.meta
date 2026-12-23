@@ -1,0 +1,1404 @@
+fileFormatVersion: 2
+guid: 3a38b8a45b0e3ba4db6011d340bad065
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4239446131925010297
+    second: PlagueNymph-Splash_0
+  - first:
+      213: 2923022404878651585
+    second: PlagueNymph-Splash_1
+  - first:
+      213: 2083685286993592633
+    second: PlagueNymph-Splash_2
+  - first:
+      213: -5588630594289355036
+    second: PlagueNymph-Splash_3
+  - first:
+      213: -8696503740396891746
+    second: PlagueNymph-Splash_4
+  - first:
+      213: -6883880271421610324
+    second: PlagueNymph-Splash_5
+  - first:
+      213: -1331589128528270637
+    second: PlagueNymph-Splash_6
+  - first:
+      213: -7846908529623081046
+    second: PlagueNymph-Splash_7
+  - first:
+      213: -3268603242351462312
+    second: PlagueNymph-Splash_8
+  - first:
+      213: 5840360309781492865
+    second: PlagueNymph-Splash_9
+  - first:
+      213: 8289664128609597349
+    second: PlagueNymph-Splash_10
+  - first:
+      213: 9210971080137033314
+    second: PlagueNymph-Splash_11
+  - first:
+      213: -1562900692251513212
+    second: PlagueNymph-Splash_12
+  - first:
+      213: -6293266499963489327
+    second: PlagueNymph-Splash_13
+  - first:
+      213: 635170368120648266
+    second: PlagueNymph-Splash_14
+  - first:
+      213: 3679581620639408487
+    second: PlagueNymph-Splash_15
+  - first:
+      213: -7164140282738872703
+    second: PlagueNymph-Splash_16
+  - first:
+      213: 2398360792677093271
+    second: PlagueNymph-Splash_17
+  - first:
+      213: 875824385443529060
+    second: PlagueNymph-Splash_18
+  - first:
+      213: 7548113921293084855
+    second: PlagueNymph-Splash_19
+  - first:
+      213: 5142068333321978080
+    second: PlagueNymph-Splash_20
+  - first:
+      213: -1467083566865833324
+    second: PlagueNymph-Splash_21
+  - first:
+      213: -7486134304925198838
+    second: PlagueNymph-Splash_22
+  - first:
+      213: 7854034845673951756
+    second: PlagueNymph-Splash_23
+  - first:
+      213: -2124924528059183496
+    second: PlagueNymph-Splash_24
+  - first:
+      213: -7282173271654393413
+    second: PlagueNymph-Splash_25
+  - first:
+      213: -1516480128953868269
+    second: PlagueNymph-Splash_26
+  - first:
+      213: -5352770124909059730
+    second: PlagueNymph-Splash_27
+  - first:
+      213: -928012283347674536
+    second: PlagueNymph-Splash_28
+  - first:
+      213: 2523121398982344145
+    second: PlagueNymph-Splash_29
+  - first:
+      213: -3606749501108107418
+    second: PlagueNymph-Splash_30
+  - first:
+      213: -5708790316075542119
+    second: PlagueNymph-Splash_31
+  - first:
+      213: 5325548003632717101
+    second: PlagueNymph-Splash_32
+  - first:
+      213: 2463622629074315625
+    second: PlagueNymph-Splash_33
+  - first:
+      213: -4764499936671492468
+    second: PlagueNymph-Splash_34
+  - first:
+      213: -3541411375503387337
+    second: PlagueNymph-Splash_35
+  - first:
+      213: -6831024361939892514
+    second: PlagueNymph-Splash_36
+  - first:
+      213: 7600835703029003849
+    second: PlagueNymph-Splash_37
+  - first:
+      213: -5088542011673018986
+    second: PlagueNymph-Splash_38
+  - first:
+      213: -4151594562919843326
+    second: PlagueNymph-Splash_39
+  - first:
+      213: 2441928737787022865
+    second: PlagueNymph-Splash_40
+  - first:
+      213: 5795682337538554264
+    second: PlagueNymph-Splash_41
+  - first:
+      213: 6947160965526359446
+    second: PlagueNymph-Splash_42
+  - first:
+      213: -3964508300991043836
+    second: PlagueNymph-Splash_43
+  - first:
+      213: 5674328654001016461
+    second: PlagueNymph-Splash_44
+  - first:
+      213: 6862377174347692297
+    second: PlagueNymph-Splash_45
+  - first:
+      213: -7904492338175641837
+    second: PlagueNymph-Splash_46
+  - first:
+      213: -5401922576012761490
+    second: PlagueNymph-Splash_47
+  - first:
+      213: -4392594830168272657
+    second: PlagueNymph-Splash_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 1382
+        height: 770
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9774bc1abc985da30800000000000000
+      internalID: 4239446131925010297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_1
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 767
+        width: 1354
+        height: 651
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0dc41f369a09820800000000000000
+      internalID: 2923022404878651585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_2
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 794
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93106fa8abcbaec10800000000000000
+      internalID: 2083685286993592633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_3
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 845
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6b08695123172b0800000000000000
+      internalID: -5588630594289355036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_4
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 779
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9199c59cefcf4780800000000000000
+      internalID: -8696503740396891746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_5
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 771
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca668919d5b8770a0800000000000000
+      internalID: -6883880271421610324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_6
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 804
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3daec4f1ebe358de0800000000000000
+      internalID: -1331589128528270637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_7
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 1017
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf55da544e2a1390800000000000000
+      internalID: -7846908529623081046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_8
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 847
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85873fb3ba693a2d0800000000000000
+      internalID: -3268603242351462312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_9
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 848
+        width: 49
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184f0d812c02d0150800000000000000
+      internalID: 5840360309781492865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_10
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 827
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7b21dba9dca0370800000000000000
+      internalID: 8289664128609597349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_11
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 890
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266c6f34561f3df70800000000000000
+      internalID: 9210971080137033314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_12
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 899
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ee22bd9167f4ae0800000000000000
+      internalID: -1562900692251513212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_13
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 879
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d37fc02673d9a8a0800000000000000
+      internalID: -6293266499963489327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_14
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 918
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a427fa3a51490d800800000000000000
+      internalID: 635170368120648266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_15
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 865
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761a44c1dff701330800000000000000
+      internalID: 3679581620639408487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_16
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 916
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e684ebe5cd39c90800000000000000
+      internalID: -7164140282738872703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_17
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 863
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f0eb21f60b84120800000000000000
+      internalID: 2398360792677093271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_18
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 822
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4618cf363ad872c00800000000000000
+      internalID: 875824385443529060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_19
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 886
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8eadaae9940c860800000000000000
+      internalID: 7548113921293084855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_20
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 871
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e00172c7eb4c5740800000000000000
+      internalID: 5142068333321978080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_21
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 775
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4922625d44fd3abe0800000000000000
+      internalID: -1467083566865833324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_22
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 747
+        width: 51
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06511e4388eb1890800000000000000
+      internalID: -7486134304925198838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_23
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 866
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c029fe564132ffc60800000000000000
+      internalID: 7854034845673951756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_24
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 843
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e848a6660c282e0800000000000000
+      internalID: -2124924528059183496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_25
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 841
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb91236fdf580fa90800000000000000
+      internalID: -7282173271654393413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_26
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 805
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31024cc7b5164fae0800000000000000
+      internalID: -1516480128953868269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_27
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 841
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61e87c7ee327b5b0800000000000000
+      internalID: -5352770124909059730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_28
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 774
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85adcdfbeb90f13f0800000000000000
+      internalID: -928012283347674536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_29
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 768
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd77875b8de30320800000000000000
+      internalID: 2523121398982344145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_30
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 640
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66742a8207042fdc0800000000000000
+      internalID: -3606749501108107418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_31
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 647
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9999029347d46c0b0800000000000000
+      internalID: -5708790316075542119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_32
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 597
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d91de71b528e940800000000000000
+      internalID: 5325548003632717101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_33
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 523
+        width: 92
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 969a6927abb803220800000000000000
+      internalID: 2463622629074315625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_34
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 606
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86135e0d8811edb0800000000000000
+      internalID: -4764499936671492468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_35
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 598
+        width: 72
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735d79ffd116adec0800000000000000
+      internalID: -3541411375503387337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_36
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 451
+        width: 31
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6888ef8835331a0800000000000000
+      internalID: -6831024361939892514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_37
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 361
+        width: 27
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946762b0dc79b7960800000000000000
+      internalID: 7600835703029003849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_38
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 405
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69df399200ed169b0800000000000000
+      internalID: -5088542011673018986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_39
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 369
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a38b9bdb29266c0800000000000000
+      internalID: -4151594562919843326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_40
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 364
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e0d96cf3973e120800000000000000
+      internalID: 2441928737787022865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_41
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 342
+        width: 45
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899bdff01666e6050800000000000000
+      internalID: 5795682337538554264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_42
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 342
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d88ab2716496060800000000000000
+      internalID: 6947160965526359446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_43
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 255
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407675284bc3bf8c0800000000000000
+      internalID: -3964508300991043836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_44
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 269
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e0d80d8d34fbe40800000000000000
+      internalID: 5674328654001016461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_45
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 258
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9093ebf7eaf0c3f50800000000000000
+      internalID: 6862377174347692297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_46
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 251
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3177e35291a9d4290800000000000000
+      internalID: -7904492338175641837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_47
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 134
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66a898a9048805b0800000000000000
+      internalID: -5401922576012761490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlagueNymph-Splash_48
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 134
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe05a91664e5a03c0800000000000000
+      internalID: -4392594830168272657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlagueNymph-Splash_0: 4239446131925010297
+      PlagueNymph-Splash_1: 2923022404878651585
+      PlagueNymph-Splash_10: 8289664128609597349
+      PlagueNymph-Splash_11: 9210971080137033314
+      PlagueNymph-Splash_12: -1562900692251513212
+      PlagueNymph-Splash_13: -6293266499963489327
+      PlagueNymph-Splash_14: 635170368120648266
+      PlagueNymph-Splash_15: 3679581620639408487
+      PlagueNymph-Splash_16: -7164140282738872703
+      PlagueNymph-Splash_17: 2398360792677093271
+      PlagueNymph-Splash_18: 875824385443529060
+      PlagueNymph-Splash_19: 7548113921293084855
+      PlagueNymph-Splash_2: 2083685286993592633
+      PlagueNymph-Splash_20: 5142068333321978080
+      PlagueNymph-Splash_21: -1467083566865833324
+      PlagueNymph-Splash_22: -7486134304925198838
+      PlagueNymph-Splash_23: 7854034845673951756
+      PlagueNymph-Splash_24: -2124924528059183496
+      PlagueNymph-Splash_25: -7282173271654393413
+      PlagueNymph-Splash_26: -1516480128953868269
+      PlagueNymph-Splash_27: -5352770124909059730
+      PlagueNymph-Splash_28: -928012283347674536
+      PlagueNymph-Splash_29: 2523121398982344145
+      PlagueNymph-Splash_3: -5588630594289355036
+      PlagueNymph-Splash_30: -3606749501108107418
+      PlagueNymph-Splash_31: -5708790316075542119
+      PlagueNymph-Splash_32: 5325548003632717101
+      PlagueNymph-Splash_33: 2463622629074315625
+      PlagueNymph-Splash_34: -4764499936671492468
+      PlagueNymph-Splash_35: -3541411375503387337
+      PlagueNymph-Splash_36: -6831024361939892514
+      PlagueNymph-Splash_37: 7600835703029003849
+      PlagueNymph-Splash_38: -5088542011673018986
+      PlagueNymph-Splash_39: -4151594562919843326
+      PlagueNymph-Splash_4: -8696503740396891746
+      PlagueNymph-Splash_40: 2441928737787022865
+      PlagueNymph-Splash_41: 5795682337538554264
+      PlagueNymph-Splash_42: 6947160965526359446
+      PlagueNymph-Splash_43: -3964508300991043836
+      PlagueNymph-Splash_44: 5674328654001016461
+      PlagueNymph-Splash_45: 6862377174347692297
+      PlagueNymph-Splash_46: -7904492338175641837
+      PlagueNymph-Splash_47: -5401922576012761490
+      PlagueNymph-Splash_48: -4392594830168272657
+      PlagueNymph-Splash_5: -6883880271421610324
+      PlagueNymph-Splash_6: -1331589128528270637
+      PlagueNymph-Splash_7: -7846908529623081046
+      PlagueNymph-Splash_8: -3268603242351462312
+      PlagueNymph-Splash_9: 5840360309781492865
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

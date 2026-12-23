@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: cfdf2ab44d90fb148aea6f0f590c24dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2358351352548481102
+    second: FleshHarvester-Recovery_0
+  - first:
+      213: -5878444579632776100
+    second: FleshHarvester-Recovery_1
+  - first:
+      213: -6129468179398638012
+    second: FleshHarvester-Recovery_2
+  - first:
+      213: 8128373013862017623
+    second: FleshHarvester-Recovery_3
+  - first:
+      213: 4649446772186338714
+    second: FleshHarvester-Recovery_4
+  - first:
+      213: 1895964280183519598
+    second: FleshHarvester-Recovery_5
+  - first:
+      213: 1800869575083740330
+    second: FleshHarvester-Recovery_6
+  - first:
+      213: 8220788901764052585
+    second: FleshHarvester-Recovery_7
+  - first:
+      213: 6205514158475480623
+    second: FleshHarvester-Recovery_8
+  - first:
+      213: 6345435845804202977
+    second: FleshHarvester-Recovery_9
+  - first:
+      213: -8555156844494799699
+    second: FleshHarvester-Recovery_10
+  - first:
+      213: 2950791842687891230
+    second: FleshHarvester-Recovery_11
+  - first:
+      213: 4117504325014135685
+    second: FleshHarvester-Recovery_12
+  - first:
+      213: 8424983673246956105
+    second: FleshHarvester-Recovery_13
+  - first:
+      213: 4959886185035650150
+    second: FleshHarvester-Recovery_14
+  - first:
+      213: 1135393337535915800
+    second: FleshHarvester-Recovery_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 18
+        width: 1240
+        height: 1260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b729cf90f3754fd0800000000000000
+      internalID: -2358351352548481102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 925
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5cfa27dcc19b6ea0800000000000000
+      internalID: -5878444579632776100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 765
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44642e88a21cfeaa0800000000000000
+      internalID: -6129468179398638012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 767
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75aed1da038cdc070800000000000000
+      internalID: 8128373013862017623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 594
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95d04a9437268040800000000000000
+      internalID: 4649446772186338714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 482
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69fa23b771df4a10800000000000000
+      internalID: 1895964280183519598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 343
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aacccad4659fdf810800000000000000
+      internalID: 1800869575083740330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 320
+        width: 20
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966be1753fb161270800000000000000
+      internalID: 8220788901764052585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 290
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e8698bf3a6e1650800000000000000
+      internalID: 6205514158475480623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 188
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb903e38448f0850800000000000000
+      internalID: 6345435845804202977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 156
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dacb2265d2af54980800000000000000
+      internalID: -8555156844494799699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 123
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1738850c8153f820800000000000000
+      internalID: 2950791842687891230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 89
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5832a9d3e50542930800000000000000
+      internalID: 4117504325014135685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 33
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ab95a630e8be470800000000000000
+      internalID: 8424983673246956105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 56
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664da69e43e05d440800000000000000
+      internalID: 4959886185035650150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FleshHarvester-Recovery_15
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 30
+        width: 25
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8176c24993ab1cf00800000000000000
+      internalID: 1135393337535915800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FleshHarvester-Recovery_0: -2358351352548481102
+      FleshHarvester-Recovery_1: -5878444579632776100
+      FleshHarvester-Recovery_10: -8555156844494799699
+      FleshHarvester-Recovery_11: 2950791842687891230
+      FleshHarvester-Recovery_12: 4117504325014135685
+      FleshHarvester-Recovery_13: 8424983673246956105
+      FleshHarvester-Recovery_14: 4959886185035650150
+      FleshHarvester-Recovery_15: 1135393337535915800
+      FleshHarvester-Recovery_2: -6129468179398638012
+      FleshHarvester-Recovery_3: 8128373013862017623
+      FleshHarvester-Recovery_4: 4649446772186338714
+      FleshHarvester-Recovery_5: 1895964280183519598
+      FleshHarvester-Recovery_6: 1800869575083740330
+      FleshHarvester-Recovery_7: 8220788901764052585
+      FleshHarvester-Recovery_8: 6205514158475480623
+      FleshHarvester-Recovery_9: 6345435845804202977
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

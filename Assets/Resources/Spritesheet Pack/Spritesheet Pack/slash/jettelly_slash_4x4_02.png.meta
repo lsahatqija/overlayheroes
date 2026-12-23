@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 912e75cac2f3d6e4bac5194ca977a913
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6044159063537991290
+    second: jettelly_slash_4x4_02_0
+  - first:
+      213: -8191615605883729432
+    second: jettelly_slash_4x4_02_1
+  - first:
+      213: -706198575422341670
+    second: jettelly_slash_4x4_02_2
+  - first:
+      213: -3986932196720408383
+    second: jettelly_slash_4x4_02_3
+  - first:
+      213: 2541571948610517664
+    second: jettelly_slash_4x4_02_4
+  - first:
+      213: 8154657144587657354
+    second: jettelly_slash_4x4_02_5
+  - first:
+      213: 1884136685202262256
+    second: jettelly_slash_4x4_02_6
+  - first:
+      213: -2568143692035302202
+    second: jettelly_slash_4x4_02_7
+  - first:
+      213: -2293533251700818136
+    second: jettelly_slash_4x4_02_8
+  - first:
+      213: -4273972233436427165
+    second: jettelly_slash_4x4_02_9
+  - first:
+      213: -6672366342396061360
+    second: jettelly_slash_4x4_02_10
+  - first:
+      213: -777118238122328265
+    second: jettelly_slash_4x4_02_11
+  - first:
+      213: -1830623147241894280
+    second: jettelly_slash_4x4_02_12
+  - first:
+      213: 3577128548165366131
+    second: jettelly_slash_4x4_02_13
+  - first:
+      213: -107939316672115470
+    second: jettelly_slash_4x4_02_14
+  - first:
+      213: 1438902984944709265
+    second: jettelly_slash_4x4_02_15
+  - first:
+      213: 51066721862114976
+    second: jettelly_slash_4x4_02_16
+  - first:
+      213: 8815629815934985791
+    second: jettelly_slash_4x4_02_17
+  - first:
+      213: -7322796245795809155
+    second: jettelly_slash_4x4_02_18
+  - first:
+      213: -6953098705641762377
+    second: jettelly_slash_4x4_02_19
+  - first:
+      213: 4038341740396040484
+    second: jettelly_slash_4x4_02_20
+  - first:
+      213: 8844009120549896589
+    second: jettelly_slash_4x4_02_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_0
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1856
+        width: 169
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6814cd3ea55de1ca0800000000000000
+      internalID: -6044159063537991290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_1
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 1585
+        width: 192
+        height: 411
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e901cae109815e80800000000000000
+      internalID: -8191615605883729432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_2
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 1539
+        width: 219
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add701323241336f0800000000000000
+      internalID: -706198575422341670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_3
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1027
+        width: 170
+        height: 417
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c889ee6a429ba8c0800000000000000
+      internalID: -3986932196720408383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_4
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1027
+        width: 173
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aaf600b83a754320800000000000000
+      internalID: 2541571948610517664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_5
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 1027
+        width: 172
+        height: 280
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80af30c7792b2170800000000000000
+      internalID: 8154657144587657354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_6
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 1027
+        width: 172
+        height: 280
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f843c5255cc52a10800000000000000
+      internalID: 1884136685202262256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_7
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 515
+        width: 63
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc53103bee1c5cd0800000000000000
+      internalID: -2568143692035302202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_8
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 515
+        width: 88
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f73d3c8abbb20e0800000000000000
+      internalID: -2293533251700818136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_9
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 515
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c832ee5eccfa4c0800000000000000
+      internalID: -4273972233436427165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_10
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 515
+        width: 92
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059d53ec92ef663a0800000000000000
+      internalID: -6672366342396061360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_11
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 515
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fbd3c641f1735f0800000000000000
+      internalID: -777118238122328265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_12
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 515
+        width: 83
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e0a0752f15896e0800000000000000
+      internalID: -1830623147241894280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_13
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 515
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3713e4d467384a130800000000000000
+      internalID: 3577128548165366131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_14
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 515
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcc57c63c5808ef0800000000000000
+      internalID: -107939316672115470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_15
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 515
+        width: 42
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ee0e324a208f310800000000000000
+      internalID: 1438902984944709265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_16
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 3
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae5f68b9ec65b000800000000000000
+      internalID: 51066721862114976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 3
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36a5224c98675a70800000000000000
+      internalID: 8815629815934985791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_18
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3
+        width: 39
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78d6cebc93306a90800000000000000
+      internalID: -7322796245795809155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_19
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 3
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b19ef9f091a18f90800000000000000
+      internalID: -6953098705641762377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_20
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 3
+        width: 69
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42150f5ba621b0830800000000000000
+      internalID: 4038341740396040484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_slash_4x4_02_21
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 3
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8101b4007b3cba70800000000000000
+      internalID: 8844009120549896589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_slash_4x4_02_0: -6044159063537991290
+      jettelly_slash_4x4_02_1: -8191615605883729432
+      jettelly_slash_4x4_02_10: -6672366342396061360
+      jettelly_slash_4x4_02_11: -777118238122328265
+      jettelly_slash_4x4_02_12: -1830623147241894280
+      jettelly_slash_4x4_02_13: 3577128548165366131
+      jettelly_slash_4x4_02_14: -107939316672115470
+      jettelly_slash_4x4_02_15: 1438902984944709265
+      jettelly_slash_4x4_02_16: 51066721862114976
+      jettelly_slash_4x4_02_17: 8815629815934985791
+      jettelly_slash_4x4_02_18: -7322796245795809155
+      jettelly_slash_4x4_02_19: -6953098705641762377
+      jettelly_slash_4x4_02_2: -706198575422341670
+      jettelly_slash_4x4_02_20: 4038341740396040484
+      jettelly_slash_4x4_02_21: 8844009120549896589
+      jettelly_slash_4x4_02_3: -3986932196720408383
+      jettelly_slash_4x4_02_4: 2541571948610517664
+      jettelly_slash_4x4_02_5: 8154657144587657354
+      jettelly_slash_4x4_02_6: 1884136685202262256
+      jettelly_slash_4x4_02_7: -2568143692035302202
+      jettelly_slash_4x4_02_8: -2293533251700818136
+      jettelly_slash_4x4_02_9: -4273972233436427165
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

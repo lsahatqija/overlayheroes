@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 7ce3ee92971d00d4597111fe568df014
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3792651665653042547
+    second: Herald-Attack1_0
+  - first:
+      213: -2245383767079178254
+    second: Herald-Attack1_1
+  - first:
+      213: -6188725034033826693
+    second: Herald-Attack1_2
+  - first:
+      213: 6840316622253347054
+    second: Herald-Attack1_3
+  - first:
+      213: -2175356112457156972
+    second: Herald-Attack1_4
+  - first:
+      213: 6595390527424808071
+    second: Herald-Attack1_5
+  - first:
+      213: -8452512087488311293
+    second: Herald-Attack1_6
+  - first:
+      213: -8814300370236328492
+    second: Herald-Attack1_7
+  - first:
+      213: -8126489833537076250
+    second: Herald-Attack1_8
+  - first:
+      213: 308889784244865032
+    second: Herald-Attack1_9
+  - first:
+      213: 3356727129371621417
+    second: Herald-Attack1_10
+  - first:
+      213: 2513040037327232167
+    second: Herald-Attack1_11
+  - first:
+      213: -530778053380900744
+    second: Herald-Attack1_12
+  - first:
+      213: -6800430004810903223
+    second: Herald-Attack1_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Herald-Attack1_0
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 495
+        width: 438
+        height: 564
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82f4f7876bcd5bc0800000000000000
+      internalID: -3792651665653042547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_1
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 855
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff21d24c5bc6d0e0800000000000000
+      internalID: -2245383767079178254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_2
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 855
+        width: 188
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74b8ddee5b3d1aa0800000000000000
+      internalID: -6188725034033826693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_3
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 847
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee05c94f9bfadee50800000000000000
+      internalID: 6840316622253347054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_4
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 850
+        width: 48
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496340924259fc1e0800000000000000
+      internalID: -2175356112457156972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_5
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 855
+        width: 122
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 784c126adb8878b50800000000000000
+      internalID: 6595390527424808071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_6
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 869
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300509d2a05a2ba80800000000000000
+      internalID: -8452512087488311293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_7
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 822
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5387073805da580800000000000000
+      internalID: -8814300370236328492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_8
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 854
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e303396d88e83f80800000000000000
+      internalID: -8126489833537076250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_9
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 841
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80889a84f95694400800000000000000
+      internalID: 308889784244865032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_10
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 316
+        width: 78
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 928bc1a1a8d759e20800000000000000
+      internalID: 3356727129371621417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_11
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 13
+        width: 1065
+        height: 824
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac593b699c10e220800000000000000
+      internalID: 2513040037327232167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_12
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 70
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87878a13c2c42a8f0800000000000000
+      internalID: -530778053380900744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herald-Attack1_13
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 11
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941965bd0f400a1a0800000000000000
+      internalID: -6800430004810903223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Herald-Attack1_0: -3792651665653042547
+      Herald-Attack1_1: -2245383767079178254
+      Herald-Attack1_10: 3356727129371621417
+      Herald-Attack1_11: 2513040037327232167
+      Herald-Attack1_12: -530778053380900744
+      Herald-Attack1_13: -6800430004810903223
+      Herald-Attack1_2: -6188725034033826693
+      Herald-Attack1_3: 6840316622253347054
+      Herald-Attack1_4: -2175356112457156972
+      Herald-Attack1_5: 6595390527424808071
+      Herald-Attack1_6: -8452512087488311293
+      Herald-Attack1_7: -8814300370236328492
+      Herald-Attack1_8: -8126489833537076250
+      Herald-Attack1_9: 308889784244865032
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

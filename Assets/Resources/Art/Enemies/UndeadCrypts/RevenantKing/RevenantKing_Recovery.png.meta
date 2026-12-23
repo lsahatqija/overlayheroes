@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: c1f1882f4a9afe74d8dbfa6f0a76fb2d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6141449330780315008
+    second: RevenantKing_Recovery_0
+  - first:
+      213: 1175209124737764358
+    second: RevenantKing_Recovery_1
+  - first:
+      213: -2483088909262789915
+    second: RevenantKing_Recovery_2
+  - first:
+      213: 9046457516600681439
+    second: RevenantKing_Recovery_3
+  - first:
+      213: -4162948460970453693
+    second: RevenantKing_Recovery_4
+  - first:
+      213: -3620017603014889777
+    second: RevenantKing_Recovery_5
+  - first:
+      213: -2502228945189314810
+    second: RevenantKing_Recovery_6
+  - first:
+      213: -5202220337473394292
+    second: RevenantKing_Recovery_7
+  - first:
+      213: -7297208809641075282
+    second: RevenantKing_Recovery_8
+  - first:
+      213: 4086935308161094823
+    second: RevenantKing_Recovery_9
+  - first:
+      213: 3999028652648636714
+    second: RevenantKing_Recovery_10
+  - first:
+      213: -1643704914442170213
+    second: RevenantKing_Recovery_11
+  - first:
+      213: -7243975608250727204
+    second: RevenantKing_Recovery_12
+  - first:
+      213: 3979101245913360190
+    second: RevenantKing_Recovery_13
+  - first:
+      213: 5362885581822641308
+    second: RevenantKing_Recovery_14
+  - first:
+      213: -8945583023903397151
+    second: RevenantKing_Recovery_15
+  - first:
+      213: 964235445101840846
+    second: RevenantKing_Recovery_16
+  - first:
+      213: -7678382372133625573
+    second: RevenantKing_Recovery_17
+  - first:
+      213: 2120190988776541857
+    second: RevenantKing_Recovery_18
+  - first:
+      213: 4953145914732001924
+    second: RevenantKing_Recovery_19
+  - first:
+      213: -6029187555147006364
+    second: RevenantKing_Recovery_20
+  - first:
+      213: 4353060148540496704
+    second: RevenantKing_Recovery_21
+  - first:
+      213: 8332084754541455070
+    second: RevenantKing_Recovery_22
+  - first:
+      213: -5674134713302692547
+    second: RevenantKing_Recovery_23
+  - first:
+      213: -7469189613675624542
+    second: RevenantKing_Recovery_24
+  - first:
+      213: -722364797720350687
+    second: RevenantKing_Recovery_25
+  - first:
+      213: 7291334624372444248
+    second: RevenantKing_Recovery_26
+  - first:
+      213: -4838292509723445969
+    second: RevenantKing_Recovery_27
+  - first:
+      213: -2148522370155827151
+    second: RevenantKing_Recovery_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 117
+        width: 976
+        height: 990
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08267c85f5035caa0800000000000000
+      internalID: -6141449330780315008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1093
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ccac0f87e2f4010800000000000000
+      internalID: 1175209124737764358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 1054
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2eda10bcb4a8dd0800000000000000
+      internalID: -2483088909262789915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1063
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd365a06e297b8d70800000000000000
+      internalID: 9046457516600681439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1061
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345d8955e6c3a36c0800000000000000
+      internalID: -4162948460970453693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1050
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcee2a37b2d13cdc0800000000000000
+      internalID: -3620017603014889777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 1036
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f5a4f180c464dd0800000000000000
+      internalID: -2502228945189314810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1020
+        width: 46
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89e5956a200ec7b0800000000000000
+      internalID: -5202220337473394292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 165
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead1e79ff3b1bba90800000000000000
+      internalID: -7297208809641075282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 156
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a491fe5206b7b830800000000000000
+      internalID: 4086935308161094823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 158
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a212bbf2f576f7730800000000000000
+      internalID: 3999028652648636714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 164
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b905c1bc6136039e0800000000000000
+      internalID: -1643704914442170213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 156
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd40f94809a387b90800000000000000
+      internalID: -7243975608250727204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 162
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37eaff308b983730800000000000000
+      internalID: 3979101245913360190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 145
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c944a9bd50ccc6a40800000000000000
+      internalID: 5362885581822641308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_15
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 153
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea297fa2a7ead380800000000000000
+      internalID: -8945583023903397151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_16
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 157
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9c2215707a16d00800000000000000
+      internalID: 964235445101840846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_17
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 156
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11aa531ae7e07590800000000000000
+      internalID: -7678382372133625573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_18
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 156
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae8206987e6c6d10800000000000000
+      internalID: 2120190988776541857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_19
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 161
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a374077fb1db440800000000000000
+      internalID: 4953145914732001924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_20
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 141
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46eb143dcd5045ca0800000000000000
+      internalID: -6029187555147006364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_21
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 141
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b5aaf342d296c30800000000000000
+      internalID: 4353060148540496704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_22
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 145
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed624e060f281a370800000000000000
+      internalID: 8332084754541455070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_23
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 146
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d41e58a8c6141b0800000000000000
+      internalID: -5674134713302692547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_24
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 147
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7c3dcae9b185890800000000000000
+      internalID: -7469189613675624542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_25
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 156
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120b1a13b05a9f5f0800000000000000
+      internalID: -722364797720350687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_26
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 144
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cc930b536003560800000000000000
+      internalID: 7291334624372444248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_27
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 144
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f253086c89eeadcb0800000000000000
+      internalID: -4838292509723445969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevenantKing_Recovery_28
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 143
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130b1e6a94aee22e0800000000000000
+      internalID: -2148522370155827151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RevenantKing_Recovery_0: -6141449330780315008
+      RevenantKing_Recovery_1: 1175209124737764358
+      RevenantKing_Recovery_10: 3999028652648636714
+      RevenantKing_Recovery_11: -1643704914442170213
+      RevenantKing_Recovery_12: -7243975608250727204
+      RevenantKing_Recovery_13: 3979101245913360190
+      RevenantKing_Recovery_14: 5362885581822641308
+      RevenantKing_Recovery_15: -8945583023903397151
+      RevenantKing_Recovery_16: 964235445101840846
+      RevenantKing_Recovery_17: -7678382372133625573
+      RevenantKing_Recovery_18: 2120190988776541857
+      RevenantKing_Recovery_19: 4953145914732001924
+      RevenantKing_Recovery_2: -2483088909262789915
+      RevenantKing_Recovery_20: -6029187555147006364
+      RevenantKing_Recovery_21: 4353060148540496704
+      RevenantKing_Recovery_22: 8332084754541455070
+      RevenantKing_Recovery_23: -5674134713302692547
+      RevenantKing_Recovery_24: -7469189613675624542
+      RevenantKing_Recovery_25: -722364797720350687
+      RevenantKing_Recovery_26: 7291334624372444248
+      RevenantKing_Recovery_27: -4838292509723445969
+      RevenantKing_Recovery_28: -2148522370155827151
+      RevenantKing_Recovery_3: 9046457516600681439
+      RevenantKing_Recovery_4: -4162948460970453693
+      RevenantKing_Recovery_5: -3620017603014889777
+      RevenantKing_Recovery_6: -2502228945189314810
+      RevenantKing_Recovery_7: -5202220337473394292
+      RevenantKing_Recovery_8: -7297208809641075282
+      RevenantKing_Recovery_9: 4086935308161094823
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

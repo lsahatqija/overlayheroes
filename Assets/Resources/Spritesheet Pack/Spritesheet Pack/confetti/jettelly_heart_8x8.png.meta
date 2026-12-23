@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: f1a2154f147af3a42b475576e5e49ba6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1276904733231438031
+    second: jettelly_heart_8x8_0
+  - first:
+      213: 5478649424504273391
+    second: jettelly_heart_8x8_1
+  - first:
+      213: 3139256472801089827
+    second: jettelly_heart_8x8_2
+  - first:
+      213: -3999336626161258309
+    second: jettelly_heart_8x8_3
+  - first:
+      213: 9096266506776526456
+    second: jettelly_heart_8x8_4
+  - first:
+      213: -8694279344551116289
+    second: jettelly_heart_8x8_5
+  - first:
+      213: 5584206761162867536
+    second: jettelly_heart_8x8_6
+  - first:
+      213: -4928169858999787141
+    second: jettelly_heart_8x8_7
+  - first:
+      213: -7460252861878183389
+    second: jettelly_heart_8x8_8
+  - first:
+      213: -6277257278660635022
+    second: jettelly_heart_8x8_9
+  - first:
+      213: -2134821487841655509
+    second: jettelly_heart_8x8_10
+  - first:
+      213: 8716279902952965150
+    second: jettelly_heart_8x8_11
+  - first:
+      213: -1963026925949698447
+    second: jettelly_heart_8x8_12
+  - first:
+      213: -9179838541705026868
+    second: jettelly_heart_8x8_13
+  - first:
+      213: -7087886269791654161
+    second: jettelly_heart_8x8_14
+  - first:
+      213: 1905137099520866433
+    second: jettelly_heart_8x8_15
+  - first:
+      213: 1797786798404734533
+    second: jettelly_heart_8x8_16
+  - first:
+      213: -5485631214967601493
+    second: jettelly_heart_8x8_17
+  - first:
+      213: -7304665843600349632
+    second: jettelly_heart_8x8_18
+  - first:
+      213: 4207825709544687117
+    second: jettelly_heart_8x8_19
+  - first:
+      213: -3938787339563928764
+    second: jettelly_heart_8x8_20
+  - first:
+      213: -7958386343245140498
+    second: jettelly_heart_8x8_21
+  - first:
+      213: -3400530620806910164
+    second: jettelly_heart_8x8_22
+  - first:
+      213: -6766628921484212148
+    second: jettelly_heart_8x8_23
+  - first:
+      213: 7994571711717181996
+    second: jettelly_heart_8x8_24
+  - first:
+      213: -6115488067209020984
+    second: jettelly_heart_8x8_25
+  - first:
+      213: -4350784469361868286
+    second: jettelly_heart_8x8_26
+  - first:
+      213: 5462493772501459871
+    second: jettelly_heart_8x8_27
+  - first:
+      213: -7241812134164222922
+    second: jettelly_heart_8x8_28
+  - first:
+      213: -9017886751862670345
+    second: jettelly_heart_8x8_29
+  - first:
+      213: 682124804038292892
+    second: jettelly_heart_8x8_30
+  - first:
+      213: 3816637364974685023
+    second: jettelly_heart_8x8_31
+  - first:
+      213: -973040244464418349
+    second: jettelly_heart_8x8_32
+  - first:
+      213: 9023016791266430855
+    second: jettelly_heart_8x8_33
+  - first:
+      213: 7922267589677974113
+    second: jettelly_heart_8x8_34
+  - first:
+      213: -4574383426595989331
+    second: jettelly_heart_8x8_35
+  - first:
+      213: 590308801454393595
+    second: jettelly_heart_8x8_36
+  - first:
+      213: 1971043927656835041
+    second: jettelly_heart_8x8_37
+  - first:
+      213: -6256479946241002567
+    second: jettelly_heart_8x8_38
+  - first:
+      213: 393588719870088521
+    second: jettelly_heart_8x8_39
+  - first:
+      213: 8846724573677331015
+    second: jettelly_heart_8x8_40
+  - first:
+      213: -6218946455659366301
+    second: jettelly_heart_8x8_41
+  - first:
+      213: 1607855878263676552
+    second: jettelly_heart_8x8_42
+  - first:
+      213: 7748989256245425502
+    second: jettelly_heart_8x8_43
+  - first:
+      213: 2521072684629380404
+    second: jettelly_heart_8x8_44
+  - first:
+      213: 5770105715069834838
+    second: jettelly_heart_8x8_45
+  - first:
+      213: -5034395712270252455
+    second: jettelly_heart_8x8_46
+  - first:
+      213: -2056041529075366472
+    second: jettelly_heart_8x8_47
+  - first:
+      213: 5147393657381455595
+    second: jettelly_heart_8x8_48
+  - first:
+      213: -8816256797738837835
+    second: jettelly_heart_8x8_49
+  - first:
+      213: 3437946504191320390
+    second: jettelly_heart_8x8_50
+  - first:
+      213: 1056477750007284040
+    second: jettelly_heart_8x8_51
+  - first:
+      213: -2794629132199863689
+    second: jettelly_heart_8x8_52
+  - first:
+      213: 122836105566155488
+    second: jettelly_heart_8x8_53
+  - first:
+      213: 4190418971156604829
+    second: jettelly_heart_8x8_54
+  - first:
+      213: -7303476539343695752
+    second: jettelly_heart_8x8_55
+  - first:
+      213: 1218608517614631938
+    second: jettelly_heart_8x8_56
+  - first:
+      213: 5045649446665016298
+    second: jettelly_heart_8x8_57
+  - first:
+      213: -3378779359767487478
+    second: jettelly_heart_8x8_58
+  - first:
+      213: -4472804523443801858
+    second: jettelly_heart_8x8_59
+  - first:
+      213: -8932683504732496900
+    second: jettelly_heart_8x8_60
+  - first:
+      213: 2996614336569129024
+    second: jettelly_heart_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1838
+        width: 174
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137a9b319e5874ee0800000000000000
+      internalID: -1276904733231438031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1838
+        width: 173
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9b97cdf92180c40800000000000000
+      internalID: 5478649424504273391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1839
+        width: 171
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32997282121e09b20800000000000000
+      internalID: 3139256472801089827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1840
+        width: 166
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0f27427808f78c0800000000000000
+      internalID: -3999336626161258309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 1842
+        width: 161
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87eb2be913e6c3e70800000000000000
+      internalID: 9096266506776526456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 1845
+        width: 154
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1c30a1007b75780800000000000000
+      internalID: -8694279344551116289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1846
+        width: 146
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053827f76761f7d40800000000000000
+      internalID: 5584206761162867536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 1847
+        width: 136
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71e781bf9f9b9bb0800000000000000
+      internalID: -4928169858999787141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1592
+        width: 125
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ad8295c8bd77890800000000000000
+      internalID: -7460252861878183389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1592
+        width: 112
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27692bd63c3b2e8a0800000000000000
+      internalID: -6277257278660635022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1591
+        width: 99
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25c356ea279f52e0800000000000000
+      internalID: -2134821487841655509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1590
+        width: 84
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e144362146276f870800000000000000
+      internalID: 8716279902952965150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1589
+        width: 69
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ebd32596de1c4e0800000000000000
+      internalID: -1963026925949698447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1586
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc26b32bb79aa9080800000000000000
+      internalID: -9179838541705026868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1583
+        width: 36
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee23b8adf4c2ad90800000000000000
+      internalID: -7087886269791654161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1580
+        width: 19
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 188fb512918607a10800000000000000
+      internalID: 1905137099520866433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1318
+        width: 19
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e0dcc619503f810800000000000000
+      internalID: 1797786798404734533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1315
+        width: 36
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6cf0f597f1fd3b0800000000000000
+      internalID: -5485631214967601493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1312
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046a545fd1d90aa90800000000000000
+      internalID: -7304665843600349632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1309
+        width: 69
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06ca265033356a30800000000000000
+      internalID: 4207825709544687117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 1307
+        width: 84
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4437c7388cd9659c0800000000000000
+      internalID: -3938787339563928764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 1306
+        width: 99
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eedad8149c12e8190800000000000000
+      internalID: -7958386343245140498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1873
+        y: 1305
+        width: 112
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f27faca63eec0d0800000000000000
+      internalID: -3400530620806910164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1049
+        width: 125
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c488c08d8da1812a0800000000000000
+      internalID: -6766628921484212148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1049
+        width: 135
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a0a406d9c62fe60800000000000000
+      internalID: 7994571711717181996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1050
+        width: 146
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9bddd010c612ba0800000000000000
+      internalID: -6115488067209020984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 1052
+        width: 154
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20246699398ee93c0800000000000000
+      internalID: -4350784469361868286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 1054
+        width: 161
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93abb1052daecb40800000000000000
+      internalID: 5462493772501459871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 1057
+        width: 166
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c27059b3aef7b90800000000000000
+      internalID: -7241812134164222922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 1061
+        width: 170
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb368a27c70ad280800000000000000
+      internalID: -9017886751862670345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1837
+        y: 1065
+        width: 173
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c957f2d25e4677900800000000000000
+      internalID: 682124804038292892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 814
+        width: 174
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b8cc7467b67f430800000000000000
+      internalID: 3816637364974685023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 809
+        width: 173
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d10a849d011f72f0800000000000000
+      internalID: -973040244464418349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 805
+        width: 171
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f02d537f1383d70800000000000000
+      internalID: 9023016791266430855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 801
+        width: 166
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162885a166c81fd60800000000000000
+      internalID: 7922267589677974113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 798
+        width: 161
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8df4772868480c0800000000000000
+      internalID: -4574383426595989331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 796
+        width: 154
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8c9723ab2313800800000000000000
+      internalID: 590308801454393595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 794
+        width: 146
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e72da8520e8a5b10800000000000000
+      internalID: 1971043927656835041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 793
+        width: 136
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b333fb13a48c29a0800000000000000
+      internalID: -6256479946241002567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 537
+        width: 125
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945157bfade467500800000000000000
+      internalID: 393588719870088521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 537
+        width: 112
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742a1c7b021e5ca70800000000000000
+      internalID: 8846724573677331015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 538
+        width: 99
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368bf31e52dd1b9a0800000000000000
+      internalID: -6218946455659366301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 539
+        width: 84
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e1ee90760405610800000000000000
+      internalID: 1607855878263676552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 541
+        width: 69
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55b3d23ca0f98b60800000000000000
+      internalID: 7748989256245425502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 544
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d464cdf36acf220800000000000000
+      internalID: 2521072684629380404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 547
+        width: 36
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65650379398831050800000000000000
+      internalID: 5770105715069834838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 550
+        width: 19
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956c167e5cb322ab0800000000000000
+      internalID: -5034395712270252455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 301
+        width: 19
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b503086f197773e0800000000000000
+      internalID: -2056041529075366472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 304
+        width: 36
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6025362473f6740800000000000000
+      internalID: 5147393657381455595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 306
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8572a272d56a580800000000000000
+      internalID: -8816256797738837835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 309
+        width: 69
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641ae1b612a06bf20800000000000000
+      internalID: 3437946504191320390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 310
+        width: 84
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841c94a8aec59ae00800000000000000
+      internalID: 1056477750007284040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 311
+        width: 99
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ad4406c9b7739d0800000000000000
+      internalID: -2794629132199863689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1873
+        y: 312
+        width: 112
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2fcd589c664b100800000000000000
+      internalID: 122836105566155488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 56
+        width: 125
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97e8db3adb572a30800000000000000
+      internalID: 4190418971156604829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 55
+        width: 135
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870150f68c6d4aa90800000000000000
+      internalID: -7303476539343695752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 54
+        width: 146
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c7fa48dfd59e010800000000000000
+      internalID: 1218608517614631938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 53
+        width: 154
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae35d91507fb50640800000000000000
+      internalID: 5045649446665016298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 51
+        width: 161
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c13a6e21a2c11d0800000000000000
+      internalID: -3378779359767487478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 48
+        width: 166
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef03f5edbf76de1c0800000000000000
+      internalID: -4472804523443801858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 47
+        width: 170
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb9d690eabb80480800000000000000
+      internalID: -8932683504732496900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_heart_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1837
+        y: 46
+        width: 173
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048bb04ccdc169920800000000000000
+      internalID: 2996614336569129024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_heart_8x8_0: -1276904733231438031
+      jettelly_heart_8x8_1: 5478649424504273391
+      jettelly_heart_8x8_10: -2134821487841655509
+      jettelly_heart_8x8_11: 8716279902952965150
+      jettelly_heart_8x8_12: -1963026925949698447
+      jettelly_heart_8x8_13: -9179838541705026868
+      jettelly_heart_8x8_14: -7087886269791654161
+      jettelly_heart_8x8_15: 1905137099520866433
+      jettelly_heart_8x8_16: 1797786798404734533
+      jettelly_heart_8x8_17: -5485631214967601493
+      jettelly_heart_8x8_18: -7304665843600349632
+      jettelly_heart_8x8_19: 4207825709544687117
+      jettelly_heart_8x8_2: 3139256472801089827
+      jettelly_heart_8x8_20: -3938787339563928764
+      jettelly_heart_8x8_21: -7958386343245140498
+      jettelly_heart_8x8_22: -3400530620806910164
+      jettelly_heart_8x8_23: -6766628921484212148
+      jettelly_heart_8x8_24: 7994571711717181996
+      jettelly_heart_8x8_25: -6115488067209020984
+      jettelly_heart_8x8_26: -4350784469361868286
+      jettelly_heart_8x8_27: 5462493772501459871
+      jettelly_heart_8x8_28: -7241812134164222922
+      jettelly_heart_8x8_29: -9017886751862670345
+      jettelly_heart_8x8_3: -3999336626161258309
+      jettelly_heart_8x8_30: 682124804038292892
+      jettelly_heart_8x8_31: 3816637364974685023
+      jettelly_heart_8x8_32: -973040244464418349
+      jettelly_heart_8x8_33: 9023016791266430855
+      jettelly_heart_8x8_34: 7922267589677974113
+      jettelly_heart_8x8_35: -4574383426595989331
+      jettelly_heart_8x8_36: 590308801454393595
+      jettelly_heart_8x8_37: 1971043927656835041
+      jettelly_heart_8x8_38: -6256479946241002567
+      jettelly_heart_8x8_39: 393588719870088521
+      jettelly_heart_8x8_4: 9096266506776526456
+      jettelly_heart_8x8_40: 8846724573677331015
+      jettelly_heart_8x8_41: -6218946455659366301
+      jettelly_heart_8x8_42: 1607855878263676552
+      jettelly_heart_8x8_43: 7748989256245425502
+      jettelly_heart_8x8_44: 2521072684629380404
+      jettelly_heart_8x8_45: 5770105715069834838
+      jettelly_heart_8x8_46: -5034395712270252455
+      jettelly_heart_8x8_47: -2056041529075366472
+      jettelly_heart_8x8_48: 5147393657381455595
+      jettelly_heart_8x8_49: -8816256797738837835
+      jettelly_heart_8x8_5: -8694279344551116289
+      jettelly_heart_8x8_50: 3437946504191320390
+      jettelly_heart_8x8_51: 1056477750007284040
+      jettelly_heart_8x8_52: -2794629132199863689
+      jettelly_heart_8x8_53: 122836105566155488
+      jettelly_heart_8x8_54: 4190418971156604829
+      jettelly_heart_8x8_55: -7303476539343695752
+      jettelly_heart_8x8_56: 1218608517614631938
+      jettelly_heart_8x8_57: 5045649446665016298
+      jettelly_heart_8x8_58: -3378779359767487478
+      jettelly_heart_8x8_59: -4472804523443801858
+      jettelly_heart_8x8_6: 5584206761162867536
+      jettelly_heart_8x8_60: -8932683504732496900
+      jettelly_heart_8x8_61: 2996614336569129024
+      jettelly_heart_8x8_7: -4928169858999787141
+      jettelly_heart_8x8_8: -7460252861878183389
+      jettelly_heart_8x8_9: -6277257278660635022
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
