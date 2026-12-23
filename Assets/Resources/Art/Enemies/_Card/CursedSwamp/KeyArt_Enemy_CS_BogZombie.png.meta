@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7b0b1cc6378b7e94ebe1c36536e15f2d
+guid: 39198878108bb054799ecfd31f906899
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -878890190529714117
-    second: Card_Ranger_0
+      213: -6380793016332723108
+    second: KeyArt_Enemy_CS_BogZombie_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Card_Ranger_0
+      name: KeyArt_Enemy_CS_BogZombie_0
       rect:
         serializedVersion: 2
-        x: 151
-        y: 101
-        width: 647
-        height: 891
+        x: 0
+        y: 0
+        width: 1024
+        height: 1536
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b38a6ec370e8dc3f0800000000000000
-      internalID: -878890190529714117
+      spriteID: c5cd13cfe8ed277a0800000000000000
+      internalID: -6380793016332723108
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Card_Ranger_0: -878890190529714117
+      KeyArt_Enemy_CS_BogZombie_0: -6380793016332723108
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

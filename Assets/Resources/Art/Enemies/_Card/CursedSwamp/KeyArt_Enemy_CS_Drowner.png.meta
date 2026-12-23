@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 742aef587f2366948a531b015db27895
+guid: a0aa9cd97775cd143b0abfa3aeacb7a6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3717490187071745654
-    second: Card_Warden_0
+      213: 6696351902970313732
+    second: KeyArt_Enemy_CS_Drowner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Card_Warden_0
+      name: KeyArt_Enemy_CS_Drowner_0
       rect:
         serializedVersion: 2
-        x: 99
-        y: 66
-        width: 828
-        height: 1282
+        x: 0
+        y: 0
+        width: 1024
+        height: 1536
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 67e696801ad279330800000000000000
-      internalID: 3717490187071745654
+      spriteID: 40c7e83b3983eec50800000000000000
+      internalID: 6696351902970313732
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Card_Warden_0: 3717490187071745654
+      KeyArt_Enemy_CS_Drowner_0: 6696351902970313732
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
