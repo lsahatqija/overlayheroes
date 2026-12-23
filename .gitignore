@@ -125,4 +125,9 @@ crashlytics-build.properties
 !/Assets/Resources/Settings/ClickDamageModule.asset.meta
 !/Assets/Scripts/Managers/ClickDamageModuleAsset.cs.meta
 
+# Preserve JMO asset GUIDs and import settings across checkouts.
+!/Assets/JMO Assets.meta
+!/Assets/JMO Assets/**/*.meta
+/Assets/JMO Assets/Cartoon FX 4 (old legacy effects).unitypackage.meta
+
 /.agents/skills
