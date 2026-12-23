@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 04667493e5e62164a9642d4ed54d224e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5519386911804534815
+    second: jettelly_clover_8x8_0
+  - first:
+      213: 4708431739428812470
+    second: jettelly_clover_8x8_1
+  - first:
+      213: 7049322425736943298
+    second: jettelly_clover_8x8_2
+  - first:
+      213: 5620901591557672868
+    second: jettelly_clover_8x8_3
+  - first:
+      213: -1519400909499933129
+    second: jettelly_clover_8x8_4
+  - first:
+      213: -4018991621963779527
+    second: jettelly_clover_8x8_5
+  - first:
+      213: 1619822690312223887
+    second: jettelly_clover_8x8_6
+  - first:
+      213: -619384973856323737
+    second: jettelly_clover_8x8_7
+  - first:
+      213: -6220394449226912342
+    second: jettelly_clover_8x8_8
+  - first:
+      213: -5380728713139667389
+    second: jettelly_clover_8x8_9
+  - first:
+      213: -8853961961739841589
+    second: jettelly_clover_8x8_10
+  - first:
+      213: 3810324694919859811
+    second: jettelly_clover_8x8_11
+  - first:
+      213: -4688769085486136291
+    second: jettelly_clover_8x8_12
+  - first:
+      213: -9127754662782188646
+    second: jettelly_clover_8x8_13
+  - first:
+      213: -4430111271085915456
+    second: jettelly_clover_8x8_14
+  - first:
+      213: -6579650059283398462
+    second: jettelly_clover_8x8_15
+  - first:
+      213: 3635417598526224531
+    second: jettelly_clover_8x8_16
+  - first:
+      213: 2490372511913579624
+    second: jettelly_clover_8x8_17
+  - first:
+      213: -3211734984710784881
+    second: jettelly_clover_8x8_18
+  - first:
+      213: -2640080025013723513
+    second: jettelly_clover_8x8_19
+  - first:
+      213: 7025609866024473211
+    second: jettelly_clover_8x8_20
+  - first:
+      213: -5199859503698410154
+    second: jettelly_clover_8x8_21
+  - first:
+      213: 2743697798953327881
+    second: jettelly_clover_8x8_22
+  - first:
+      213: -4959552136818126334
+    second: jettelly_clover_8x8_23
+  - first:
+      213: 690954162992736704
+    second: jettelly_clover_8x8_24
+  - first:
+      213: 6333741845607450575
+    second: jettelly_clover_8x8_25
+  - first:
+      213: 3549122096372884630
+    second: jettelly_clover_8x8_26
+  - first:
+      213: -3758007872602022010
+    second: jettelly_clover_8x8_27
+  - first:
+      213: -8857041409935825829
+    second: jettelly_clover_8x8_28
+  - first:
+      213: 4579689440006986633
+    second: jettelly_clover_8x8_29
+  - first:
+      213: -7781331751521337733
+    second: jettelly_clover_8x8_30
+  - first:
+      213: -7060123576946418807
+    second: jettelly_clover_8x8_31
+  - first:
+      213: 3831821621067811382
+    second: jettelly_clover_8x8_32
+  - first:
+      213: -3765868890780516002
+    second: jettelly_clover_8x8_33
+  - first:
+      213: 6734566431021560761
+    second: jettelly_clover_8x8_34
+  - first:
+      213: -4741613962035069108
+    second: jettelly_clover_8x8_35
+  - first:
+      213: 9037024035665719911
+    second: jettelly_clover_8x8_36
+  - first:
+      213: -7256572681186104551
+    second: jettelly_clover_8x8_37
+  - first:
+      213: 8105437677475077104
+    second: jettelly_clover_8x8_38
+  - first:
+      213: -1420737923828866365
+    second: jettelly_clover_8x8_39
+  - first:
+      213: 1705425904219323729
+    second: jettelly_clover_8x8_40
+  - first:
+      213: -7642722190838035700
+    second: jettelly_clover_8x8_41
+  - first:
+      213: 8986024660984498695
+    second: jettelly_clover_8x8_42
+  - first:
+      213: -1505100920498400333
+    second: jettelly_clover_8x8_43
+  - first:
+      213: -4962804233695505532
+    second: jettelly_clover_8x8_44
+  - first:
+      213: 4797346199660803316
+    second: jettelly_clover_8x8_45
+  - first:
+      213: 2613318467962218155
+    second: jettelly_clover_8x8_46
+  - first:
+      213: -745629558963695408
+    second: jettelly_clover_8x8_47
+  - first:
+      213: 1446653157880355107
+    second: jettelly_clover_8x8_48
+  - first:
+      213: 734275374070032218
+    second: jettelly_clover_8x8_49
+  - first:
+      213: -7145900329393927457
+    second: jettelly_clover_8x8_50
+  - first:
+      213: 9056578905424389051
+    second: jettelly_clover_8x8_51
+  - first:
+      213: -8876987204735094710
+    second: jettelly_clover_8x8_52
+  - first:
+      213: -25074428753605452
+    second: jettelly_clover_8x8_53
+  - first:
+      213: -7529900998870480153
+    second: jettelly_clover_8x8_54
+  - first:
+      213: 4812865385911973011
+    second: jettelly_clover_8x8_55
+  - first:
+      213: -777089585618529048
+    second: jettelly_clover_8x8_56
+  - first:
+      213: -3145851915769417719
+    second: jettelly_clover_8x8_57
+  - first:
+      213: -7404931860908763380
+    second: jettelly_clover_8x8_58
+  - first:
+      213: -397837671103556504
+    second: jettelly_clover_8x8_59
+  - first:
+      213: 4872926532606716426
+    second: jettelly_clover_8x8_60
+  - first:
+      213: 1365711685239762611
+    second: jettelly_clover_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1826
+        width: 188
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10bc00472dc89c40800000000000000
+      internalID: 5519386911804534815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1826
+        width: 187
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b634dd78b5b75140800000000000000
+      internalID: 4708431739428812470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1827
+        width: 184
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6de35b56934d160800000000000000
+      internalID: 7049322425736943298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 1827
+        width: 177
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af093a7734710e40800000000000000
+      internalID: 5620901591557672868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 1829
+        width: 168
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ed9d54ce00aeae0800000000000000
+      internalID: -1519400909499933129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1831
+        width: 157
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932f391d96ca938c0800000000000000
+      internalID: -4018991621963779527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 1833
+        width: 144
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c7d279724ca7610800000000000000
+      internalID: 1619822690312223887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 1836
+        width: 129
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767441ed5a08767f0800000000000000
+      internalID: -619384973856323737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1584
+        width: 113
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aada40b9438bca9a0800000000000000
+      internalID: -6220394449226912342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 1581
+        width: 107
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34eb0946ebfc355b0800000000000000
+      internalID: -5380728713139667389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1578
+        width: 97
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf0daf8188602580800000000000000
+      internalID: -8853961961739841589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1575
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ec89f3f1ef0e430800000000000000
+      internalID: 3810324694919859811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 1573
+        width: 71
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1404c1eb552eeeb0800000000000000
+      internalID: -4688769085486136291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1571
+        width: 56
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93c3ffbe73b35180800000000000000
+      internalID: -9127754662782188646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1570
+        width: 39
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2487b45451582c0800000000000000
+      internalID: -4430111271085915456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1570
+        width: 21
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0090ea12360b4a0800000000000000
+      internalID: -6579650059283398462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 1314
+        width: 21
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398fb5a6b09937230800000000000000
+      internalID: 3635417598526224531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1314
+        width: 39
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8649103ea949f8220800000000000000
+      internalID: 2490372511913579624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 1315
+        width: 56
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f887e934c00ad63d0800000000000000
+      internalID: -3211734984710784881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1317
+        width: 71
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ed37a743d8c5bd0800000000000000
+      internalID: -2640080025013723513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 1319
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b725eda23faff7160800000000000000
+      internalID: 7025609866024473211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 1321
+        width: 97
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6550e18d45366d7b0800000000000000
+      internalID: -5199859503698410154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1324
+        width: 107
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d52a58c92931620800000000000000
+      internalID: 2743697798953327881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1072
+        width: 113
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2021defbb912c2bb0800000000000000
+      internalID: -4959552136818126334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1069
+        width: 129
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c962418623c69900800000000000000
+      internalID: 690954162992736704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 1066
+        width: 144
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc78576a6a8f5e750800000000000000
+      internalID: 6333741845607450575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1063
+        width: 157
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694abca1eb3014130800000000000000
+      internalID: 3549122096372884630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 1061
+        width: 168
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f5f6a20cfd8dbc0800000000000000
+      internalID: -3758007872602022010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 1060
+        width: 177
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b54a9d7a3c7751580800000000000000
+      internalID: -8857041409935825829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1059
+        width: 184
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b593d08435e8f30800000000000000
+      internalID: 4579689440006986633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 1058
+        width: 187
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e3a1fcff7230490800000000000000
+      internalID: -7781331751521337733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 802
+        width: 188
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b9fbd4307650e90800000000000000
+      internalID: -7060123576946418807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 802
+        width: 187
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a8866667d5d2530800000000000000
+      internalID: 3831821621067811382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 803
+        width: 184
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51455e3232fcbbc0800000000000000
+      internalID: -3765868890780516002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 803
+        width: 177
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b37f4ddc7cf57d50800000000000000
+      internalID: 6734566431021560761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 805
+        width: 168
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ffdd24937623eb0800000000000000
+      internalID: -4741613962035069108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 807
+        width: 157
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762b580fa75f96d70800000000000000
+      internalID: 9037024035665719911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 810
+        width: 144
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b291be7997b4b90800000000000000
+      internalID: -7256572681186104551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 813
+        width: 129
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb18fa8f9c4c7070800000000000000
+      internalID: 8105437677475077104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 560
+        width: 113
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2214bb266884ce0800000000000000
+      internalID: -1420737923828866365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 556
+        width: 107
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15dfdbbf2d3eaa710800000000000000
+      internalID: 1705425904219323729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 553
+        width: 97
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b8a1a09a89fe590800000000000000
+      internalID: -7642722190838035700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 551
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a81e4b1d5c4bc70800000000000000
+      internalID: 8986024660984498695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 549
+        width: 71
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3549aefaecc1be0800000000000000
+      internalID: -1505100920498400333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 547
+        width: 56
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48356c0f7d3902bb0800000000000000
+      internalID: -4962804233695505532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 546
+        width: 39
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f43a5f73f8939240800000000000000
+      internalID: 4797346199660803316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 546
+        width: 21
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba62bd7fc4f544420800000000000000
+      internalID: 2613318467962218155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 290
+        width: 21
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d010fbddddf6a5f0800000000000000
+      internalID: -745629558963695408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 290
+        width: 39
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329d7a4e16b831410800000000000000
+      internalID: 1446653157880355107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 291
+        width: 56
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57e2c6ff8ba03a00800000000000000
+      internalID: 734275374070032218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 293
+        width: 71
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdac022d289a4dc90800000000000000
+      internalID: -7145900329393927457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 295
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3ed1ad78e6fad70800000000000000
+      internalID: 9056578905424389051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 298
+        width: 97
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40b31a6b2b9ec480800000000000000
+      internalID: -8876987204735094710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 301
+        width: 107
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc023d90fae6aff0800000000000000
+      internalID: -25074428753605452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 48
+        width: 113
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea4778cfea608790800000000000000
+      internalID: -7529900998870480153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 44
+        width: 129
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3947e0f919bbac240800000000000000
+      internalID: 4812865385911973011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 41
+        width: 144
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e45d8a93293735f0800000000000000
+      internalID: -777089585618529048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 39
+        width: 157
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900f49c9950b754d0800000000000000
+      internalID: -3145851915769417719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 37
+        width: 168
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c079f8c94b56c3990800000000000000
+      internalID: -7404931860908763380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 35
+        width: 177
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8649a97feb89a7af0800000000000000
+      internalID: -397837671103556504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 35
+        width: 184
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a69901ddc10a340800000000000000
+      internalID: 4872926532606716426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_clover_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 34
+        width: 187
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bee058ba8bf3f210800000000000000
+      internalID: 1365711685239762611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_clover_8x8_0: 5519386911804534815
+      jettelly_clover_8x8_1: 4708431739428812470
+      jettelly_clover_8x8_10: -8853961961739841589
+      jettelly_clover_8x8_11: 3810324694919859811
+      jettelly_clover_8x8_12: -4688769085486136291
+      jettelly_clover_8x8_13: -9127754662782188646
+      jettelly_clover_8x8_14: -4430111271085915456
+      jettelly_clover_8x8_15: -6579650059283398462
+      jettelly_clover_8x8_16: 3635417598526224531
+      jettelly_clover_8x8_17: 2490372511913579624
+      jettelly_clover_8x8_18: -3211734984710784881
+      jettelly_clover_8x8_19: -2640080025013723513
+      jettelly_clover_8x8_2: 7049322425736943298
+      jettelly_clover_8x8_20: 7025609866024473211
+      jettelly_clover_8x8_21: -5199859503698410154
+      jettelly_clover_8x8_22: 2743697798953327881
+      jettelly_clover_8x8_23: -4959552136818126334
+      jettelly_clover_8x8_24: 690954162992736704
+      jettelly_clover_8x8_25: 6333741845607450575
+      jettelly_clover_8x8_26: 3549122096372884630
+      jettelly_clover_8x8_27: -3758007872602022010
+      jettelly_clover_8x8_28: -8857041409935825829
+      jettelly_clover_8x8_29: 4579689440006986633
+      jettelly_clover_8x8_3: 5620901591557672868
+      jettelly_clover_8x8_30: -7781331751521337733
+      jettelly_clover_8x8_31: -7060123576946418807
+      jettelly_clover_8x8_32: 3831821621067811382
+      jettelly_clover_8x8_33: -3765868890780516002
+      jettelly_clover_8x8_34: 6734566431021560761
+      jettelly_clover_8x8_35: -4741613962035069108
+      jettelly_clover_8x8_36: 9037024035665719911
+      jettelly_clover_8x8_37: -7256572681186104551
+      jettelly_clover_8x8_38: 8105437677475077104
+      jettelly_clover_8x8_39: -1420737923828866365
+      jettelly_clover_8x8_4: -1519400909499933129
+      jettelly_clover_8x8_40: 1705425904219323729
+      jettelly_clover_8x8_41: -7642722190838035700
+      jettelly_clover_8x8_42: 8986024660984498695
+      jettelly_clover_8x8_43: -1505100920498400333
+      jettelly_clover_8x8_44: -4962804233695505532
+      jettelly_clover_8x8_45: 4797346199660803316
+      jettelly_clover_8x8_46: 2613318467962218155
+      jettelly_clover_8x8_47: -745629558963695408
+      jettelly_clover_8x8_48: 1446653157880355107
+      jettelly_clover_8x8_49: 734275374070032218
+      jettelly_clover_8x8_5: -4018991621963779527
+      jettelly_clover_8x8_50: -7145900329393927457
+      jettelly_clover_8x8_51: 9056578905424389051
+      jettelly_clover_8x8_52: -8876987204735094710
+      jettelly_clover_8x8_53: -25074428753605452
+      jettelly_clover_8x8_54: -7529900998870480153
+      jettelly_clover_8x8_55: 4812865385911973011
+      jettelly_clover_8x8_56: -777089585618529048
+      jettelly_clover_8x8_57: -3145851915769417719
+      jettelly_clover_8x8_58: -7404931860908763380
+      jettelly_clover_8x8_59: -397837671103556504
+      jettelly_clover_8x8_6: 1619822690312223887
+      jettelly_clover_8x8_60: 4872926532606716426
+      jettelly_clover_8x8_61: 1365711685239762611
+      jettelly_clover_8x8_7: -619384973856323737
+      jettelly_clover_8x8_8: -6220394449226912342
+      jettelly_clover_8x8_9: -5380728713139667389
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

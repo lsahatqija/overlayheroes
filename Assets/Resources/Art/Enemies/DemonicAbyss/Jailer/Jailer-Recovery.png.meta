@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 2f93a82b2b786454498b2f278ce3b6b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6104868209075706655
+    second: Jailer-Recovery_0
+  - first:
+      213: 1390665228541762667
+    second: Jailer-Recovery_1
+  - first:
+      213: -2512534792224621684
+    second: Jailer-Recovery_2
+  - first:
+      213: -7976947789667935471
+    second: Jailer-Recovery_3
+  - first:
+      213: 4593916495988546543
+    second: Jailer-Recovery_4
+  - first:
+      213: 2854327230482979605
+    second: Jailer-Recovery_5
+  - first:
+      213: 3869022962943947291
+    second: Jailer-Recovery_6
+  - first:
+      213: 4966041993087452059
+    second: Jailer-Recovery_7
+  - first:
+      213: 3512804793451882077
+    second: Jailer-Recovery_8
+  - first:
+      213: -5206203124122447418
+    second: Jailer-Recovery_9
+  - first:
+      213: 9118249003696509929
+    second: Jailer-Recovery_10
+  - first:
+      213: -2161874232035008326
+    second: Jailer-Recovery_11
+  - first:
+      213: -7654990462053229603
+    second: Jailer-Recovery_12
+  - first:
+      213: -3204637770771924605
+    second: Jailer-Recovery_13
+  - first:
+      213: 6242077951913337625
+    second: Jailer-Recovery_14
+  - first:
+      213: -4609496753151279659
+    second: Jailer-Recovery_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jailer-Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 0
+        width: 1086
+        height: 981
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b588a8a49d8b450800000000000000
+      internalID: 6104868209075706655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 933
+        width: 194
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c18b448a2ac4310800000000000000
+      internalID: 1390665228541762667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 946
+        width: 170
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b34af1beea12dd0800000000000000
+      internalID: -2512534792224621684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 702
+        width: 59
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b510dbf303c4190800000000000000
+      internalID: -7976947789667935471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 413
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb5437a6bed0cf30800000000000000
+      internalID: 4593916495988546543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 414
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b99a54e7b9c9720800000000000000
+      internalID: 2854327230482979605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 596
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b127a16c2e781b530800000000000000
+      internalID: 3869022962943947291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 593
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9386a9a1eceae440800000000000000
+      internalID: 4966041993087452059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 390
+        width: 180
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d562df6195dffb030800000000000000
+      internalID: 3512804793451882077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 355
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1172e97d9dfb7b0800000000000000
+      internalID: -5206203124122447418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 310
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3d3e688278a8e70800000000000000
+      internalID: 9118249003696509929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0ab7e07da7ff1e0800000000000000
+      internalID: -2161874232035008326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 0
+        width: 55
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb505e8bb204c590800000000000000
+      internalID: -7654990462053229603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 1
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389f6572de6d683d0800000000000000
+      internalID: -3204637770771924605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913a71843d050a650800000000000000
+      internalID: 6242077951913337625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jailer-Recovery_15
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 0
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddf91b0027c700c0800000000000000
+      internalID: -4609496753151279659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Jailer-Recovery_0: 6104868209075706655
+      Jailer-Recovery_1: 1390665228541762667
+      Jailer-Recovery_10: 9118249003696509929
+      Jailer-Recovery_11: -2161874232035008326
+      Jailer-Recovery_12: -7654990462053229603
+      Jailer-Recovery_13: -3204637770771924605
+      Jailer-Recovery_14: 6242077951913337625
+      Jailer-Recovery_15: -4609496753151279659
+      Jailer-Recovery_2: -2512534792224621684
+      Jailer-Recovery_3: -7976947789667935471
+      Jailer-Recovery_4: 4593916495988546543
+      Jailer-Recovery_5: 2854327230482979605
+      Jailer-Recovery_6: 3869022962943947291
+      Jailer-Recovery_7: 4966041993087452059
+      Jailer-Recovery_8: 3512804793451882077
+      Jailer-Recovery_9: -5206203124122447418
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

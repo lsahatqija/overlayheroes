@@ -1,0 +1,2184 @@
+fileFormatVersion: 2
+guid: 7679166da3e4f32429096c738b567cf8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1554650709892831339
+    second: Cleric-Idle_0
+  - first:
+      213: 6745927484473453911
+    second: Cleric-Idle_1
+  - first:
+      213: 5125344232927252096
+    second: Cleric-Idle_2
+  - first:
+      213: 854379743367158117
+    second: Cleric-Idle_3
+  - first:
+      213: -160232536894169369
+    second: Cleric-Idle_4
+  - first:
+      213: 9043330231230465037
+    second: Cleric-Idle_5
+  - first:
+      213: 2847142387910960395
+    second: Cleric-Idle_6
+  - first:
+      213: 9200436116923792329
+    second: Cleric-Idle_7
+  - first:
+      213: -5116698244110862037
+    second: Cleric-Idle_8
+  - first:
+      213: -6923935220791126653
+    second: Cleric-Idle_9
+  - first:
+      213: -4791034019355201868
+    second: Cleric-Idle_10
+  - first:
+      213: 6273619932007277907
+    second: Cleric-Idle_11
+  - first:
+      213: -5250778177980616949
+    second: Cleric-Idle_12
+  - first:
+      213: -6764122732675558294
+    second: Cleric-Idle_13
+  - first:
+      213: 3560416982935287404
+    second: Cleric-Idle_14
+  - first:
+      213: -4432729101463361130
+    second: Cleric-Idle_15
+  - first:
+      213: 5913907234529391766
+    second: Cleric-Idle_16
+  - first:
+      213: -6515155993440036907
+    second: Cleric-Idle_17
+  - first:
+      213: -584549348355836744
+    second: Cleric-Idle_18
+  - first:
+      213: -7500480924241724573
+    second: Cleric-Idle_19
+  - first:
+      213: -7081680894954757211
+    second: Cleric-Idle_20
+  - first:
+      213: -1736450792305145351
+    second: Cleric-Idle_21
+  - first:
+      213: 8276161632416509987
+    second: Cleric-Idle_22
+  - first:
+      213: -5088161447364291845
+    second: Cleric-Idle_23
+  - first:
+      213: -4733265464062138932
+    second: Cleric-Idle_24
+  - first:
+      213: 2565679185060166353
+    second: Cleric-Idle_25
+  - first:
+      213: -387121079428801542
+    second: Cleric-Idle_26
+  - first:
+      213: -1280836945903288937
+    second: Cleric-Idle_27
+  - first:
+      213: 1780996226527467341
+    second: Cleric-Idle_28
+  - first:
+      213: -3181837851058830043
+    second: Cleric-Idle_29
+  - first:
+      213: 7222206821951573719
+    second: Cleric-Idle_30
+  - first:
+      213: 1745067509177067461
+    second: Cleric-Idle_31
+  - first:
+      213: 4956571690675821800
+    second: Cleric-Idle_32
+  - first:
+      213: -4260649803776577315
+    second: Cleric-Idle_33
+  - first:
+      213: 7539812911597267433
+    second: Cleric-Idle_34
+  - first:
+      213: -3051822866149558424
+    second: Cleric-Idle_35
+  - first:
+      213: 3627139710508778232
+    second: Cleric-Idle_36
+  - first:
+      213: -2565497945629008486
+    second: Cleric-Idle_37
+  - first:
+      213: 4028371084429052965
+    second: Cleric-Idle_38
+  - first:
+      213: -8613279169918891114
+    second: Cleric-Idle_39
+  - first:
+      213: 6629840160614179800
+    second: Cleric-Idle_40
+  - first:
+      213: -2260531160409874490
+    second: Cleric-Idle_41
+  - first:
+      213: -7581027884573303934
+    second: Cleric-Idle_42
+  - first:
+      213: 6158848385373967869
+    second: Cleric-Idle_43
+  - first:
+      213: -5858052450721442250
+    second: Cleric-Idle_44
+  - first:
+      213: -6487858711183272513
+    second: Cleric-Idle_45
+  - first:
+      213: -6227768988644699129
+    second: Cleric-Idle_46
+  - first:
+      213: -1109013074555488736
+    second: Cleric-Idle_47
+  - first:
+      213: -5628530432537725808
+    second: Cleric-Idle_48
+  - first:
+      213: 9144924080988493278
+    second: Cleric-Idle_49
+  - first:
+      213: 7152698622953343612
+    second: Cleric-Idle_50
+  - first:
+      213: -3533639489552520933
+    second: Cleric-Idle_51
+  - first:
+      213: 3316058459434010719
+    second: Cleric-Idle_52
+  - first:
+      213: -5677010728458809369
+    second: Cleric-Idle_53
+  - first:
+      213: -7533182886919101217
+    second: Cleric-Idle_54
+  - first:
+      213: -5478024488750820637
+    second: Cleric-Idle_55
+  - first:
+      213: -4594110024046634690
+    second: Cleric-Idle_56
+  - first:
+      213: 8422559698988656117
+    second: Cleric-Idle_57
+  - first:
+      213: -853146185013445898
+    second: Cleric-Idle_58
+  - first:
+      213: 2146565584134797517
+    second: Cleric-Idle_59
+  - first:
+      213: -4662597006561521203
+    second: Cleric-Idle_60
+  - first:
+      213: 8702248329377783046
+    second: Cleric-Idle_61
+  - first:
+      213: 6412516111275648740
+    second: Cleric-Idle_62
+  - first:
+      213: -7677219084015358988
+    second: Cleric-Idle_63
+  - first:
+      213: 4646671863344143336
+    second: Cleric-Idle_64
+  - first:
+      213: -2207548348286216594
+    second: Cleric-Idle_65
+  - first:
+      213: 3964288437489902766
+    second: Cleric-Idle_66
+  - first:
+      213: 6004713369355743271
+    second: Cleric-Idle_67
+  - first:
+      213: -5518750224072930399
+    second: Cleric-Idle_68
+  - first:
+      213: 5494687029889758859
+    second: Cleric-Idle_69
+  - first:
+      213: 314507511429466649
+    second: Cleric-Idle_70
+  - first:
+      213: 7492939926158290945
+    second: Cleric-Idle_71
+  - first:
+      213: 6532554428105863286
+    second: Cleric-Idle_72
+  - first:
+      213: 8085426203707584440
+    second: Cleric-Idle_73
+  - first:
+      213: -3817070902333712751
+    second: Cleric-Idle_74
+  - first:
+      213: -8110154702375598431
+    second: Cleric-Idle_75
+  - first:
+      213: 4345239854344710487
+    second: Cleric-Idle_76
+  - first:
+      213: -7610139926488815445
+    second: Cleric-Idle_77
+  - first:
+      213: -5849144381309217875
+    second: Cleric-Idle_78
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cleric-Idle_0
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 638
+        width: 54
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597670f8a65cc6ae0800000000000000
+      internalID: -1554650709892831339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_1
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 690
+        width: 59
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75da5904e495e9d50800000000000000
+      internalID: 6745927484473453911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_2
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 586
+        width: 84
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ec933bc61e02740800000000000000
+      internalID: 5125344232927252096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_3
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 715
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56950b299dd5bdb00800000000000000
+      internalID: 854379743367158117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 845
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ee96fc4b5db6cdf0800000000000000
+      internalID: -160232536894169369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 651
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d040b038eec508d70800000000000000
+      internalID: 9043330231230465037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_6
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 0
+        width: 737
+        height: 878
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05e360cae4138720800000000000000
+      internalID: 2847142387910960395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_7
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 800
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbbaeff6e38eaf70800000000000000
+      internalID: 9200436116923792329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_8
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 800
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2938e07e06ddf8b0800000000000000
+      internalID: -5116698244110862037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_9
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 655
+        width: 91
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385ddece99d39ef90800000000000000
+      internalID: -6923935220791126653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_10
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 770
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be658181f3d28db0800000000000000
+      internalID: -4791034019355201868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_11
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 769
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355aa1fc610601750800000000000000
+      internalID: 6273619932007277907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_12
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 780
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fa713211d7127b0800000000000000
+      internalID: -5250778177980616949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_13
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 649
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a649ab566320122a0800000000000000
+      internalID: -6764122732675558294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_14
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 593
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c663020d164296130800000000000000
+      internalID: 3560416982935287404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_15
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 573
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6996db92e58cb72c0800000000000000
+      internalID: -4432729101463361130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_16
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 452
+        width: 45
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694bcbceb4b621250800000000000000
+      internalID: 5913907234529391766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_17
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 573
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7dfba84248595a0800000000000000
+      internalID: -6515155993440036907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_18
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 538
+        width: 15
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b47099f67343e7f0800000000000000
+      internalID: -584549348355836744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_19
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 561
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b7af1b650f8e790800000000000000
+      internalID: -7500480924241724573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_20
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 502
+        width: 47
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a32d831fb0d8bd90800000000000000
+      internalID: -7081680894954757211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_21
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 544
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9c4ba5433e6e7e0800000000000000
+      internalID: -1736450792305145351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_22
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 530
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32037ebd725dad270800000000000000
+      internalID: 8276161632416509987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_23
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 442
+        width: 46
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf293023f183369b0800000000000000
+      internalID: -5088161447364291845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_24
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 503
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5a3fa6320105eb0800000000000000
+      internalID: -4733265464062138932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_25
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 392
+        width: 46
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1daff1110af1b9320800000000000000
+      internalID: 2565679185060166353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_26
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 369
+        width: 41
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb9497ed6ba0aaf0800000000000000
+      internalID: -387121079428801542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_27
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 421
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dfc38759d893ee0800000000000000
+      internalID: -1280836945903288937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_28
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 385
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d471b74c1ae57b810800000000000000
+      internalID: 1780996226527467341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_29
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 381
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5250fb22557d7d3d0800000000000000
+      internalID: -3181837851058830043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_30
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 438
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de83d4f6de6a3460800000000000000
+      internalID: 7222206821951573719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_31
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 431
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7239167a9b73810800000000000000
+      internalID: 1745067509177067461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_32
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 420
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec5d7e01b749c440800000000000000
+      internalID: 4956571690675821800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_33
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 392
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd03f8dc3912fd4c0800000000000000
+      internalID: -4260649803776577315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_34
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 430
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9a8ac35ebc2a860800000000000000
+      internalID: 7539812911597267433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_35
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 390
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867bdb1c54fb5a5d0800000000000000
+      internalID: -3051822866149558424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_36
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 429
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2c69b6950365230800000000000000
+      internalID: 3627139710508778232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_37
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 354
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dd9c60635856cd0800000000000000
+      internalID: -2565497945629008486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_38
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 367
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c49d67826a7e730800000000000000
+      internalID: 4028371084429052965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_39
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 368
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b86b5ea3c777880800000000000000
+      internalID: -8613279169918891114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_40
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 368
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3e60bef7ce10c50800000000000000
+      internalID: 6629840160614179800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_41
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 321
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf511ce2eaf0a0e0800000000000000
+      internalID: -2260531160409874490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_42
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 324
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b5da31e47cac690800000000000000
+      internalID: -7581027884573303934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_43
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 343
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df514bbb9ff987550800000000000000
+      internalID: 6158848385373967869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_44
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 288
+        width: 38
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6365427555404bea0800000000000000
+      internalID: -5858052450721442250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_45
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 324
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb55ff650ee76f5a0800000000000000
+      internalID: -6487858711183272513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_46
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 312
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70493a8d9158299a0800000000000000
+      internalID: -6227768988644699129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_47
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 328
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0263bd70c7efb90f0800000000000000
+      internalID: -1109013074555488736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_48
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 347
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094fc11946173e1b0800000000000000
+      internalID: -5628530432537725808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_49
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 0
+        width: 80
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed51c31fffb49ee70800000000000000
+      internalID: 9144924080988493278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_50
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 278
+        width: 6
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a4f8e308d734360800000000000000
+      internalID: 7152698622953343612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_51
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 273
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19ede43b9df5fec0800000000000000
+      internalID: -3533639489552520933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_52
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 287
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f584ef08991050e20800000000000000
+      internalID: 3316058459434010719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_53
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 298
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef812012d43731b0800000000000000
+      internalID: -5677010728458809369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_54
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 265
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4a22da312c47790800000000000000
+      internalID: -7533182886919101217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_55
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 242
+        width: 51
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2dd1550c52af3b0800000000000000
+      internalID: -5478024488750820637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_56
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 265
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3993a516417e30c0800000000000000
+      internalID: -4594110024046634690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_57
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 168
+        width: 88
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f56dbdeb61f2e470800000000000000
+      internalID: 8422559698988656117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_58
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 240
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa3bcc90140924f0800000000000000
+      internalID: -853146185013445898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_59
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 244
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8fe6996022acd10800000000000000
+      internalID: 2146565584134797517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_60
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 207
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1d91dd9b02b4fb0800000000000000
+      internalID: -4662597006561521203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_61
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 213
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d9cc3cfb894c870800000000000000
+      internalID: 8702248329377783046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_62
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 201
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6ed01ad65ddf850800000000000000
+      internalID: 6412516111275648740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_63
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 185
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb2a623be9057590800000000000000
+      internalID: -7677219084015358988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_64
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 139
+        width: 30
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb1e6ac07b4c7040800000000000000
+      internalID: 4646671863344143336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_65
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 163
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6656eb29763d51e0800000000000000
+      internalID: -2207548348286216594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_66
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 161
+        width: 49
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea426c7845bf30730800000000000000
+      internalID: 3964288437489902766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_67
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 140
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720fc7ebef6055350800000000000000
+      internalID: 6004713369355743271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_68
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 132
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab860a29e57963b0800000000000000
+      internalID: -5518750224072930399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_69
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 86
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b867688ddbc014c40800000000000000
+      internalID: 5494687029889758859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_70
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 81
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a02f15aea5d5400800000000000000
+      internalID: 314507511429466649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_71
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 66
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100b10ed9254cf760800000000000000
+      internalID: 7492939926158290945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_72
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 59
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670b72334ab48aa50800000000000000
+      internalID: 6532554428105863286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_73
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 73
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf20a93b44353070800000000000000
+      internalID: 8085426203707584440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_74
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 72
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1965befec3a070bc0800000000000000
+      internalID: -3817070902333712751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_75
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 55
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a640738441f27f80800000000000000
+      internalID: -8110154702375598431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_76
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 44
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759261e10a46d4c30800000000000000
+      internalID: 4345239854344710487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_77
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 5
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8ed9e9e0a536690800000000000000
+      internalID: -7610139926488815445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleric-Idle_78
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 4
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da39710ec2aa3dea0800000000000000
+      internalID: -5849144381309217875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cleric-Idle_0: -1554650709892831339
+      Cleric-Idle_1: 6745927484473453911
+      Cleric-Idle_10: -4791034019355201868
+      Cleric-Idle_11: 6273619932007277907
+      Cleric-Idle_12: -5250778177980616949
+      Cleric-Idle_13: -6764122732675558294
+      Cleric-Idle_14: 3560416982935287404
+      Cleric-Idle_15: -4432729101463361130
+      Cleric-Idle_16: 5913907234529391766
+      Cleric-Idle_17: -6515155993440036907
+      Cleric-Idle_18: -584549348355836744
+      Cleric-Idle_19: -7500480924241724573
+      Cleric-Idle_2: 5125344232927252096
+      Cleric-Idle_20: -7081680894954757211
+      Cleric-Idle_21: -1736450792305145351
+      Cleric-Idle_22: 8276161632416509987
+      Cleric-Idle_23: -5088161447364291845
+      Cleric-Idle_24: -4733265464062138932
+      Cleric-Idle_25: 2565679185060166353
+      Cleric-Idle_26: -387121079428801542
+      Cleric-Idle_27: -1280836945903288937
+      Cleric-Idle_28: 1780996226527467341
+      Cleric-Idle_29: -3181837851058830043
+      Cleric-Idle_3: 854379743367158117
+      Cleric-Idle_30: 7222206821951573719
+      Cleric-Idle_31: 1745067509177067461
+      Cleric-Idle_32: 4956571690675821800
+      Cleric-Idle_33: -4260649803776577315
+      Cleric-Idle_34: 7539812911597267433
+      Cleric-Idle_35: -3051822866149558424
+      Cleric-Idle_36: 3627139710508778232
+      Cleric-Idle_37: -2565497945629008486
+      Cleric-Idle_38: 4028371084429052965
+      Cleric-Idle_39: -8613279169918891114
+      Cleric-Idle_4: -160232536894169369
+      Cleric-Idle_40: 6629840160614179800
+      Cleric-Idle_41: -2260531160409874490
+      Cleric-Idle_42: -7581027884573303934
+      Cleric-Idle_43: 6158848385373967869
+      Cleric-Idle_44: -5858052450721442250
+      Cleric-Idle_45: -6487858711183272513
+      Cleric-Idle_46: -6227768988644699129
+      Cleric-Idle_47: -1109013074555488736
+      Cleric-Idle_48: -5628530432537725808
+      Cleric-Idle_49: 9144924080988493278
+      Cleric-Idle_5: 9043330231230465037
+      Cleric-Idle_50: 7152698622953343612
+      Cleric-Idle_51: -3533639489552520933
+      Cleric-Idle_52: 3316058459434010719
+      Cleric-Idle_53: -5677010728458809369
+      Cleric-Idle_54: -7533182886919101217
+      Cleric-Idle_55: -5478024488750820637
+      Cleric-Idle_56: -4594110024046634690
+      Cleric-Idle_57: 8422559698988656117
+      Cleric-Idle_58: -853146185013445898
+      Cleric-Idle_59: 2146565584134797517
+      Cleric-Idle_6: 2847142387910960395
+      Cleric-Idle_60: -4662597006561521203
+      Cleric-Idle_61: 8702248329377783046
+      Cleric-Idle_62: 6412516111275648740
+      Cleric-Idle_63: -7677219084015358988
+      Cleric-Idle_64: 4646671863344143336
+      Cleric-Idle_65: -2207548348286216594
+      Cleric-Idle_66: 3964288437489902766
+      Cleric-Idle_67: 6004713369355743271
+      Cleric-Idle_68: -5518750224072930399
+      Cleric-Idle_69: 5494687029889758859
+      Cleric-Idle_7: 9200436116923792329
+      Cleric-Idle_70: 314507511429466649
+      Cleric-Idle_71: 7492939926158290945
+      Cleric-Idle_72: 6532554428105863286
+      Cleric-Idle_73: 8085426203707584440
+      Cleric-Idle_74: -3817070902333712751
+      Cleric-Idle_75: -8110154702375598431
+      Cleric-Idle_76: 4345239854344710487
+      Cleric-Idle_77: -7610139926488815445
+      Cleric-Idle_78: -5849144381309217875
+      Cleric-Idle_8: -5116698244110862037
+      Cleric-Idle_9: -6923935220791126653
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

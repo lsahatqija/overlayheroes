@@ -11,6 +11,7 @@ namespace OverlayHeroes.Runtime
     {
         internal const int CurrentVersion = 1;
         public int version;
+        public string dialogueRunId;
         public CampaignSaveDto progression;
         public HeroSave[] heroes;
         public string essence;

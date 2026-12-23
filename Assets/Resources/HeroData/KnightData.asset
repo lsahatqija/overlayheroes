@@ -73,18 +73,3 @@ MonoBehaviour:
   heroPortrait: {fileID: 21300000, guid: 27e4854fd35e2f540b13df27384d5943, type: 3}
   detailArt: {fileID: 21300000, guid: 68185701b5093344880262c3dd244b7d, type: 3}
   heroCard: {fileID: 21300000, guid: 68185701b5093344880262c3dd244b7d, type: 3}
-  spawnQuip:
-  - Steel and sun, I march
-  levelupQuip:
-  - The sun burns brighter!
-  - Steel grows ever sharper
-  - No wall can stand against me
-  - Strength answers duty
-  killQuip:
-  - Fall before the eclipse!
-  - For the sun!
-  - Shattered!
-  - Your darkness ends here
-  - The dawn devours you
-  deathQuip:
-  - "The dawn\u2026 fades\u2026"

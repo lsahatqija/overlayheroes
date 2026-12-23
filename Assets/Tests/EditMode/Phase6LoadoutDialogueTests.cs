@@ -118,6 +118,25 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(DialogueCoordinator<string>.Select(new[] { "no", "yes" }, value => value == "yes", .1f), Is.EqualTo("yes"));
         }
 
+        [Test]
+        public void DialogueMarksConversationOnlyWhenItsFirstLineBecomesCurrent()
+        {
+            var coordinator = new DialogueCoordinator<string>(_ => { });
+            var lines = new[] { Line("dialogue.test.first"), Line("dialogue.test.second") };
+            int conversationsShown = 0;
+
+            coordinator.Enqueue(Line("dialogue.test.blocking"));
+            coordinator.EnqueueRange(lines, () => conversationsShown++);
+            Assert.That(conversationsShown, Is.Zero);
+            coordinator.Skip();
+            Assert.That(conversationsShown, Is.Zero);
+
+            coordinator.EnqueueRange(lines, () => conversationsShown++);
+            Assert.That(conversationsShown, Is.EqualTo(1));
+            coordinator.Advance();
+            Assert.That(conversationsShown, Is.EqualTo(1));
+        }
+
         static EffectDefinition Effect(string id, float amount) => new EffectDefinition(id,
             "tarot.test.name", EffectActivation.Passive, new[] { Modifier(id, amount) });
 

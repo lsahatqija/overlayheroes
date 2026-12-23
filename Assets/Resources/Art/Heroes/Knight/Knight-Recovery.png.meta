@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 1914049b02057744dbc14e025db54bc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6927601353432803901
+    second: Knight-Recovery_0
+  - first:
+      213: -8252451817312815286
+    second: Knight-Recovery_1
+  - first:
+      213: 4646549060459655891
+    second: Knight-Recovery_2
+  - first:
+      213: 6530388668093522481
+    second: Knight-Recovery_3
+  - first:
+      213: -2735795355286485698
+    second: Knight-Recovery_4
+  - first:
+      213: 2021337093129529450
+    second: Knight-Recovery_5
+  - first:
+      213: 8204968353302701279
+    second: Knight-Recovery_6
+  - first:
+      213: -3406460315555629981
+    second: Knight-Recovery_7
+  - first:
+      213: -7945891907853077812
+    second: Knight-Recovery_8
+  - first:
+      213: -1200922390145677920
+    second: Knight-Recovery_9
+  - first:
+      213: 6193185054227613090
+    second: Knight-Recovery_10
+  - first:
+      213: -7228329823991816929
+    second: Knight-Recovery_11
+  - first:
+      213: -1826955748100424420
+    second: Knight-Recovery_12
+  - first:
+      213: 8542466830015091312
+    second: Knight-Recovery_13
+  - first:
+      213: -5995758829569816326
+    second: Knight-Recovery_14
+  - first:
+      213: -4509638053236826965
+    second: Knight-Recovery_15
+  - first:
+      213: 6724924974265409221
+    second: Knight-Recovery_16
+  - first:
+      213: 5361355480453426870
+    second: Knight-Recovery_17
+  - first:
+      213: 3687055354713730557
+    second: Knight-Recovery_18
+  - first:
+      213: -3804602105066177972
+    second: Knight-Recovery_19
+  - first:
+      213: 2031581425976356773
+    second: Knight-Recovery_20
+  - first:
+      213: -7070346106190987032
+    second: Knight-Recovery_21
+  - first:
+      213: -1374156648288783997
+    second: Knight-Recovery_22
+  - first:
+      213: -8266705388020888396
+    second: Knight-Recovery_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Knight-Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1175
+        height: 1217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3aa0e81ab8c32060800000000000000
+      internalID: 6927601353432803901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 465
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47fa07abc6697d80800000000000000
+      internalID: -8252451817312815286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 290
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d27f1480cbdb7040800000000000000
+      internalID: 4646549060459655891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 290
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13263f6e4e990aa50800000000000000
+      internalID: 6530388668093522481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 63
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e354cf58e90880ad0800000000000000
+      internalID: -2735795355286485698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a686e4f606b3d0c10800000000000000
+      internalID: 2021337093129529450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 47
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4edebde37edd170800000000000000
+      internalID: 8204968353302701279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 49
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36477d52462d9b0d0800000000000000
+      internalID: -3406460315555629981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 63
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc234c0b8658ab190800000000000000
+      internalID: -7945891907853077812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 55
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5cd8ce277755fe0800000000000000
+      internalID: -1200922390145677920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 45
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5ce717efc92f550800000000000000
+      internalID: 6193185054227613090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 52
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d1b998250dfab90800000000000000
+      internalID: -7228329823991816929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 47
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dbd1e3d6955a6e0800000000000000
+      internalID: -1826955748100424420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 51
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0725b9c6250fc8670800000000000000
+      internalID: 8542466830015091312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 29
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af844948c19cacca0800000000000000
+      internalID: -5995758829569816326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_15
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 31
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac1c3b651c8a61c0800000000000000
+      internalID: -4509638053236826965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_16
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 31
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce1e3842abb35d50800000000000000
+      internalID: 6724924974265409221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_17
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 47
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be250f576c576a40800000000000000
+      internalID: 5361355480453426870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_18
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 29
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfde9ec6f4d0b2330800000000000000
+      internalID: 3687055354713730557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_19
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 29
+        width: 41
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ab3d70b86533bc0800000000000000
+      internalID: -3804602105066177972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_20
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 35
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af2a9b0b80a13c10800000000000000
+      internalID: 2031581425976356773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_21
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 33
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e08b6d3da511ed90800000000000000
+      internalID: -7070346106190987032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_22
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 29
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38171091fc30eece0800000000000000
+      internalID: -1374156648288783997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Knight-Recovery_23
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 15
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc053c9f33c64d80800000000000000
+      internalID: -8266705388020888396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Knight-Recovery_0: 6927601353432803901
+      Knight-Recovery_1: -8252451817312815286
+      Knight-Recovery_10: 6193185054227613090
+      Knight-Recovery_11: -7228329823991816929
+      Knight-Recovery_12: -1826955748100424420
+      Knight-Recovery_13: 8542466830015091312
+      Knight-Recovery_14: -5995758829569816326
+      Knight-Recovery_15: -4509638053236826965
+      Knight-Recovery_16: 6724924974265409221
+      Knight-Recovery_17: 5361355480453426870
+      Knight-Recovery_18: 3687055354713730557
+      Knight-Recovery_19: -3804602105066177972
+      Knight-Recovery_2: 4646549060459655891
+      Knight-Recovery_20: 2031581425976356773
+      Knight-Recovery_21: -7070346106190987032
+      Knight-Recovery_22: -1374156648288783997
+      Knight-Recovery_23: -8266705388020888396
+      Knight-Recovery_3: 6530388668093522481
+      Knight-Recovery_4: -2735795355286485698
+      Knight-Recovery_5: 2021337093129529450
+      Knight-Recovery_6: 8204968353302701279
+      Knight-Recovery_7: -3406460315555629981
+      Knight-Recovery_8: -7945891907853077812
+      Knight-Recovery_9: -1200922390145677920
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

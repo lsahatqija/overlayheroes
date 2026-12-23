@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 72b53b3d4e9b00040bf1620ac6dc0917
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3624318698279476169
+    second: PestilentCroaker-Recovery_0
+  - first:
+      213: 7848599682750404019
+    second: PestilentCroaker-Recovery_1
+  - first:
+      213: -3724634590470447246
+    second: PestilentCroaker-Recovery_2
+  - first:
+      213: 1385106174257034933
+    second: PestilentCroaker-Recovery_3
+  - first:
+      213: -2948247175857538887
+    second: PestilentCroaker-Recovery_4
+  - first:
+      213: 1902648353307198399
+    second: PestilentCroaker-Recovery_5
+  - first:
+      213: -8653518348665272480
+    second: PestilentCroaker-Recovery_6
+  - first:
+      213: 2483662021843912219
+    second: PestilentCroaker-Recovery_7
+  - first:
+      213: 568325064958004910
+    second: PestilentCroaker-Recovery_8
+  - first:
+      213: 3070769301578713325
+    second: PestilentCroaker-Recovery_9
+  - first:
+      213: -8584068823946421169
+    second: PestilentCroaker-Recovery_10
+  - first:
+      213: 3585545374032109805
+    second: PestilentCroaker-Recovery_11
+  - first:
+      213: 9007697452665402293
+    second: PestilentCroaker-Recovery_12
+  - first:
+      213: 5917438196757126435
+    second: PestilentCroaker-Recovery_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 0
+        width: 1130
+        height: 1075
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb11c357aa2c4230800000000000000
+      internalID: 3624318698279476169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 715
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5d49ae3d3dbec60800000000000000
+      internalID: 7848599682750404019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 702
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f50ece2907f4cc0800000000000000
+      internalID: -3724634590470447246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 686
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b67ac41ab2e83310800000000000000
+      internalID: 1385106174257034933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 686
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b876f460d8b517d0800000000000000
+      internalID: -2948247175857538887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 685
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb38b5fb890976a10800000000000000
+      internalID: 1902648353307198399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 679
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0674b7209e688e780800000000000000
+      internalID: -8653518348665272480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 668
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16822a237db77220800000000000000
+      internalID: 2483662021843912219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 631
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaec5cda2a813e700800000000000000
+      internalID: 568325064958004910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 637
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de806cff8609d9a20800000000000000
+      internalID: 3070769301578713325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 634
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c1b2d82e24fd880800000000000000
+      internalID: -8584068823946421169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 635
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0aa39458a62c130800000000000000
+      internalID: 3585545374032109805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 622
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3ff4ebb15c10d70800000000000000
+      internalID: 9007697452665402293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 625
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d590220b6fe1250800000000000000
+      internalID: 5917438196757126435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PestilentCroaker-Recovery_0: 3624318698279476169
+      PestilentCroaker-Recovery_1: 7848599682750404019
+      PestilentCroaker-Recovery_10: -8584068823946421169
+      PestilentCroaker-Recovery_11: 3585545374032109805
+      PestilentCroaker-Recovery_12: 9007697452665402293
+      PestilentCroaker-Recovery_13: 5917438196757126435
+      PestilentCroaker-Recovery_2: -3724634590470447246
+      PestilentCroaker-Recovery_3: 1385106174257034933
+      PestilentCroaker-Recovery_4: -2948247175857538887
+      PestilentCroaker-Recovery_5: 1902648353307198399
+      PestilentCroaker-Recovery_6: -8653518348665272480
+      PestilentCroaker-Recovery_7: 2483662021843912219
+      PestilentCroaker-Recovery_8: 568325064958004910
+      PestilentCroaker-Recovery_9: 3070769301578713325
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

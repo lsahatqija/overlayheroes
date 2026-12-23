@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 350ef7d461c0486458fefdd2d0e8e2b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5312210105150545308
+    second: jettelly_muzzle_flash_4x4x_01_0
+  - first:
+      213: 3227783350208041265
+    second: jettelly_muzzle_flash_4x4x_01_1
+  - first:
+      213: 1769420762483450561
+    second: jettelly_muzzle_flash_4x4x_01_2
+  - first:
+      213: -1118530188433890863
+    second: jettelly_muzzle_flash_4x4x_01_3
+  - first:
+      213: 3423990499511004116
+    second: jettelly_muzzle_flash_4x4x_01_4
+  - first:
+      213: -386967859884265196
+    second: jettelly_muzzle_flash_4x4x_01_5
+  - first:
+      213: 2548113036201244387
+    second: jettelly_muzzle_flash_4x4x_01_6
+  - first:
+      213: 1601994435964226697
+    second: jettelly_muzzle_flash_4x4x_01_7
+  - first:
+      213: 2002797845876883615
+    second: jettelly_muzzle_flash_4x4x_01_8
+  - first:
+      213: 9140348401263596940
+    second: jettelly_muzzle_flash_4x4x_01_9
+  - first:
+      213: -4724122540158329839
+    second: jettelly_muzzle_flash_4x4x_01_10
+  - first:
+      213: 1740951985072491331
+    second: jettelly_muzzle_flash_4x4x_01_11
+  - first:
+      213: 6299673217353941052
+    second: jettelly_muzzle_flash_4x4x_01_12
+  - first:
+      213: 2172339068611512940
+    second: jettelly_muzzle_flash_4x4x_01_13
+  - first:
+      213: 7635362150626029539
+    second: jettelly_muzzle_flash_4x4x_01_14
+  - first:
+      213: -1274393892282956279
+    second: jettelly_muzzle_flash_4x4x_01_15
+  - first:
+      213: 5761655657491901290
+    second: jettelly_muzzle_flash_4x4x_01_16
+  - first:
+      213: 2586050906222663539
+    second: jettelly_muzzle_flash_4x4x_01_17
+  - first:
+      213: 5887761030055789197
+    second: jettelly_muzzle_flash_4x4x_01_18
+  - first:
+      213: -2128481121213037226
+    second: jettelly_muzzle_flash_4x4x_01_19
+  - first:
+      213: 4035332853827334387
+    second: jettelly_muzzle_flash_4x4x_01_20
+  - first:
+      213: -4524028564709823411
+    second: jettelly_muzzle_flash_4x4x_01_21
+  - first:
+      213: -6131376870983099741
+    second: jettelly_muzzle_flash_4x4x_01_22
+  - first:
+      213: -1392203761778773279
+    second: jettelly_muzzle_flash_4x4x_01_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1787
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 462e24efd0d3746b0800000000000000
+      internalID: -5312210105150545308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_1
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 1714
+        width: 129
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13112110bd36bcc20800000000000000
+      internalID: 3227783350208041265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_2
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 1684
+        width: 194
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2e6060fce3e8810800000000000000
+      internalID: 1769420762483450561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_3
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 1664
+        width: 227
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1e8d748be2a70f0800000000000000
+      internalID: -1118530188433890863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_4
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1138
+        width: 242
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db6aadd735748f20800000000000000
+      internalID: 3423990499511004116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_5
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1129
+        width: 239
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411fa1c18c631aaf0800000000000000
+      internalID: -386967859884265196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_6
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 1122
+        width: 236
+        height: 316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e631525e47bc5320800000000000000
+      internalID: 2548113036201244387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_7
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 1187
+        width: 232
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98cccc7a37d6b3610800000000000000
+      internalID: 1601994435964226697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_8
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1317
+        width: 56
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90c860970e5bcb10800000000000000
+      internalID: 2002797845876883615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_9
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1118
+        width: 57
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8550ac717a09de70800000000000000
+      internalID: 9140348401263596940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_10
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 839
+        width: 40
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c5276449b807eb0800000000000000
+      internalID: -4724122540158329839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_11
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 865
+        width: 19
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bc1414b9a192810800000000000000
+      internalID: 1740951985072491331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 675
+        width: 226
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c308c610a6fec6750800000000000000
+      internalID: 6299673217353941052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_13
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 808
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6aca449fd2b52e10800000000000000
+      internalID: 2172339068611512940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_14
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 745
+        width: 219
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efe68f0c6146f960800000000000000
+      internalID: 7635362150626029539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_15
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 750
+        width: 209
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9060c8ac181705ee0800000000000000
+      internalID: -1274393892282956279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_16
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 754
+        width: 197
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bacee3b4385ff40800000000000000
+      internalID: 5761655657491901290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_17
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 605
+        width: 41
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3779a74099f73e320800000000000000
+      internalID: 2586050906222663539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_18
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 685
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d820dde467785b150800000000000000
+      internalID: 5887761030055789197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_19
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 627
+        width: 20
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655c8fa82bd1672e0800000000000000
+      internalID: -2128481121213037226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_20
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 245
+        width: 181
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f077d6b9d1600830800000000000000
+      internalID: 4035332853827334387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_21
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 247
+        width: 157
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c20ce5dfb6731c0800000000000000
+      internalID: -4524028564709823411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_22
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 248
+        width: 125
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa9105a839f8eaa0800000000000000
+      internalID: -6131376870983099741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_muzzle_flash_4x4x_01_23
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 251
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b63c0e06edace0800000000000000
+      internalID: -1392203761778773279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_muzzle_flash_4x4x_01_0: -5312210105150545308
+      jettelly_muzzle_flash_4x4x_01_1: 3227783350208041265
+      jettelly_muzzle_flash_4x4x_01_10: -4724122540158329839
+      jettelly_muzzle_flash_4x4x_01_11: 1740951985072491331
+      jettelly_muzzle_flash_4x4x_01_12: 6299673217353941052
+      jettelly_muzzle_flash_4x4x_01_13: 2172339068611512940
+      jettelly_muzzle_flash_4x4x_01_14: 7635362150626029539
+      jettelly_muzzle_flash_4x4x_01_15: -1274393892282956279
+      jettelly_muzzle_flash_4x4x_01_16: 5761655657491901290
+      jettelly_muzzle_flash_4x4x_01_17: 2586050906222663539
+      jettelly_muzzle_flash_4x4x_01_18: 5887761030055789197
+      jettelly_muzzle_flash_4x4x_01_19: -2128481121213037226
+      jettelly_muzzle_flash_4x4x_01_2: 1769420762483450561
+      jettelly_muzzle_flash_4x4x_01_20: 4035332853827334387
+      jettelly_muzzle_flash_4x4x_01_21: -4524028564709823411
+      jettelly_muzzle_flash_4x4x_01_22: -6131376870983099741
+      jettelly_muzzle_flash_4x4x_01_23: -1392203761778773279
+      jettelly_muzzle_flash_4x4x_01_3: -1118530188433890863
+      jettelly_muzzle_flash_4x4x_01_4: 3423990499511004116
+      jettelly_muzzle_flash_4x4x_01_5: -386967859884265196
+      jettelly_muzzle_flash_4x4x_01_6: 2548113036201244387
+      jettelly_muzzle_flash_4x4x_01_7: 1601994435964226697
+      jettelly_muzzle_flash_4x4x_01_8: 2002797845876883615
+      jettelly_muzzle_flash_4x4x_01_9: 9140348401263596940
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

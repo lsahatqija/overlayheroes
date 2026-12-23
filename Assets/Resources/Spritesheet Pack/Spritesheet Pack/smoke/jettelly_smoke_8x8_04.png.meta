@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 866ccadf50b21c740afa99f304a09091
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3311080476377490373
+    second: jettelly_smoke_8x8_04_0
+  - first:
+      213: -9130381385520245686
+    second: jettelly_smoke_8x8_04_1
+  - first:
+      213: -4025653138426063704
+    second: jettelly_smoke_8x8_04_2
+  - first:
+      213: 8505305378905065676
+    second: jettelly_smoke_8x8_04_3
+  - first:
+      213: 4192202948150168462
+    second: jettelly_smoke_8x8_04_4
+  - first:
+      213: 4017326711089592495
+    second: jettelly_smoke_8x8_04_5
+  - first:
+      213: -6688122503119115821
+    second: jettelly_smoke_8x8_04_6
+  - first:
+      213: 1972346697274200043
+    second: jettelly_smoke_8x8_04_7
+  - first:
+      213: -7091272295374802239
+    second: jettelly_smoke_8x8_04_8
+  - first:
+      213: 4258392974623313611
+    second: jettelly_smoke_8x8_04_9
+  - first:
+      213: 5762804389334213539
+    second: jettelly_smoke_8x8_04_10
+  - first:
+      213: -4006220131603547073
+    second: jettelly_smoke_8x8_04_11
+  - first:
+      213: 4880883638527335466
+    second: jettelly_smoke_8x8_04_12
+  - first:
+      213: -8239340405719707762
+    second: jettelly_smoke_8x8_04_13
+  - first:
+      213: 2082393676490446862
+    second: jettelly_smoke_8x8_04_14
+  - first:
+      213: -3612814159274559286
+    second: jettelly_smoke_8x8_04_15
+  - first:
+      213: 6998542056354699363
+    second: jettelly_smoke_8x8_04_16
+  - first:
+      213: 3933664394893435304
+    second: jettelly_smoke_8x8_04_17
+  - first:
+      213: -8874900737442684799
+    second: jettelly_smoke_8x8_04_18
+  - first:
+      213: -4582067083529652910
+    second: jettelly_smoke_8x8_04_19
+  - first:
+      213: 6505842254834336254
+    second: jettelly_smoke_8x8_04_20
+  - first:
+      213: 8114697041663501456
+    second: jettelly_smoke_8x8_04_21
+  - first:
+      213: -637329328842238774
+    second: jettelly_smoke_8x8_04_22
+  - first:
+      213: 2389992918353985213
+    second: jettelly_smoke_8x8_04_23
+  - first:
+      213: 7730671596285093997
+    second: jettelly_smoke_8x8_04_24
+  - first:
+      213: 7658697982699982920
+    second: jettelly_smoke_8x8_04_25
+  - first:
+      213: -5754426316777230970
+    second: jettelly_smoke_8x8_04_26
+  - first:
+      213: -1956397145899565488
+    second: jettelly_smoke_8x8_04_27
+  - first:
+      213: -4821013131886250876
+    second: jettelly_smoke_8x8_04_28
+  - first:
+      213: 3360338414707725751
+    second: jettelly_smoke_8x8_04_29
+  - first:
+      213: -7320451630437421945
+    second: jettelly_smoke_8x8_04_30
+  - first:
+      213: -8020456844482199386
+    second: jettelly_smoke_8x8_04_31
+  - first:
+      213: 8082324867431607894
+    second: jettelly_smoke_8x8_04_32
+  - first:
+      213: -4932693757919371873
+    second: jettelly_smoke_8x8_04_33
+  - first:
+      213: -7145718455139955178
+    second: jettelly_smoke_8x8_04_34
+  - first:
+      213: 3645578585202723372
+    second: jettelly_smoke_8x8_04_35
+  - first:
+      213: -8418976719907970552
+    second: jettelly_smoke_8x8_04_36
+  - first:
+      213: 5891437305677714797
+    second: jettelly_smoke_8x8_04_37
+  - first:
+      213: -6666531449162870527
+    second: jettelly_smoke_8x8_04_38
+  - first:
+      213: 7500163501490427556
+    second: jettelly_smoke_8x8_04_39
+  - first:
+      213: -5295867688030973383
+    second: jettelly_smoke_8x8_04_40
+  - first:
+      213: 5485207091653955055
+    second: jettelly_smoke_8x8_04_41
+  - first:
+      213: 4204218591456001663
+    second: jettelly_smoke_8x8_04_42
+  - first:
+      213: -6524338405594505590
+    second: jettelly_smoke_8x8_04_43
+  - first:
+      213: -3713153631131013484
+    second: jettelly_smoke_8x8_04_44
+  - first:
+      213: -7815075003535979932
+    second: jettelly_smoke_8x8_04_45
+  - first:
+      213: 3964918015411526993
+    second: jettelly_smoke_8x8_04_46
+  - first:
+      213: 8545876522760629030
+    second: jettelly_smoke_8x8_04_47
+  - first:
+      213: 1058979055313781929
+    second: jettelly_smoke_8x8_04_48
+  - first:
+      213: 5633798788565477177
+    second: jettelly_smoke_8x8_04_49
+  - first:
+      213: 8291428242292514605
+    second: jettelly_smoke_8x8_04_50
+  - first:
+      213: 8952200495088228307
+    second: jettelly_smoke_8x8_04_51
+  - first:
+      213: 6285875843117290637
+    second: jettelly_smoke_8x8_04_52
+  - first:
+      213: -8953182959520949847
+    second: jettelly_smoke_8x8_04_53
+  - first:
+      213: -2226775459628236601
+    second: jettelly_smoke_8x8_04_54
+  - first:
+      213: -6488431769461633463
+    second: jettelly_smoke_8x8_04_55
+  - first:
+      213: 3920301357538607187
+    second: jettelly_smoke_8x8_04_56
+  - first:
+      213: -3833444261015241946
+    second: jettelly_smoke_8x8_04_57
+  - first:
+      213: -2526974224186780629
+    second: jettelly_smoke_8x8_04_58
+  - first:
+      213: -7869449109349533899
+    second: jettelly_smoke_8x8_04_59
+  - first:
+      213: 3457566773131934504
+    second: jettelly_smoke_8x8_04_60
+  - first:
+      213: -959521548476418862
+    second: jettelly_smoke_8x8_04_61
+  - first:
+      213: 2489230389689481499
+    second: jettelly_smoke_8x8_04_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_0
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 3588
+        width: 49
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cd9ce79ddac02d0800000000000000
+      internalID: -3311080476377490373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_1
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 3588
+        width: 70
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a441a34318e5a4180800000000000000
+      internalID: -9130381385520245686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_2
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 3588
+        width: 84
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a49d27acc10228c0800000000000000
+      internalID: -4025653138426063704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_3
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 3588
+        width: 98
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc80bd7dd2ae80670800000000000000
+      internalID: 8505305378905065676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_4
+      rect:
+        serializedVersion: 2
+        x: 2578
+        y: 3588
+        width: 113
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b06debe52bd2a30800000000000000
+      internalID: 4192202948150168462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_5
+      rect:
+        serializedVersion: 2
+        x: 3089
+        y: 3588
+        width: 129
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8fe29eb5960c730800000000000000
+      internalID: 4017326711089592495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_6
+      rect:
+        serializedVersion: 2
+        x: 3601
+        y: 3588
+        width: 145
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9e943c4040f23a0800000000000000
+      internalID: -6688122503119115821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_7
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 3076
+        width: 161
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef81f80fde2f5b10800000000000000
+      internalID: 1972346697274200043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_8
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 3076
+        width: 177
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2bd942b6db69d90800000000000000
+      internalID: -7091272295374802239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_9
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 3076
+        width: 192
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce017639d9d81b30800000000000000
+      internalID: 4258392974623313611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_10
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 3076
+        width: 207
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3e3583f0899ff40800000000000000
+      internalID: 5762804389334213539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_11
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 3076
+        width: 221
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c70c3240c0768c0800000000000000
+      internalID: -4006220131603547073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_12
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 3076
+        width: 235
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c10782fc16cb340800000000000000
+      internalID: 4880883638527335466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_13
+      rect:
+        serializedVersion: 2
+        x: 3087
+        y: 3076
+        width: 248
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fcd8d0e8bf7ad80800000000000000
+      internalID: -8239340405719707762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_14
+      rect:
+        serializedVersion: 2
+        x: 3599
+        y: 3076
+        width: 259
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e089bb9040626ec10800000000000000
+      internalID: 2082393676490446862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_15
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 2564
+        width: 271
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac830f4e9a4bcddc0800000000000000
+      internalID: -3612814159274559286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_16
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 2564
+        width: 281
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36857ae9be0df1160800000000000000
+      internalID: 6998542056354699363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_17
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 2564
+        width: 292
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1a93bfcee279630800000000000000
+      internalID: 3933664394893435304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_18
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 2564
+        width: 301
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18060efecc406d480800000000000000
+      internalID: -8874900737442684799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_19
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 2564
+        width: 309
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255743da34a3960c0800000000000000
+      internalID: -4582067083529652910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_20
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 2564
+        width: 315
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef18024bf05694a50800000000000000
+      internalID: 6505842254834336254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_21
+      rect:
+        serializedVersion: 2
+        x: 3088
+        y: 2564
+        width: 323
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094244447f13d9070800000000000000
+      internalID: 8114697041663501456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_22
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 2564
+        width: 329
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac49b652a50c727f0800000000000000
+      internalID: -637329328842238774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_23
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 2052
+        width: 334
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe303285e5fa2120800000000000000
+      internalID: 2389992918353985213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_24
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2052
+        width: 342
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6866c3abdcd84b60800000000000000
+      internalID: 7730671596285093997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_25
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 2052
+        width: 349
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84055dcdc39294a60800000000000000
+      internalID: 7658697982699982920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_26
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 2052
+        width: 357
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d655ec0cb2420b0800000000000000
+      internalID: -5754426316777230970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_27
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 2052
+        width: 364
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e7117492b79d4e0800000000000000
+      internalID: -1956397145899565488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_28
+      rect:
+        serializedVersion: 2
+        x: 2577
+        y: 2052
+        width: 369
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4843d607912581db0800000000000000
+      internalID: -4821013131886250876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_29
+      rect:
+        serializedVersion: 2
+        x: 3089
+        y: 2052
+        width: 376
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5d0cdfbf152ae20800000000000000
+      internalID: 3360338414707725751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_30
+      rect:
+        serializedVersion: 2
+        x: 3601
+        y: 2052
+        width: 381
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c295c0708886a90800000000000000
+      internalID: -7320451630437421945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_31
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1540
+        width: 388
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0c9408efc91b090800000000000000
+      internalID: -8020456844482199386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_32
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1540
+        width: 393
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e219a15af2a2070800000000000000
+      internalID: 8082324867431607894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_33
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 1540
+        width: 400
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ddd65692d8b8bb0800000000000000
+      internalID: -4932693757919371873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_34
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 1540
+        width: 404
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e0e68bcee45dc90800000000000000
+      internalID: -7145718455139955178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_35
+      rect:
+        serializedVersion: 2
+        x: 2066
+        y: 1540
+        width: 409
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a87cb7862b79230800000000000000
+      internalID: 3645578585202723372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_36
+      rect:
+        serializedVersion: 2
+        x: 2578
+        y: 1540
+        width: 414
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8022a956749c92b80800000000000000
+      internalID: -8418976719907970552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_37
+      rect:
+        serializedVersion: 2
+        x: 3090
+        y: 1540
+        width: 419
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65976de30792c150800000000000000
+      internalID: 5891437305677714797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_38
+      rect:
+        serializedVersion: 2
+        x: 3603
+        y: 1540
+        width: 422
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1015da0c7f8bb73a0800000000000000
+      internalID: -6666531449162870527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_39
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1028
+        width: 427
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6dfaf87fee51860800000000000000
+      internalID: 7500163501490427556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_40
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1028
+        width: 430
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932d17d756c4186b0800000000000000
+      internalID: -5295867688030973383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_41
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 1028
+        width: 434
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fedcc79b9ce5f1c40800000000000000
+      internalID: 5485207091653955055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_42
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 1028
+        width: 439
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ef3d5b882685a30800000000000000
+      internalID: 4204218591456001663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_43
+      rect:
+        serializedVersion: 2
+        x: 2069
+        y: 1028
+        width: 441
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ed91c99c4e475a0800000000000000
+      internalID: -6524338405594505590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_44
+      rect:
+        serializedVersion: 2
+        x: 2581
+        y: 1028
+        width: 444
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49eebf3127a387cc0800000000000000
+      internalID: -3713153631131013484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_45
+      rect:
+        serializedVersion: 2
+        x: 3094
+        y: 1028
+        width: 447
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a0439b0b64b8390800000000000000
+      internalID: -7815075003535979932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_46
+      rect:
+        serializedVersion: 2
+        x: 3608
+        y: 1028
+        width: 448
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d96209de7360730800000000000000
+      internalID: 3964918015411526993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_47
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 516
+        width: 450
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b6f716b6d099670800000000000000
+      internalID: 8545876522760629030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_48
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 516
+        width: 452
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a48e8017df32be00800000000000000
+      internalID: 1058979055313781929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_49
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 516
+        width: 453
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937a87826264f2e40800000000000000
+      internalID: 5633798788565477177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_50
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 516
+        width: 453
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2f9c767e02111370800000000000000
+      internalID: 8291428242292514605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_51
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 516
+        width: 453
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d75fc36bea9c3c70800000000000000
+      internalID: 8952200495088228307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_52
+      rect:
+        serializedVersion: 2
+        x: 2596
+        y: 516
+        width: 453
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84173b76caeb3750800000000000000
+      internalID: 6285875843117290637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_53
+      rect:
+        serializedVersion: 2
+        x: 3111
+        y: 516
+        width: 452
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a95ca8c887efb380800000000000000
+      internalID: -8953182959520949847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_54
+      rect:
+        serializedVersion: 2
+        x: 3627
+        y: 516
+        width: 450
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c04d467487e811e0800000000000000
+      internalID: -2226775459628236601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_55
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 4
+        width: 448
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e41efcea574f5a0800000000000000
+      internalID: -6488431769461633463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_56
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 4
+        width: 443
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35002946055b76630800000000000000
+      internalID: 3920301357538607187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_57
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 4
+        width: 435
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b3deb41cedccac0800000000000000
+      internalID: -3833444261015241946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_58
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 4
+        width: 426
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2457c2e4526eecd0800000000000000
+      internalID: -2526974224186780629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_59
+      rect:
+        serializedVersion: 2
+        x: 2141
+        y: 4
+        width: 407
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537f43baab91ac290800000000000000
+      internalID: -7869449109349533899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_60
+      rect:
+        serializedVersion: 2
+        x: 2682
+        y: 5
+        width: 379
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82bf8b349aebbff20800000000000000
+      internalID: 3457566773131934504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_61
+      rect:
+        serializedVersion: 2
+        x: 3259
+        y: 22
+        width: 275
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4fab44c381fa2f0800000000000000
+      internalID: -959521548476418862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_smoke_8x8_04_62
+      rect:
+        serializedVersion: 2
+        x: 3545
+        y: 10
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b197c85d9d58b8220800000000000000
+      internalID: 2489230389689481499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_smoke_8x8_04_0: -3311080476377490373
+      jettelly_smoke_8x8_04_1: -9130381385520245686
+      jettelly_smoke_8x8_04_10: 5762804389334213539
+      jettelly_smoke_8x8_04_11: -4006220131603547073
+      jettelly_smoke_8x8_04_12: 4880883638527335466
+      jettelly_smoke_8x8_04_13: -8239340405719707762
+      jettelly_smoke_8x8_04_14: 2082393676490446862
+      jettelly_smoke_8x8_04_15: -3612814159274559286
+      jettelly_smoke_8x8_04_16: 6998542056354699363
+      jettelly_smoke_8x8_04_17: 3933664394893435304
+      jettelly_smoke_8x8_04_18: -8874900737442684799
+      jettelly_smoke_8x8_04_19: -4582067083529652910
+      jettelly_smoke_8x8_04_2: -4025653138426063704
+      jettelly_smoke_8x8_04_20: 6505842254834336254
+      jettelly_smoke_8x8_04_21: 8114697041663501456
+      jettelly_smoke_8x8_04_22: -637329328842238774
+      jettelly_smoke_8x8_04_23: 2389992918353985213
+      jettelly_smoke_8x8_04_24: 7730671596285093997
+      jettelly_smoke_8x8_04_25: 7658697982699982920
+      jettelly_smoke_8x8_04_26: -5754426316777230970
+      jettelly_smoke_8x8_04_27: -1956397145899565488
+      jettelly_smoke_8x8_04_28: -4821013131886250876
+      jettelly_smoke_8x8_04_29: 3360338414707725751
+      jettelly_smoke_8x8_04_3: 8505305378905065676
+      jettelly_smoke_8x8_04_30: -7320451630437421945
+      jettelly_smoke_8x8_04_31: -8020456844482199386
+      jettelly_smoke_8x8_04_32: 8082324867431607894
+      jettelly_smoke_8x8_04_33: -4932693757919371873
+      jettelly_smoke_8x8_04_34: -7145718455139955178
+      jettelly_smoke_8x8_04_35: 3645578585202723372
+      jettelly_smoke_8x8_04_36: -8418976719907970552
+      jettelly_smoke_8x8_04_37: 5891437305677714797
+      jettelly_smoke_8x8_04_38: -6666531449162870527
+      jettelly_smoke_8x8_04_39: 7500163501490427556
+      jettelly_smoke_8x8_04_4: 4192202948150168462
+      jettelly_smoke_8x8_04_40: -5295867688030973383
+      jettelly_smoke_8x8_04_41: 5485207091653955055
+      jettelly_smoke_8x8_04_42: 4204218591456001663
+      jettelly_smoke_8x8_04_43: -6524338405594505590
+      jettelly_smoke_8x8_04_44: -3713153631131013484
+      jettelly_smoke_8x8_04_45: -7815075003535979932
+      jettelly_smoke_8x8_04_46: 3964918015411526993
+      jettelly_smoke_8x8_04_47: 8545876522760629030
+      jettelly_smoke_8x8_04_48: 1058979055313781929
+      jettelly_smoke_8x8_04_49: 5633798788565477177
+      jettelly_smoke_8x8_04_5: 4017326711089592495
+      jettelly_smoke_8x8_04_50: 8291428242292514605
+      jettelly_smoke_8x8_04_51: 8952200495088228307
+      jettelly_smoke_8x8_04_52: 6285875843117290637
+      jettelly_smoke_8x8_04_53: -8953182959520949847
+      jettelly_smoke_8x8_04_54: -2226775459628236601
+      jettelly_smoke_8x8_04_55: -6488431769461633463
+      jettelly_smoke_8x8_04_56: 3920301357538607187
+      jettelly_smoke_8x8_04_57: -3833444261015241946
+      jettelly_smoke_8x8_04_58: -2526974224186780629
+      jettelly_smoke_8x8_04_59: -7869449109349533899
+      jettelly_smoke_8x8_04_6: -6688122503119115821
+      jettelly_smoke_8x8_04_60: 3457566773131934504
+      jettelly_smoke_8x8_04_61: -959521548476418862
+      jettelly_smoke_8x8_04_62: 2489230389689481499
+      jettelly_smoke_8x8_04_7: 1972346697274200043
+      jettelly_smoke_8x8_04_8: -7091272295374802239
+      jettelly_smoke_8x8_04_9: 4258392974623313611
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

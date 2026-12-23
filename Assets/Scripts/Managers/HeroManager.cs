@@ -27,6 +27,12 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     private bool m_AbilityTokenAvailable;
 
     [SerializeField] TextMeshProUGUI m_xpText;
+    [SerializeField, Min(0f)] float quipActorGapSeconds = 2f;
+    QuipPlayback quipPlayback;
+    IDisposable damageQuipSubscription;
+    IDisposable healingQuipSubscription;
+    IDisposable waveQuipSubscription;
+    IDisposable bossQuipSubscription;
     IDisposable enemyDefeatedSubscription;
     IDisposable characterSizeSubscription;
     IDisposable characterSpacingSubscription;
@@ -44,6 +50,12 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         party = new List<Hero>();
         m_Party = party.AsReadOnly();
 
+        DisposeQuipSubscriptions();
+        quipPlayback = new QuipPlayback();
+        damageQuipSubscription = CombatEvents.DamageResolved.Subscribe(PlayDamageQuips);
+        healingQuipSubscription = CombatEvents.HealingResolved.Subscribe(PlayHealingQuips);
+        waveQuipSubscription = RuntimeEvents.WaveCompleted.Subscribe(_ => quipPlayback.CompleteWave());
+        bossQuipSubscription = RuntimeEvents.BossDefeated.Subscribe(_ => quipPlayback.CompleteWave());
         enemyDefeatedSubscription?.Dispose();
         characterSizeSubscription?.Dispose();
         characterSpacingSubscription?.Dispose();
@@ -60,6 +72,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     private void OnDestroy()
     {
+        DisposeQuipSubscriptions();
         enemyDefeatedSubscription?.Dispose();
         characterSizeSubscription?.Dispose();
         characterSpacingSubscription?.Dispose();
@@ -131,6 +144,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
         m_GameManager.RecruitmentCommitted(recruitingMode, hero);
         RuntimeEvents.HeroRecruited.Publish(hero);
+        TryPlayQuip(hero, QuipTrigger.OnRecruit);
     }
 
     internal void CancelPendingCasts()
@@ -326,8 +340,40 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     public void SetKillQuip(DamageInfo damageInfo)
     {
         if (damageInfo?.Attacker is Hero hero && hero != null && hero.IsAlive && party.Contains(hero) &&
-            !m_GameManager.PlayHeroQuip(DialogueTrigger.EnemyKill, hero) && Random.value < Constants.QUIP_CHANCE)
-            hero.SetQuipText(hero.GetHeroData().killQuip);
+            !m_GameManager.PlayHeroQuip(DialogueTrigger.EnemyKill, hero))
+            TryPlayQuip(hero, QuipTrigger.OnKill);
+    }
+
+    void DisposeQuipSubscriptions()
+    {
+        damageQuipSubscription?.Dispose();
+        healingQuipSubscription?.Dispose();
+        waveQuipSubscription?.Dispose();
+        bossQuipSubscription?.Dispose();
+    }
+
+    internal bool TryPlayQuip(Actor actor, QuipTrigger trigger)
+    {
+        if (actor is not Hero hero || hero == null || IsDialogueActive ||
+            GameSettings.CurrentDialogueMode == DialogueMode.Off ||
+            (trigger != QuipTrigger.OnDeath && (!hero.IsAlive || party?.Contains(hero) != true)))
+            return false;
+
+        return quipPlayback?.TryPlay(hero, trigger, quipActorGapSeconds) == true;
+    }
+
+    void PlayDamageQuips(DamageObject damage)
+    {
+        if (damage.DamageAmount <= 0f)
+            return;
+        TryPlayQuip(damage.Attacker, QuipTrigger.OnDamageDealt);
+        TryPlayQuip(damage.Target, QuipTrigger.OnDamageTaken);
+    }
+
+    void PlayHealingQuips(HealInfo healing)
+    {
+        TryPlayQuip(healing.Healer, QuipTrigger.OnHealingDealt);
+        TryPlayQuip(healing.Target, QuipTrigger.OnHealed);
     }
 
     public bool IsHeroInParty(HeroClass heroClass)

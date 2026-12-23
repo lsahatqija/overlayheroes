@@ -17,10 +17,11 @@ namespace OverlayHeroes.Runtime
         int lineStartedFrame;
         int completedWaves;
         float quipSecondsRemaining;
-        readonly Queue<(Hero Speaker, string Text)> quips = new Queue<(Hero, string)>();
+        readonly Queue<(Hero Speaker, string Text, Action OnShown)> quips = new Queue<(Hero, string, Action)>();
 
         public DialogueCoordinator<Sprite> Queue { get; private set; }
         internal bool BlocksGameplay { get; private set; }
+        internal string RunId { get; set; }
 
         void Awake() => InitializeViewState();
 
@@ -105,10 +106,11 @@ namespace OverlayHeroes.Runtime
         {
             while (quips.Count > 0)
             {
-                var (speaker, text) = quips.Dequeue();
+                var (speaker, text, onShown) = quips.Dequeue();
                 if (speaker == null || !speaker.IsAlive || !speaker.ShowQuip(text))
                     continue;
                 quipSecondsRemaining = Constants.QUIP_SECONDS;
+                onShown();
                 return;
             }
         }
@@ -143,6 +145,14 @@ namespace OverlayHeroes.Runtime
                     continue;
                 if (trigger == DialogueTrigger.Rest && entry.RestAfter != RestDialogueContext.AnyWave &&
                     entry.RestAfter != restAfter)
+                    continue;
+                Hero firstHero = entry.RequiredHero == HeroClass.None ? null : FindPartyHero(entry.RequiredHero);
+                Hero secondHero = entry.SecondRequiredHero == HeroClass.None ? null : FindPartyHero(entry.SecondRequiredHero);
+                if ((entry.RequiredHero != HeroClass.None && firstHero == null) ||
+                    (entry.SecondRequiredHero != HeroClass.None && secondHero == null))
+                    continue;
+                if (trigger != DialogueTrigger.BossSpawned && trigger != DialogueTrigger.BossDefeated &&
+                    !ConditionsMet(entry, cycle, firstHero, secondHero))
                     continue;
 
                 string key = "dialogue.played." + entry.Id;
@@ -201,15 +211,105 @@ namespace OverlayHeroes.Runtime
             if (eligible.Count == 0)
                 return false;
             var selected = eligible[UnityEngine.Random.Range(0, eligible.Count)];
+            string runId = RunId;
             RecordPlay(selected.Asset, selected.Key);
             if (trigger == DialogueTrigger.SelfDeath)
-                return triggerHero.ShowQuip(selected.Quips[0].Text);
-            Queue.EnqueueRange(selected.Lines);
+            {
+                if (!triggerHero.ShowQuip(selected.Quips[0].Text))
+                    return false;
+                selected.Asset.MarkPlayedInCycle(runId, cycle);
+                return true;
+            }
+            void MarkShown() => selected.Asset.MarkPlayedInCycle(runId, cycle);
+            Queue.EnqueueRange(selected.Lines, MarkShown);
             foreach (var quip in selected.Quips)
-                quips.Enqueue(quip);
+                quips.Enqueue((quip.Speaker, quip.Text, MarkShown));
             if (quipSecondsRemaining <= 0f)
                 PlayNextQuip();
             return true;
+        }
+
+        bool ConditionsMet(DialogueAsset entry, long cycle, Hero firstHero, Hero secondHero)
+        {
+            bool requiresPair = firstHero != null && secondHero != null;
+            foreach (DialogueCondition condition in entry.Conditions)
+            {
+                if (condition == null)
+                    return false;
+                bool met = condition.Type switch
+                {
+                    DialogueConditionType.DialoguePlayed =>
+                        condition.Dialogue != null && condition.Dialogue.HasPlayedInCycle(RunId, cycle),
+                    DialogueConditionType.EnemyDefeated =>
+                        condition.Enemy != EnemyClass.None && MilestoneMet(EnemyDefeatKey(condition.Enemy)),
+                    DialogueConditionType.LevelReached => requiresPair
+                        ? firstHero.currentLevel.Value >= Mathf.Max(1, condition.Level) &&
+                          secondHero.currentLevel.Value >= Mathf.Max(1, condition.Level)
+                        : PartyReachedLevel(Mathf.Max(1, condition.Level)),
+                    DialogueConditionType.ZoneCompleted =>
+                        condition.Zone != null && MilestoneMet(ZoneCompletionKey(condition.Zone)),
+                    _ => false
+                };
+                if (!met)
+                    return false;
+            }
+            return true;
+
+            bool MilestoneMet(string key) => PlayerPrefs.HasKey(requiresPair
+                ? PairMilestoneKey(key, RunId, entry.RequiredHero, entry.SecondRequiredHero)
+                : key);
+        }
+
+        bool PartyReachedLevel(int level)
+        {
+            var party = heroManager?.GetHeroParty();
+            if (party == null)
+                return false;
+            foreach (Hero hero in party)
+                if (hero != null && hero.currentLevel.Value >= level)
+                    return true;
+            return false;
+        }
+
+        internal static void RecordEnemyDefeat(EnemyClass enemy, string runId, IReadOnlyList<Hero> party) =>
+            RecordMilestone(EnemyDefeatKey(enemy), runId, party);
+
+        internal static void RecordZoneCompletion(ZoneSO zone, string runId, IReadOnlyList<Hero> party) =>
+            RecordMilestone(ZoneCompletionKey(zone), runId, party);
+
+        static string EnemyDefeatKey(EnemyClass enemy) => "dialogue.enemyDefeated." + (int)enemy;
+        static string ZoneCompletionKey(ZoneSO zone) => "dialogue.zoneCompleted." + zone.name;
+
+        static string PairMilestoneKey(string key, string runId, HeroClass first, HeroClass second) =>
+            FormattableString.Invariant($"{key}.pair.{runId}.{Math.Min((int)first, (int)second)}.{Math.Max((int)first, (int)second)}");
+
+        static void RecordMilestone(string key, string runId, IReadOnlyList<Hero> party)
+        {
+            bool changed = Mark(key);
+            for (int first = 0; first < party.Count; first++)
+            {
+                Hero firstHero = party[first];
+                if (firstHero == null || !firstHero.IsAlive || !firstHero.isActiveAndEnabled)
+                    continue;
+                for (int second = first + 1; second < party.Count; second++)
+                {
+                    Hero secondHero = party[second];
+                    if (secondHero == null || !secondHero.IsAlive || !secondHero.isActiveAndEnabled)
+                        continue;
+                    changed |= Mark(PairMilestoneKey(key, runId,
+                        firstHero.GetHeroData().HeroClass, secondHero.GetHeroData().HeroClass));
+                }
+            }
+            if (changed)
+                PlayerPrefs.Save();
+
+            static bool Mark(string milestone)
+            {
+                if (PlayerPrefs.HasKey(milestone))
+                    return false;
+                PlayerPrefs.SetInt(milestone, 1);
+                return true;
+            }
         }
 
         bool CanPlay(DialogueAsset entry, string key)
@@ -250,8 +350,13 @@ namespace OverlayHeroes.Runtime
                     (triggerHero.IsAlive || trigger == DialogueTrigger.SelfDeath) &&
                     triggerHero.GetHeroData().HeroClass == heroClass ? triggerHero : null;
             }
+            return FindPartyHero(heroClass, triggerHero);
+        }
+
+        Hero FindPartyHero(HeroClass heroClass, Hero excludedHero = null)
+        {
             foreach (Hero hero in heroManager.GetHeroParty())
-                if (hero != null && hero != triggerHero && hero.IsAlive && hero.isActiveAndEnabled && hero.GetHeroData().HeroClass == heroClass)
+                if (hero != null && hero != excludedHero && hero.IsAlive && hero.isActiveAndEnabled && hero.GetHeroData().HeroClass == heroClass)
                     return hero;
             return null;
         }

@@ -139,7 +139,10 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             m_CombatResolver.Regenerate(CombatantState, recoverySeconds, CombatActivity.Recovering);
             seconds -= recoverySeconds;
             if (CombatantState.Stamina >= CombatantState.MaximumStamina)
+            {
                 SetActivity(CombatActivity.Normal);
+                m_HeroManager?.TryPlayQuip(this, QuipTrigger.OnRecovered);
+            }
         }
         m_CombatResolver.Regenerate(CombatantState, seconds, Activity);
 
@@ -296,7 +299,10 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             }
 
         if (IsAlive && surviving.Count > 0)
+        {
             cast.Ability.ResolveEffect(surviving, cast.PiercingSources);
+            m_HeroManager?.TryPlayQuip(this, QuipTrigger.OnAbilityUsed);
+        }
     }
 
     private void CancelCast(PendingCast cast)
@@ -406,6 +412,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         {
             SetActivity(CombatActivity.Recovering);
             EncounterLog.Add(EncounterEvent.Recovery, null, this);
+            m_HeroManager?.TryPlayQuip(this, QuipTrigger.OnRecovery);
         }
     }
 

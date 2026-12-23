@@ -136,7 +136,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
-        public IEnumerator LevelUpQuipAppearsAboveActiveModifierRows()
+        public IEnumerator AscendQuipAppearsAboveActiveModifierRows()
         {
             yield return LoadMainScene();
             var dialogueMode = typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode));
@@ -144,8 +144,9 @@ namespace OverlayHeroes.Phase0.Tests
             var modifiers = new List<IDisposable>();
             try
             {
-                dialogueMode.SetValue(null, DialogueMode.Quips);
+                dialogueMode.SetValue(null, DialogueMode.Off);
                 RecruitFirstHero();
+                dialogueMode.SetValue(null, DialogueMode.Quips);
                 var hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
                 foreach (var stat in new[] { CombatStat.AttackDamage, CombatStat.ArcanePower, CombatStat.HolyPower,
                              CombatStat.HealingEfficiency, CombatStat.StaminaRegeneration })
@@ -160,7 +161,11 @@ namespace OverlayHeroes.Phase0.Tests
                 var root = hero.GetComponentInChildren<HeroCanvas>().GetComponent<UIDocument>().rootVisualElement;
                 var label = root.Q<Label>("quip");
                 var grid = root.Q("modifiers");
-                Assert.That(hero.GetHeroData().levelupQuip, Does.Contain(label.text));
+                var ascendQuips = Resources.LoadAll<QuipDialogue>(QuipDialogue.ResourcesPath)
+                    .Where(quip => quip.Actor == (DialogueSpeaker)(int)hero.GetHeroData().HeroClass &&
+                                   quip.Trigger == QuipTrigger.OnAscend)
+                    .Select(quip => quip.Text);
+                Assert.That(ascendQuips, Does.Contain(label.text));
                 Assert.That(label.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 Assert.That(grid.Query<VisualElement>(className: "actor-modifier-icon").ToList(), Has.Count.EqualTo(5));
                 Assert.That(label.worldBound.yMax, Is.LessThanOrEqualTo(grid.worldBound.yMin));

@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: d1baafb922713824ca278e969a16631d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6159675787440392486
+    second: jettelly_star_02_8x8_0
+  - first:
+      213: -2860366434493788350
+    second: jettelly_star_02_8x8_1
+  - first:
+      213: -3327831538357953542
+    second: jettelly_star_02_8x8_2
+  - first:
+      213: -2695614166116464355
+    second: jettelly_star_02_8x8_3
+  - first:
+      213: 3972315577976669577
+    second: jettelly_star_02_8x8_4
+  - first:
+      213: 2043922127220059729
+    second: jettelly_star_02_8x8_5
+  - first:
+      213: 7942117330475018406
+    second: jettelly_star_02_8x8_6
+  - first:
+      213: -88531069430721050
+    second: jettelly_star_02_8x8_7
+  - first:
+      213: -1896716744579731475
+    second: jettelly_star_02_8x8_8
+  - first:
+      213: 8019707253507013605
+    second: jettelly_star_02_8x8_9
+  - first:
+      213: -1600804034123152092
+    second: jettelly_star_02_8x8_10
+  - first:
+      213: -5365206158064634600
+    second: jettelly_star_02_8x8_11
+  - first:
+      213: -1449153573061786114
+    second: jettelly_star_02_8x8_12
+  - first:
+      213: 6497763026833141321
+    second: jettelly_star_02_8x8_13
+  - first:
+      213: 6121516164770135487
+    second: jettelly_star_02_8x8_14
+  - first:
+      213: 9047135496757358788
+    second: jettelly_star_02_8x8_15
+  - first:
+      213: -4946436111785049448
+    second: jettelly_star_02_8x8_16
+  - first:
+      213: 8234815257896447343
+    second: jettelly_star_02_8x8_17
+  - first:
+      213: 6162536505360928287
+    second: jettelly_star_02_8x8_18
+  - first:
+      213: 2864529751171381712
+    second: jettelly_star_02_8x8_19
+  - first:
+      213: -7658610732031568416
+    second: jettelly_star_02_8x8_20
+  - first:
+      213: -578957291807616386
+    second: jettelly_star_02_8x8_21
+  - first:
+      213: 6251543072959985418
+    second: jettelly_star_02_8x8_22
+  - first:
+      213: -8957066906440959075
+    second: jettelly_star_02_8x8_23
+  - first:
+      213: -6918350001615338725
+    second: jettelly_star_02_8x8_24
+  - first:
+      213: 24745997601716759
+    second: jettelly_star_02_8x8_25
+  - first:
+      213: 1925558743553796206
+    second: jettelly_star_02_8x8_26
+  - first:
+      213: -3193387527808808245
+    second: jettelly_star_02_8x8_27
+  - first:
+      213: 3717447733686503360
+    second: jettelly_star_02_8x8_28
+  - first:
+      213: 4059972572725021317
+    second: jettelly_star_02_8x8_29
+  - first:
+      213: 6779764897752918789
+    second: jettelly_star_02_8x8_30
+  - first:
+      213: 7107845566148328549
+    second: jettelly_star_02_8x8_31
+  - first:
+      213: 4988408861981570734
+    second: jettelly_star_02_8x8_32
+  - first:
+      213: -6535976004368366240
+    second: jettelly_star_02_8x8_33
+  - first:
+      213: -4151173863305413766
+    second: jettelly_star_02_8x8_34
+  - first:
+      213: 7267001397077986204
+    second: jettelly_star_02_8x8_35
+  - first:
+      213: 809940989798535472
+    second: jettelly_star_02_8x8_36
+  - first:
+      213: -1033243935750334241
+    second: jettelly_star_02_8x8_37
+  - first:
+      213: 1646323973038363222
+    second: jettelly_star_02_8x8_38
+  - first:
+      213: 6571440574967762609
+    second: jettelly_star_02_8x8_39
+  - first:
+      213: 8564901471620815170
+    second: jettelly_star_02_8x8_40
+  - first:
+      213: 1865154749468399326
+    second: jettelly_star_02_8x8_41
+  - first:
+      213: 2653115138838748291
+    second: jettelly_star_02_8x8_42
+  - first:
+      213: 8677157429474473035
+    second: jettelly_star_02_8x8_43
+  - first:
+      213: 4673150265682058202
+    second: jettelly_star_02_8x8_44
+  - first:
+      213: 4972827930885353155
+    second: jettelly_star_02_8x8_45
+  - first:
+      213: 8555739313898807533
+    second: jettelly_star_02_8x8_46
+  - first:
+      213: 7543605119659451155
+    second: jettelly_star_02_8x8_47
+  - first:
+      213: 6919569399675915466
+    second: jettelly_star_02_8x8_48
+  - first:
+      213: -2435179592695153511
+    second: jettelly_star_02_8x8_49
+  - first:
+      213: -2860413737023941100
+    second: jettelly_star_02_8x8_50
+  - first:
+      213: 5796611823608901333
+    second: jettelly_star_02_8x8_51
+  - first:
+      213: -9005672009839544139
+    second: jettelly_star_02_8x8_52
+  - first:
+      213: 7380134671267380782
+    second: jettelly_star_02_8x8_53
+  - first:
+      213: 2035797561713684513
+    second: jettelly_star_02_8x8_54
+  - first:
+      213: -8666757758577815947
+    second: jettelly_star_02_8x8_55
+  - first:
+      213: 1537626096348710624
+    second: jettelly_star_02_8x8_56
+  - first:
+      213: 1842172709939744356
+    second: jettelly_star_02_8x8_57
+  - first:
+      213: -1756981282234293817
+    second: jettelly_star_02_8x8_58
+  - first:
+      213: 5903219218352936195
+    second: jettelly_star_02_8x8_59
+  - first:
+      213: -6987666054246949653
+    second: jettelly_star_02_8x8_60
+  - first:
+      213: -1175701739319343336
+    second: jettelly_star_02_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1830
+        width: 160
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad67a06b18f648aa0800000000000000
+      internalID: -6159675787440392486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 1830
+        width: 166
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f0c88f1efed48d0800000000000000
+      internalID: -2860366434493788350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1831
+        width: 170
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb15d3f8da21d1d0800000000000000
+      internalID: -3327831538357953542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 1833
+        width: 170
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d190e19a231479ad0800000000000000
+      internalID: -2695614166116464355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 1835
+        width: 166
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985cc01d8ff702730800000000000000
+      internalID: 3972315577976669577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 1839
+        width: 160
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e238578587d5c10800000000000000
+      internalID: 2043922127220059729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 1839
+        width: 151
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8ef6702a1183e60800000000000000
+      internalID: 7942117330475018406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 1836
+        width: 139
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e51ffe167975cef0800000000000000
+      internalID: -88531069430721050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1578
+        width: 125
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def2ac78b228da5e0800000000000000
+      internalID: -1896716744579731475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1576
+        width: 109
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ebb8efb149bb4f60800000000000000
+      internalID: 8019707253507013605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 1575
+        width: 92
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425c31f563dc8c9e0800000000000000
+      internalID: -1600804034123152092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1575
+        width: 77
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815b1d1ec65fa85b0800000000000000
+      internalID: -5365206158064634600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 1575
+        width: 66
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef50aa4d08293ebe0800000000000000
+      internalID: -1449153573061786114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 1577
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e6e09db01bc2a50800000000000000
+      internalID: 6497763026833141321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1579
+        width: 37
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd7fe7c48ef3f450800000000000000
+      internalID: 6121516164770135487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1582
+        width: 20
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0bc0fecc1ed8d70800000000000000
+      internalID: 9047135496757358788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1324
+        width: 20
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89243ec409aba5bb0800000000000000
+      internalID: -4946436111785049448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1321
+        width: 37
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d62edd8d0f74270800000000000000
+      internalID: 8234815257896447343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1319
+        width: 53
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e4a651d4ab58550800000000000000
+      internalID: 6162536505360928287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 1318
+        width: 66
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9bb1bb1aad0c720800000000000000
+      internalID: 2864529751171381712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1317
+        width: 78
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e59344cd1627b590800000000000000
+      internalID: -7658610732031568416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 1317
+        width: 91
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e725fa9196127f7f0800000000000000
+      internalID: -578957291807616386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1318
+        width: 108
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0775d18d41f1c650800000000000000
+      internalID: 6251543072959985418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1064
+        width: 123
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9bfd2cea1b12b380800000000000000
+      internalID: -8957066906440959075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 1067
+        width: 137
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1305e914551dff90800000000000000
+      internalID: -6918350001615338725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1070
+        width: 148
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ab9ac8a5ae75000800000000000000
+      internalID: 24745997601716759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1071
+        width: 158
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68eba7a975f8ba10800000000000000
+      internalID: 1925558743553796206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 1068
+        width: 164
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca0bc676fecea3d0800000000000000
+      internalID: -3193387527808808245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 1065
+        width: 166
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c707759407079330800000000000000
+      internalID: 3717447733686503360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 1063
+        width: 166
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a8a135b8be75830800000000000000
+      internalID: 4059972572725021317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 1062
+        width: 164
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ba937f040961e50800000000000000
+      internalID: 6779764897752918789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 805
+        width: 160
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c3b9822e324a260800000000000000
+      internalID: 7107845566148328549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 806
+        width: 166
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea672d42e636a3540800000000000000
+      internalID: 4988408861981570734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 807
+        width: 170
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065852ff37c8b45a0800000000000000
+      internalID: -6535976004368366240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 809
+        width: 170
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b7bcc7d511466c0800000000000000
+      internalID: -4151173863305413766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 811
+        width: 166
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bc917b44399d460800000000000000
+      internalID: 7267001397077986204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 815
+        width: 160
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03158f9f90d7d3b00800000000000000
+      internalID: 809940989798535472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 815
+        width: 151
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd856436d1e29a1f0800000000000000
+      internalID: -1033243935750334241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 812
+        width: 139
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652592e4eeae8d610800000000000000
+      internalID: 1646323973038363222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 553
+        width: 125
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1beca8dc262723b50800000000000000
+      internalID: 6571440574967762609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 552
+        width: 109
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249dd287284acd670800000000000000
+      internalID: 8564901471620815170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 551
+        width: 92
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed65235dc5c52e910800000000000000
+      internalID: 1865154749468399326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 551
+        width: 77
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cd1b67922c1d420800000000000000
+      internalID: 2653115138838748291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 551
+        width: 66
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44b7f365b47b6870800000000000000
+      internalID: 8677157429474473035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 553
+        width: 52
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb5000486d5ad040800000000000000
+      internalID: 4673150265682058202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 555
+        width: 37
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ceef8de7a8030540800000000000000
+      internalID: 4972827930885353155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 558
+        width: 20
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de068c363971cb670800000000000000
+      internalID: 8555739313898807533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 300
+        width: 20
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313ae1b73e440b860800000000000000
+      internalID: 7543605119659451155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 297
+        width: 37
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc885225bf370060800000000000000
+      internalID: 6919569399675915466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 295
+        width: 53
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99cff150011843ed0800000000000000
+      internalID: -2435179592695153511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 294
+        width: 66
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4165a0e7cd4cd48d0800000000000000
+      internalID: -2860413737023941100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 293
+        width: 78
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dea907edb3b17050800000000000000
+      internalID: 5796611823608901333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 294
+        width: 91
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8f5d9650d650380800000000000000
+      internalID: -9005672009839544139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 295
+        width: 108
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ebf63c1618b6660800000000000000
+      internalID: 7380134671267380782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 41
+        width: 123
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120fc84a81b904c10800000000000000
+      internalID: 2035797561713684513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 43
+        width: 137
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ecb9dacbd79b780800000000000000
+      internalID: -8666757758577815947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 47
+        width: 148
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e64c36b9ceb65510800000000000000
+      internalID: 1537626096348710624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 47
+        width: 158
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e80e6c156b09910800000000000000
+      internalID: 1842172709939744356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 44
+        width: 164
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c12a6b25d2fd97e0800000000000000
+      internalID: -1756981282234293817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 41
+        width: 166
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3059f2d3a927ce150800000000000000
+      internalID: 5903219218352936195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 39
+        width: 166
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec1e83feb2d60f90800000000000000
+      internalID: -6987666054246949653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_star_02_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 38
+        width: 164
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817cf0a4f711fafe0800000000000000
+      internalID: -1175701739319343336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_star_02_8x8_0: -6159675787440392486
+      jettelly_star_02_8x8_1: -2860366434493788350
+      jettelly_star_02_8x8_10: -1600804034123152092
+      jettelly_star_02_8x8_11: -5365206158064634600
+      jettelly_star_02_8x8_12: -1449153573061786114
+      jettelly_star_02_8x8_13: 6497763026833141321
+      jettelly_star_02_8x8_14: 6121516164770135487
+      jettelly_star_02_8x8_15: 9047135496757358788
+      jettelly_star_02_8x8_16: -4946436111785049448
+      jettelly_star_02_8x8_17: 8234815257896447343
+      jettelly_star_02_8x8_18: 6162536505360928287
+      jettelly_star_02_8x8_19: 2864529751171381712
+      jettelly_star_02_8x8_2: -3327831538357953542
+      jettelly_star_02_8x8_20: -7658610732031568416
+      jettelly_star_02_8x8_21: -578957291807616386
+      jettelly_star_02_8x8_22: 6251543072959985418
+      jettelly_star_02_8x8_23: -8957066906440959075
+      jettelly_star_02_8x8_24: -6918350001615338725
+      jettelly_star_02_8x8_25: 24745997601716759
+      jettelly_star_02_8x8_26: 1925558743553796206
+      jettelly_star_02_8x8_27: -3193387527808808245
+      jettelly_star_02_8x8_28: 3717447733686503360
+      jettelly_star_02_8x8_29: 4059972572725021317
+      jettelly_star_02_8x8_3: -2695614166116464355
+      jettelly_star_02_8x8_30: 6779764897752918789
+      jettelly_star_02_8x8_31: 7107845566148328549
+      jettelly_star_02_8x8_32: 4988408861981570734
+      jettelly_star_02_8x8_33: -6535976004368366240
+      jettelly_star_02_8x8_34: -4151173863305413766
+      jettelly_star_02_8x8_35: 7267001397077986204
+      jettelly_star_02_8x8_36: 809940989798535472
+      jettelly_star_02_8x8_37: -1033243935750334241
+      jettelly_star_02_8x8_38: 1646323973038363222
+      jettelly_star_02_8x8_39: 6571440574967762609
+      jettelly_star_02_8x8_4: 3972315577976669577
+      jettelly_star_02_8x8_40: 8564901471620815170
+      jettelly_star_02_8x8_41: 1865154749468399326
+      jettelly_star_02_8x8_42: 2653115138838748291
+      jettelly_star_02_8x8_43: 8677157429474473035
+      jettelly_star_02_8x8_44: 4673150265682058202
+      jettelly_star_02_8x8_45: 4972827930885353155
+      jettelly_star_02_8x8_46: 8555739313898807533
+      jettelly_star_02_8x8_47: 7543605119659451155
+      jettelly_star_02_8x8_48: 6919569399675915466
+      jettelly_star_02_8x8_49: -2435179592695153511
+      jettelly_star_02_8x8_5: 2043922127220059729
+      jettelly_star_02_8x8_50: -2860413737023941100
+      jettelly_star_02_8x8_51: 5796611823608901333
+      jettelly_star_02_8x8_52: -9005672009839544139
+      jettelly_star_02_8x8_53: 7380134671267380782
+      jettelly_star_02_8x8_54: 2035797561713684513
+      jettelly_star_02_8x8_55: -8666757758577815947
+      jettelly_star_02_8x8_56: 1537626096348710624
+      jettelly_star_02_8x8_57: 1842172709939744356
+      jettelly_star_02_8x8_58: -1756981282234293817
+      jettelly_star_02_8x8_59: 5903219218352936195
+      jettelly_star_02_8x8_6: 7942117330475018406
+      jettelly_star_02_8x8_60: -6987666054246949653
+      jettelly_star_02_8x8_61: -1175701739319343336
+      jettelly_star_02_8x8_7: -88531069430721050
+      jettelly_star_02_8x8_8: -1896716744579731475
+      jettelly_star_02_8x8_9: 8019707253507013605
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

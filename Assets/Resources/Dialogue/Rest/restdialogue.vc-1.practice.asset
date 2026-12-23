@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.vc-1.practice
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.vc-1.practice
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 1
+  SecondRequiredHero: 7
+  Quip: 0
+  Repeat: 3
+  CooldownWaves: 5
+  Conditions: []
+  Exchanges:
+  - Opening:
+      SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "You repeat that movement as often as I practice a difficult passage."
+    Replies: []
+  - Opening:
+      SpeakerId: 7
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "The smallest error changes the spell. Does it matter as much in a song?"
+    Replies: []
+  - Opening:
+      SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "The audience may not notice every mistake. I will."
+    Replies: []
+  - Opening:
+      SpeakerId: 7
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "Then perhaps we understand each other."
+    Replies: []

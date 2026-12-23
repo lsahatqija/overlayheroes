@@ -16,7 +16,6 @@ public class Constants
     public const float REWARD_SECONDS = 5f;
     public const float EMPTY_REWARD_SECONDS = 1f;
     public const float QUIP_SECONDS = 3f;
-    public const float QUIP_CHANCE = .2f; // 20% chance to say a quip on hit
     
     
     public const float ABILITY_TOKEN_RESET_TIME = .5f; // Time in seconds to reset the ability token

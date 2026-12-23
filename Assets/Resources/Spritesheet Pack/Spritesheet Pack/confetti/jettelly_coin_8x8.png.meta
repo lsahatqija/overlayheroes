@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 0ae7180d74b5aaa4e83afe19c97cdc44
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7443101912610488582
+    second: jettelly_coin_8x8_0
+  - first:
+      213: 7707915849585913692
+    second: jettelly_coin_8x8_1
+  - first:
+      213: -728799447687198060
+    second: jettelly_coin_8x8_2
+  - first:
+      213: 7289117041110795425
+    second: jettelly_coin_8x8_3
+  - first:
+      213: -7441238582897368978
+    second: jettelly_coin_8x8_4
+  - first:
+      213: -5505109497020302017
+    second: jettelly_coin_8x8_5
+  - first:
+      213: 7987083569422135672
+    second: jettelly_coin_8x8_6
+  - first:
+      213: -2550919678483175895
+    second: jettelly_coin_8x8_7
+  - first:
+      213: -8615277245862363497
+    second: jettelly_coin_8x8_8
+  - first:
+      213: 1416346097991559968
+    second: jettelly_coin_8x8_9
+  - first:
+      213: -8096538943106505978
+    second: jettelly_coin_8x8_10
+  - first:
+      213: -5393407645440818317
+    second: jettelly_coin_8x8_11
+  - first:
+      213: 1504432466341035532
+    second: jettelly_coin_8x8_12
+  - first:
+      213: 5117039840626275556
+    second: jettelly_coin_8x8_13
+  - first:
+      213: 8850903695822735865
+    second: jettelly_coin_8x8_14
+  - first:
+      213: 5114496448203360595
+    second: jettelly_coin_8x8_15
+  - first:
+      213: 3254852944621442576
+    second: jettelly_coin_8x8_16
+  - first:
+      213: -7191407423053180247
+    second: jettelly_coin_8x8_17
+  - first:
+      213: -6459052018280685404
+    second: jettelly_coin_8x8_18
+  - first:
+      213: 6292368863075659797
+    second: jettelly_coin_8x8_19
+  - first:
+      213: -898119670648984991
+    second: jettelly_coin_8x8_20
+  - first:
+      213: -496266869837206000
+    second: jettelly_coin_8x8_21
+  - first:
+      213: -616339252271394390
+    second: jettelly_coin_8x8_22
+  - first:
+      213: 4936189593088413439
+    second: jettelly_coin_8x8_23
+  - first:
+      213: 2982591987147766314
+    second: jettelly_coin_8x8_24
+  - first:
+      213: -7056106320742030175
+    second: jettelly_coin_8x8_25
+  - first:
+      213: 2864679625491386953
+    second: jettelly_coin_8x8_26
+  - first:
+      213: 5951853042303561693
+    second: jettelly_coin_8x8_27
+  - first:
+      213: 7124962123863867757
+    second: jettelly_coin_8x8_28
+  - first:
+      213: -4079020329876744861
+    second: jettelly_coin_8x8_29
+  - first:
+      213: 2146412713645889438
+    second: jettelly_coin_8x8_30
+  - first:
+      213: 5017386140353649661
+    second: jettelly_coin_8x8_31
+  - first:
+      213: -9057026735481158006
+    second: jettelly_coin_8x8_32
+  - first:
+      213: -4746364096614867107
+    second: jettelly_coin_8x8_33
+  - first:
+      213: -4607102603914034842
+    second: jettelly_coin_8x8_34
+  - first:
+      213: 5801628344027726583
+    second: jettelly_coin_8x8_35
+  - first:
+      213: 6642435767185079345
+    second: jettelly_coin_8x8_36
+  - first:
+      213: 6582646118289033447
+    second: jettelly_coin_8x8_37
+  - first:
+      213: 5957787443003864173
+    second: jettelly_coin_8x8_38
+  - first:
+      213: -2012075524282652568
+    second: jettelly_coin_8x8_39
+  - first:
+      213: 313987417306723345
+    second: jettelly_coin_8x8_40
+  - first:
+      213: 8199588786886939335
+    second: jettelly_coin_8x8_41
+  - first:
+      213: -2291164469133332099
+    second: jettelly_coin_8x8_42
+  - first:
+      213: 6660417385575496986
+    second: jettelly_coin_8x8_43
+  - first:
+      213: -3271070277876550501
+    second: jettelly_coin_8x8_44
+  - first:
+      213: 8796409475399600852
+    second: jettelly_coin_8x8_45
+  - first:
+      213: 6480732983891476556
+    second: jettelly_coin_8x8_46
+  - first:
+      213: -1766175556734021559
+    second: jettelly_coin_8x8_47
+  - first:
+      213: -5008051448255581693
+    second: jettelly_coin_8x8_48
+  - first:
+      213: 5083376213716707310
+    second: jettelly_coin_8x8_49
+  - first:
+      213: -3212274420014111411
+    second: jettelly_coin_8x8_50
+  - first:
+      213: 6936860928355303539
+    second: jettelly_coin_8x8_51
+  - first:
+      213: 6866917872064075046
+    second: jettelly_coin_8x8_52
+  - first:
+      213: 895477971641603341
+    second: jettelly_coin_8x8_53
+  - first:
+      213: 2771967311972020722
+    second: jettelly_coin_8x8_54
+  - first:
+      213: -8910400047333553385
+    second: jettelly_coin_8x8_55
+  - first:
+      213: 3260531650863371873
+    second: jettelly_coin_8x8_56
+  - first:
+      213: -6984558650079554713
+    second: jettelly_coin_8x8_57
+  - first:
+      213: 139907855216882600
+    second: jettelly_coin_8x8_58
+  - first:
+      213: 3786525967324941818
+    second: jettelly_coin_8x8_59
+  - first:
+      213: -1936625856421225730
+    second: jettelly_coin_8x8_60
+  - first:
+      213: -3942974719305834573
+    second: jettelly_coin_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1835
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601cd2811c53b4760800000000000000
+      internalID: 7443101912610488582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1835
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5feb2d70a408fa60800000000000000
+      internalID: 7707915849585913692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 1835
+        width: 167
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a8a1083c8c2e5f0800000000000000
+      internalID: -728799447687198060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 1835
+        width: 163
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4c7a95455282560800000000000000
+      internalID: 7289117041110795425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 1835
+        width: 157
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60a8792fe86bb890800000000000000
+      internalID: -7441238582897368978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 1835
+        width: 150
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3db97c641ce993b0800000000000000
+      internalID: -5505109497020302017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 1835
+        width: 142
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871f3c26032d7de60800000000000000
+      internalID: 7987083569422135672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 1835
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926e4795110599cd0800000000000000
+      internalID: -2550919678483175895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1579
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e3ed69df2607880800000000000000
+      internalID: -8615277245862363497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1579
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b2cc1a54fd7a310800000000000000
+      internalID: 1416346097991559968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1579
+        width: 96
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60325028ab053af80800000000000000
+      internalID: -8096538943106505978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 1579
+        width: 82
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373cf9c6254c625b0800000000000000
+      internalID: -5393407645440818317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 1579
+        width: 67
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e72d87b51d0e410800000000000000
+      internalID: 1504432466341035532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 1579
+        width: 52
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4fc02bf90630740800000000000000
+      internalID: 5117039840626275556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1579
+        width: 36
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9c4ba640ab4da70800000000000000
+      internalID: 8850903695822735865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1579
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35988200c675af640800000000000000
+      internalID: 5114496448203360595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1323
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0169b48128f8b2d20800000000000000
+      internalID: 3254852944621442576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1323
+        width: 36
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2dec9ec0df23c90800000000000000
+      internalID: -7191407423053180247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 1323
+        width: 52
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a02c903966dc56a0800000000000000
+      internalID: -6459052018280685404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1323
+        width: 67
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5107a5f742cf25750800000000000000
+      internalID: 6292368863075659797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 1323
+        width: 82
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a2d210bec3983f0800000000000000
+      internalID: -898119670648984991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 1323
+        width: 96
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01eee8549e7ec19f0800000000000000
+      internalID: -496266869837206000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 1323
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1db3f27b25277f0800000000000000
+      internalID: -616339252271394390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1067
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffec308284ed08440800000000000000
+      internalID: 4936189593088413439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1067
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a7edf1c9b446920800000000000000
+      internalID: 2982591987147766314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1067
+        width: 142
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a468c6afaca31e90800000000000000
+      internalID: -7056106320742030175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 1067
+        width: 150
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94296b011f261c720800000000000000
+      internalID: 2864679625491386953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 1067
+        width: 157
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfe4d5ceca399250800000000000000
+      internalID: 5951853042303561693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 1067
+        width: 163
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61c40f4d43f0e260800000000000000
+      internalID: 7124962123863867757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1067
+        width: 167
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365991e1f986467c0800000000000000
+      internalID: -4079020329876744861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 1067
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97de3aadf699cd10800000000000000
+      internalID: 2146412713645889438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 811
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb5fb48c1651a540800000000000000
+      internalID: 5017386140353649661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 811
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a860e669b2afe4280800000000000000
+      internalID: -9057026735481158006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 811
+        width: 167
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f5a9e5007812eb0800000000000000
+      internalID: -4746364096614867107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 811
+        width: 163
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6614de957984010c0800000000000000
+      internalID: -4607102603914034842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 811
+        width: 157
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f24c949d36838050800000000000000
+      internalID: 5801628344027726583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 811
+        width: 150
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c7a6a132cae2c50800000000000000
+      internalID: 6642435767185079345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 811
+        width: 142
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8c8baa4c14a5b50800000000000000
+      internalID: 6582646118289033447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 811
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64378b1d105ea250800000000000000
+      internalID: 5957787443003864173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 555
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868efd998fba314e0800000000000000
+      internalID: -2012075524282652568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 555
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114728874e18b5400800000000000000
+      internalID: 313987417306723345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 555
+        width: 96
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c21ca2fe8acac170800000000000000
+      internalID: 8199588786886939335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 555
+        width: 82
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71bf4fed062430e0800000000000000
+      internalID: -2291164469133332099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 555
+        width: 67
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d3013e25e8e6c50800000000000000
+      internalID: 6660417385575496986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 555
+        width: 52
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9474d3c9e2da92d0800000000000000
+      internalID: -3271070277876550501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 555
+        width: 36
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dac21000df131a70800000000000000
+      internalID: 8796409475399600852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 555
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40420dff4030f950800000000000000
+      internalID: 6480732983891476556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 299
+        width: 20
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94014e150b84d77e0800000000000000
+      internalID: -1766175556734021559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 299
+        width: 36
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30278d9ddb3df7ab0800000000000000
+      internalID: -5008051448255581693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 299
+        width: 52
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee72146cbb7cb8640800000000000000
+      internalID: 5083376213716707310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 299
+        width: 67
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d452cf13f65bb63d0800000000000000
+      internalID: -3212274420014111411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 299
+        width: 82
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37087e2e24ea44060800000000000000
+      internalID: 6936860928355303539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 299
+        width: 96
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62519221c613c4f50800000000000000
+      internalID: 6866917872064075046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 299
+        width: 109
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0592e388706d6c00800000000000000
+      internalID: 895477971641603341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 43
+        width: 121
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1361f6591087620800000000000000
+      internalID: 2771967311972020722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 43
+        width: 132
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b4f04cd56e75480800000000000000
+      internalID: -8910400047333553385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 43
+        width: 142
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16611ace24cbf3d20800000000000000
+      internalID: 3260531650863371873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 43
+        width: 150
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763502dd9ecd11f90800000000000000
+      internalID: -6984558650079554713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 43
+        width: 157
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a33d7bf37d01f100800000000000000
+      internalID: 139907855216882600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 43
+        width: 163
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd023f2e417c8430800000000000000
+      internalID: 3786525967324941818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 43
+        width: 167
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa1d255b09bf15e0800000000000000
+      internalID: -1936625856421225730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_coin_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 43
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf1e61326db749c0800000000000000
+      internalID: -3942974719305834573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_coin_8x8_0: 7443101912610488582
+      jettelly_coin_8x8_1: 7707915849585913692
+      jettelly_coin_8x8_10: -8096538943106505978
+      jettelly_coin_8x8_11: -5393407645440818317
+      jettelly_coin_8x8_12: 1504432466341035532
+      jettelly_coin_8x8_13: 5117039840626275556
+      jettelly_coin_8x8_14: 8850903695822735865
+      jettelly_coin_8x8_15: 5114496448203360595
+      jettelly_coin_8x8_16: 3254852944621442576
+      jettelly_coin_8x8_17: -7191407423053180247
+      jettelly_coin_8x8_18: -6459052018280685404
+      jettelly_coin_8x8_19: 6292368863075659797
+      jettelly_coin_8x8_2: -728799447687198060
+      jettelly_coin_8x8_20: -898119670648984991
+      jettelly_coin_8x8_21: -496266869837206000
+      jettelly_coin_8x8_22: -616339252271394390
+      jettelly_coin_8x8_23: 4936189593088413439
+      jettelly_coin_8x8_24: 2982591987147766314
+      jettelly_coin_8x8_25: -7056106320742030175
+      jettelly_coin_8x8_26: 2864679625491386953
+      jettelly_coin_8x8_27: 5951853042303561693
+      jettelly_coin_8x8_28: 7124962123863867757
+      jettelly_coin_8x8_29: -4079020329876744861
+      jettelly_coin_8x8_3: 7289117041110795425
+      jettelly_coin_8x8_30: 2146412713645889438
+      jettelly_coin_8x8_31: 5017386140353649661
+      jettelly_coin_8x8_32: -9057026735481158006
+      jettelly_coin_8x8_33: -4746364096614867107
+      jettelly_coin_8x8_34: -4607102603914034842
+      jettelly_coin_8x8_35: 5801628344027726583
+      jettelly_coin_8x8_36: 6642435767185079345
+      jettelly_coin_8x8_37: 6582646118289033447
+      jettelly_coin_8x8_38: 5957787443003864173
+      jettelly_coin_8x8_39: -2012075524282652568
+      jettelly_coin_8x8_4: -7441238582897368978
+      jettelly_coin_8x8_40: 313987417306723345
+      jettelly_coin_8x8_41: 8199588786886939335
+      jettelly_coin_8x8_42: -2291164469133332099
+      jettelly_coin_8x8_43: 6660417385575496986
+      jettelly_coin_8x8_44: -3271070277876550501
+      jettelly_coin_8x8_45: 8796409475399600852
+      jettelly_coin_8x8_46: 6480732983891476556
+      jettelly_coin_8x8_47: -1766175556734021559
+      jettelly_coin_8x8_48: -5008051448255581693
+      jettelly_coin_8x8_49: 5083376213716707310
+      jettelly_coin_8x8_5: -5505109497020302017
+      jettelly_coin_8x8_50: -3212274420014111411
+      jettelly_coin_8x8_51: 6936860928355303539
+      jettelly_coin_8x8_52: 6866917872064075046
+      jettelly_coin_8x8_53: 895477971641603341
+      jettelly_coin_8x8_54: 2771967311972020722
+      jettelly_coin_8x8_55: -8910400047333553385
+      jettelly_coin_8x8_56: 3260531650863371873
+      jettelly_coin_8x8_57: -6984558650079554713
+      jettelly_coin_8x8_58: 139907855216882600
+      jettelly_coin_8x8_59: 3786525967324941818
+      jettelly_coin_8x8_6: 7987083569422135672
+      jettelly_coin_8x8_60: -1936625856421225730
+      jettelly_coin_8x8_61: -3942974719305834573
+      jettelly_coin_8x8_7: -2550919678483175895
+      jettelly_coin_8x8_8: -8615277245862363497
+      jettelly_coin_8x8_9: 1416346097991559968
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

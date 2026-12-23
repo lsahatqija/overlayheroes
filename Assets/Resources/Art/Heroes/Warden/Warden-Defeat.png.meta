@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 4b27ff90865a9ca44a8914175f2fc2fa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8998862768753811449
+    second: Warden-Defeat_0
+  - first:
+      213: -2257780370941102856
+    second: Warden-Defeat_1
+  - first:
+      213: 6654894544071488471
+    second: Warden-Defeat_2
+  - first:
+      213: 2971342178471773551
+    second: Warden-Defeat_3
+  - first:
+      213: -4499805568402996876
+    second: Warden-Defeat_4
+  - first:
+      213: -548818019855854970
+    second: Warden-Defeat_5
+  - first:
+      213: -6061294232542343832
+    second: Warden-Defeat_6
+  - first:
+      213: -8604239746986014544
+    second: Warden-Defeat_7
+  - first:
+      213: -6863999641751599976
+    second: Warden-Defeat_8
+  - first:
+      213: 2806584494508909350
+    second: Warden-Defeat_9
+  - first:
+      213: -3693628345489695959
+    second: Warden-Defeat_10
+  - first:
+      213: -4286951433040083244
+    second: Warden-Defeat_11
+  - first:
+      213: 2916844109834177216
+    second: Warden-Defeat_12
+  - first:
+      213: -4643695610064541600
+    second: Warden-Defeat_13
+  - first:
+      213: 5814371619676899819
+    second: Warden-Defeat_14
+  - first:
+      213: -2326941449119920128
+    second: Warden-Defeat_15
+  - first:
+      213: -588173327305937284
+    second: Warden-Defeat_16
+  - first:
+      213: 1848056462027321143
+    second: Warden-Defeat_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Warden-Defeat_0
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 17
+        width: 989
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700e0f56dfd9d1380800000000000000
+      internalID: -8998862768753811449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_1
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 458
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4b43107b0caa0e0800000000000000
+      internalID: -2257780370941102856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_2
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 458
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3f015245fea5c50800000000000000
+      internalID: 6654894544071488471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_3
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 467
+        width: 52
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6502fde7f35c3920800000000000000
+      internalID: 2971342178471773551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_4
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 458
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471c3013daa7d81c0800000000000000
+      internalID: -4499805568402996876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_5
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 461
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68298203be43268f0800000000000000
+      internalID: -548818019855854970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_6
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 440
+        width: 80
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d80367205f1eba0800000000000000
+      internalID: -6061294232542343832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_7
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 442
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b80a9e8989979880800000000000000
+      internalID: -8604239746986014544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_8
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 440
+        width: 34
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894ccfe51bc2eb0a0800000000000000
+      internalID: -6863999641751599976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_9
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 450
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623a2535abdf2f620800000000000000
+      internalID: 2806584494508909350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_10
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 445
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bd5c6e6989dbcc0800000000000000
+      internalID: -3693628345489695959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_11
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 453
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d64b488260b184c0800000000000000
+      internalID: -4286951433040083244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_12
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 434
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca4bd78346ba7820800000000000000
+      internalID: 2916844109834177216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_13
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 441
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068ef0d22774e8fb0800000000000000
+      internalID: -4643695610064541600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_14
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 42
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be944f6ae2cc0b050800000000000000
+      internalID: 5814371619676899819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_15
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 7
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0001318a41b05bfd0800000000000000
+      internalID: -2326941449119920128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_16
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 7
+        width: 71
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ee19f997366d7f0800000000000000
+      internalID: -588173327305937284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warden-Defeat_17
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 0
+        width: 540
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fe0009f8d95a910800000000000000
+      internalID: 1848056462027321143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Warden-Defeat_0: -8998862768753811449
+      Warden-Defeat_1: -2257780370941102856
+      Warden-Defeat_10: -3693628345489695959
+      Warden-Defeat_11: -4286951433040083244
+      Warden-Defeat_12: 2916844109834177216
+      Warden-Defeat_13: -4643695610064541600
+      Warden-Defeat_14: 5814371619676899819
+      Warden-Defeat_15: -2326941449119920128
+      Warden-Defeat_16: -588173327305937284
+      Warden-Defeat_17: 1848056462027321143
+      Warden-Defeat_2: 6654894544071488471
+      Warden-Defeat_3: 2971342178471773551
+      Warden-Defeat_4: -4499805568402996876
+      Warden-Defeat_5: -548818019855854970
+      Warden-Defeat_6: -6061294232542343832
+      Warden-Defeat_7: -8604239746986014544
+      Warden-Defeat_8: -6863999641751599976
+      Warden-Defeat_9: 2806584494508909350
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

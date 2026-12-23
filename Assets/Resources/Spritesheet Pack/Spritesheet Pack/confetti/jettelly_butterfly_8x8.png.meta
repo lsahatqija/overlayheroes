@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: d3f0f9a690d23334287d6767e2f5c36f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5979086951838999122
+    second: jettelly_butterfly_8x8_0
+  - first:
+      213: 6813728061545215545
+    second: jettelly_butterfly_8x8_1
+  - first:
+      213: -7069512482357123463
+    second: jettelly_butterfly_8x8_2
+  - first:
+      213: -7173766242377103910
+    second: jettelly_butterfly_8x8_3
+  - first:
+      213: -1903646704483800806
+    second: jettelly_butterfly_8x8_4
+  - first:
+      213: 1325403661017932157
+    second: jettelly_butterfly_8x8_5
+  - first:
+      213: -8210758196963416714
+    second: jettelly_butterfly_8x8_6
+  - first:
+      213: -7371797013347577596
+    second: jettelly_butterfly_8x8_7
+  - first:
+      213: -3312977558043012239
+    second: jettelly_butterfly_8x8_8
+  - first:
+      213: 4881845242341604911
+    second: jettelly_butterfly_8x8_9
+  - first:
+      213: 7368975646647556374
+    second: jettelly_butterfly_8x8_10
+  - first:
+      213: -2774819911469266445
+    second: jettelly_butterfly_8x8_11
+  - first:
+      213: 6290162724162077968
+    second: jettelly_butterfly_8x8_12
+  - first:
+      213: -2828857073942932190
+    second: jettelly_butterfly_8x8_13
+  - first:
+      213: -2294551733535450696
+    second: jettelly_butterfly_8x8_14
+  - first:
+      213: 680197931357758223
+    second: jettelly_butterfly_8x8_15
+  - first:
+      213: -1145551594603706259
+    second: jettelly_butterfly_8x8_16
+  - first:
+      213: 6425936866370422142
+    second: jettelly_butterfly_8x8_17
+  - first:
+      213: 7705877678841175631
+    second: jettelly_butterfly_8x8_18
+  - first:
+      213: 452861642103520760
+    second: jettelly_butterfly_8x8_19
+  - first:
+      213: -4484054990195126747
+    second: jettelly_butterfly_8x8_20
+  - first:
+      213: 3686754523311548675
+    second: jettelly_butterfly_8x8_21
+  - first:
+      213: -3951578753554995252
+    second: jettelly_butterfly_8x8_22
+  - first:
+      213: 1320560451913590675
+    second: jettelly_butterfly_8x8_23
+  - first:
+      213: 1241288456885681339
+    second: jettelly_butterfly_8x8_24
+  - first:
+      213: -5326673186761851607
+    second: jettelly_butterfly_8x8_25
+  - first:
+      213: 8022523432205999158
+    second: jettelly_butterfly_8x8_26
+  - first:
+      213: -4494888467895749601
+    second: jettelly_butterfly_8x8_27
+  - first:
+      213: 3688311288791167144
+    second: jettelly_butterfly_8x8_28
+  - first:
+      213: -4907435885169209914
+    second: jettelly_butterfly_8x8_29
+  - first:
+      213: -9150016056487899099
+    second: jettelly_butterfly_8x8_30
+  - first:
+      213: 4501073810237810023
+    second: jettelly_butterfly_8x8_31
+  - first:
+      213: 5299466514800445129
+    second: jettelly_butterfly_8x8_32
+  - first:
+      213: 331709609452071199
+    second: jettelly_butterfly_8x8_33
+  - first:
+      213: -3926500924339986763
+    second: jettelly_butterfly_8x8_34
+  - first:
+      213: -4708158873864372082
+    second: jettelly_butterfly_8x8_35
+  - first:
+      213: -8586929240166945643
+    second: jettelly_butterfly_8x8_36
+  - first:
+      213: -914032567654994400
+    second: jettelly_butterfly_8x8_37
+  - first:
+      213: -5340405752546867110
+    second: jettelly_butterfly_8x8_38
+  - first:
+      213: 96695304624839976
+    second: jettelly_butterfly_8x8_39
+  - first:
+      213: 5483486460128409446
+    second: jettelly_butterfly_8x8_40
+  - first:
+      213: 327263003637084115
+    second: jettelly_butterfly_8x8_41
+  - first:
+      213: 4939011191097616557
+    second: jettelly_butterfly_8x8_42
+  - first:
+      213: 2961918294594784894
+    second: jettelly_butterfly_8x8_43
+  - first:
+      213: 4663629512075013844
+    second: jettelly_butterfly_8x8_44
+  - first:
+      213: 1511923260745739135
+    second: jettelly_butterfly_8x8_45
+  - first:
+      213: 1149361510446334916
+    second: jettelly_butterfly_8x8_46
+  - first:
+      213: 4084079613900678843
+    second: jettelly_butterfly_8x8_47
+  - first:
+      213: 7653007049671814835
+    second: jettelly_butterfly_8x8_48
+  - first:
+      213: -5284132753123932552
+    second: jettelly_butterfly_8x8_49
+  - first:
+      213: -366897857603639906
+    second: jettelly_butterfly_8x8_50
+  - first:
+      213: -8164722254909106999
+    second: jettelly_butterfly_8x8_51
+  - first:
+      213: -4954984299769041532
+    second: jettelly_butterfly_8x8_52
+  - first:
+      213: -3346310918756510292
+    second: jettelly_butterfly_8x8_53
+  - first:
+      213: 3605210454487089248
+    second: jettelly_butterfly_8x8_54
+  - first:
+      213: -4630315178708479750
+    second: jettelly_butterfly_8x8_55
+  - first:
+      213: -8050702145715408801
+    second: jettelly_butterfly_8x8_56
+  - first:
+      213: 6595762890925489914
+    second: jettelly_butterfly_8x8_57
+  - first:
+      213: 7124252536832231732
+    second: jettelly_butterfly_8x8_58
+  - first:
+      213: -6252924763158034343
+    second: jettelly_butterfly_8x8_59
+  - first:
+      213: -8249938052519840047
+    second: jettelly_butterfly_8x8_60
+  - first:
+      213: 2890655337396138415
+    second: jettelly_butterfly_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1840
+        width: 184
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252698577ebf9f250800000000000000
+      internalID: 5979086951838999122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1834
+        width: 182
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936738042993f8e50800000000000000
+      internalID: 6813728061545215545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1829
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 976e9e96adb04ed90800000000000000
+      internalID: -7069512482357123463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1825
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad58c6d5c99a17c90800000000000000
+      internalID: -7173766242377103910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 1821
+        width: 168
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1966618863e495e0800000000000000
+      internalID: -1903646704483800806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 1818
+        width: 163
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71e9fe7b97c46210800000000000000
+      internalID: 1325403661017932157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 1816
+        width: 157
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6756e5d1ce68d0e80800000000000000
+      internalID: -8210758196963416714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 1815
+        width: 148
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401d12f7cad12b990800000000000000
+      internalID: -7371797013347577596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1558
+        width: 137
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1735100c670f502d0800000000000000
+      internalID: -3312977558043012239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 1558
+        width: 123
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2eb33ef16ccfb340800000000000000
+      internalID: 4881845242341604911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 1559
+        width: 108
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6199ee0ee4cd34660800000000000000
+      internalID: 7368975646647556374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1560
+        width: 91
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9813dfdfbdd79d0800000000000000
+      internalID: -2774819911469266445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1562
+        width: 73
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0158511cba52b4750800000000000000
+      internalID: 6290162724162077968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 1564
+        width: 55
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225d74baa71edb8d0800000000000000
+      internalID: -2828857073942932190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1566
+        width: 37
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9dcdbfa5d1820e0800000000000000
+      internalID: -2294551733535450696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 1569
+        width: 19
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03e88b2a6c807900800000000000000
+      internalID: 680197931357758223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1319
+        width: 19
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6883c3e4ee2a10f0800000000000000
+      internalID: -1145551594603706259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1322
+        width: 37
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e75881da8838d2950800000000000000
+      internalID: 6425936866370422142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 1325
+        width: 55
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e90f1ebe6c0fa60800000000000000
+      internalID: 7705877678841175631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 1329
+        width: 73
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fdfafd9343e84600800000000000000
+      internalID: 452861642103520760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 1327
+        width: 91
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e0a147ebf65c1c0800000000000000
+      internalID: -4484054990195126747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 1325
+        width: 108
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309ac08a4bbf92330800000000000000
+      internalID: 3686754523311548675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 1323
+        width: 124
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7af5c5f0c2929c0800000000000000
+      internalID: -3951578753554995252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1066
+        width: 137
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3972db00cb2935210800000000000000
+      internalID: 1320560451913590675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 1065
+        width: 148
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcb6706641f93110800000000000000
+      internalID: 1241288456885681339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1064
+        width: 157
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d367465fad316b0800000000000000
+      internalID: -5326673186761851607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1064
+        width: 163
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63cd2e27e8ab55f60800000000000000
+      internalID: 8022523432205999158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 1064
+        width: 168
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14f21ed0c2fe91c0800000000000000
+      internalID: -4494888467895749601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1065
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0f57d53938f2330800000000000000
+      internalID: 3688311288791167144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 1067
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd0c7a201945ebb0800000000000000
+      internalID: -4907435885169209914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 1070
+        width: 182
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5201bef10ec940180800000000000000
+      internalID: -9150016056487899099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 817
+        width: 184
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765e90f58c6077e30800000000000000
+      internalID: 4501073810237810023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 813
+        width: 182
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c602c9a7bc7b8940800000000000000
+      internalID: 5299466514800445129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 811
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1969ffd1287a9400800000000000000
+      internalID: 331709609452071199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 809
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bed87a76344289c0800000000000000
+      internalID: -3926500924339986763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 808
+        width: 168
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e800639f27249aeb0800000000000000
+      internalID: -4708158873864372082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 808
+        width: 163
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c2f600a5915d880800000000000000
+      internalID: -8586929240166945643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 808
+        width: 157
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e29c3f834b053f0800000000000000
+      internalID: -914032567654994400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 809
+        width: 148
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58cdf2434113e5b0800000000000000
+      internalID: -5340405752546867110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 554
+        width: 137
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d9c930ed7875100800000000000000
+      internalID: 96695304624839976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 555
+        width: 123
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6673e9af1e1491c40800000000000000
+      internalID: 5483486460128409446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 557
+        width: 108
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df6ae7c7fbaa8400800000000000000
+      internalID: 327263003637084115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 559
+        width: 91
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da86d03a284ea8440800000000000000
+      internalID: 4939011191097616557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 561
+        width: 73
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e8d0bfef8da1920800000000000000
+      internalID: 2961918294594784894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 557
+        width: 55
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de624f055a88b040800000000000000
+      internalID: 4663629512075013844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 554
+        width: 37
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b6664f13e6bf410800000000000000
+      internalID: 1511923260745739135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 550
+        width: 19
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c309a4443a53ff00800000000000000
+      internalID: 1149361510446334916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 289
+        width: 19
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6e6fc35c09da830800000000000000
+      internalID: 4084079613900678843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 286
+        width: 37
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3beaf334d51f43a60800000000000000
+      internalID: 7653007049671814835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 284
+        width: 55
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8768a00f14dfaa6b0800000000000000
+      internalID: -5284132753123932552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 281
+        width: 73
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95eea8a75488eaf0800000000000000
+      internalID: -366897857603639906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 280
+        width: 91
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c49a622e5411be80800000000000000
+      internalID: -8164722254909106999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 279
+        width: 108
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48de0a0380c5c3bb0800000000000000
+      internalID: -4954984299769041532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 278
+        width: 124
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca5d18be2f38f81d0800000000000000
+      internalID: -3346310918756510292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 22
+        width: 137
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0604a30aec7480230800000000000000
+      internalID: 3605210454487089248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 22
+        width: 148
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af05bfe90e0ddbfb0800000000000000
+      internalID: -4630315178708479750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 24
+        width: 157
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50782c8d09264090800000000000000
+      internalID: -8050702145715408801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 26
+        width: 163
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe3158476bd88b50800000000000000
+      internalID: 6595762890925489914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 29
+        width: 168
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4398f04bfed6ed260800000000000000
+      internalID: 7124252536832231732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 33
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958c8bcae062939a0800000000000000
+      internalID: -6252924763158034343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 37
+        width: 180
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6b3902d05528d80800000000000000
+      internalID: -8249938052519840047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_butterfly_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 42
+        width: 182
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa17599c6bbad1820800000000000000
+      internalID: 2890655337396138415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_butterfly_8x8_0: 5979086951838999122
+      jettelly_butterfly_8x8_1: 6813728061545215545
+      jettelly_butterfly_8x8_10: 7368975646647556374
+      jettelly_butterfly_8x8_11: -2774819911469266445
+      jettelly_butterfly_8x8_12: 6290162724162077968
+      jettelly_butterfly_8x8_13: -2828857073942932190
+      jettelly_butterfly_8x8_14: -2294551733535450696
+      jettelly_butterfly_8x8_15: 680197931357758223
+      jettelly_butterfly_8x8_16: -1145551594603706259
+      jettelly_butterfly_8x8_17: 6425936866370422142
+      jettelly_butterfly_8x8_18: 7705877678841175631
+      jettelly_butterfly_8x8_19: 452861642103520760
+      jettelly_butterfly_8x8_2: -7069512482357123463
+      jettelly_butterfly_8x8_20: -4484054990195126747
+      jettelly_butterfly_8x8_21: 3686754523311548675
+      jettelly_butterfly_8x8_22: -3951578753554995252
+      jettelly_butterfly_8x8_23: 1320560451913590675
+      jettelly_butterfly_8x8_24: 1241288456885681339
+      jettelly_butterfly_8x8_25: -5326673186761851607
+      jettelly_butterfly_8x8_26: 8022523432205999158
+      jettelly_butterfly_8x8_27: -4494888467895749601
+      jettelly_butterfly_8x8_28: 3688311288791167144
+      jettelly_butterfly_8x8_29: -4907435885169209914
+      jettelly_butterfly_8x8_3: -7173766242377103910
+      jettelly_butterfly_8x8_30: -9150016056487899099
+      jettelly_butterfly_8x8_31: 4501073810237810023
+      jettelly_butterfly_8x8_32: 5299466514800445129
+      jettelly_butterfly_8x8_33: 331709609452071199
+      jettelly_butterfly_8x8_34: -3926500924339986763
+      jettelly_butterfly_8x8_35: -4708158873864372082
+      jettelly_butterfly_8x8_36: -8586929240166945643
+      jettelly_butterfly_8x8_37: -914032567654994400
+      jettelly_butterfly_8x8_38: -5340405752546867110
+      jettelly_butterfly_8x8_39: 96695304624839976
+      jettelly_butterfly_8x8_4: -1903646704483800806
+      jettelly_butterfly_8x8_40: 5483486460128409446
+      jettelly_butterfly_8x8_41: 327263003637084115
+      jettelly_butterfly_8x8_42: 4939011191097616557
+      jettelly_butterfly_8x8_43: 2961918294594784894
+      jettelly_butterfly_8x8_44: 4663629512075013844
+      jettelly_butterfly_8x8_45: 1511923260745739135
+      jettelly_butterfly_8x8_46: 1149361510446334916
+      jettelly_butterfly_8x8_47: 4084079613900678843
+      jettelly_butterfly_8x8_48: 7653007049671814835
+      jettelly_butterfly_8x8_49: -5284132753123932552
+      jettelly_butterfly_8x8_5: 1325403661017932157
+      jettelly_butterfly_8x8_50: -366897857603639906
+      jettelly_butterfly_8x8_51: -8164722254909106999
+      jettelly_butterfly_8x8_52: -4954984299769041532
+      jettelly_butterfly_8x8_53: -3346310918756510292
+      jettelly_butterfly_8x8_54: 3605210454487089248
+      jettelly_butterfly_8x8_55: -4630315178708479750
+      jettelly_butterfly_8x8_56: -8050702145715408801
+      jettelly_butterfly_8x8_57: 6595762890925489914
+      jettelly_butterfly_8x8_58: 7124252536832231732
+      jettelly_butterfly_8x8_59: -6252924763158034343
+      jettelly_butterfly_8x8_6: -8210758196963416714
+      jettelly_butterfly_8x8_60: -8249938052519840047
+      jettelly_butterfly_8x8_61: 2890655337396138415
+      jettelly_butterfly_8x8_7: -7371797013347577596
+      jettelly_butterfly_8x8_8: -3312977558043012239
+      jettelly_butterfly_8x8_9: 4881845242341604911
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

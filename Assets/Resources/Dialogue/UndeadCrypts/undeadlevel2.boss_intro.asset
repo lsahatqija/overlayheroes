@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: undeadlevel2.boss_intro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: undeadlevel2.boss_intro
+  RequireLevelReference: 1
+  Trigger: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1007
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 7cee840cbf694814f9705cdfe165cb76, type: 3}
+      DialogueText: "The living fear death because it takes everything from them. I gave it my life willingly\u2014and made my soul serve a greater purpose."
+    Replies:
+    - SpeakerId: 3
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "You have chained your own soul. I will see it freed."
+    - SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "You call that purpose? You have made yourself fuel for your own ambition."
+    - SpeakerId: 2
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+      DialogueText: "A life and a soul, squandered for power. There is nothing great in that."
+    - SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "You gave up your life for this? I hope you enjoyed the bargain while it lasted."

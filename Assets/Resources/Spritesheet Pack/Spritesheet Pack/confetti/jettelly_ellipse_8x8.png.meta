@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 41c725f383e59e746921cefbd3c396f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3039370376074250754
+    second: jettelly_ellipse_8x8_0
+  - first:
+      213: -4417522488050679435
+    second: jettelly_ellipse_8x8_1
+  - first:
+      213: -4659999985691614250
+    second: jettelly_ellipse_8x8_2
+  - first:
+      213: 5857658867479534798
+    second: jettelly_ellipse_8x8_3
+  - first:
+      213: -6313949982212768556
+    second: jettelly_ellipse_8x8_4
+  - first:
+      213: -7256495180731855952
+    second: jettelly_ellipse_8x8_5
+  - first:
+      213: 1594845810543354187
+    second: jettelly_ellipse_8x8_6
+  - first:
+      213: -4065229935599609694
+    second: jettelly_ellipse_8x8_7
+  - first:
+      213: 7958692522253112843
+    second: jettelly_ellipse_8x8_8
+  - first:
+      213: -2308394235286500699
+    second: jettelly_ellipse_8x8_9
+  - first:
+      213: 4944305010456037536
+    second: jettelly_ellipse_8x8_10
+  - first:
+      213: 1374964750168077776
+    second: jettelly_ellipse_8x8_11
+  - first:
+      213: 4800273155850544244
+    second: jettelly_ellipse_8x8_12
+  - first:
+      213: 8944741810281730003
+    second: jettelly_ellipse_8x8_13
+  - first:
+      213: 5547715227536238469
+    second: jettelly_ellipse_8x8_14
+  - first:
+      213: -4231518295179713529
+    second: jettelly_ellipse_8x8_15
+  - first:
+      213: 3048385578647091659
+    second: jettelly_ellipse_8x8_16
+  - first:
+      213: 8598651997723591816
+    second: jettelly_ellipse_8x8_17
+  - first:
+      213: -5010513181846307258
+    second: jettelly_ellipse_8x8_18
+  - first:
+      213: 7904992167085255071
+    second: jettelly_ellipse_8x8_19
+  - first:
+      213: 1139778711461190221
+    second: jettelly_ellipse_8x8_20
+  - first:
+      213: -6528688558533799907
+    second: jettelly_ellipse_8x8_21
+  - first:
+      213: 5723017279116635202
+    second: jettelly_ellipse_8x8_22
+  - first:
+      213: -5006165080783033592
+    second: jettelly_ellipse_8x8_23
+  - first:
+      213: -1727166332216750693
+    second: jettelly_ellipse_8x8_24
+  - first:
+      213: 5608396534080345316
+    second: jettelly_ellipse_8x8_25
+  - first:
+      213: -3203527245655365872
+    second: jettelly_ellipse_8x8_26
+  - first:
+      213: 7828091384071080620
+    second: jettelly_ellipse_8x8_27
+  - first:
+      213: -8682163914481447932
+    second: jettelly_ellipse_8x8_28
+  - first:
+      213: 7593259114747050633
+    second: jettelly_ellipse_8x8_29
+  - first:
+      213: -5106824663095895542
+    second: jettelly_ellipse_8x8_30
+  - first:
+      213: -670652185579635882
+    second: jettelly_ellipse_8x8_31
+  - first:
+      213: -1998513581919470139
+    second: jettelly_ellipse_8x8_32
+  - first:
+      213: -5522612342151659026
+    second: jettelly_ellipse_8x8_33
+  - first:
+      213: -6673095053988261877
+    second: jettelly_ellipse_8x8_34
+  - first:
+      213: 3075068088857270022
+    second: jettelly_ellipse_8x8_35
+  - first:
+      213: -244197401715237890
+    second: jettelly_ellipse_8x8_36
+  - first:
+      213: -8935548132290846026
+    second: jettelly_ellipse_8x8_37
+  - first:
+      213: 1237627677832706473
+    second: jettelly_ellipse_8x8_38
+  - first:
+      213: -4661975256894199375
+    second: jettelly_ellipse_8x8_39
+  - first:
+      213: -6936487445410714156
+    second: jettelly_ellipse_8x8_40
+  - first:
+      213: -8748232628117116581
+    second: jettelly_ellipse_8x8_41
+  - first:
+      213: -3415303890361613492
+    second: jettelly_ellipse_8x8_42
+  - first:
+      213: 1497177344339418020
+    second: jettelly_ellipse_8x8_43
+  - first:
+      213: -4878790849921981439
+    second: jettelly_ellipse_8x8_44
+  - first:
+      213: 5214249796671733691
+    second: jettelly_ellipse_8x8_45
+  - first:
+      213: 4892188274139605639
+    second: jettelly_ellipse_8x8_46
+  - first:
+      213: 5614703909079793469
+    second: jettelly_ellipse_8x8_47
+  - first:
+      213: -4900563394898546805
+    second: jettelly_ellipse_8x8_48
+  - first:
+      213: 79908483595963640
+    second: jettelly_ellipse_8x8_49
+  - first:
+      213: 8690112135718011707
+    second: jettelly_ellipse_8x8_50
+  - first:
+      213: 4426642819536739034
+    second: jettelly_ellipse_8x8_51
+  - first:
+      213: 4541052655403366975
+    second: jettelly_ellipse_8x8_52
+  - first:
+      213: 2738393257426251236
+    second: jettelly_ellipse_8x8_53
+  - first:
+      213: 6426886151568757405
+    second: jettelly_ellipse_8x8_54
+  - first:
+      213: 5825479933238042022
+    second: jettelly_ellipse_8x8_55
+  - first:
+      213: -5906318526599290952
+    second: jettelly_ellipse_8x8_56
+  - first:
+      213: 7617257937649260215
+    second: jettelly_ellipse_8x8_57
+  - first:
+      213: 4675615808290568010
+    second: jettelly_ellipse_8x8_58
+  - first:
+      213: -4431164184658851214
+    second: jettelly_ellipse_8x8_59
+  - first:
+      213: -3413583436175455736
+    second: jettelly_ellipse_8x8_60
+  - first:
+      213: -4436406878004545840
+    second: jettelly_ellipse_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1838
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a40c6f0430e2a20800000000000000
+      internalID: 3039370376074250754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 1842
+        width: 172
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5718070c3bec1b2c0800000000000000
+      internalID: -4417522488050679435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1846
+        width: 176
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3a687e3ba545fb0800000000000000
+      internalID: -4659999985691614250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 1850
+        width: 178
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eccd88b64b59a4150800000000000000
+      internalID: 5857658867479534798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1854
+        width: 177
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcbf94a1f75068a0800000000000000
+      internalID: -6313949982212768556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1857
+        width: 173
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbc4266410cb4b90800000000000000
+      internalID: -7256495180731855952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 1859
+        width: 165
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41e4f890d7022610800000000000000
+      internalID: 1594845810543354187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 1861
+        width: 155
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a81d4e79e66597c0800000000000000
+      internalID: -4065229935599609694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1605
+        width: 143
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0654799ea4f27e60800000000000000
+      internalID: 7958692522253112843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1605
+        width: 128
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa40346cafe6ffd0800000000000000
+      internalID: -2308394235286500699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 1603
+        width: 111
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a88a610633bd9440800000000000000
+      internalID: 4944305010456037536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 1601
+        width: 94
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5b378c72bd41310800000000000000
+      internalID: 1374964750168077776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1597
+        width: 75
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474a057900ffd9240800000000000000
+      internalID: 4800273155850544244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1594
+        width: 56
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df4d61094b122c70800000000000000
+      internalID: 8944741810281730003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1590
+        width: 38
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587a25c3b917dfc40800000000000000
+      internalID: 5547715227536238469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1586
+        width: 20
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7042f33b780a645c0800000000000000
+      internalID: -4231518295179713529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1322
+        width: 18
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9fea1688a0e4a20800000000000000
+      internalID: 3048385578647091659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1318
+        width: 32
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884848f2f6c845770800000000000000
+      internalID: 8598651997723591816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1315
+        width: 43
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e73a5dec4177ab0800000000000000
+      internalID: -5010513181846307258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 1312
+        width: 52
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99ac575e7c24bd60800000000000000
+      internalID: 7904992167085255071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 1310
+        width: 61
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a523303be41df00800000000000000
+      internalID: 1139778711461190221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 1308
+        width: 68
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d109f63b8507565a0800000000000000
+      internalID: -6528688558533799907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 1307
+        width: 76
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c6b2db4ed3c6f40800000000000000
+      internalID: 5723017279116635202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 1051
+        width: 84
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b66f00267868ab0800000000000000
+      internalID: -5006165080783033592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 1051
+        width: 92
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9dc43c2f5fd708e0800000000000000
+      internalID: -1727166332216750693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 1052
+        width: 101
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e41465eee605dd40800000000000000
+      internalID: 5608396534080345316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1054
+        width: 112
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0172d6e61f8ca83d0800000000000000
+      internalID: -3203527245655365872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1056
+        width: 123
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa4ad883a7f2ac60800000000000000
+      internalID: 7828091384071080620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 1059
+        width: 134
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c4e9b7be1c28780800000000000000
+      internalID: -8682163914481447932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 1062
+        width: 146
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98abefd1feca06960800000000000000
+      internalID: 7593259114747050633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 1066
+        width: 156
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a17f9a60ae029b0800000000000000
+      internalID: -5106824663095895542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 814
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65bbfa6f36d51b6f0800000000000000
+      internalID: -670652185579635882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 818
+        width: 172
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd75ee5c7ad344e0800000000000000
+      internalID: -1998513581919470139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 822
+        width: 176
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee1ccd9b55dbb53b0800000000000000
+      internalID: -5522612342151659026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 826
+        width: 178
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b001d9a67676463a0800000000000000
+      internalID: -6673095053988261877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 830
+        width: 177
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6071a786226dcaa20800000000000000
+      internalID: 3075068088857270022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 833
+        width: 173
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb90b7c1cf6c9cf0800000000000000
+      internalID: -244197401715237890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 835
+        width: 165
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b22665f05e8ef380800000000000000
+      internalID: -8935548132290846026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 837
+        width: 155
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9f865d0dfec2110800000000000000
+      internalID: 1237627677832706473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 581
+        width: 143
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9292d34365d4fb0800000000000000
+      internalID: -4661975256894199375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 581
+        width: 128
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd66536b65acbf90800000000000000
+      internalID: -6936487445410714156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 579
+        width: 111
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59e89c56c8089680800000000000000
+      internalID: -8748232628117116581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 576
+        width: 94
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c438cfee4376a90d0800000000000000
+      internalID: -3415303890361613492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 573
+        width: 75
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab1d1fbcda07c410800000000000000
+      internalID: 1497177344339418020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 569
+        width: 56
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10469f8229d0b4cb0800000000000000
+      internalID: -4878790849921981439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 565
+        width: 38
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf75c4509cbc5840800000000000000
+      internalID: 5214249796671733691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 561
+        width: 20
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a2c6eb05b84e340800000000000000
+      internalID: 4892188274139605639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 297
+        width: 18
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3fb2b3157f6bed40800000000000000
+      internalID: 5614703909079793469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 294
+        width: 32
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f2acf7e83bdfbb0800000000000000
+      internalID: -4900563394898546805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 291
+        width: 43
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc074ba754eb1100800000000000000
+      internalID: 79908483595963640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 288
+        width: 52
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3388cbf1fa799870800000000000000
+      internalID: 8690112135718011707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 286
+        width: 61
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada5506e0389e6d30800000000000000
+      internalID: 4426642819536739034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 284
+        width: 68
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a79af945f050f30800000000000000
+      internalID: 4541052655403366975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 284
+        width: 76
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed6734b82ab00620800000000000000
+      internalID: 2738393257426251236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 27
+        width: 84
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92122c57e2e03950800000000000000
+      internalID: 6426886151568757405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 28
+        width: 92
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6add1d2722348d050800000000000000
+      internalID: 5825479933238042022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 29
+        width: 101
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf9db3d79a880ea0800000000000000
+      internalID: -5906318526599290952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 30
+        width: 112
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6db108cbfe5b960800000000000000
+      internalID: 7617257937649260215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 33
+        width: 123
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a473c5f1ecf13e040800000000000000
+      internalID: 4675615808290568010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 35
+        width: 134
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ac9ffb6a75182c0800000000000000
+      internalID: -4431164184658851214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 38
+        width: 146
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80aca9363f380a0d0800000000000000
+      internalID: -3413583436175455736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_ellipse_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 42
+        width: 156
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d670751377be62c0800000000000000
+      internalID: -4436406878004545840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_ellipse_8x8_0: 3039370376074250754
+      jettelly_ellipse_8x8_1: -4417522488050679435
+      jettelly_ellipse_8x8_10: 4944305010456037536
+      jettelly_ellipse_8x8_11: 1374964750168077776
+      jettelly_ellipse_8x8_12: 4800273155850544244
+      jettelly_ellipse_8x8_13: 8944741810281730003
+      jettelly_ellipse_8x8_14: 5547715227536238469
+      jettelly_ellipse_8x8_15: -4231518295179713529
+      jettelly_ellipse_8x8_16: 3048385578647091659
+      jettelly_ellipse_8x8_17: 8598651997723591816
+      jettelly_ellipse_8x8_18: -5010513181846307258
+      jettelly_ellipse_8x8_19: 7904992167085255071
+      jettelly_ellipse_8x8_2: -4659999985691614250
+      jettelly_ellipse_8x8_20: 1139778711461190221
+      jettelly_ellipse_8x8_21: -6528688558533799907
+      jettelly_ellipse_8x8_22: 5723017279116635202
+      jettelly_ellipse_8x8_23: -5006165080783033592
+      jettelly_ellipse_8x8_24: -1727166332216750693
+      jettelly_ellipse_8x8_25: 5608396534080345316
+      jettelly_ellipse_8x8_26: -3203527245655365872
+      jettelly_ellipse_8x8_27: 7828091384071080620
+      jettelly_ellipse_8x8_28: -8682163914481447932
+      jettelly_ellipse_8x8_29: 7593259114747050633
+      jettelly_ellipse_8x8_3: 5857658867479534798
+      jettelly_ellipse_8x8_30: -5106824663095895542
+      jettelly_ellipse_8x8_31: -670652185579635882
+      jettelly_ellipse_8x8_32: -1998513581919470139
+      jettelly_ellipse_8x8_33: -5522612342151659026
+      jettelly_ellipse_8x8_34: -6673095053988261877
+      jettelly_ellipse_8x8_35: 3075068088857270022
+      jettelly_ellipse_8x8_36: -244197401715237890
+      jettelly_ellipse_8x8_37: -8935548132290846026
+      jettelly_ellipse_8x8_38: 1237627677832706473
+      jettelly_ellipse_8x8_39: -4661975256894199375
+      jettelly_ellipse_8x8_4: -6313949982212768556
+      jettelly_ellipse_8x8_40: -6936487445410714156
+      jettelly_ellipse_8x8_41: -8748232628117116581
+      jettelly_ellipse_8x8_42: -3415303890361613492
+      jettelly_ellipse_8x8_43: 1497177344339418020
+      jettelly_ellipse_8x8_44: -4878790849921981439
+      jettelly_ellipse_8x8_45: 5214249796671733691
+      jettelly_ellipse_8x8_46: 4892188274139605639
+      jettelly_ellipse_8x8_47: 5614703909079793469
+      jettelly_ellipse_8x8_48: -4900563394898546805
+      jettelly_ellipse_8x8_49: 79908483595963640
+      jettelly_ellipse_8x8_5: -7256495180731855952
+      jettelly_ellipse_8x8_50: 8690112135718011707
+      jettelly_ellipse_8x8_51: 4426642819536739034
+      jettelly_ellipse_8x8_52: 4541052655403366975
+      jettelly_ellipse_8x8_53: 2738393257426251236
+      jettelly_ellipse_8x8_54: 6426886151568757405
+      jettelly_ellipse_8x8_55: 5825479933238042022
+      jettelly_ellipse_8x8_56: -5906318526599290952
+      jettelly_ellipse_8x8_57: 7617257937649260215
+      jettelly_ellipse_8x8_58: 4675615808290568010
+      jettelly_ellipse_8x8_59: -4431164184658851214
+      jettelly_ellipse_8x8_6: 1594845810543354187
+      jettelly_ellipse_8x8_60: -3413583436175455736
+      jettelly_ellipse_8x8_61: -4436406878004545840
+      jettelly_ellipse_8x8_7: -4065229935599609694
+      jettelly_ellipse_8x8_8: 7958692522253112843
+      jettelly_ellipse_8x8_9: -2308394235286500699
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

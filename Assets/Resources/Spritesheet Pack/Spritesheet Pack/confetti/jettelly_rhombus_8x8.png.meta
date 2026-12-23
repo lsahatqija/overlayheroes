@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 4dedf90e62bbd21488f5a5d8c88768df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4556538143002716088
+    second: jettelly_rhombus_8x8_0
+  - first:
+      213: -6350171916392167434
+    second: jettelly_rhombus_8x8_1
+  - first:
+      213: 5270112738412200330
+    second: jettelly_rhombus_8x8_2
+  - first:
+      213: -1701769388467800894
+    second: jettelly_rhombus_8x8_3
+  - first:
+      213: -7303193860952813040
+    second: jettelly_rhombus_8x8_4
+  - first:
+      213: -2636099756864812509
+    second: jettelly_rhombus_8x8_5
+  - first:
+      213: -7184344773358143080
+    second: jettelly_rhombus_8x8_6
+  - first:
+      213: -7447307053792999423
+    second: jettelly_rhombus_8x8_7
+  - first:
+      213: -7382686280386951416
+    second: jettelly_rhombus_8x8_8
+  - first:
+      213: 1031241697365241447
+    second: jettelly_rhombus_8x8_9
+  - first:
+      213: -7614053344832651177
+    second: jettelly_rhombus_8x8_10
+  - first:
+      213: 7134494398378198259
+    second: jettelly_rhombus_8x8_11
+  - first:
+      213: -8424289456059208771
+    second: jettelly_rhombus_8x8_12
+  - first:
+      213: -771542093648088921
+    second: jettelly_rhombus_8x8_13
+  - first:
+      213: 5622897963740446483
+    second: jettelly_rhombus_8x8_14
+  - first:
+      213: 8825341580296587878
+    second: jettelly_rhombus_8x8_15
+  - first:
+      213: 137198976529634907
+    second: jettelly_rhombus_8x8_16
+  - first:
+      213: 8850592544219546623
+    second: jettelly_rhombus_8x8_17
+  - first:
+      213: -980403613455018946
+    second: jettelly_rhombus_8x8_18
+  - first:
+      213: -7772770307891801200
+    second: jettelly_rhombus_8x8_19
+  - first:
+      213: 4137944529069731239
+    second: jettelly_rhombus_8x8_20
+  - first:
+      213: 1818663395574432111
+    second: jettelly_rhombus_8x8_21
+  - first:
+      213: -3816064677005793904
+    second: jettelly_rhombus_8x8_22
+  - first:
+      213: -7728473682041695916
+    second: jettelly_rhombus_8x8_23
+  - first:
+      213: -3675295659296725218
+    second: jettelly_rhombus_8x8_24
+  - first:
+      213: 7020557843998043494
+    second: jettelly_rhombus_8x8_25
+  - first:
+      213: 2975606338134582984
+    second: jettelly_rhombus_8x8_26
+  - first:
+      213: -7989807015201356432
+    second: jettelly_rhombus_8x8_27
+  - first:
+      213: -8533850824518878781
+    second: jettelly_rhombus_8x8_28
+  - first:
+      213: 21116967518493713
+    second: jettelly_rhombus_8x8_29
+  - first:
+      213: 7691665932482015868
+    second: jettelly_rhombus_8x8_30
+  - first:
+      213: -45027702590733951
+    second: jettelly_rhombus_8x8_31
+  - first:
+      213: 1166899565828644582
+    second: jettelly_rhombus_8x8_32
+  - first:
+      213: -2372651908463318311
+    second: jettelly_rhombus_8x8_33
+  - first:
+      213: 1082933089073959947
+    second: jettelly_rhombus_8x8_34
+  - first:
+      213: -1976319779893220053
+    second: jettelly_rhombus_8x8_35
+  - first:
+      213: 1212013030112386989
+    second: jettelly_rhombus_8x8_36
+  - first:
+      213: -3228459367580766493
+    second: jettelly_rhombus_8x8_37
+  - first:
+      213: 1801590585781808199
+    second: jettelly_rhombus_8x8_38
+  - first:
+      213: 2188865593252709994
+    second: jettelly_rhombus_8x8_39
+  - first:
+      213: 1612642000801511909
+    second: jettelly_rhombus_8x8_40
+  - first:
+      213: 8031530749976273575
+    second: jettelly_rhombus_8x8_41
+  - first:
+      213: 4115124611649172728
+    second: jettelly_rhombus_8x8_42
+  - first:
+      213: 8301361975530747931
+    second: jettelly_rhombus_8x8_43
+  - first:
+      213: 9061302439837536796
+    second: jettelly_rhombus_8x8_44
+  - first:
+      213: -5693991071344994152
+    second: jettelly_rhombus_8x8_45
+  - first:
+      213: -1190809492865812222
+    second: jettelly_rhombus_8x8_46
+  - first:
+      213: 4418293927568512007
+    second: jettelly_rhombus_8x8_47
+  - first:
+      213: -208828779054095098
+    second: jettelly_rhombus_8x8_48
+  - first:
+      213: 6510664248080910673
+    second: jettelly_rhombus_8x8_49
+  - first:
+      213: -6110100566382390361
+    second: jettelly_rhombus_8x8_50
+  - first:
+      213: 3797709693151367571
+    second: jettelly_rhombus_8x8_51
+  - first:
+      213: 7727747893557046908
+    second: jettelly_rhombus_8x8_52
+  - first:
+      213: -5118571426380688482
+    second: jettelly_rhombus_8x8_53
+  - first:
+      213: -5089101281974324730
+    second: jettelly_rhombus_8x8_54
+  - first:
+      213: -2760110734428849947
+    second: jettelly_rhombus_8x8_55
+  - first:
+      213: 8282281330113384406
+    second: jettelly_rhombus_8x8_56
+  - first:
+      213: 2900916646086420785
+    second: jettelly_rhombus_8x8_57
+  - first:
+      213: -3041936443040599677
+    second: jettelly_rhombus_8x8_58
+  - first:
+      213: -2966038289560136727
+    second: jettelly_rhombus_8x8_59
+  - first:
+      213: 1200965175024887294
+    second: jettelly_rhombus_8x8_60
+  - first:
+      213: -4736991054444151260
+    second: jettelly_rhombus_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1827
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7e13bac431c3f30800000000000000
+      internalID: 4556538143002716088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1827
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f788c46948afd7a0800000000000000
+      internalID: -6350171916392167434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1828
+        width: 128
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8102530d93332940800000000000000
+      internalID: 5270112738412200330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 1830
+        width: 122
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c43ebee1c91268e0800000000000000
+      internalID: -1701769388467800894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 1833
+        width: 114
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0121810a0e7d5aa90800000000000000
+      internalID: -7303193860952813040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 1836
+        width: 106
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a449fdc31ba6bd0800000000000000
+      internalID: -2636099756864812509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 1841
+        width: 94
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899bd003e741c4c90800000000000000
+      internalID: -7184344773358143080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1845
+        width: 97
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108486d21b9d5a890800000000000000
+      internalID: -7447307053792999423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 1595
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807c26171fd6b8990800000000000000
+      internalID: -7382686280386951416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1601
+        width: 95
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ea6092cd4bf4e00800000000000000
+      internalID: 1031241697365241447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 1607
+        width: 89
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7500068e2d2755690800000000000000
+      internalID: -7614053344832651177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1604
+        width: 80
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4c85bead0d20360800000000000000
+      internalID: 7134494398378198259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1602
+        width: 68
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbba58e9f59e61b80800000000000000
+      internalID: -8424289456059208771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 1600
+        width: 54
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a038dabd8eea45f0800000000000000
+      internalID: -771542093648088921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1599
+        width: 38
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f340918eb880e40800000000000000
+      internalID: 5622897963740446483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 1598
+        width: 21
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a001b9869e97a70800000000000000
+      internalID: 8825341580296587878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 1342
+        width: 21
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5698930ebd67e100800000000000000
+      internalID: 137198976529634907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1343
+        width: 38
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff34de9c60f93da70800000000000000
+      internalID: 8850592544219546623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1344
+        width: 54
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e341183ab18e462f0800000000000000
+      internalID: -980403613455018946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1346
+        width: 68
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093d76d3692912490800000000000000
+      internalID: -7772770307891801200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1348
+        width: 80
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ade87b10aeec6930800000000000000
+      internalID: 4137944529069731239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 1351
+        width: 89
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61483bf8b03d3910800000000000000
+      internalID: 1818663395574432111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1346
+        width: 95
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0956727056d9a0bc0800000000000000
+      internalID: -3816064677005793904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 1083
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45113f52222feb490800000000000000
+      internalID: -7728473682041695916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 1078
+        width: 97
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e176517021abefcc0800000000000000
+      internalID: -3675295659296725218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1073
+        width: 94
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66de590a9280e6160800000000000000
+      internalID: 7020557843998043494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 1069
+        width: 106
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6a9e7f23a7b4920800000000000000
+      internalID: 2975606338134582984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 1065
+        width: 114
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075cffaf9d08e1190800000000000000
+      internalID: -7989807015201356432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1062
+        width: 122
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9b06ea3eba19980800000000000000
+      internalID: -8533850824518878781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1060
+        width: 128
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c5ca325c50b4000800000000000000
+      internalID: 21116967518493713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 1059
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c727094d9694eba60800000000000000
+      internalID: 7691665932482015868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 803
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18107060b87006ff0800000000000000
+      internalID: -45027702590733951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 803
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee16cdf8f8a13010800000000000000
+      internalID: 1166899565828644582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 804
+        width: 128
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da246cf8a5a21fd0800000000000000
+      internalID: -2372651908463318311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 806
+        width: 122
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0415c928e9570f00800000000000000
+      internalID: 1082933089073959947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 809
+        width: 114
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2de2e491a3b294e0800000000000000
+      internalID: -1976319779893220053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 813
+        width: 106
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf5efaed6fe1d010800000000000000
+      internalID: 1212013030112386989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 817
+        width: 94
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eee09f6f453233d0800000000000000
+      internalID: -3228459367580766493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 822
+        width: 97
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c6630b719800910800000000000000
+      internalID: 1801590585781808199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 571
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6607e2f8a9606e10800000000000000
+      internalID: 2188865593252709994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 578
+        width: 95
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e936a70b51416610800000000000000
+      internalID: 1612642000801511909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 583
+        width: 89
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a266fa0aaab57f60800000000000000
+      internalID: 8031530749976273575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 580
+        width: 80
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4f0db080cdb1930800000000000000
+      internalID: 4115124611649172728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 578
+        width: 68
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18f177fbbc543370800000000000000
+      internalID: 8301361975530747931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 576
+        width: 54
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1295e86f8630cd70800000000000000
+      internalID: 9061302439837536796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 575
+        width: 38
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8985c36e941eaf0b0800000000000000
+      internalID: -5693991071344994152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 574
+        width: 21
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209f19e4315697fe0800000000000000
+      internalID: -1190809492865812222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 318
+        width: 21
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7049cf10beee05d30800000000000000
+      internalID: 4418293927568512007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 319
+        width: 38
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6052a95f4571a1df0800000000000000
+      internalID: -208828779054095098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 320
+        width: 54
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159c2be73a68a5a50800000000000000
+      internalID: 6510664248080910673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 322
+        width: 68
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a35dd658ef843ba0800000000000000
+      internalID: -6110100566382390361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 324
+        width: 80
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391585448dc24b430800000000000000
+      internalID: 3797709693151367571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 327
+        width: 89
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ead3d04c97e3b60800000000000000
+      internalID: 7727747893557046908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 321
+        width: 95
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e935d15386e27f8b0800000000000000
+      internalID: -5118571426380688482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 59
+        width: 98
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6027fe5e851ef59b0800000000000000
+      internalID: -5089101281974324730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 53
+        width: 97
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e830a529ed12b9d0800000000000000
+      internalID: -2760110734428849947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 49
+        width: 94
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df02430df290f270800000000000000
+      internalID: 8282281330113384406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 44
+        width: 106
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139aff4e150224820800000000000000
+      internalID: 2900916646086420785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 41
+        width: 114
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381ff330ceed8c5d0800000000000000
+      internalID: -3041936443040599677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 38
+        width: 122
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e39f80f3e386d6d0800000000000000
+      internalID: -2966038289560136727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 36
+        width: 128
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef529f4b67faaa010800000000000000
+      internalID: 1200965175024887294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_rhombus_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 35
+        width: 132
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42e37afcbb3d24eb0800000000000000
+      internalID: -4736991054444151260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_rhombus_8x8_0: 4556538143002716088
+      jettelly_rhombus_8x8_1: -6350171916392167434
+      jettelly_rhombus_8x8_10: -7614053344832651177
+      jettelly_rhombus_8x8_11: 7134494398378198259
+      jettelly_rhombus_8x8_12: -8424289456059208771
+      jettelly_rhombus_8x8_13: -771542093648088921
+      jettelly_rhombus_8x8_14: 5622897963740446483
+      jettelly_rhombus_8x8_15: 8825341580296587878
+      jettelly_rhombus_8x8_16: 137198976529634907
+      jettelly_rhombus_8x8_17: 8850592544219546623
+      jettelly_rhombus_8x8_18: -980403613455018946
+      jettelly_rhombus_8x8_19: -7772770307891801200
+      jettelly_rhombus_8x8_2: 5270112738412200330
+      jettelly_rhombus_8x8_20: 4137944529069731239
+      jettelly_rhombus_8x8_21: 1818663395574432111
+      jettelly_rhombus_8x8_22: -3816064677005793904
+      jettelly_rhombus_8x8_23: -7728473682041695916
+      jettelly_rhombus_8x8_24: -3675295659296725218
+      jettelly_rhombus_8x8_25: 7020557843998043494
+      jettelly_rhombus_8x8_26: 2975606338134582984
+      jettelly_rhombus_8x8_27: -7989807015201356432
+      jettelly_rhombus_8x8_28: -8533850824518878781
+      jettelly_rhombus_8x8_29: 21116967518493713
+      jettelly_rhombus_8x8_3: -1701769388467800894
+      jettelly_rhombus_8x8_30: 7691665932482015868
+      jettelly_rhombus_8x8_31: -45027702590733951
+      jettelly_rhombus_8x8_32: 1166899565828644582
+      jettelly_rhombus_8x8_33: -2372651908463318311
+      jettelly_rhombus_8x8_34: 1082933089073959947
+      jettelly_rhombus_8x8_35: -1976319779893220053
+      jettelly_rhombus_8x8_36: 1212013030112386989
+      jettelly_rhombus_8x8_37: -3228459367580766493
+      jettelly_rhombus_8x8_38: 1801590585781808199
+      jettelly_rhombus_8x8_39: 2188865593252709994
+      jettelly_rhombus_8x8_4: -7303193860952813040
+      jettelly_rhombus_8x8_40: 1612642000801511909
+      jettelly_rhombus_8x8_41: 8031530749976273575
+      jettelly_rhombus_8x8_42: 4115124611649172728
+      jettelly_rhombus_8x8_43: 8301361975530747931
+      jettelly_rhombus_8x8_44: 9061302439837536796
+      jettelly_rhombus_8x8_45: -5693991071344994152
+      jettelly_rhombus_8x8_46: -1190809492865812222
+      jettelly_rhombus_8x8_47: 4418293927568512007
+      jettelly_rhombus_8x8_48: -208828779054095098
+      jettelly_rhombus_8x8_49: 6510664248080910673
+      jettelly_rhombus_8x8_5: -2636099756864812509
+      jettelly_rhombus_8x8_50: -6110100566382390361
+      jettelly_rhombus_8x8_51: 3797709693151367571
+      jettelly_rhombus_8x8_52: 7727747893557046908
+      jettelly_rhombus_8x8_53: -5118571426380688482
+      jettelly_rhombus_8x8_54: -5089101281974324730
+      jettelly_rhombus_8x8_55: -2760110734428849947
+      jettelly_rhombus_8x8_56: 8282281330113384406
+      jettelly_rhombus_8x8_57: 2900916646086420785
+      jettelly_rhombus_8x8_58: -3041936443040599677
+      jettelly_rhombus_8x8_59: -2966038289560136727
+      jettelly_rhombus_8x8_6: -7184344773358143080
+      jettelly_rhombus_8x8_60: 1200965175024887294
+      jettelly_rhombus_8x8_61: -4736991054444151260
+      jettelly_rhombus_8x8_7: -7447307053792999423
+      jettelly_rhombus_8x8_8: -7382686280386951416
+      jettelly_rhombus_8x8_9: 1031241697365241447
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

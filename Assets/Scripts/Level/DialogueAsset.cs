@@ -12,6 +12,21 @@ public enum DialogueTrigger
 public enum RestDialogueContext { AnyWave, OrdinaryWave, BossWave }
 public enum DialogueMode { Off, Quips, Full }
 public enum DialogueRepeat { Always, OncePerSave, OncePerCycle, WaveCooldown }
+public enum DialogueConditionType { DialoguePlayed, EnemyDefeated, LevelReached, ZoneCompleted }
+
+[Serializable]
+public sealed class DialogueCondition
+{
+    public DialogueConditionType Type;
+    [Tooltip("For Dialogue Played, this conversation must have shown a line in the current New Game Plus cycle.")]
+    public DialogueAsset Dialogue;
+    [Tooltip("For Enemy Defeated, this enemy class must have been defeated.")]
+    public EnemyClass Enemy;
+    [Min(1), Tooltip("For Level Reached, both required heroes must meet this level if set. Otherwise, any party member can meet it.")]
+    public int Level = 1;
+    [Tooltip("For Zone Completed, this campaign zone must have been cleared.")]
+    public ZoneSO Zone;
+}
 
 [CreateAssetMenu(fileName = "Dialogue", menuName = "Overlay Heroes/Dialogue")]
 public sealed class DialogueAsset : ScriptableObject
@@ -28,14 +43,33 @@ public sealed class DialogueAsset : ScriptableObject
     public bool RequireLevelReference;
     [Tooltip("Only used with the Rest trigger. Any Wave allows either wave type. Ordinary Wave and Boss Wave require that type of wave to have just been completed.")]
     public RestDialogueContext RestAfter;
+    [Tooltip("Both required heroes must be available to speak. Rest milestone conditions also apply to these heroes when both fields are set.")]
+    public HeroClass RequiredHero;
+    public HeroClass SecondRequiredHero;
     [Tooltip("Enable to show lines on the speaking hero's canvas while gameplay continues. Leave disabled to use the main dialogue box and pause gameplay.")]
     public bool Quip;
     [Tooltip("How often this can play: always when eligible, once per save, once per New Game Plus cycle, or after a cooldown measured in completed waves.")]
     public DialogueRepeat Repeat;
     [Min(1), Tooltip("Only used with Wave Cooldown. The number of waves that must be completed after this conversation plays before it can play again.")]
     public int CooldownWaves = 1;
+    [Tooltip("All conditions must pass. An empty list allows playback whenever the trigger and other settings match. Boss Spawned and Boss Defeated ignore this list.")]
+    public List<DialogueCondition> Conditions = new List<DialogueCondition>();
     [Tooltip("Exchanges play in list order. Each can have an opening and one selected reply. Self Death plays only the first eligible line immediately.")]
     public List<DialogueExchange> Exchanges = new List<DialogueExchange>();
+
+    public bool HasPlayedInCycle(string runId, long cycle) =>
+        !string.IsNullOrWhiteSpace(Id) && PlayerPrefs.HasKey(PlayedInCycleKey(runId, cycle));
+
+    internal void MarkPlayedInCycle(string runId, long cycle)
+    {
+        if (HasPlayedInCycle(runId, cycle))
+            return;
+        PlayerPrefs.SetInt(PlayedInCycleKey(runId, cycle), 1);
+        PlayerPrefs.Save();
+    }
+
+    string PlayedInCycleKey(string runId, long cycle) =>
+        "dialogue.history." + runId + "." + cycle.ToString(System.Globalization.CultureInfo.InvariantCulture) + "." + Id;
 }
 
 [Serializable]
@@ -86,6 +120,15 @@ public enum DialogueSpeaker
     EnemyPestilentCroaker = 1000 + (int)EnemyClass.PestilentCroaker,
     EnemyHollowcapSentinel = 1000 + (int)EnemyClass.HollowcapSentinel,
     EnemyFungalFey = 1000 + (int)EnemyClass.FungalFey,
+    EnemyFungalHorror = 1000 + (int)EnemyClass.FungalHorror,
+    EnemyRottingBehemoth = 1000 + (int)EnemyClass.RottingBehemoth,
+    EnemyBogZombie = 1000 + (int)EnemyClass.BogZombie,
+    EnemyDrowner = 1000 + (int)EnemyClass.Drowner,
+    EnemyFungalMage = 1000 + (int)EnemyClass.FungalMage,
+    EnemyFungalThrall = 1000 + (int)EnemyClass.FungalThrall,
+    EnemyPlagueRat = 1000 + (int)EnemyClass.PlagueRat,
+    EnemySwampHag = 1000 + (int)EnemyClass.SwampHag,
+    EnemyZombieBara = 1000 + (int)EnemyClass.ZombieBara,
 }
 
 [Serializable]

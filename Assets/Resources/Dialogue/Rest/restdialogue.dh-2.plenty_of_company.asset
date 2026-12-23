@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.dh-2.plenty_of_company
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.dh-2.plenty_of_company
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 8
+  SecondRequiredHero: 3
+  Quip: 0
+  Repeat: 1
+  CooldownWaves: 1
+  Conditions:
+  - Type: 0
+    Dialogue: {fileID: 11400000, guid: 459727dd2a1545f88bc6c133be8e77f3, type: 2}
+  Exchanges:
+  - Opening:
+      SpeakerId: 8
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: "You're a little closer to the fire tonight."
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "It's warmer here."
+    Replies: []
+  - Opening:
+      SpeakerId: 8
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: "Of course. I'll leave you to enjoy it."
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "Darnuk?"
+    Replies: []
+  - Opening:
+      SpeakerId: 8
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: c51ef85690a873d43bfaacd655fafe73, type: 3}
+      DialogueText: "Aye?"
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "Thank you for not asking again."
+    Replies: []

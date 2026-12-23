@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: restdialogue.kh-2.the_kings_bargain
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.DialogueAsset
+  IsActive: 1
+  Id: restdialogue.kh-2.the_kings_bargain
+  Trigger: 2
+  TriggerHero: 0
+  RequireLevelReference: 0
+  RestAfter: 0
+  RequiredHero: 6
+  SecondRequiredHero: 3
+  Quip: 0
+  Repeat: 1
+  CooldownWaves: 1
+  Conditions:
+  - Type: 1
+    Enemy: 6
+  Exchanges:
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "All that talk about conquering death, and the king had to make a bargain with the Lich."
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "Power often comes from somewhere other than the person boasting of it."
+    Replies: []
+  - Opening:
+      SpeakerId: 6
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: aa35df2b65eb344458d56e2df8d38b8b, type: 3}
+      DialogueText: "You sound as though you've met kings before."
+    Replies: []
+  - Opening:
+      SpeakerId: 3
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "Enough to listen closely when they make promises."
+    Replies: []

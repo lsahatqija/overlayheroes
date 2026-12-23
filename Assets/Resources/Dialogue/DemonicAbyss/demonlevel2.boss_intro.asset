@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326184c7cb144e3abc277afbffb3dac, type: 3}
+  m_Name: demonlevel2.boss_intro
+  m_EditorClassIdentifier: 
+  IsActive: 1
+  Id: demonlevel2.boss_intro
+  Trigger: 0
+  TriggerHero: 0
+  RequireLevelReference: 1
+  RestAfter: 0
+  Quip: 0
+  Repeat: 0
+  CooldownWaves: 1
+  Exchanges:
+  - Opening:
+      SpeakerId: 1013
+      RightPortrait: 1
+      DialoguePortrait: {fileID: 21300000, guid: 73ce8fd3c3b96b64187ff047bcbefbd8, type: 3}
+      DialogueText: "Your thoughts are so loud. Let me quiet them for you."
+    Replies:
+    - SpeakerId: 3
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: 3a998ea9e60f105499bc2952be0c4ef2, type: 3}
+      DialogueText: "You will find no purchase in my mind."
+    - SpeakerId: 2
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b5ceed936caafd54eb9b848d73a5b89f, type: 3}
+      DialogueText: "My thoughts are my own. You will not take them from me."
+    - SpeakerId: 7
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: dd0cf673799353149847166cee5e52ee, type: 3}
+      DialogueText: "Try. I would be interested to see whose will proves stronger."
+    - SpeakerId: 1
+      RightPortrait: 0
+      DialoguePortrait: {fileID: 21300000, guid: b0efea5be73eab845a63f833c60cadac, type: 3}
+      DialogueText: "Quiet my thoughts? Plenty of people have tried. None have managed it."

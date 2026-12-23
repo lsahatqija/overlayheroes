@@ -1,0 +1,1807 @@
+fileFormatVersion: 2
+guid: adb63b463fa0af342bd1fb40627b6c41
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5951126432661035573
+    second: jettelly_lightning_8x8_0
+  - first:
+      213: -892354395573724173
+    second: jettelly_lightning_8x8_1
+  - first:
+      213: 1914136020310133173
+    second: jettelly_lightning_8x8_2
+  - first:
+      213: 3460098097768279457
+    second: jettelly_lightning_8x8_3
+  - first:
+      213: -5600912781352938146
+    second: jettelly_lightning_8x8_4
+  - first:
+      213: 233269917346276265
+    second: jettelly_lightning_8x8_5
+  - first:
+      213: 4753149575372890035
+    second: jettelly_lightning_8x8_6
+  - first:
+      213: -3940275036465653562
+    second: jettelly_lightning_8x8_7
+  - first:
+      213: -631763831795087575
+    second: jettelly_lightning_8x8_8
+  - first:
+      213: 1987329050174500655
+    second: jettelly_lightning_8x8_9
+  - first:
+      213: -302465740087267334
+    second: jettelly_lightning_8x8_10
+  - first:
+      213: -7263274016902794886
+    second: jettelly_lightning_8x8_11
+  - first:
+      213: -2860249579508494949
+    second: jettelly_lightning_8x8_12
+  - first:
+      213: -644337939733692790
+    second: jettelly_lightning_8x8_13
+  - first:
+      213: 2310130293988847842
+    second: jettelly_lightning_8x8_14
+  - first:
+      213: -2190268124178173497
+    second: jettelly_lightning_8x8_15
+  - first:
+      213: 1405522525975952148
+    second: jettelly_lightning_8x8_16
+  - first:
+      213: 8302841613851865592
+    second: jettelly_lightning_8x8_17
+  - first:
+      213: 4823231718328209889
+    second: jettelly_lightning_8x8_18
+  - first:
+      213: 4477038951062468050
+    second: jettelly_lightning_8x8_19
+  - first:
+      213: 2168148819842155262
+    second: jettelly_lightning_8x8_20
+  - first:
+      213: -8377777782565859606
+    second: jettelly_lightning_8x8_21
+  - first:
+      213: 1634119777067752703
+    second: jettelly_lightning_8x8_22
+  - first:
+      213: 5235926089790842482
+    second: jettelly_lightning_8x8_23
+  - first:
+      213: -488712214804432068
+    second: jettelly_lightning_8x8_24
+  - first:
+      213: -3089939796173417540
+    second: jettelly_lightning_8x8_25
+  - first:
+      213: -6827333383935971138
+    second: jettelly_lightning_8x8_26
+  - first:
+      213: -1713578308108720076
+    second: jettelly_lightning_8x8_27
+  - first:
+      213: 2600358180797382487
+    second: jettelly_lightning_8x8_28
+  - first:
+      213: 7968376517966256181
+    second: jettelly_lightning_8x8_29
+  - first:
+      213: 7080544206134920944
+    second: jettelly_lightning_8x8_30
+  - first:
+      213: 941028273441197986
+    second: jettelly_lightning_8x8_31
+  - first:
+      213: 8718060907648559731
+    second: jettelly_lightning_8x8_32
+  - first:
+      213: 87222480971790458
+    second: jettelly_lightning_8x8_33
+  - first:
+      213: -8119960789854315881
+    second: jettelly_lightning_8x8_34
+  - first:
+      213: -5533807587859233556
+    second: jettelly_lightning_8x8_35
+  - first:
+      213: -2962180089336001132
+    second: jettelly_lightning_8x8_36
+  - first:
+      213: 8517688684949625285
+    second: jettelly_lightning_8x8_37
+  - first:
+      213: 5439083752786177518
+    second: jettelly_lightning_8x8_38
+  - first:
+      213: -3013119984681018218
+    second: jettelly_lightning_8x8_39
+  - first:
+      213: -7755392235023722424
+    second: jettelly_lightning_8x8_40
+  - first:
+      213: 543553797487838554
+    second: jettelly_lightning_8x8_41
+  - first:
+      213: -3806135799110429984
+    second: jettelly_lightning_8x8_42
+  - first:
+      213: -272335281558515565
+    second: jettelly_lightning_8x8_43
+  - first:
+      213: 1693319198976505940
+    second: jettelly_lightning_8x8_44
+  - first:
+      213: 4274016315017571278
+    second: jettelly_lightning_8x8_45
+  - first:
+      213: 8298811167057704065
+    second: jettelly_lightning_8x8_46
+  - first:
+      213: 8289859452323698943
+    second: jettelly_lightning_8x8_47
+  - first:
+      213: -1876596479574192111
+    second: jettelly_lightning_8x8_48
+  - first:
+      213: -5926923938720114216
+    second: jettelly_lightning_8x8_49
+  - first:
+      213: 300998904010342998
+    second: jettelly_lightning_8x8_50
+  - first:
+      213: 3244063815122460643
+    second: jettelly_lightning_8x8_51
+  - first:
+      213: -6551419913013492919
+    second: jettelly_lightning_8x8_52
+  - first:
+      213: 72350579983206241
+    second: jettelly_lightning_8x8_53
+  - first:
+      213: -33383455902040888
+    second: jettelly_lightning_8x8_54
+  - first:
+      213: -6514672343262326645
+    second: jettelly_lightning_8x8_55
+  - first:
+      213: 341612655817753583
+    second: jettelly_lightning_8x8_56
+  - first:
+      213: -5324438789240124099
+    second: jettelly_lightning_8x8_57
+  - first:
+      213: 4983086101534368819
+    second: jettelly_lightning_8x8_58
+  - first:
+      213: -7571006980498590727
+    second: jettelly_lightning_8x8_59
+  - first:
+      213: -7473658763379114100
+    second: jettelly_lightning_8x8_60
+  - first:
+      213: 4842810986636574623
+    second: jettelly_lightning_8x8_61
+  - first:
+      213: 162705325778987386
+    second: jettelly_lightning_8x8_62
+  - first:
+      213: 381058550452377757
+    second: jettelly_lightning_8x8_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1536
+        width: 70
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ad238c5f5a69250800000000000000
+      internalID: 5951126432661035573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1792
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbd116b768bd93f0800000000000000
+      internalID: -892354395573724173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 1536
+        width: 75
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b98d56a190609a10800000000000000
+      internalID: 1914136020310133173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1792
+        width: 62
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1adab7533ecb40030800000000000000
+      internalID: 3460098097768279457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 1536
+        width: 77
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e555381108f8542b0800000000000000
+      internalID: -5600912781352938146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1792
+        width: 64
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3a53001cdbc3300800000000000000
+      internalID: 233269917346276265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 1536
+        width: 76
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf56640b5496f140800000000000000
+      internalID: 4753149575372890035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 1792
+        width: 73
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c810261bb45159c0800000000000000
+      internalID: -3940275036465653562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 1536
+        width: 76
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9270ae764268b37f0800000000000000
+      internalID: -631763831795087575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1792
+        width: 78
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f2777ed39649b10800000000000000
+      internalID: 1987329050174500655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1536
+        width: 75
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff6f5d030d6dcbf0800000000000000
+      internalID: -302465740087267334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 1792
+        width: 80
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a713f2c93caa33b90800000000000000
+      internalID: -7263274016902794886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1536
+        width: 81
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d8f64692a5e48d0800000000000000
+      internalID: -2860249579508494949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 1792
+        width: 79
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ebdd2ce0ade07f0800000000000000
+      internalID: -644337939733692790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 1536
+        width: 84
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0f216434b3f0020800000000000000
+      internalID: 2310130293988847842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 1792
+        width: 75
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1bf7fdeba9a91e0800000000000000
+      internalID: -2190268124178173497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1280
+        width: 83
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b3b946a4b618310800000000000000
+      internalID: 1405522525975952148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 1024
+        width: 70
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1b8fb157e993370800000000000000
+      internalID: 8302841613851865592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1280
+        width: 83
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1995871bf8fe240800000000000000
+      internalID: 4823231718328209889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 1024
+        width: 74
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d57aa3a433a12e30800000000000000
+      internalID: 4477038951062468050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1280
+        width: 81
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2cfd24ddfc61e10800000000000000
+      internalID: 2168148819842155262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 1024
+        width: 70
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee800f7e772cbb80800000000000000
+      internalID: -8377777782565859606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 1280
+        width: 80
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc5090874f8da610800000000000000
+      internalID: 1634119777067752703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1024
+        width: 64
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276ee2c990fb9a840800000000000000
+      internalID: 5235926089790842482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 1280
+        width: 82
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bff2774deb739f0800000000000000
+      internalID: -488712214804432068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 1024
+        width: 66
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb39db760245e15d0800000000000000
+      internalID: -3089939796173417540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 1280
+        width: 68
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0b457c5707041a0800000000000000
+      internalID: -6827333383935971138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1024
+        width: 69
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4386d529b952838e0800000000000000
+      internalID: -1713578308108720076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 1024
+        width: 73
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f7537fcf3561420800000000000000
+      internalID: 2600358180797382487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1280
+        width: 62
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53851fd893c559e60800000000000000
+      internalID: 7968376517966256181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1887
+        y: 1024
+        width: 74
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f64f1fe075234260800000000000000
+      internalID: 7080544206134920944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 1280
+        width: 64
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afcf0a9a343f0d00800000000000000
+      internalID: 941028273441197986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 512
+        width: 77
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37aac9a8436ccf870800000000000000
+      internalID: 8718060907648559731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 768
+        width: 73
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7870c26260e53100800000000000000
+      internalID: 87222480971790458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 512
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a12aadeaa105f80800000000000000
+      internalID: -8119960789854315881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 768
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce40a467157f333b0800000000000000
+      internalID: -5533807587859233556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 768
+        width: 69
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d846e27e834e6d0800000000000000
+      internalID: -2962180089336001132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 512
+        width: 68
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c959c5fab8e43670800000000000000
+      internalID: 8517688684949625285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 768
+        width: 69
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed2b6c0bd18b7b40800000000000000
+      internalID: 5439083752786177518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 512
+        width: 67
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c157f865f3f26d0800000000000000
+      internalID: -3013119984681018218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 768
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84896912adf4f5490800000000000000
+      internalID: -7755392235023722424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 512
+        width: 68
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55c3978c471b8700800000000000000
+      internalID: 543553797487838554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 768
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2102f08a3ed2bc0800000000000000
+      internalID: -3806135799110429984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 512
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39016ea1188783cf0800000000000000
+      internalID: -272335281558515565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 768
+        width: 74
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458f75207d0ef7710800000000000000
+      internalID: 1693319198976505940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 512
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecba8dc913b505b30800000000000000
+      internalID: 4274016315017571278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 768
+        width: 74
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184f48699cc4b2370800000000000000
+      internalID: 8298811167057704065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 512
+        width: 73
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff81ba5104f7b0370800000000000000
+      internalID: 8289859452323698943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 77
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1105b38c17df4f5e0800000000000000
+      internalID: -1876596479574192111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 256
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d914d574165fbda0800000000000000
+      internalID: -5926923938720114216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 256
+        width: 74
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652815f88ec5d2400800000000000000
+      internalID: 300998904010342998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 0
+        width: 66
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef92112ada350d20800000000000000
+      internalID: 3244063815122460643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 256
+        width: 80
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943096ecc4ea415a0800000000000000
+      internalID: -6551419913013492919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 0
+        width: 65
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167413b187a010100800000000000000
+      internalID: 72350579983206241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 256
+        width: 78
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc75997ce5698ff0800000000000000
+      internalID: -33383455902040888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 0
+        width: 66
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8099cf150c3795a0800000000000000
+      internalID: -6514672343262326645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 256
+        width: 75
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe38bc886e6adb400800000000000000
+      internalID: 341612655817753583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 0
+        width: 69
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d080b912bcb16b0800000000000000
+      internalID: -5324438789240124099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 256
+        width: 77
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3346427686a772540800000000000000
+      internalID: 4983086101534368819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 0
+        width: 66
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f3f06f93416ee690800000000000000
+      internalID: -7571006980498590727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 256
+        width: 83
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f7d4ca3fa384890800000000000000
+      internalID: -7473658763379114100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 0
+        width: 67
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ff4dc1fee153340800000000000000
+      internalID: 4842810986636574623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_62
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 256
+        width: 88
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79ee1ab1ab024200800000000000000
+      internalID: 162705325778987386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_lightning_8x8_63
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 0
+        width: 71
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98d6529bbac94500800000000000000
+      internalID: 381058550452377757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_lightning_8x8_0: 5951126432661035573
+      jettelly_lightning_8x8_1: -892354395573724173
+      jettelly_lightning_8x8_10: -302465740087267334
+      jettelly_lightning_8x8_11: -7263274016902794886
+      jettelly_lightning_8x8_12: -2860249579508494949
+      jettelly_lightning_8x8_13: -644337939733692790
+      jettelly_lightning_8x8_14: 2310130293988847842
+      jettelly_lightning_8x8_15: -2190268124178173497
+      jettelly_lightning_8x8_16: 1405522525975952148
+      jettelly_lightning_8x8_17: 8302841613851865592
+      jettelly_lightning_8x8_18: 4823231718328209889
+      jettelly_lightning_8x8_19: 4477038951062468050
+      jettelly_lightning_8x8_2: 1914136020310133173
+      jettelly_lightning_8x8_20: 2168148819842155262
+      jettelly_lightning_8x8_21: -8377777782565859606
+      jettelly_lightning_8x8_22: 1634119777067752703
+      jettelly_lightning_8x8_23: 5235926089790842482
+      jettelly_lightning_8x8_24: -488712214804432068
+      jettelly_lightning_8x8_25: -3089939796173417540
+      jettelly_lightning_8x8_26: -6827333383935971138
+      jettelly_lightning_8x8_27: -1713578308108720076
+      jettelly_lightning_8x8_28: 2600358180797382487
+      jettelly_lightning_8x8_29: 7968376517966256181
+      jettelly_lightning_8x8_3: 3460098097768279457
+      jettelly_lightning_8x8_30: 7080544206134920944
+      jettelly_lightning_8x8_31: 941028273441197986
+      jettelly_lightning_8x8_32: 8718060907648559731
+      jettelly_lightning_8x8_33: 87222480971790458
+      jettelly_lightning_8x8_34: -8119960789854315881
+      jettelly_lightning_8x8_35: -5533807587859233556
+      jettelly_lightning_8x8_36: -2962180089336001132
+      jettelly_lightning_8x8_37: 8517688684949625285
+      jettelly_lightning_8x8_38: 5439083752786177518
+      jettelly_lightning_8x8_39: -3013119984681018218
+      jettelly_lightning_8x8_4: -5600912781352938146
+      jettelly_lightning_8x8_40: -7755392235023722424
+      jettelly_lightning_8x8_41: 543553797487838554
+      jettelly_lightning_8x8_42: -3806135799110429984
+      jettelly_lightning_8x8_43: -272335281558515565
+      jettelly_lightning_8x8_44: 1693319198976505940
+      jettelly_lightning_8x8_45: 4274016315017571278
+      jettelly_lightning_8x8_46: 8298811167057704065
+      jettelly_lightning_8x8_47: 8289859452323698943
+      jettelly_lightning_8x8_48: -1876596479574192111
+      jettelly_lightning_8x8_49: -5926923938720114216
+      jettelly_lightning_8x8_5: 233269917346276265
+      jettelly_lightning_8x8_50: 300998904010342998
+      jettelly_lightning_8x8_51: 3244063815122460643
+      jettelly_lightning_8x8_52: -6551419913013492919
+      jettelly_lightning_8x8_53: 72350579983206241
+      jettelly_lightning_8x8_54: -33383455902040888
+      jettelly_lightning_8x8_55: -6514672343262326645
+      jettelly_lightning_8x8_56: 341612655817753583
+      jettelly_lightning_8x8_57: -5324438789240124099
+      jettelly_lightning_8x8_58: 4983086101534368819
+      jettelly_lightning_8x8_59: -7571006980498590727
+      jettelly_lightning_8x8_6: 4753149575372890035
+      jettelly_lightning_8x8_60: -7473658763379114100
+      jettelly_lightning_8x8_61: 4842810986636574623
+      jettelly_lightning_8x8_62: 162705325778987386
+      jettelly_lightning_8x8_63: 381058550452377757
+      jettelly_lightning_8x8_7: -3940275036465653562
+      jettelly_lightning_8x8_8: -631763831795087575
+      jettelly_lightning_8x8_9: 1987329050174500655
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

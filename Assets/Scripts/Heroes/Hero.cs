@@ -1,7 +1,6 @@
 using System.Linq;
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 using System;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -20,6 +19,7 @@ public class Hero : Actor
     public int currentPosition;
 
     Coroutine quipCoroutine;
+    double lastQuipEnd = double.NegativeInfinity;
     internal string CurrentQuip { get; private set; } = string.Empty;
 
     protected override void InitializeActorData(int initialLevel)
@@ -35,7 +35,6 @@ public class Hero : Actor
         ApplyBaseStats(result.Stats);
         currentLevel.Value = initialLevel;
         InitializeAbilities(m_heroData.abilities);
-        SetQuipText(m_heroData.spawnQuip);
     }
 
     #region Leveling
@@ -81,9 +80,10 @@ public class Hero : Actor
             RuntimeEvents.HeroLeveledUp.Publish(this);
             if (IsAlive && isActiveAndEnabled && m_HeroManager.GetHeroParty()?.Contains(this) == true)
             {
-                if (!m_GameManager.PlayHeroQuip(DialogueTrigger.SelfAscending, this))
-                    SetQuipText(m_heroData.levelupQuip);
+                bool playedDialogue = m_GameManager.PlayHeroQuip(DialogueTrigger.SelfAscending, this);
                 m_GameManager.PlayHeroQuip(DialogueTrigger.HeroAscending, this);
+                if (!playedDialogue)
+                    m_HeroManager.TryPlayQuip(this, QuipTrigger.OnAscend);
             }
         }
         catch (Exception exception)
@@ -99,9 +99,10 @@ public class Hero : Actor
     {
         m_HeroManager.HeroDied(this);
 
-        if (!m_GameManager.PlayHeroQuip(DialogueTrigger.SelfDeath, this))
-            SetQuipText(m_heroData.deathQuip);
+        bool playedDialogue = m_GameManager.PlayHeroQuip(DialogueTrigger.SelfDeath, this);
         m_GameManager.PlayHeroQuip(DialogueTrigger.HeroDeath, this);
+        if (!playedDialogue)
+            m_HeroManager.TryPlayQuip(this, QuipTrigger.OnDeath);
     }
 
     public override void Deinitialize(object parameter)
@@ -118,15 +119,9 @@ public class Hero : Actor
         return m_heroData;
     }
 
-    public void SetQuipText(List<string> quipSet)
-    {
-        if (quipSet == null || quipSet.Count == 0)
-            return;
-        
-        int randomIndex = UnityEngine.Random.Range(0, quipSet.Count);
-
-        ShowQuip(quipSet[randomIndex]);
-    }
+    internal bool CanPlayStandaloneQuip(float gap) =>
+        isActiveAndEnabled && string.IsNullOrEmpty(CurrentQuip) &&
+        Time.unscaledTimeAsDouble >= lastQuipEnd + gap;
 
     internal bool ShowQuip(string text)
     {
@@ -139,6 +134,8 @@ public class Hero : Actor
 
     internal void ClearQuip()
     {
+        if (!string.IsNullOrEmpty(CurrentQuip))
+            lastQuipEnd = Time.unscaledTimeAsDouble;
         if (quipCoroutine != null)
             StopCoroutine(quipCoroutine);
         quipCoroutine = null;
@@ -149,6 +146,7 @@ public class Hero : Actor
     {
         CurrentQuip = txt;
         yield return new WaitForSecondsRealtime(Constants.QUIP_SECONDS);
+        lastQuipEnd = Time.unscaledTimeAsDouble;
         CurrentQuip = string.Empty;
         quipCoroutine = null;
     }

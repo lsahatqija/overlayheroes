@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: ad1aac8afae195a4dac834ee8c55a61b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6386320795461845030
+    second: PestilentCroaker-Tongue_0
+  - first:
+      213: -9208083554736207146
+    second: PestilentCroaker-Tongue_1
+  - first:
+      213: 1069918230597177877
+    second: PestilentCroaker-Tongue_2
+  - first:
+      213: 7011736005286362403
+    second: PestilentCroaker-Tongue_3
+  - first:
+      213: -5834271888286200509
+    second: PestilentCroaker-Tongue_4
+  - first:
+      213: -1537621788746612129
+    second: PestilentCroaker-Tongue_5
+  - first:
+      213: 8504480746975995000
+    second: PestilentCroaker-Tongue_6
+  - first:
+      213: -184255466015202801
+    second: PestilentCroaker-Tongue_7
+  - first:
+      213: -2903622032530802073
+    second: PestilentCroaker-Tongue_8
+  - first:
+      213: 4200969507575511255
+    second: PestilentCroaker-Tongue_9
+  - first:
+      213: 7355425453110408521
+    second: PestilentCroaker-Tongue_10
+  - first:
+      213: 8521309313366464468
+    second: PestilentCroaker-Tongue_11
+  - first:
+      213: -4885598515607596263
+    second: PestilentCroaker-Tongue_12
+  - first:
+      213: 1376056944074292337
+    second: PestilentCroaker-Tongue_13
+  - first:
+      213: -3110090189740715575
+    second: PestilentCroaker-Tongue_14
+  - first:
+      213: 3170747023780414562
+    second: PestilentCroaker-Tongue_15
+  - first:
+      213: -4090300141754812453
+    second: PestilentCroaker-Tongue_16
+  - first:
+      213: 3923492887085177884
+    second: PestilentCroaker-Tongue_17
+  - first:
+      213: 3470244070669278319
+    second: PestilentCroaker-Tongue_18
+  - first:
+      213: -4761153335922091321
+    second: PestilentCroaker-Tongue_19
+  - first:
+      213: 1575723220707338343
+    second: PestilentCroaker-Tongue_20
+  - first:
+      213: 5991579608298915107
+    second: PestilentCroaker-Tongue_21
+  - first:
+      213: -7264516562224854390
+    second: PestilentCroaker-Tongue_22
+  - first:
+      213: -7720432361586311281
+    second: PestilentCroaker-Tongue_23
+  - first:
+      213: 3073659173184223000
+    second: PestilentCroaker-Tongue_24
+  - first:
+      213: -450562778734203296
+    second: PestilentCroaker-Tongue_25
+  - first:
+      213: -4432315881410943498
+    second: PestilentCroaker-Tongue_26
+  - first:
+      213: -8713011601881463234
+    second: PestilentCroaker-Tongue_27
+  - first:
+      213: -7935844527515297654
+    second: PestilentCroaker-Tongue_28
+  - first:
+      213: 1800043902326640582
+    second: PestilentCroaker-Tongue_29
+  - first:
+      213: -6949974584893621557
+    second: PestilentCroaker-Tongue_30
+  - first:
+      213: -4795225715433766114
+    second: PestilentCroaker-Tongue_31
+  - first:
+      213: 5390222751835507825
+    second: PestilentCroaker-Tongue_32
+  - first:
+      213: -5887916623760987280
+    second: PestilentCroaker-Tongue_33
+  - first:
+      213: -8424495523805607608
+    second: PestilentCroaker-Tongue_34
+  - first:
+      213: 3763208888160060836
+    second: PestilentCroaker-Tongue_35
+  - first:
+      213: -8834216366948611641
+    second: PestilentCroaker-Tongue_36
+  - first:
+      213: 5610995033818068269
+    second: PestilentCroaker-Tongue_37
+  - first:
+      213: -5087766011889232862
+    second: PestilentCroaker-Tongue_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 758
+        width: 1193
+        height: 758
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62081336de4c0a850800000000000000
+      internalID: 6386320795461845030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_1
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 815
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da05d12bc0563080800000000000000
+      internalID: -9208083554736207146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_2
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 787
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512957946fc19de00800000000000000
+      internalID: 1069918230597177877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_3
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 798
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32df8ed3fb0be4160800000000000000
+      internalID: 7011736005286362403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_4
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 796
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d47aff0a0880fa0800000000000000
+      internalID: -5834271888286200509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_5
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 805
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f528bda312549aae0800000000000000
+      internalID: -1537621788746612129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_6
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 812
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87427a24e2cf50670800000000000000
+      internalID: 8504480746975995000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_7
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 830
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f026d3041a4617df0800000000000000
+      internalID: -184255466015202801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_8
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 813
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76af00d352344b7d0800000000000000
+      internalID: -2903622032530802073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_9
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 838
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8394b6287dc4a30800000000000000
+      internalID: 4200969507575511255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_10
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 835
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94533889a78b31660800000000000000
+      internalID: 7355425453110408521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_11
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 878
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d79f643ca5c14670800000000000000
+      internalID: 8521309313366464468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_12
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 876
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913980af80ed23cb0800000000000000
+      internalID: -4885598515607596263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_13
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 878
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cf14eff7cb81310800000000000000
+      internalID: 1376056944074292337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_14
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 755
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1d31d437db6d4d0800000000000000
+      internalID: -3110090189740715575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_15
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 888
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2640f096e91c00c20800000000000000
+      internalID: 3170747023780414562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_16
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 825
+        width: 29
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd779f141b55c37c0800000000000000
+      internalID: -4090300141754812453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_17
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 851
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cdb754efb037630800000000000000
+      internalID: 3923492887085177884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_18
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 862
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cd52c9898c82030800000000000000
+      internalID: 3470244070669278319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_19
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 842
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca9233444cfcedb0800000000000000
+      internalID: -4761153335922091321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_20
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 818
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7686892bbe71ed510800000000000000
+      internalID: 1575723220707338343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_21
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 815
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3258124b8ed562350800000000000000
+      internalID: 5991579608298915107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_22
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 790
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a45abfca04f2b90800000000000000
+      internalID: -7264516562224854390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_23
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 835
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8fb737fba38bd490800000000000000
+      internalID: -7720432361586311281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_24
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 770
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817344aabb4d7aa20800000000000000
+      internalID: 3073659173184223000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_25
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 768
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ee8883a874fb9f0800000000000000
+      internalID: -450562778734203296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_26
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 817
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5ad2470304d72c0800000000000000
+      internalID: -4432315881410943498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_27
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 755
+        width: 243
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e368ff19c1a251780800000000000000
+      internalID: -8713011601881463234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_28
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 770
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8819b8b2773ed190800000000000000
+      internalID: -7935844527515297654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_29
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 1217
+        width: 175
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf8942646a0bf810800000000000000
+      internalID: 1800043902326640582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_30
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 748
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca3c6500fabc8f90800000000000000
+      internalID: -6949974584893621557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_31
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 745
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1380c53e9fe37db0800000000000000
+      internalID: -4795225715433766114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1522
+        height: 753
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c426fb80bedca40800000000000000
+      internalID: 5390222751835507825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_33
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 730
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07beb95b60be94ea0800000000000000
+      internalID: -5887916623760987280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_34
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 730
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849c2bbb4fd261b80800000000000000
+      internalID: -8424495523805607608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_35
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 725
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a58f52ab8a993430800000000000000
+      internalID: 3763208888160060836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_36
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 489
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9061b150f866580800000000000000
+      internalID: -8834216366948611641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_37
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 415
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25f43341424edd40800000000000000
+      internalID: 5610995033818068269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PestilentCroaker-Tongue_38
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 432
+        width: 12
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2245901b4cf9469b0800000000000000
+      internalID: -5087766011889232862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PestilentCroaker-Tongue_0: 6386320795461845030
+      PestilentCroaker-Tongue_1: -9208083554736207146
+      PestilentCroaker-Tongue_10: 7355425453110408521
+      PestilentCroaker-Tongue_11: 8521309313366464468
+      PestilentCroaker-Tongue_12: -4885598515607596263
+      PestilentCroaker-Tongue_13: 1376056944074292337
+      PestilentCroaker-Tongue_14: -3110090189740715575
+      PestilentCroaker-Tongue_15: 3170747023780414562
+      PestilentCroaker-Tongue_16: -4090300141754812453
+      PestilentCroaker-Tongue_17: 3923492887085177884
+      PestilentCroaker-Tongue_18: 3470244070669278319
+      PestilentCroaker-Tongue_19: -4761153335922091321
+      PestilentCroaker-Tongue_2: 1069918230597177877
+      PestilentCroaker-Tongue_20: 1575723220707338343
+      PestilentCroaker-Tongue_21: 5991579608298915107
+      PestilentCroaker-Tongue_22: -7264516562224854390
+      PestilentCroaker-Tongue_23: -7720432361586311281
+      PestilentCroaker-Tongue_24: 3073659173184223000
+      PestilentCroaker-Tongue_25: -450562778734203296
+      PestilentCroaker-Tongue_26: -4432315881410943498
+      PestilentCroaker-Tongue_27: -8713011601881463234
+      PestilentCroaker-Tongue_28: -7935844527515297654
+      PestilentCroaker-Tongue_29: 1800043902326640582
+      PestilentCroaker-Tongue_3: 7011736005286362403
+      PestilentCroaker-Tongue_30: -6949974584893621557
+      PestilentCroaker-Tongue_31: -4795225715433766114
+      PestilentCroaker-Tongue_32: 5390222751835507825
+      PestilentCroaker-Tongue_33: -5887916623760987280
+      PestilentCroaker-Tongue_34: -8424495523805607608
+      PestilentCroaker-Tongue_35: 3763208888160060836
+      PestilentCroaker-Tongue_36: -8834216366948611641
+      PestilentCroaker-Tongue_37: 5610995033818068269
+      PestilentCroaker-Tongue_38: -5087766011889232862
+      PestilentCroaker-Tongue_4: -5834271888286200509
+      PestilentCroaker-Tongue_5: -1537621788746612129
+      PestilentCroaker-Tongue_6: 8504480746975995000
+      PestilentCroaker-Tongue_7: -184255466015202801
+      PestilentCroaker-Tongue_8: -2903622032530802073
+      PestilentCroaker-Tongue_9: 4200969507575511255
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

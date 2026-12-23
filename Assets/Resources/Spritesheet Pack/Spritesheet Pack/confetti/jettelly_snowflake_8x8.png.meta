@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: f49e8ff1d8bc6214bbf3df9fa63708c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7185915392795647154
+    second: jettelly_snowflake_8x8_0
+  - first:
+      213: -3495459305885704924
+    second: jettelly_snowflake_8x8_1
+  - first:
+      213: 3861358996269679268
+    second: jettelly_snowflake_8x8_2
+  - first:
+      213: 4796234587078108551
+    second: jettelly_snowflake_8x8_3
+  - first:
+      213: -1919456974934760603
+    second: jettelly_snowflake_8x8_4
+  - first:
+      213: -3158729734147057876
+    second: jettelly_snowflake_8x8_5
+  - first:
+      213: -6568590475579591867
+    second: jettelly_snowflake_8x8_6
+  - first:
+      213: 5110351124149535283
+    second: jettelly_snowflake_8x8_7
+  - first:
+      213: 5501274156325598032
+    second: jettelly_snowflake_8x8_8
+  - first:
+      213: 414132861699954176
+    second: jettelly_snowflake_8x8_9
+  - first:
+      213: -7384186961620261564
+    second: jettelly_snowflake_8x8_10
+  - first:
+      213: -1812148619628589814
+    second: jettelly_snowflake_8x8_11
+  - first:
+      213: 8792245730995173850
+    second: jettelly_snowflake_8x8_12
+  - first:
+      213: 8706172698330402711
+    second: jettelly_snowflake_8x8_13
+  - first:
+      213: 5187993673516938718
+    second: jettelly_snowflake_8x8_14
+  - first:
+      213: 2430586096290595822
+    second: jettelly_snowflake_8x8_15
+  - first:
+      213: -7838306844569898302
+    second: jettelly_snowflake_8x8_16
+  - first:
+      213: -884851343745688676
+    second: jettelly_snowflake_8x8_17
+  - first:
+      213: 3638803874016255828
+    second: jettelly_snowflake_8x8_18
+  - first:
+      213: -8958078061398631309
+    second: jettelly_snowflake_8x8_19
+  - first:
+      213: 3368015794150129004
+    second: jettelly_snowflake_8x8_20
+  - first:
+      213: -4427812381559313308
+    second: jettelly_snowflake_8x8_21
+  - first:
+      213: 8618006422516697418
+    second: jettelly_snowflake_8x8_22
+  - first:
+      213: -4448619364148563314
+    second: jettelly_snowflake_8x8_23
+  - first:
+      213: -907632877969840123
+    second: jettelly_snowflake_8x8_24
+  - first:
+      213: -6772708424695435140
+    second: jettelly_snowflake_8x8_25
+  - first:
+      213: 1735936410737199128
+    second: jettelly_snowflake_8x8_26
+  - first:
+      213: 7481651425214633245
+    second: jettelly_snowflake_8x8_27
+  - first:
+      213: 7978798870032692657
+    second: jettelly_snowflake_8x8_28
+  - first:
+      213: -7579083385099562566
+    second: jettelly_snowflake_8x8_29
+  - first:
+      213: 5266942661459224072
+    second: jettelly_snowflake_8x8_30
+  - first:
+      213: -4778826538597009113
+    second: jettelly_snowflake_8x8_31
+  - first:
+      213: 6942657631322697760
+    second: jettelly_snowflake_8x8_32
+  - first:
+      213: -9022869037895097943
+    second: jettelly_snowflake_8x8_33
+  - first:
+      213: 1899204628392021061
+    second: jettelly_snowflake_8x8_34
+  - first:
+      213: -6877365340244886833
+    second: jettelly_snowflake_8x8_35
+  - first:
+      213: -3421039515813790957
+    second: jettelly_snowflake_8x8_36
+  - first:
+      213: -6990746946765585689
+    second: jettelly_snowflake_8x8_37
+  - first:
+      213: -7582326791214802441
+    second: jettelly_snowflake_8x8_38
+  - first:
+      213: -8968532129710875572
+    second: jettelly_snowflake_8x8_39
+  - first:
+      213: 9056544026292944892
+    second: jettelly_snowflake_8x8_40
+  - first:
+      213: 7079726622211001586
+    second: jettelly_snowflake_8x8_41
+  - first:
+      213: 1654929340652979515
+    second: jettelly_snowflake_8x8_42
+  - first:
+      213: -8529194859566163096
+    second: jettelly_snowflake_8x8_43
+  - first:
+      213: 6379242309492748049
+    second: jettelly_snowflake_8x8_44
+  - first:
+      213: 138041232231017179
+    second: jettelly_snowflake_8x8_45
+  - first:
+      213: 8280213577417790191
+    second: jettelly_snowflake_8x8_46
+  - first:
+      213: 5709631573141473927
+    second: jettelly_snowflake_8x8_47
+  - first:
+      213: -4661430057477887822
+    second: jettelly_snowflake_8x8_48
+  - first:
+      213: -6664194586020591987
+    second: jettelly_snowflake_8x8_49
+  - first:
+      213: 3792322566596150988
+    second: jettelly_snowflake_8x8_50
+  - first:
+      213: -8390982724912651945
+    second: jettelly_snowflake_8x8_51
+  - first:
+      213: 7325228221899348477
+    second: jettelly_snowflake_8x8_52
+  - first:
+      213: -6661004585425669345
+    second: jettelly_snowflake_8x8_53
+  - first:
+      213: -1192847967057400432
+    second: jettelly_snowflake_8x8_54
+  - first:
+      213: 7318737048854549553
+    second: jettelly_snowflake_8x8_55
+  - first:
+      213: 3983627938682181276
+    second: jettelly_snowflake_8x8_56
+  - first:
+      213: 9151153108633315500
+    second: jettelly_snowflake_8x8_57
+  - first:
+      213: -5906514872848707319
+    second: jettelly_snowflake_8x8_58
+  - first:
+      213: -4422380691970520053
+    second: jettelly_snowflake_8x8_59
+  - first:
+      213: -7352436886957502774
+    second: jettelly_snowflake_8x8_60
+  - first:
+      213: 684251333709973310
+    second: jettelly_snowflake_8x8_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 1836
+        width: 148
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43676ad500864c90800000000000000
+      internalID: -7185915392795647154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 1836
+        width: 154
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d59d1f742ad7fc0800000000000000
+      internalID: -3495459305885704924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 1837
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a2c9ea7c8d469530800000000000000
+      internalID: 3861358996269679268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1839
+        width: 158
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785ab3602f5af8240800000000000000
+      internalID: 4796234587078108551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1841
+        width: 155
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5632e5f0d08bc55e0800000000000000
+      internalID: -1919456974934760603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 1844
+        width: 149
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2753beda00f924d0800000000000000
+      internalID: -3158729734147057876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 1843
+        width: 140
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543701ca3cda7d4a0800000000000000
+      internalID: -6568590475579591867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 1841
+        width: 129
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3328378854d9be640800000000000000
+      internalID: 5110351124149535283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 1582
+        width: 116
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053f2dbb2b3785c40800000000000000
+      internalID: 5501274156325598032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1580
+        width: 101
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006117fb4ab4fb500800000000000000
+      internalID: 414132861699954176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1580
+        width: 86
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445ad8dd419168990800000000000000
+      internalID: -7384186961620261564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1579
+        width: 72
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0dc2de7e64f9d6e0800000000000000
+      internalID: -1812148619628589814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1580
+        width: 62
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad979e5b8e4540a70800000000000000
+      internalID: 8792245730995173850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 1581
+        width: 49
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f003d11f982d870800000000000000
+      internalID: 8706172698330402711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 1583
+        width: 34
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed573f642c47ff740800000000000000
+      internalID: 5187993673516938718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 1586
+        width: 19
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee387614d2d2bb120800000000000000
+      internalID: 2430586096290595822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1330
+        width: 19
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c2f5e8347db83390800000000000000
+      internalID: -7838306844569898302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1328
+        width: 34
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bd209146068b3f0800000000000000
+      internalID: -884851343745688676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 1326
+        width: 49
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fdd0e18d0af7230800000000000000
+      internalID: 3638803874016255828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1324
+        width: 62
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c5d1017738ea380800000000000000
+      internalID: -8958078061398631309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 1324
+        width: 73
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d393035889dbe20800000000000000
+      internalID: 3368015794150129004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1324
+        width: 86
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ca41939104d82c0800000000000000
+      internalID: -4427812381559313308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 1325
+        width: 101
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49842e5e2f499770800000000000000
+      internalID: 8618006422516697418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 1070
+        width: 117
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82300312445342c0800000000000000
+      internalID: -4448619364148563314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1073
+        width: 129
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5086422d4b07763f0800000000000000
+      internalID: -907632877969840123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1075
+        width: 141
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70bbb232918202a0800000000000000
+      internalID: -6772708424695435140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 1077
+        width: 149
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81848aad7f8471810800000000000000
+      internalID: 1735936410737199128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 1074
+        width: 155
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15963de45a24d760800000000000000
+      internalID: 7481651425214633245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 1071
+        width: 157
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5369e7c436abe60800000000000000
+      internalID: 7978798870032692657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 1069
+        width: 157
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1531421dfa1d690800000000000000
+      internalID: -7579083385099562566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 1068
+        width: 154
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806a0a4f170f71940800000000000000
+      internalID: 5266942661459224072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 812
+        width: 148
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72937bb15923eadb0800000000000000
+      internalID: -4778826538597009113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 812
+        width: 154
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020f428f456495060800000000000000
+      internalID: 6942657631322697760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 813
+        width: 158
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1646d4a6458c280800000000000000
+      internalID: -9022869037895097943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 815
+        width: 158
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c851f0c845b5a10800000000000000
+      internalID: 1899204628392021061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 818
+        width: 155
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcabe1039a0be80a0800000000000000
+      internalID: -6877365340244886833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 821
+        width: 149
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b38519fa60680d0800000000000000
+      internalID: -3421039515813790957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_37
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 820
+        width: 140
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e20463c0b0ebfe90800000000000000
+      internalID: -6990746946765585689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_38
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 817
+        width: 129
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9d6bec4f926c690800000000000000
+      internalID: -7582326791214802441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_39
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 558
+        width: 116
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cd7eb9b8f598380800000000000000
+      internalID: -8968532129710875572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_40
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 557
+        width: 101
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff70ebeece4fad70800000000000000
+      internalID: 9056544026292944892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_41
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 556
+        width: 86
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc43c75add304260800000000000000
+      internalID: 7079726622211001586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_42
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 556
+        width: 72
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b350ef5977d77f610800000000000000
+      internalID: 1654929340652979515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_43
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 557
+        width: 62
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b987ff67632a980800000000000000
+      internalID: -8529194859566163096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_44
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 558
+        width: 49
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f2571f41f978850800000000000000
+      internalID: 6379242309492748049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_45
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 560
+        width: 34
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdaac73f4cb6ae100800000000000000
+      internalID: 138041232231017179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_46
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 563
+        width: 19
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe29a52d06a39e270800000000000000
+      internalID: 8280213577417790191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_47
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 306
+        width: 19
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ac3733aafac3f40800000000000000
+      internalID: 5709631573141473927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_48
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 303
+        width: 34
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8a3be5f064f4fb0800000000000000
+      internalID: -4661430057477887822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_49
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 301
+        width: 49
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86492a15560483a0800000000000000
+      internalID: -6664194586020591987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_50
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 300
+        width: 62
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc649af184901a430800000000000000
+      internalID: 3792322566596150988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_51
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 300
+        width: 73
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75164254bad3d8b80800000000000000
+      internalID: -8390982724912651945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_52
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 300
+        width: 86
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df91af0d14078a560800000000000000
+      internalID: 7325228221899348477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_53
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 301
+        width: 101
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13747efe9b5f83a0800000000000000
+      internalID: -6661004585425669345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_54
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 46
+        width: 117
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d2f7c0817227fe0800000000000000
+      internalID: -1192847967057400432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_55
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 49
+        width: 129
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1345771d190619560800000000000000
+      internalID: 7318737048854549553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_56
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 52
+        width: 141
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96197a0180b84730800000000000000
+      internalID: 3983627938682181276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_57
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 53
+        width: 149
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8ec45744d6ffe70800000000000000
+      internalID: 9151153108633315500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_58
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 49
+        width: 155
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9019a476408d70ea0800000000000000
+      internalID: -5906514872848707319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_59
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 47
+        width: 157
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c0d81013c80a2c0800000000000000
+      internalID: -4422380691970520053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_60
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 45
+        width: 157
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace4b6f2b95e6f990800000000000000
+      internalID: -7352436886957502774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jettelly_snowflake_8x8_61
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 44
+        width: 154
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37ced276f2fe7900800000000000000
+      internalID: 684251333709973310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jettelly_snowflake_8x8_0: -7185915392795647154
+      jettelly_snowflake_8x8_1: -3495459305885704924
+      jettelly_snowflake_8x8_10: -7384186961620261564
+      jettelly_snowflake_8x8_11: -1812148619628589814
+      jettelly_snowflake_8x8_12: 8792245730995173850
+      jettelly_snowflake_8x8_13: 8706172698330402711
+      jettelly_snowflake_8x8_14: 5187993673516938718
+      jettelly_snowflake_8x8_15: 2430586096290595822
+      jettelly_snowflake_8x8_16: -7838306844569898302
+      jettelly_snowflake_8x8_17: -884851343745688676
+      jettelly_snowflake_8x8_18: 3638803874016255828
+      jettelly_snowflake_8x8_19: -8958078061398631309
+      jettelly_snowflake_8x8_2: 3861358996269679268
+      jettelly_snowflake_8x8_20: 3368015794150129004
+      jettelly_snowflake_8x8_21: -4427812381559313308
+      jettelly_snowflake_8x8_22: 8618006422516697418
+      jettelly_snowflake_8x8_23: -4448619364148563314
+      jettelly_snowflake_8x8_24: -907632877969840123
+      jettelly_snowflake_8x8_25: -6772708424695435140
+      jettelly_snowflake_8x8_26: 1735936410737199128
+      jettelly_snowflake_8x8_27: 7481651425214633245
+      jettelly_snowflake_8x8_28: 7978798870032692657
+      jettelly_snowflake_8x8_29: -7579083385099562566
+      jettelly_snowflake_8x8_3: 4796234587078108551
+      jettelly_snowflake_8x8_30: 5266942661459224072
+      jettelly_snowflake_8x8_31: -4778826538597009113
+      jettelly_snowflake_8x8_32: 6942657631322697760
+      jettelly_snowflake_8x8_33: -9022869037895097943
+      jettelly_snowflake_8x8_34: 1899204628392021061
+      jettelly_snowflake_8x8_35: -6877365340244886833
+      jettelly_snowflake_8x8_36: -3421039515813790957
+      jettelly_snowflake_8x8_37: -6990746946765585689
+      jettelly_snowflake_8x8_38: -7582326791214802441
+      jettelly_snowflake_8x8_39: -8968532129710875572
+      jettelly_snowflake_8x8_4: -1919456974934760603
+      jettelly_snowflake_8x8_40: 9056544026292944892
+      jettelly_snowflake_8x8_41: 7079726622211001586
+      jettelly_snowflake_8x8_42: 1654929340652979515
+      jettelly_snowflake_8x8_43: -8529194859566163096
+      jettelly_snowflake_8x8_44: 6379242309492748049
+      jettelly_snowflake_8x8_45: 138041232231017179
+      jettelly_snowflake_8x8_46: 8280213577417790191
+      jettelly_snowflake_8x8_47: 5709631573141473927
+      jettelly_snowflake_8x8_48: -4661430057477887822
+      jettelly_snowflake_8x8_49: -6664194586020591987
+      jettelly_snowflake_8x8_5: -3158729734147057876
+      jettelly_snowflake_8x8_50: 3792322566596150988
+      jettelly_snowflake_8x8_51: -8390982724912651945
+      jettelly_snowflake_8x8_52: 7325228221899348477
+      jettelly_snowflake_8x8_53: -6661004585425669345
+      jettelly_snowflake_8x8_54: -1192847967057400432
+      jettelly_snowflake_8x8_55: 7318737048854549553
+      jettelly_snowflake_8x8_56: 3983627938682181276
+      jettelly_snowflake_8x8_57: 9151153108633315500
+      jettelly_snowflake_8x8_58: -5906514872848707319
+      jettelly_snowflake_8x8_59: -4422380691970520053
+      jettelly_snowflake_8x8_6: -6568590475579591867
+      jettelly_snowflake_8x8_60: -7352436886957502774
+      jettelly_snowflake_8x8_61: 684251333709973310
+      jettelly_snowflake_8x8_7: 5110351124149535283
+      jettelly_snowflake_8x8_8: 5501274156325598032
+      jettelly_snowflake_8x8_9: 414132861699954176
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
