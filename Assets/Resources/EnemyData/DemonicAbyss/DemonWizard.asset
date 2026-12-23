@@ -68,5 +68,5 @@ MonoBehaviour:
   essenceReward: 750
   positionPreference: 4
   EnemyPortrait: {fileID: 21300000, guid: aee84390ad49f3e4b8133330b681b503, type: 3}
-  DetailArt: {fileID: 0}
+  DetailArt: {fileID: 21300000, guid: ad134c1486a0c0744915387c2e475bc7, type: 3}
   enemyTags: 080000000b000000
