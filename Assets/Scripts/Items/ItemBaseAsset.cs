@@ -23,7 +23,7 @@ namespace OverlayHeroes.Runtime
         public IReadOnlyList<CombatModifierDefinition> Modifiers => modifiers;
 
         public ItemBaseDefinition CreateDefinition() => new ItemBaseDefinition(itemId, nameKey,
-            LoadoutAuthoring.CreateModifiers(itemId, modifiers), rarityTiers.Count == 0 ? null : CreateTemplate());
+            LoadoutAuthoring.CreateModifiers(itemId, modifiers), CreateTemplate());
 
         public Sprite ResolveIcon(string iconId)
         {
@@ -35,6 +35,14 @@ namespace OverlayHeroes.Runtime
 
         private ItemTemplate CreateTemplate()
         {
+            var tiers = new List<ItemTierDefinition>();
+            foreach (ItemTierAuthoring tier in rarityTiers)
+            {
+                if (tier == null) throw new ArgumentException("Missing rarity tier.");
+                if (!tier.disabled) tiers.Add(tier.CreateDefinition());
+            }
+            if (tiers.Count == 0) return null;
+
             var iconIds = new List<string>();
             if (icons.Count == 0 && sprite != null) iconIds.Add(itemId);
             foreach (ItemIconEntry icon in icons)
@@ -42,12 +50,6 @@ namespace OverlayHeroes.Runtime
                 if (icon == null || icon.sprite == null || icon.id == itemId)
                     throw new ArgumentException("Each icon entry needs a sprite and an ID distinct from the base item ID.");
                 iconIds.Add(icon.id);
-            }
-            var tiers = new List<ItemTierDefinition>();
-            foreach (ItemTierAuthoring tier in rarityTiers)
-            {
-                if (tier == null) throw new ArgumentException("Missing rarity tier.");
-                tiers.Add(tier.CreateDefinition());
             }
             return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers);
         }
@@ -63,6 +65,8 @@ namespace OverlayHeroes.Runtime
         private sealed class ItemTierAuthoring
         {
             public ItemRarity rarity;
+            // Existing serialized tiers are enabled when this field is absent.
+            public bool disabled;
             [Min(0)] public float rankModifier = 1f;
             [Min(0)] public float saleMultiplier = 1f;
             [Min(0)] public int positiveCount;

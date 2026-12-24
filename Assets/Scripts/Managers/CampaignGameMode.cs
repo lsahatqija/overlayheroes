@@ -115,7 +115,7 @@ internal sealed class CampaignGameMode : IGameMode
         IReadOnlyList<Hero> party = m_HeroManager.GetHeroParty();
         if (data == null || party.Count == 0)
             return 0;
-        if (party.Any(member => member != null && member.IsAlive && member.GetHeroData()?.HeroClass == data.HeroClass))
+        if (m_HeroManager.HasRecruited(data.HeroClass))
             return null;
         return Mathf.Max(0, data.recruitmentEssenceCost);
     }

@@ -2075,7 +2075,8 @@ namespace OverlayHeroes.Phase0.Tests
                 }
                 var inspector = root.Q("inventoryWindow").Q<ItemInspectorView>();
                 Assert.That(inspector.ItemId, Is.EqualTo("grid-36"));
-                Assert.That(inspector.Query<Button>().ToList().Single(button => button.text.StartsWith("Equip to Hero 1"))
+                Assert.That(inspector.Query<Button>().ToList().Single(button =>
+                    button.text == $"Equip to {heroes.GetHeroParty()[0].GetHeroData().HeroClass}")
                     .enabledSelf, Is.True);
                 var window = root.Q("inventoryWindow");
                 yield return null;
@@ -2206,9 +2207,9 @@ namespace OverlayHeroes.Phase0.Tests
                 SubmitInventoryButton(Action("Favorite"));
                 view.Refresh(campaign);
                 Assert.That(grid.contentContainer[0][5].Q(className: "inventory-favorite"), Is.Not.Null);
-                var equip = inspector.Query<Button>().ToList().Single(button => button.text.StartsWith("Equip to Hero 1"));
-                Assert.That(inspector.Query<Button>().ToList()
-                    .Single(button => button.text == "Equip to Hero 2").enabledSelf, Is.False);
+                var equip = Action("Equip to Knight");
+                Assert.That(inspector.Q("inventoryEquipActions").Query<Button>().ToList()
+                    .Select(button => button.text), Is.EqualTo(new[] { "Equip to Knight" }));
                 SubmitInventoryButton(equip);
                 view.Refresh(campaign);
                 var equipped = root.Q("inventoryHeroes")[0][1];
@@ -2217,8 +2218,7 @@ namespace OverlayHeroes.Phase0.Tests
                     Is.EqualTo(InventoryCommandResult.Applied));
                 view.Refresh(campaign);
                 InspectInventorySlot(grid.contentContainer[0][0]);
-                Assert.That(inspector.Query<Button>().ToList()
-                    .Single(button => button.text.StartsWith("Equip to Hero 1")).enabledSelf, Is.False);
+                Assert.That(Action("Equip to Knight").enabledSelf, Is.False);
                 Assert.That(inventory.Unequip(inventory.Revision, "Rare"), Is.EqualTo(InventoryCommandResult.Applied));
                 view.Refresh(campaign);
                 equipped = root.Q("inventoryHeroes")[0][1];
@@ -2247,10 +2247,18 @@ namespace OverlayHeroes.Phase0.Tests
                 view.Refresh(campaign);
                 SubmitInventoryButton(root.Q("inventoryWindow").Query<Button>().ToList()
                     .Single(button => button.text == "Sell All"));
-                SubmitInventoryButton(root.Q("inventoryWindow").Query<Button>().ToList()
-                    .Single(button => button.text == "Confirm"));
                 Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
                 Assert.That(grid.contentContainer[0][0].Q(className: "inventory-favorite"), Is.Not.Null);
+
+                Button Confirmation(string label) => root.Q("inventoryWindow").Query<Button>().ToList()
+                    .Single(button => button.text == label);
+                SubmitInventoryButton(Action("Sell"));
+                Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
+                SubmitInventoryButton(Confirmation("Cancel"));
+                Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
+                SubmitInventoryButton(Action("Sell"));
+                SubmitInventoryButton(Confirmation("Confirm"));
+                Assert.That(inventory.Snapshot().Items, Is.Empty);
             }
             finally
             {
@@ -2832,19 +2840,23 @@ namespace OverlayHeroes.Phase0.Tests
         [Test]
         public void DetachClearsWearerEffectsAndReturningHeroGetsSavedGear()
         {
-            Hero wearer = RecruitEquipmentFixture();
-            Hero other = RecruitEquipmentFixture(HeroClass.Cleric);
+            Hero wearer = RecruitEquipmentFixture(positionPreference: 2);
             var inventory = game.Inventory;
             Assert.That(inventory, Is.Not.Null);
             var item = EquipmentFixture("gear", EffectActivation.Passive, CombatStat.AttackDamage, 5f);
             var retiredState = wearer.CombatantState;
             float baseline = retiredState.GetStat(CombatStat.AttackDamage);
-            float otherDamage = other.CombatantState.GetStat(CombatStat.AttackDamage);
             Assert.That(inventory.Grant(item), Is.True);
             Assert.That(inventory.Equip(inventory.Snapshot().Revision, "gear", HeroClass.Knight, 0),
                 Is.EqualTo(InventoryCommandResult.Applied));
+            Assert.That(heroes.GetHeroParty()[0], Is.SameAs(wearer));
+            Hero other = RecruitEquipmentFixture(HeroClass.Cleric, positionPreference: 1);
+            Assert.That(heroes.GetHeroParty()[0], Is.SameAs(other));
+            Assert.That(heroes.GetHeroParty()[1], Is.SameAs(wearer));
+            Assert.That(inventory.Snapshot().Items.Single().hero, Is.EqualTo(HeroClass.Knight));
+            Assert.That(inventory.Snapshot().Items.Single().slot, Is.Zero);
             Assert.That(retiredState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline + 5f));
-            Assert.That(other.CombatantState.GetStat(CombatStat.AttackDamage), Is.EqualTo(otherDamage));
+            Assert.That(other.CombatantState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline));
 
             heroes.DismissHeroFromParty(wearer);
             Assert.That(retiredState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline));
@@ -2853,11 +2865,13 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(returning.CombatantState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline + 5f));
         }
 
-        Hero RecruitEquipmentFixture(HeroClass heroClass = HeroClass.Knight, int initialLevel = 1, bool register = false)
+        Hero RecruitEquipmentFixture(HeroClass heroClass = HeroClass.Knight, int initialLevel = 1, bool register = false,
+            int positionPreference = 0)
         {
             var template = Template<Hero>("Equipment fixture wearer");
             var data = Asset<HeroData>();
             data.HeroClass = heroClass;
+            data.positionPreference = positionPreference;
             data.heroAttributes = new Attributes();
             data.baseStats = Stats();
             data.abilities = new List<Ability> { Asset<Ability>() };

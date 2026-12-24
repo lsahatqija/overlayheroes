@@ -58,6 +58,44 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [UnityTest]
+        public IEnumerator RecruitCardTracksDepartureAndReturn()
+        {
+            yield return LoadMainScene();
+            RecruitFirstHero();
+
+            var recruiter = UnityEngine.Object.FindFirstObjectByType<HeroRecruiterMenu>();
+            var manager = recruiter.m_GameManager.Heroes;
+            var cards = recruiter.GetComponent<UIDocument>().rootVisualElement
+                .Query<VisualElement>(className: "recruit-card").ToList();
+            Hero original = manager.GetHeroParty().Single();
+            Assert.That(cards[0].enabledSelf, Is.False);
+            recruiter.RecruiteHero(0);
+            Assert.That(manager.GetHeroParty().Single(), Is.SameAs(original));
+
+            manager.DismissHeroFromParty(original);
+            Assert.That(cards[0].enabledSelf, Is.True);
+            recruiter.RecruiteHero(0);
+            Assert.That(manager.GetHeroParty().Single(), Is.Not.SameAs(original));
+            Assert.That(cards[0].enabledSelf, Is.False);
+
+            Hero returning = manager.GetHeroParty().Single();
+            recruiter.m_GameManager.Economy.Essence.Value = 1000000;
+            recruiter.RecruiteHero(1);
+            Assert.That(manager.GetHeroParty(), Has.Count.EqualTo(2));
+            typeof(Actor).GetField("introEndsAt", System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic).SetValue(returning, 0d);
+            Assert.That(returning.CanReceiveAbilityEffects, Is.True);
+            var lethal = new DamageInfo(returning, returning, 1000000f, 0f, 1f, DamageType.Physical, false);
+            returning.TakeDamage(lethal);
+            returning.TakeDamage(lethal);
+            Assert.That(returning.IsAlive, Is.False);
+            Assert.That(cards[0].enabledSelf, Is.True);
+            recruiter.RecruiteHero(0);
+            Assert.That(manager.GetHeroParty(), Has.Count.EqualTo(2));
+            Assert.That(cards[0].enabledSelf, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator GameModeDropdownCanCancelAndConfirmDuringGameplay()
         {
             const string preference = "overlayheroes.gameMode";

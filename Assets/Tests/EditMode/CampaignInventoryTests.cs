@@ -19,6 +19,53 @@ namespace OverlayHeroes.Phase0.Tests
         bool running;
         long Revision => inventory.Snapshot().Revision;
 
+        [Test]
+        public void RecruitmentEligibilityFollowsAuthoredClassAndRosterMembership()
+        {
+            var root = new GameObject("Recruitment eligibility");
+            root.SetActive(false);
+            var knightData = ScriptableObject.CreateInstance<HeroData>();
+            var clericData = ScriptableObject.CreateInstance<HeroData>();
+            try
+            {
+                knightData.HeroClass = HeroClass.Knight;
+                clericData.HeroClass = HeroClass.Cleric;
+                knightData.recruitmentEssenceCost = 3;
+                clericData.recruitmentEssenceCost = 5;
+                Hero CreateHero(HeroData data)
+                {
+                    var actor = new GameObject(data.HeroClass.ToString());
+                    actor.transform.SetParent(root.transform);
+                    var hero = actor.AddComponent<Hero>();
+                    typeof(Hero).GetField("m_heroData", System.Reflection.BindingFlags.Instance |
+                        System.Reflection.BindingFlags.NonPublic).SetValue(hero, data);
+                    return hero;
+                }
+
+                var manager = root.AddComponent<HeroManager>();
+                Hero knight = CreateHero(knightData);
+                Hero duplicate = CreateHero(knightData);
+                Hero cleric = CreateHero(clericData);
+                var roster = new List<Hero> { knight };
+                typeof(HeroManager).GetProperty("party", System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic).SetValue(manager, roster);
+                typeof(HeroManager).GetProperty(nameof(HeroManager.m_Party)).SetValue(manager, roster.AsReadOnly());
+                var campaign = new CampaignGameMode(null, manager, null, null, new ProgressionPresentationDelays());
+
+                Assert.That(campaign.GetRecruitmentCost(duplicate.gameObject), Is.Null);
+                Assert.That(campaign.GetRecruitmentCost(cleric.gameObject), Is.EqualTo(5));
+                roster.Add(cleric);
+                Assert.That(PartyRetirement.Retire(roster, knight), Is.True);
+                Assert.That(campaign.GetRecruitmentCost(duplicate.gameObject), Is.EqualTo(3));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(knightData);
+                UnityEngine.Object.DestroyImmediate(clericData);
+            }
+        }
+
         [SetUp]
         public void SetUp()
         {

@@ -88,6 +88,10 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     }
 
     internal RecruitList RecruitCatalog { get; set; }
+    internal event System.Action RosterChanged;
+
+    internal bool HasRecruited(HeroClass heroClass) =>
+        party?.Exists(member => member != null && member.GetHeroData()?.HeroClass == heroClass) == true;
     internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
 
     private void Update() => m_GameManager?.AutoLevelHeroes();
@@ -146,6 +150,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             EncounterLog.Begin();
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
         m_GameManager.RecruitmentCommitted(recruitingMode, hero);
+        RosterChanged?.Invoke();
         RuntimeEvents.HeroRecruited.Publish(hero);
         TryPlayQuip(hero, QuipTrigger.OnRecruit);
     }
@@ -200,6 +205,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             ReplaceParty(staged);
             staged.Clear();
             OrderHeroes();
+            RosterChanged?.Invoke();
             return true;
         }
         catch (System.InvalidOperationException exception)
@@ -214,7 +220,11 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
     }
 
-    internal void ClearParty() => ReplaceParty(System.Array.Empty<Hero>());
+    internal void ClearParty()
+    {
+        ReplaceParty(System.Array.Empty<Hero>());
+        RosterChanged?.Invoke();
+    }
 
     void ReplaceParty(IEnumerable<Hero> replacement)
     {
@@ -237,6 +247,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(party, hero)) return;
+        RosterChanged?.Invoke();
         if (party.Count > 0)
             m_GameManager.Campaign?.HeroDepartureCommitted();
         if (party.Count == 0)
@@ -253,6 +264,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         GameManager.DiscardActor(hero);
         m_GameManager.Inventory?.RosterChanged();
         m_GameManager.Campaign?.HeroDepartureCommitted();
+        RosterChanged?.Invoke();
     }
 
     public IReadOnlyList<Hero> GetHeroParty()

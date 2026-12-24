@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bda8c708a32e4468953da6960a2e58, type: 3}
+  m_Name: Template
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
+  itemId: fixture.authoring
+  nameKey: Authoring (test fixture)
+  sprite: {fileID: 0}
+  modifiers: []
+  levelScaling: 1.05
+  icons:
+  - id: first
+    sprite: {fileID: 21300000, guid: ffffa46d76322c849a19255c43a1af62, type: 3}
+  - id: second
+    sprite: {fileID: 21300000, guid: e0a005ffb3b193344a988fe2e2318850, type: 3}
+  rarityTiers:
+  - rarity: 0
+    disabled: 0
+    rankModifier: 1
+    saleMultiplier: 1
+    positiveCount: 1
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 271ffae8e8d9447f856e190d339ec14d, type: 2}
+      weight: 1
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 2
+    disabled: 0
+    rankModifier: 1.1
+    saleMultiplier: 2
+    positiveCount: 2
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 271ffae8e8d9447f856e190d339ec14d, type: 2}
+      weight: 4
+    - affix: {fileID: 11400000, guid: 07cd4e1db3e64cbfabcc048ac02ba840, type: 2}
+      weight: 1
+    negativeCount: 1
+    negativeEffects:
+    - affix: {fileID: 11400000, guid: f3ad486aecc34f169ee29ca525570e0b, type: 2}
+      weight: 1
+  essenceSaleValue: 10

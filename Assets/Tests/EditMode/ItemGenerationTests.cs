@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
+using OverlayHeroes.EditorTools;
 using OverlayHeroes.Loadouts;
 using OverlayHeroes.Runtime;
 using UnityEditor;
@@ -10,6 +11,88 @@ namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class ItemGenerationTests
     {
+        private const string FixtureCatalog = "Assets/Tests/EditMode/ItemFixtures/Catalog.asset";
+
+        [Test]
+        public void AuthoredCatalogUsesWeightedPoolsAndPreservesDisabledTierSettings()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalogAsset>(FixtureCatalog);
+            Assert.That(catalog, Is.Not.Null);
+            Assert.That(ItemAuthoringValidation.Validate(catalog), Is.Empty);
+            var generator = new ItemGenerator(catalog.CreateCatalog(), new FixedRandom(0, 0, 1, 0, 0, 0));
+            var common = generator.GenerateOrdinary("fixture.authoring", ItemRarity.Common, 1);
+            var rare = generator.GenerateOrdinary("fixture.authoring", ItemRarity.Rare, 50);
+            Assert.That(common.iconId, Is.EqualTo("first"));
+            Assert.That(common.effects.Count, Is.EqualTo(1));
+            Assert.That(rare.iconId, Is.EqualTo("second"));
+            Assert.That(catalog.ResolveIcon(rare), Is.Not.Null);
+            Assert.That(rare.essenceSaleValue, Is.EqualTo(21));
+            Assert.That(rare.effects.Count, Is.EqualTo(2));
+            Assert.That(rare.effects[0].kind, Is.EqualTo(ItemAffixKind.Prefix));
+            Assert.That(rare.effects[0].modifiers[0].value, Is.EqualTo(4 * 1.21275f).Within(0.0001));
+            Assert.That(rare.effects[1].kind, Is.EqualTo(ItemAffixKind.Suffix));
+            Assert.That(rare.effects[1].modifiers[0].value, Is.EqualTo(-3 * 1.21275f).Within(0.0001));
+            var weighted = new ItemGenerator(catalog.CreateCatalog(), new FixedRandom(0, .75f, .85f, 0))
+                .GenerateOrdinary("fixture.authoring", ItemRarity.Rare, 50);
+            Assert.That(weighted.effects[0].effectId, Is.EqualTo("fixture.prefix"));
+            Assert.That(weighted.effects[1].effectId, Is.EqualTo("fixture.rare-prefix"));
+
+            var copy = UnityEngine.Object.Instantiate(catalog.BaseItems[0]);
+            try
+            {
+                using var authored = new SerializedObject(copy);
+                var tier = authored.FindProperty("rarityTiers").GetArrayElementAtIndex(1);
+                var disabled = tier.FindPropertyRelative("disabled");
+                disabled.boolValue = true;
+                authored.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.CreateDefinition().Template.TryGetTier(ItemRarity.Rare, out _), Is.False);
+                disabled.boolValue = false;
+                authored.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.CreateDefinition().Template.TryGetTier(ItemRarity.Rare, out var restored), Is.True);
+                Assert.That(restored.Positive.Count, Is.EqualTo(2));
+                Assert.That(restored.Positive.Entries[0].Weight, Is.EqualTo(4));
+                Assert.That(restored.Negative.Count, Is.EqualTo(1));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(copy);
+            }
+        }
+
+        [Test]
+        public void AuthoringValidationReportsSeveralFieldAndPoolErrorsTogether()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalogAsset>(FixtureCatalog);
+            var copy = UnityEngine.Object.Instantiate(catalog.BaseItems[0]);
+            try
+            {
+                using var authored = new SerializedObject(copy);
+                authored.FindProperty("essenceSaleValue").intValue = -1;
+                authored.FindProperty("icons").GetArrayElementAtIndex(0)
+                    .FindPropertyRelative("sprite").objectReferenceValue = null;
+                var tier = authored.FindProperty("rarityTiers").GetArrayElementAtIndex(0);
+                tier.FindPropertyRelative("negativeCount").intValue = -1;
+                var entry = tier.FindPropertyRelative("positiveEffects").GetArrayElementAtIndex(0);
+                entry.FindPropertyRelative("affix").objectReferenceValue = null;
+                entry.FindPropertyRelative("weight").floatValue = 0;
+                authored.ApplyModifiedPropertiesWithoutUndo();
+
+                Assert.That(ItemAuthoringValidation.Validate(copy), Is.EquivalentTo(new[]
+                {
+                    "Base cost must be zero or greater.",
+                    "Icon 1 needs a sprite.",
+                    "Common: Weight for positive pool entry 1 must be finite and greater than zero.",
+                    "Common: Assign an affix to positive pool entry 1.",
+                    "Common: A nonzero positive count needs at least one valid affix.",
+                    "Common: The negative count cannot be negative."
+                }));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(copy);
+            }
+        }
+
         [Test]
         public void RuntimeRewardFixtureResolvesItsIconAndAllRarityFrames()
         {

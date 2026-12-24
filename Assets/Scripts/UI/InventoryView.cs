@@ -67,7 +67,7 @@ namespace OverlayHeroes.Runtime
             sellAll = CreateButton("Sell All", () =>
             {
                 long revision = snapshot.Revision;
-                Ask("Sell all unequipped items except Favorites?", () => campaign.Inventory.SellAll(revision));
+                campaign.Inventory.SellAll(revision);
             });
             actions.Add(sellAll);
             var autoSellRow = Line(actions);
@@ -353,18 +353,27 @@ namespace OverlayHeroes.Runtime
             actions.AddToClassList("inventory-controls");
             actions.Add(CreateButton(item.favorite ? "Remove Favorite" : "Favorite",
                 () => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite)));
-            AddAction(actions, "Sell", !pending, () => campaign.Inventory.Sell(revision, itemId));
+            AddAction(actions, "Sell", !pending, () =>
+            {
+                void Sell() => campaign.Inventory.Sell(revision, itemId);
+                if (item.favorite)
+                    Ask($"Sell Favorite {ItemInspectorView.DisplayName(item.item)}?", Sell);
+                else
+                    Sell();
+            });
             if (item.hero != HeroClass.None)
                 AddAction(actions, "Unequip", !pending, () => campaign.Inventory.Unequip(revision, itemId));
-            Hero[] party = LivingHeroes().ToArray();
-            for (int i = 0; i < 4; i++)
+            var equipActions = new VisualElement { name = "inventoryEquipActions" };
+            equipActions.style.flexDirection = FlexDirection.Column;
+            actions.Add(equipActions);
+            foreach (Hero member in LivingHeroes())
             {
-                var data = i < party.Length ? party[i].GetHeroData() : null;
-                HeroClass hero = data?.HeroClass ?? HeroClass.None;
-                int freeSlot = hero == HeroClass.None ? -1 : Enumerable.Range(0, CampaignInventory.SlotsPerHero)
+                HeroClass hero = member.GetHeroData()?.HeroClass ?? HeroClass.None;
+                if (hero == HeroClass.None)
+                    continue;
+                int freeSlot = Enumerable.Range(0, CampaignInventory.SlotsPerHero)
                     .Where(slot => campaign.Inventory.IsSlotAvailable(hero, slot)).DefaultIfEmpty(-1).First();
-                string label = data == null ? $"Equip to Hero {i + 1}" : $"Equip to Hero {i + 1} ({data.HeroName})";
-                AddAction(actions, label, !pending && hero != item.hero && freeSlot >= 0,
+                AddAction(equipActions, $"Equip to {hero}", !pending && hero != item.hero && freeSlot >= 0,
                     () => campaign.Inventory.Equip(revision, itemId, hero, freeSlot));
             }
             inspector.Show(item.item, actions);

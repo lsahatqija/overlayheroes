@@ -19,4 +19,14 @@ Build a Unity editor for creating and editing basic item templates. Extend the e
 - With controlled random input, verify a generated item only uses the selected rarity's pools and that a shared affix can resolve to different magnitudes in two tiers. Verify a level change exercises the scaling input, the icon comes from the selected template, and changes to base cost feed the rolled item value.
 - Verify an edited template affects subsequent generation while previously rolled inventory items retain their stored values.
 
+## Authoring in Unity
+
+1. Use **Assets > Create > Items > Affix Definition** to create reusable prefix or suffix assets. Set the affix ID, name, modifiers, and activation parameters.
+2. Use **Assets > Create > Items > Base Definition** to create a template. Give the item and its icons stable IDs. Enable the rarities this template can roll, then set the rank and sale multipliers and the two weighted pools for each enabled tier. Disabled tiers retain their settings. Every draw uses the full pool, so one entry can satisfy multiple rolls.
+3. Add the template to **Base Items** on the item catalog used by the runtime content catalog. The template's pools reference affixes directly. Inspect the catalog for duplicate item IDs and errors on referenced content.
+
+Templates with no enabled tiers retain their legacy definition and are ineligible for generation. The legacy sprite is the sole candidate when a generated template has an empty icon pool. Keep the legacy sprite and stable IDs if existing items still reference them. Flat base modifiers remain serialized for legacy callers. Generation reads the tier pools, and existing rolls keep their saved effect values and sale value.
+
+The sample catalog in [ItemFixtures](../../Assets/Tests/EditMode/ItemFixtures) demonstrates a Common and Rare template with two icons and shared affix settings.
+
 See the [inventory plan](plan.md) for dependencies and open design decisions.
