@@ -5,6 +5,10 @@
       <ui:Button name="healingPotionButton" class="hud-button healing-potion-button">
         <ui:VisualElement name="healingPotionFill" class="healing-potion-fill is-hidden" picking-mode="Ignore" />
       </ui:Button>
+      <ui:VisualElement name="healingPotionBoost" class="healing-potion-boost is-hidden" picking-mode="Ignore">
+        <ui:VisualElement class="healing-potion-chevron" picking-mode="Ignore" />
+        <ui:VisualElement name="healingPotionSecondChevron" class="healing-potion-chevron is-hidden" picking-mode="Ignore" />
+      </ui:VisualElement>
       <ui:Label name="healingPotionTooltip" text="Healing Potion" class="hud-tooltip" picking-mode="Ignore" />
       <ui:VisualElement name="healingPotionTargets" class="healing-potion-targets is-hidden" />
     </ui:VisualElement>

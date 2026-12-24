@@ -25,7 +25,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     IEnumerator partyMovement;
 
     private bool m_AbilityTokenAvailable;
-    private double healingPotionReadyAt;
+    private HealingPotionCooldown healingPotionCooldown;
 
     [SerializeField] TextMeshProUGUI m_xpText;
     [SerializeField, Min(0f)] float quipActorGapSeconds = 2f;
@@ -48,7 +48,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     {
         m_GameManager = gameManager;
         MaxPartySize = partySize;
-        healingPotionReadyAt = 0;
+        healingPotionCooldown = default;
         party = new List<Hero>();
         m_Party = party.AsReadOnly();
 
@@ -250,24 +250,61 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
     internal int IndexOf(Hero hero) => party.IndexOf(hero);
 
-    internal float HealingPotionCooldownRemaining =>
-        Mathf.Max(0f, (float)(healingPotionReadyAt - Time.timeAsDouble));
+    internal float HealingPotionCooldownRemaining => healingPotionCooldown.RemainingAt(Time.timeAsDouble);
+    internal float HealingPotionCooldownDuration => healingPotionCooldown.Duration;
+    internal int HealingPotionCooldownBoost =>
+        Mathf.RoundToInt(healingPotionCooldown.TierDurationAt(Time.timeAsDouble) / Constants.HEALING_POTION_BASE_COOLDOWN_SECONDS) - 1;
 
     internal bool CanReceiveHealingPotion(Hero hero) =>
         hero != null && hero.CanReceiveAbilityEffects && hero.HealthPercentage() < 1f;
 
     internal bool TryUseHealingPotion(Hero hero)
     {
-        if (HealingPotionCooldownRemaining > 0f || !CanReceiveHealingPotion(hero) || party?.Contains(hero) != true)
+        double now = Time.timeAsDouble;
+        if (healingPotionCooldown.RemainingAt(now) > 0f || !CanReceiveHealingPotion(hero) || party?.Contains(hero) != true)
             return false;
 
-        healingPotionReadyAt = Time.timeAsDouble + Constants.HEALING_POTION_COOLDOWN_SECONDS;
+        HealingPotionCooldown previousCooldown = healingPotionCooldown;
+        healingPotionCooldown = healingPotionCooldown.AfterUse(now);
         float amount = hero.GetCombatantState().MaximumHealth * Constants.HEALING_POTION_HEALTH_FRACTION;
         if (hero.RestoreCastResources(amount, 0f) > 0f)
             return true;
 
-        healingPotionReadyAt = 0;
+        healingPotionCooldown = previousCooldown;
         return false;
+    }
+
+    internal readonly struct HealingPotionCooldown
+    {
+        readonly double usedAt;
+        internal float Duration { get; }
+
+        private HealingPotionCooldown(double usedAt, float duration)
+        {
+            this.usedAt = usedAt;
+            Duration = duration;
+        }
+
+        internal float RemainingAt(double now) => Mathf.Max(0f, (float)(usedAt + Duration - now));
+
+        internal float TierDurationAt(double now)
+        {
+            const float step = Constants.HEALING_POTION_BASE_COOLDOWN_SECONDS;
+            double elapsedWindows = System.Math.Floor((now - usedAt) / Constants.HEALING_POTION_TIER_WINDOW_SECONDS);
+            return (float)System.Math.Max(step, Duration - elapsedWindows * step);
+        }
+
+        internal HealingPotionCooldown AfterUse(double now)
+        {
+            const float step = Constants.HEALING_POTION_BASE_COOLDOWN_SECONDS;
+            if (Duration == 0f)
+                return new HealingPotionCooldown(now, step);
+
+            float duration = now - usedAt < Constants.HEALING_POTION_TIER_WINDOW_SECONDS
+                ? Mathf.Min(Constants.HEALING_POTION_MAX_COOLDOWN_SECONDS, Duration + step)
+                : TierDurationAt(now);
+            return new HealingPotionCooldown(now, duration);
+        }
     }
 
     public Actor GetHeroAtPosition(int index)

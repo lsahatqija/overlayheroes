@@ -36,7 +36,9 @@ public class Constants
 
     public const float ESSENCE_SCALING = 1f;
     public const float HEALING_POTION_HEALTH_FRACTION = 0.5f;
-    public const float HEALING_POTION_COOLDOWN_SECONDS = 30f;
+    public const float HEALING_POTION_BASE_COOLDOWN_SECONDS = 10f;
+    public const float HEALING_POTION_MAX_COOLDOWN_SECONDS = 30f;
+    public const float HEALING_POTION_TIER_WINDOW_SECONDS = 60f;
     public const int IdealAllocationPoints = 99;
     public static bool EnablePartialEnemyCatchUp { get; set; } = true;
 }

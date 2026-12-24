@@ -1605,6 +1605,35 @@
     opacity: 1;
 }
 
+.healing-potion-boost {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    translate: -50% 0;
+    margin-bottom: 2px;
+    padding: 5px 4px 2px;
+    flex-direction: row;
+    background-color: rgb(36, 23, 17);
+    border-radius: 3px;
+}
+
+.healing-potion-chevron {
+    width: 7px;
+    height: 7px;
+    margin: 0 2px;
+    border-left-width: 2px;
+    border-top-width: 2px;
+    border-color: rgb(242, 200, 121);
+    rotate: 45deg;
+}
+
+.hud-controls-top .healing-potion-boost {
+    top: 100%;
+    bottom: auto;
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
 .healing-potion-targets {
     position: absolute;
     left: 50%;
@@ -1741,6 +1770,15 @@
 
 .hud-controls-top .hud-tooltip {
     top: 42px;
+    bottom: auto;
+}
+
+.healing-potion-control.has-cooldown-boost > .hud-tooltip {
+    bottom: 57px;
+}
+
+.hud-controls-top .healing-potion-control.has-cooldown-boost > .hud-tooltip {
+    top: 57px;
     bottom: auto;
 }
 

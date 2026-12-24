@@ -16,6 +16,8 @@ public class XPText : MonoBehaviour<EconomyManager>
     GameManager game;
     Button potionButton;
     VisualElement potionFill;
+    VisualElement potionBoost;
+    VisualElement potionSecondChevron;
     Label potionTooltip;
     VisualElement potionTargets;
     readonly Dictionary<Sprite, RenderTexture> monochromePortraits = new();
@@ -68,6 +70,8 @@ public class XPText : MonoBehaviour<EconomyManager>
     {
         potionButton = hud.Q<Button>("healingPotionButton");
         potionFill = hud.Q("healingPotionFill");
+        potionBoost = hud.Q("healingPotionBoost");
+        potionSecondChevron = hud.Q("healingPotionSecondChevron");
         potionTooltip = hud.Q<Label>("healingPotionTooltip");
         potionTargets = hud.Q("healingPotionTargets");
         potionFill.generateVisualContent += DrawPotionFill;
@@ -97,12 +101,18 @@ public class XPText : MonoBehaviour<EconomyManager>
         potionTooltip.text = coolingDown ? $"Healing Potion ({Mathf.CeilToInt(remaining)}s)" : "Healing Potion";
         if (coolingDown)
         {
-            potionRecharge = Mathf.Clamp01(1f - remaining / Constants.HEALING_POTION_COOLDOWN_SECONDS);
+            potionRecharge = Mathf.Clamp01(1f - remaining / heroManager.HealingPotionCooldownDuration);
             potionFill.MarkDirtyRepaint();
         }
         if (!available)
             ToolkitView.SetVisible(potionTargets, false);
-        if (potionTargets.ClassListContains("is-hidden"))
+        bool pickerOpen = !potionTargets.ClassListContains("is-hidden");
+        int boost = heroManager == null ? 0 : heroManager.HealingPotionCooldownBoost;
+        bool showBoost = boost > 0 && !pickerOpen;
+        ToolkitView.SetVisible(potionBoost, showBoost);
+        ToolkitView.SetVisible(potionSecondChevron, boost > 1);
+        potionButton.parent.EnableInClassList("has-cooldown-boost", showBoost);
+        if (!pickerOpen)
             return;
 
         for (int i = 0; i < party.Count; i++)
