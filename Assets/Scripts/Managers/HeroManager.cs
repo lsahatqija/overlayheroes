@@ -125,6 +125,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (!ReferenceEquals(recruitingMode, m_GameManager.ActiveMode) ||
             startsNewParty != recruitingMode.StartsNewPartyOnRecruit ||
             (!startsNewParty && slot != party.Count) ||
+            m_GameManager.GetRecruitmentCost(prefab, out _) != price ||
             (cost > 0 && !economy.TryCommitEssenceCharge(cost)))
         {
             GameManager.DiscardActor(hero);
@@ -169,12 +170,17 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             return false;
 
         var staged = new List<Hero>(saved.Length);
+        var restoredClasses = new HashSet<HeroClass>();
         try
         {
             foreach (HeroSave member in saved)
             {
                 if (member?.attributes == null || member.level < 1 || !canCommit())
                     return false;
+
+                // Older saves could contain multiple recruits of the same authored hero.
+                if (!restoredClasses.Add(member.heroClass))
+                    continue;
 
                 GameObject prefab = catalog.Find(candidate => candidate != null && candidate.TryGetComponent(out Hero hero) &&
                     hero.GetHeroData()?.HeroClass == member.heroClass);
@@ -241,6 +247,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (hero == null || !PartyRetirement.Retire(party, hero)) return;
         EncounterLog.Add(EncounterEvent.Roster, "left the party.", hero);
         GameManager.DiscardActor(hero);
+        m_GameManager.Inventory?.RosterChanged();
     }
 
     public IReadOnlyList<Hero> GetHeroParty()

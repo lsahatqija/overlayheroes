@@ -25,7 +25,9 @@ public class TarotCard : ScriptableObject<HeroManager, EnemyManager>
     public List<CombatModifierDefinition> modifiers = new List<CombatModifierDefinition>();
 
     public TarotDefinition CreateDefinition() => new TarotDefinition(LoadoutAuthoring.Create(
-        cardId, cardNameKey, activation, modifiers, cooldownSeconds, charges));
+        string.IsNullOrWhiteSpace(cardId) ? name : cardId,
+        string.IsNullOrWhiteSpace(cardNameKey) ? name : cardNameKey,
+        activation, modifiers, cooldownSeconds, charges));
 
     protected override void Init(HeroManager heroManager, EnemyManager enemyManager)
     {

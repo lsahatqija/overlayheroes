@@ -7,6 +7,7 @@ using System.Reflection;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Dialogue;
+using OverlayHeroes.Loadouts;
 using OverlayHeroes.Progression;
 using OverlayHeroes.Runtime;
 using UnityEngine;
@@ -1449,7 +1450,8 @@ namespace OverlayHeroes.Phase0.Tests
             Hero hero = heroes.GetHeroParty().Single();
             var combat = hero.CombatantState;
             Assert.That(hero.currentLevel.Value, Is.EqualTo(4));
-            Assert.That(combat.Health, Is.EqualTo(100f));
+            Assert.That(combat.Health, Is.EqualTo(109f));
+            Assert.That(combat.Health, Is.EqualTo(combat.MaximumHealth));
             Assert.That(combat.Stamina, Is.EqualTo(50f));
             Assert.That(hero.GetAttributes().Strength, Is.EqualTo(4));
             Assert.That(hero.LevelUp(), Is.False);
@@ -1466,7 +1468,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(economy.Essence.Value, Is.EqualTo(cost + 10));
 
             var applyDamage = typeof(CombatantState).GetMethod("ApplyDamage", BindingFlags.Instance | BindingFlags.NonPublic);
-            applyDamage.Invoke(combat, new object[] { 96f });
+            applyDamage.Invoke(combat, new object[] { 105f });
             FinishIntro(hero);
             hero.ProcessStamina(5f);
             using var modifier = hero.ApplyModifier(new CombatModifier("status", CombatStat.AttackDamage,
@@ -1488,16 +1490,16 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(publishedLevel, Is.EqualTo(5));
             Assert.That(publishedBalance, Is.EqualTo(new BigInteger(10)));
             Assert.That(reentrantUpgrade, Is.False);
-            Assert.That(combat.Health, Is.EqualTo(51.5f));
+            Assert.That(combat.Health, Is.EqualTo(58f));
             Assert.That(combat.Stamina, Is.EqualTo(50f));
 
             applyDamage.Invoke(combat, new object[] { 13f });
             Assert.That(LevelingService.TryGrantLevels(hero, 3), Is.True);
             Assert.That(hero.currentLevel.Value, Is.EqualTo(8));
             Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger(10)));
-            Assert.That(combat.Health, Is.EqualTo(69.4f).Within(0.0001f));
+            Assert.That(combat.Health, Is.EqualTo(82.5f).Within(0.0001f));
             Assert.That(hero.CombatantState, Is.SameAs(combat));
-            Assert.That(combat.GetStat(CombatStat.AttackDamage), Is.EqualTo(3.21f).Within(0.0001f));
+            Assert.That(combat.GetStat(CombatStat.AttackDamage), Is.EqualTo(3.144f).Within(0.0001f));
             Assert.That(publications, Is.EqualTo(2));
 
             applyDamage.Invoke(combat, new object[] { 200f });
@@ -1516,9 +1518,11 @@ namespace OverlayHeroes.Phase0.Tests
         [UnityTest]
         public IEnumerator EnemiesShareEarnedEssenceDespiteSpendingAndCycleChanges()
         {
+            RecruitEquipmentFixture(initialLevel: 4);
+            const int earned = 650;
             var credit = typeof(EconomyManager).GetMethod("CreditEssence", BindingFlags.Instance | BindingFlags.NonPublic);
-            credit.Invoke(economy, new object[] { new BigInteger(509) });
-            Assert.That(economy.TrySpendEssence(509), Is.True);
+            credit.Invoke(economy, new object[] { new BigInteger(earned) });
+            Assert.That(economy.TrySpendEssence(earned), Is.True);
 
             for (int encounter = 0; encounter < 10; encounter++)
                 AdvanceFixtureProgression();
@@ -1531,8 +1535,8 @@ namespace OverlayHeroes.Phase0.Tests
             var roster = enemies.GetEnemyList();
             Assert.That(roster.Select(enemy => enemy.currentLevel.Value), Is.EqualTo(new[] { 4, 3 }));
             Assert.That(roster[0].GetAttributes().Vitality, Is.EqualTo(2));
-            Assert.That(roster[0].CombatantState.Health, Is.EqualTo(103f));
-            Assert.That(economy.EssenceEarned, Is.EqualTo(new BigInteger(509)));
+            Assert.That(roster[0].CombatantState.Health, Is.EqualTo(113f));
+            Assert.That(economy.EssenceEarned, Is.EqualTo(new BigInteger(earned)));
             Assert.That(economy.Essence.Value.IsZero, Is.True);
             yield return null;
         }
@@ -1670,14 +1674,14 @@ namespace OverlayHeroes.Phase0.Tests
             yield return new WaitForSeconds(.5f);
             Assert.That(hero.CombatantState.Health, Is.EqualTo(42.5f).Within(.0001f));
             yield return new WaitForSeconds(.65f);
-            Assert.That(hero.CombatantState.Health, Is.EqualTo(42.4575f).Within(.0001f));
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(41.5f).Within(.0001f));
 
             hero.GetComponent<StatusEffectHandler>().ApplyMeter(
-                new StatusEffectInfo(hero, hero, StatusEffectType.Bleed, .1f, 2f, 1f, 200f));
-            float healthAfterBurst = 42.4575f * .85f;
+                new StatusEffectInfo(hero, hero, StatusEffectType.Bleed, 4f, 2f, 1f, 200f));
+            float healthAfterBurst = 41.5f * .85f;
             Assert.That(hero.CombatantState.Health, Is.EqualTo(healthAfterBurst).Within(.0001f));
             yield return new WaitForSeconds(1.15f);
-            Assert.That(hero.CombatantState.Health, Is.EqualTo(healthAfterBurst * .9985f).Within(.0001f));
+            Assert.That(hero.CombatantState.Health, Is.EqualTo(healthAfterBurst * .94f).Within(.0001f));
         }
 
         [UnityTest]
@@ -1951,6 +1955,138 @@ namespace OverlayHeroes.Phase0.Tests
             SetField(template, "m_enemyData", data);
             return template;
         }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EquippedEffectsResolveDeferredReplacementOnCompletionOrCancellation(bool cancel)
+        {
+            Hero hero = RecruitEquipmentFixture();
+            var inventory = new CampaignInventory(_ => hero.IsAlive, _ => { }, () => true);
+            hero.AttachEquipment(inventory);
+            var passive = EquipmentFixture("old", EffectActivation.Passive, CombatStat.AttackDamage, 4f);
+            passive.effects.Add(EquipmentFixture("active", EffectActivation.Active, CombatStat.AttackDamage, 8f).effects[0]);
+            var replacement = EquipmentFixture("new", EffectActivation.Passive, CombatStat.AttackDamage, 16f);
+            Assert.That(inventory.Grant(passive), Is.True);
+            Assert.That(inventory.Grant(replacement), Is.True);
+            long Revision() => inventory.Snapshot().Revision;
+            float Attack() => hero.CombatantState.GetStat(CombatStat.AttackDamage);
+            float baseline = Attack();
+
+            Assert.That(inventory.Equip(Revision(), "old", HeroClass.Knight, 0), Is.EqualTo(InventoryCommandResult.Applied));
+            Assert.That(Attack(), Is.EqualTo(baseline + 4f));
+            using var active = hero.TryActivateEquipmentEffect("old", "active", .25f);
+            Assert.That(active, Is.Not.Null);
+            Assert.That(inventory.Equip(Revision(), "new", HeroClass.Knight, 0, "old"),
+                Is.EqualTo(InventoryCommandResult.Deferred));
+            Assert.That(Attack(), Is.EqualTo(baseline + 12f));
+            var observed = new List<float>();
+            void Observe(CombatStat stat)
+            {
+                if (stat == CombatStat.AttackDamage)
+                    observed.Add(Attack());
+            }
+
+            hero.CombatantState.Modifiers.Changed += Observe;
+            if (cancel)
+                active.Dispose();
+            else
+                typeof(Actor).GetMethod("AdvanceCombat", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(hero, new object[] { .25f });
+            hero.CombatantState.Modifiers.Changed -= Observe;
+            Assert.That(observed, Is.EqualTo(new[] { baseline + 4f, baseline, baseline + 16f }));
+            Assert.That(inventory.Unequip(Revision(), "new"), Is.EqualTo(InventoryCommandResult.Applied));
+            Assert.That(Attack(), Is.EqualTo(baseline));
+        }
+
+        [Test]
+        public void DeathCancelsEquipmentSaleAndRemovesEquipmentAndTarotModifiers()
+        {
+            Hero hero = RecruitEquipmentFixture();
+            BigInteger credited = BigInteger.Zero;
+            var inventory = new CampaignInventory(_ => hero.IsAlive, amount => credited += amount, () => true);
+            hero.AttachEquipment(inventory);
+            var state = hero.CombatantState;
+            float luck = state.GetStat(CombatStat.Luck);
+            float discovery = state.GetStat(CombatStat.Discovery);
+            var item = EquipmentFixture("loot", EffectActivation.Passive, CombatStat.Luck, 3f);
+            item.effects.Add(EquipmentFixture("active", EffectActivation.Active, CombatStat.Discovery, 10f).effects[0]);
+            var tarot = new TarotDefinition(new EffectDefinition("test-tarot", "test.tarot", EffectActivation.Passive,
+                new[] { new CombatModifier("tarot", CombatStat.Luck, ModifierOperation.Add, 5f,
+                    "tarot", ModifierStackingPolicy.Stack) }));
+            game.TarotLoadout.Equip(0, tarot);
+            Assert.That(inventory.Grant(item), Is.True);
+            Assert.That(inventory.Equip(inventory.Snapshot().Revision, "loot", HeroClass.Knight, 0),
+                Is.EqualTo(InventoryCommandResult.Applied));
+            using var active = hero.TryActivateEquipmentEffect("loot", "active", 5f);
+            Assert.That(active, Is.Not.Null);
+            Assert.That(state.GetStat(CombatStat.Luck), Is.EqualTo(luck + 8f));
+            Assert.That(state.GetStat(CombatStat.Discovery), Is.GreaterThan(discovery));
+            Assert.That(inventory.Sell(inventory.Snapshot().Revision, "loot"), Is.EqualTo(InventoryCommandResult.Deferred));
+
+            hero.TakeDamage(new DamageInfo(hero, hero, 10000f, 0f, 1f, DamageType.Physical, false));
+            hero.TakeDamage(new DamageInfo(hero, hero, 10000f, 0f, 1f, DamageType.Physical, false));
+            Assert.That(hero.IsAlive, Is.False);
+            Assert.That(credited, Is.EqualTo(BigInteger.Zero));
+            Assert.That(inventory.Snapshot().PendingItemIds, Is.Empty);
+            Assert.That(inventory.Snapshot().Items.Single().hero, Is.EqualTo(HeroClass.Knight));
+            Assert.That(state.GetStat(CombatStat.Luck), Is.EqualTo(luck));
+            Assert.That(state.GetStat(CombatStat.Discovery), Is.EqualTo(discovery));
+        }
+
+        [Test]
+        public void DetachClearsWearerEffectsAndReturningHeroGetsSavedGear()
+        {
+            Hero wearer = RecruitEquipmentFixture();
+            Hero other = RecruitEquipmentFixture(HeroClass.Cleric);
+            var inventory = game.Inventory;
+            Assert.That(inventory, Is.Not.Null);
+            var item = EquipmentFixture("gear", EffectActivation.Passive, CombatStat.AttackDamage, 5f);
+            var retiredState = wearer.CombatantState;
+            float baseline = retiredState.GetStat(CombatStat.AttackDamage);
+            float otherDamage = other.CombatantState.GetStat(CombatStat.AttackDamage);
+            Assert.That(inventory.Grant(item), Is.True);
+            Assert.That(inventory.Equip(inventory.Snapshot().Revision, "gear", HeroClass.Knight, 0),
+                Is.EqualTo(InventoryCommandResult.Applied));
+            Assert.That(retiredState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline + 5f));
+            Assert.That(other.CombatantState.GetStat(CombatStat.AttackDamage), Is.EqualTo(otherDamage));
+
+            heroes.DismissHeroFromParty(wearer);
+            Assert.That(retiredState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline));
+            Assert.That(inventory.Snapshot().Items.Single().hero, Is.EqualTo(HeroClass.Knight));
+            Hero returning = RecruitEquipmentFixture();
+            Assert.That(returning.CombatantState.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline + 5f));
+        }
+
+        Hero RecruitEquipmentFixture(HeroClass heroClass = HeroClass.Knight, int initialLevel = 1)
+        {
+            var template = Template<Hero>("Equipment fixture wearer");
+            var data = Asset<HeroData>();
+            data.HeroClass = heroClass;
+            data.heroAttributes = new Attributes();
+            data.baseStats = Stats();
+            data.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(template, "m_heroData", data);
+            heroes.RecruitHeroAtLevel(template.gameObject, initialLevel);
+            Hero hero = heroes.GetHeroParty().Single(member => member.GetHeroData().HeroClass == heroClass);
+            FinishIntro(hero);
+            return hero;
+        }
+
+        static RolledItem EquipmentFixture(string id, EffectActivation activation, CombatStat stat, float value) =>
+            new RolledItem
+            {
+                instanceId = id,
+                essenceSaleValue = 10,
+                effects = new List<RolledItemEffect>
+                {
+                    new RolledItemEffect
+                    {
+                        effectId = id,
+                        activation = activation,
+                        modifiers = new List<RolledItemModifier> { new RolledItemModifier { stat = stat, value = value } }
+                    }
+                }
+            };
 
         private T Template<T>(string name) where T : Actor
         {

@@ -25,6 +25,7 @@ internal sealed class CampaignGameMode : IGameMode
     CampaignSaveDto savedProgression;
     IGameModeHost host;
     bool running;
+    internal CampaignInventory Inventory { get; }
     GameState CurrentGameState => host.CurrentGameState;
 
     internal CampaignGameMode(LevelManager levels, HeroManager heroes, EnemyManager enemies,
@@ -39,6 +40,11 @@ internal sealed class CampaignGameMode : IGameMode
         this.checkpoint = checkpoint ?? new CampaignCheckpoint();
         this.moduleAsset = moduleAsset;
         this.chaos = chaos;
+        Inventory = new CampaignInventory(
+            heroClass => m_HeroManager?.GetHeroParty()?.Any(hero =>
+                hero != null && hero.IsAlive && hero.GetHeroData()?.HeroClass == heroClass) == true,
+            amount => this.economy.CreditEssence(amount),
+            () => running);
     }
 
     public void Start(IGameModeHost host)
@@ -81,12 +87,17 @@ internal sealed class CampaignGameMode : IGameMode
     {
         if (loadingSave)
             return null;
-        if (StartsNewPartyOnRecruit || m_HeroManager.GetHeroParty().Count == 0 ||
+        if (StartsNewPartyOnRecruit ||
             prefab == null || !prefab.TryGetComponent(out Hero hero))
             return 0;
 
         HeroData data = hero.GetHeroData();
-        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
+        IReadOnlyList<Hero> party = m_HeroManager.GetHeroParty();
+        if (data == null || party.Count == 0)
+            return 0;
+        if (party.Any(member => member != null && member.IsAlive && member.GetHeroData()?.HeroClass == data.HeroClass))
+            return null;
+        return Mathf.Max(0, data.recruitmentEssenceCost);
     }
 
     public void AutoLevelHeroes()
@@ -334,6 +345,7 @@ internal sealed class CampaignGameMode : IGameMode
             if (!m_HeroManager.TryRestoreParty(save.heroes, () => CanStartRun))
                 return false;
             m_LevelManager.SetCampaign(progression, save.progression.chaosSeed);
+            Inventory.Restore(save.inventory);
             economy.RestoreEssence(essence, earned);
             if (!CanStartRun)
                 return false;
@@ -370,10 +382,12 @@ internal sealed class CampaignGameMode : IGameMode
 
         if (!StartsNewPartyOnRecruit)
         {
+            Inventory.RosterChanged();
             SaveParty();
             return;
         }
 
+        Inventory.Restore(null);
         economy.RestoreEssence(0, 0);
         if (!CanStartRun)
             return;
@@ -428,6 +442,7 @@ internal sealed class CampaignGameMode : IGameMode
             dialogueRunId = dialogueRunId,
             progression = savedProgression,
             heroes = party,
+            inventory = Inventory.Capture(),
             essence = economy.Essence.Value.ToString(CultureInfo.InvariantCulture),
             essenceEarned = economy.EssenceEarned.ToString(CultureInfo.InvariantCulture)
         });

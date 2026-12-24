@@ -6,7 +6,7 @@ Persist inventory and equipment in the campaign save. Coordinate the persistence
 
 ## Acceptance criteria
 
-- Persist the Favorite flag on each item. Save rolled item records, including their Essence value and location, against the campaign save. Preserve equipment by stable authored hero identity across departures and re-equip it when that hero returns. Restore compatible older saves, rebuild equipment effects once, and follow the agreed handling for missing content or heroes.
+- Persist the Favorite flag on each item. Save rolled item records, including their Essence value and location, against the campaign save. Delete the campaign?s item state when the save is deleted or replaced by a new campaign. Preserve equipment by stable authored hero identity across deaths and departures and re-equip it when that hero returns. Restore compatible older saves, rebuild equipment effects once, and follow the agreed handling for missing content or heroes.
 - Persist the non-combat Unique reward queue as soon as an eligible event earns a reward. Preserve it across defeat, abort, and reload until victory can present the rewards. Persist reward resolution so a previously claimed or sold item cannot be presented again. Honor the chosen cooldown lifetime. On quit with the reward modal open, claim and save the remaining items once, including after the countdown was canceled or some items were sold. Coordinate item reward commits and campaign checkpoints so interruption cannot replay or silently lose a committed award under the supported save flow.
 - Verify the normal loop from combat through reward, inventory, equipment effects, unequip, sale, and the next wave.
 

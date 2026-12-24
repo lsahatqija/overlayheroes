@@ -13,6 +13,7 @@ public class TarotMenu : Menu
     [SerializeField] List<TarotCard> tarotCards = new List<TarotCard>();
 
     readonly List<TarotCard> equippedCards = new List<TarotCard>();
+    readonly Dictionary<TarotCard, int> modifierSlots = new Dictionary<TarotCard, int>();
     VisualElement equippedContainer;
     ScrollView cardListContent;
     VisualElement cardList;
@@ -56,6 +57,8 @@ public class TarotMenu : Menu
     private void OnDestroy()
     {
         equippedSubscription?.Dispose();
+        foreach (int slot in modifierSlots.Values)
+            m_GameManager?.TarotLoadout.Unequip(slot);
     }
 
     public override void ToggleMenu()
@@ -82,6 +85,18 @@ public class TarotMenu : Menu
     public void EquipCard(TarotCard card)
     {
         if (card == null || equippedCards.Count >= 4 || equippedCards.Contains(card)) return;
+        if (m_GameManager != null && card.modifiers?.Count > 0)
+        {
+            var loadout = m_GameManager.TarotLoadout;
+            for (int slot = 0; slot < 4; slot++)
+            {
+                if (loadout.Get(slot) != null)
+                    continue;
+                loadout.Equip(slot, card.CreateDefinition());
+                modifierSlots.Add(card, slot);
+                break;
+            }
+        }
         equippedCards.Add(card);
         Button equipped = CreateCard(card, () => Unequip(card));
         equipped.AddToClassList("equipped-card");
@@ -91,7 +106,8 @@ public class TarotMenu : Menu
 
     public void UnequipCard(int index)
     {
-        // TODO: Later
+        if (index >= 0 && index < equippedCards.Count)
+            Unequip(equippedCards[index]);
     }
 
     public void ShowItemName(string itemName)
@@ -110,6 +126,8 @@ public class TarotMenu : Menu
 
     void Unequip(TarotCard card)
     {
+        if (modifierSlots.Remove(card, out int slot))
+            m_GameManager?.TarotLoadout.Unequip(slot);
         equippedCards.Remove(card);
         equippedContainer.Clear();
         foreach (TarotCard equipped in equippedCards)

@@ -14,6 +14,7 @@ namespace OverlayHeroes.Runtime
         public string dialogueRunId;
         public CampaignSaveDto progression;
         public HeroSave[] heroes;
+        public InventorySave inventory;
         public string essence;
         public string essenceEarned;
     }

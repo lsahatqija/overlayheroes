@@ -5,6 +5,7 @@ using System;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Sisus.Init;
+using OverlayHeroes.Combat;
 
 namespace OverlayHeroes.Runtime
 {
@@ -18,6 +19,7 @@ public class Hero : Actor
 
     public int currentPosition;
 
+    HeroEquipment equipment;
     Coroutine quipCoroutine;
     double lastQuipEnd = double.NegativeInfinity;
     internal string CurrentQuip { get; private set; } = string.Empty;
@@ -35,6 +37,10 @@ public class Hero : Actor
         ApplyBaseStats(result.Stats);
         currentLevel.Value = initialLevel;
         InitializeAbilities(m_heroData.abilities);
+        CombatantState.Modifiers.Changed += RefreshAttributeModifiers;
+        if (m_GameManager?.Inventory is CampaignInventory inventory)
+            AttachEquipment(inventory);
+        m_GameManager?.TarotLoadout.AddHero(CombatantState.Modifiers);
     }
 
     #region Leveling
@@ -52,7 +58,7 @@ public class Hero : Actor
             throw new InvalidOperationException("Saved attributes do not match the hero's level.");
 
         m_CurrentAttributes = saved.Copy();
-        ApplyBaseStats(ActorProgression.Derive(m_BaseActorStats, m_BaseAttributes, m_CurrentAttributes, currentLevel.Value));
+        ApplyBaseStats(DeriveEffectiveStats(m_CurrentAttributes, currentLevel.Value));
     }
 
     [ContextMenu("Level Up")]
@@ -94,6 +100,44 @@ public class Hero : Actor
 
     public bool CanLevelUp => LevelingService.CanLevel(this);
     #endregion
+
+    internal ActorStats DeriveEffectiveStats(Attributes progression, int level) =>
+        ActorProgression.DeriveWithModifiers(m_BaseActorStats, m_BaseAttributes, progression, level,
+            CombatantState.Modifiers);
+
+    void RefreshAttributeModifiers(CombatStat stat)
+    {
+        if (stat >= CombatStat.Vitality && stat <= CombatStat.Luck)
+        {
+            CombatantState.UpdateBaseStats(CombatantStateFactory.ToCombatStats(
+                DeriveEffectiveStats(m_CurrentAttributes, currentLevel.Value)));
+            if (IsAlive)
+                NotifyLevelUpResources();
+        }
+    }
+
+    internal void AttachEquipment(CampaignInventory inventory)
+    {
+        equipment?.Dispose();
+        equipment = new HeroEquipment(this, inventory, m_heroData.HeroClass);
+    }
+
+    internal IDisposable TryActivateEquipmentEffect(string itemId, string effectId, float durationSeconds) =>
+        IsAlive ? equipment?.TryActivate(itemId, effectId, durationSeconds) : null;
+
+    protected override void AdvanceActorEffects(float seconds) => equipment?.Advance(seconds);
+
+    protected override void ReleaseActorEffects()
+    {
+        if (CombatantState == null)
+            return;
+        equipment?.Dispose();
+        equipment = null;
+        m_GameManager?.TarotLoadout.RemoveHero(CombatantState.Modifiers);
+        CombatantState.Modifiers.Changed -= RefreshAttributeModifiers;
+    }
+
+    protected override void BeforeDeathTeardown() => equipment?.CancelPendingChanges();
 
     protected override void Die(DamageInfo damage)
     {

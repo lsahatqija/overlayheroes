@@ -6,10 +6,10 @@ Integrate equipment with Actor and CombatantState. Reuse disposable combat modif
 
 ## Acceptance criteria
 
-- Equipment affects only its wearer. Multiple modifiers apply using approved ordering, stacking, and rounding. Leveling and other modifiers preserve equipment contributions without compounding them.
+- Equipment affects only its wearer. Item modifiers use the existing combat modifier ordering and stacking policies. Evaluate effective attributes before progression derives combat stats, rounding attribute values to whole points. Leveling and other modifiers preserve equipment contributions without compounding them.
 - Unequipping, replacing, selling equipped gear, and hero teardown remove the corresponding modifiers and event subscriptions.
 - Equipment changes during combat update the wearer. Equipment and tarot can contribute to effective Discovery and Luck for loot rolls. Passive modifiers can be removed immediately from passive-only gear. During an active effect, queue unequip until that effect ends. Install replacement effects after the previous item is unequipped.
-- Provide framework hooks and a test fixture for a timed active effect. Define how effect completion is signaled and how queued operations resolve on interruptions other than death. On death, cancel queued equipment changes before teardown can complete them. Production item effects belong to the follow-up branch.
+- Provide framework hooks and a test fixture for a timed active effect. Signal when an effect ceases to be active, whether it completes or is canceled, so queued equipment changes can resolve. On death, cancel queued equipment changes before teardown can complete them. Production item effects belong to the follow-up branch.
 
 ## Testing requirements
 

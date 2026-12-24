@@ -91,7 +91,7 @@ namespace OverlayHeroes.Combat
     {
         private readonly List<Entry> entries = new List<Entry>();
         public uint Version { get; private set; }
-        internal event Action<CombatStat> Changed;
+        public event Action<CombatStat> Changed;
 
         public IDisposable Apply(CombatModifier modifier)
         {

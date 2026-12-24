@@ -40,6 +40,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal HeroManager Heroes => m_HeroManager;
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
+    internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout { get; } =
+        new OverlayHeroes.Loadouts.PartyTarotLoadout(4);
+    public CampaignInventory Inventory => (activeMode as CampaignGameMode)?.Inventory;
     public WaveRewardQuality PendingReward => activeMode?.PendingReward ?? WaveRewardQuality.None;
     internal bool IsEncounterResting => CurrentGameState is GameState.Victory or GameState.Reward or GameState.Resting ||
         activeMode?.IsEncounterResting == true;

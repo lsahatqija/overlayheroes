@@ -8,6 +8,7 @@ Use the authored hero identity for recruitment eligibility and equipment restora
 
 - Only one instance of an authored hero type can be recruited at a time. The recruitment command enforces this even if called with stale UI state.
 - Disable and gray out the recruit button while that hero is recruited. Re-enable it when the hero leaves and is eligible to return.
+- Heroes can be recruited again immediately after death. A recruitment cooldown is future work.
 - On re-recruitment, restore the equipment saved for that authored hero. Reordering the party or recruiting another type leaves equipment ownership intact.
 
 ## Testing requirements

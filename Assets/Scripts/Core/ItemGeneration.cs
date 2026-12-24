@@ -173,9 +173,10 @@ namespace OverlayHeroes.Loadouts
         public ModifierOperation operation;
         public float value;
         public string stackingGroup;
+        public ModifierStackingPolicy stackingPolicy;
 
         public CombatModifier CreateModifier(string instanceId) =>
-            new CombatModifier(instanceId, stat, operation, value, stackingGroup, ModifierStackingPolicy.Stack);
+            new CombatModifier(instanceId, stat, operation, value, stackingGroup, stackingPolicy);
     }
 
     public sealed class ItemGenerator
@@ -267,6 +268,7 @@ namespace OverlayHeroes.Loadouts
                         stat = modifier.Stat,
                         operation = modifier.Operation,
                         stackingGroup = modifier.StackingGroup,
+                        stackingPolicy = modifier.StackingPolicy,
                         value = modifier.Operation == ModifierOperation.Multiply ? 1f : 0f
                     });
                 byEffect.Add(effect.Id, rolled);

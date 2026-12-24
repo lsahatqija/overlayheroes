@@ -102,7 +102,7 @@ namespace OverlayHeroes.Runtime
             HeroData data = hero.GetHeroData();
             Attributes attributes = ActorProgression.Allocate(data.heroAttributes, data.idealAllocation, level + 1,
                 hero.GetAttributes(), level, choice);
-            ActorStats stats = ActorProgression.Derive(data.baseStats, data.heroAttributes, attributes, level + 1);
+            ActorStats stats = hero.DeriveEffectiveStats(attributes, level + 1);
             return hero.GetStatsSnapshot(CombatantStateFactory.ToCombatStats(stats), stats);
         }
 
@@ -133,8 +133,9 @@ namespace OverlayHeroes.Runtime
 
             int targetLevel = hero.currentLevel.Value + levels;
             var result = CalculateHero(data, targetLevel, hero.GetAttributes(), hero.currentLevel.Value, choice);
-            if (!(result.Stats.s_MaximumHealth > 0f) || float.IsInfinity(result.Stats.s_MaximumHealth) ||
-                !(result.Stats.s_MaximumStamina >= 0f) || float.IsInfinity(result.Stats.s_MaximumStamina))
+            ActorStats stats = hero.DeriveEffectiveStats(result.Attributes, targetLevel);
+            if (!(stats.s_MaximumHealth > 0f) || float.IsInfinity(stats.s_MaximumHealth) ||
+                !(stats.s_MaximumStamina >= 0f) || float.IsInfinity(stats.s_MaximumStamina))
                 return false;
 
             hero.LevelingInProgress = true;
@@ -144,7 +145,7 @@ namespace OverlayHeroes.Runtime
                 if (economy != null && !economy.TryCommitEssenceCharge(cost))
                     return false;
 
-                hero.ApplyLevelUp(targetLevel, result.Attributes, result.Stats, result.NextCost);
+                hero.ApplyLevelUp(targetLevel, result.Attributes, stats, result.NextCost);
                 hero.m_GameManager.HeroLevelCommitted();
                 economy?.NotifyEssenceTransaction(-cost);
                 hero.NotifyLevelUp();

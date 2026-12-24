@@ -423,11 +423,13 @@ namespace OverlayHeroes.Phase0.Tests
                 var root = control.GetComponent<UIDocument>().rootVisualElement;
                 var panel = root.Q("attributeAllocation");
                 var actions = root.Q("actions");
-                ToolkitView.SetVisible(actions, true);
                 var price = hero.requiredEssence;
                 game.Economy.Essence.Value = price;
                 yield return null;
 
+                // The hover menu owns both visibility and input. Open its action area for this test.
+                actions.SetEnabled(true);
+                ToolkitView.SetVisible(actions, true);
                 Click(root.Q<Button>("levelUp"));
                 Assert.That(panel.ClassListContains("is-hidden"), Is.False);
                 Assert.That(panel.Query<VisualElement>(className: "allocation-row").ToList(), Has.Count.EqualTo(9));

@@ -27,6 +27,7 @@ namespace OverlayHeroes.Runtime
                 ArcanePower = stats.s_ArcaneEfficiency,
                 HolyPower = stats.s_HolyPower,
                 Discovery = stats.s_ItemDropChance,
+                Luck = stats.Luck,
                 UsesProgressionRatings = true,
                 CriticalChance = stats.s_CriticalChance,
                 CriticalMultiplier = stats.s_CriticalDamageMultiplier,
