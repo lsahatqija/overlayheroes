@@ -9,13 +9,13 @@ Provide shared commands for UI and reward callers. Keep one authoritative owner 
 - Grant places items in shared inventory. Equip and unequip move items between inventory and hero slots, enforcing single ownership and two slots per hero.
 - Support equipment changes during combat. A confirmed replacement moves the displaced item into inventory. Keep gear assigned to its saved hero across departures and re-equip it on return. Rejected actions preserve inventory, equipment, and balances.
 - Sell removes the item and grants its assigned Essence value exactly once. Selling an equipped item also unequips it as part of the same operation. Repeated or stale commands cannot duplicate an item or payout.
-- Track deferred removals and replacements while an active effect is running. Decide when an equipped sale commits and credits Essence if unequip is deferred.
+- Track deferred removals and replacements while an active effect is running. If unequip is deferred, commit the sale and credit Essence when the item comes off. If the hero dies first, cancel the queued change and pending sale, retain the saved gear, and leave the balance unchanged.
 - Expose current inventory and equipment snapshots and change notifications so drag and context actions can share command behavior.
 
 ## Testing requirements
 
 - EditMode tests for grant, equip, third-item attempt, unequip, replacement, transfer, duplicate requests, and selling both equipped and unequipped items.
-- Verify passive removal and deferred active-effect replacement, including repeated commands while a replacement is queued.
+- Verify passive removal and deferred active-effect replacement, including repeated commands while a replacement is queued. Verify deferred sales credit Essence on removal and death cancels a queued equip, unequip, replacement, or sale.
 - Verify hero departure, return, and party reorder preserve ownership and restore the correct equipment.
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.
