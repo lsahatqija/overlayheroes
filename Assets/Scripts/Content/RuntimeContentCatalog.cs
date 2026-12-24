@@ -25,6 +25,7 @@ namespace OverlayHeroes.Runtime
         public ItemCatalogAsset items;
         public ItemDropSettings itemDropSettings = new ItemDropSettings();
         public Sprite[] itemRaritySlots;
+        public Sprite emptyItemSlot;
         public GameObject damageNumberPrefab;
         public VisualFXSettingsSO visualFxSettings;
         public GameModeModuleAsset campaignModule;

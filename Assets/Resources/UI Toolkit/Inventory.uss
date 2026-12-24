@@ -1,0 +1,88 @@
+.inventory-layer {
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 12px;
+}
+
+.inventory-window {
+    width: 640px;
+    max-width: 96%;
+    max-height: 90%;
+    padding: 10px;
+    color: #efe7d5;
+}
+
+.inventory-line {
+    flex-direction: row;
+    align-items: center;
+}
+
+.inventory-grow {
+    flex-grow: 1;
+}
+
+.inventory-heroes {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.inventory-hero {
+    background-color: #302625;
+    padding: 3px;
+    margin: 2px;
+}
+
+.inventory-portrait {
+    width: 36px;
+    height: 36px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.inventory-controls {
+    flex-wrap: wrap;
+    margin: 4px 0;
+}
+
+.inventory-controls > * {
+    margin-right: 5px;
+}
+
+.inventory-controls Label {
+    min-width: 0;
+}
+
+.inventory-grid {
+    min-height: 48px;
+    max-height: 136px;
+    flex-shrink: 1;
+}
+
+.inventory-grid-row {
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.inventory-window .reward-item-slot {
+    margin: 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.inventory-favorite {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #ffe088;
+    -unity-font-style: bold;
+}
+
+.inventory-pending {
+    opacity: 0.55;
+}
+
+.inventory-drag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.85;
+}

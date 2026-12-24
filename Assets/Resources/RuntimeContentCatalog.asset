@@ -43,6 +43,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d15bc97ce6a9e8d45b81c9f4488b5274, type: 3}
   - {fileID: 21300000, guid: b0d62bae06e1c4f42b249a28f782a412, type: 3}
   - {fileID: 21300000, guid: b437fbb22cd29d74b969212935ba2126, type: 3}
+  emptyItemSlot: {fileID: 21300000, guid: cf1cc2db9e9551f489b05269923a9d0c, type: 3}
   damageNumberPrefab: {fileID: 2306078033407342900, guid: c08b781c191540e4a86d1656f28cf4f7, type: 3}
   visualFxSettings: {fileID: 11400000, guid: c97090d2b7f5fb541a4e5c80a61bf314, type: 2}
   campaignModule: {fileID: 11400000, guid: 4d8028ebc9324bd6988664a27a03b772, type: 2}

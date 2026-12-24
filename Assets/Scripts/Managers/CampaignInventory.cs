@@ -44,8 +44,21 @@ namespace OverlayHeroes.Runtime
     public sealed class CampaignInventory
     {
         public const int SlotsPerHero = 2;
+        public const int Capacity = 96;
+
+        const string AutoSellKey = "Inventory.AutoSell";
+        internal static bool AutoSell
+        {
+            get => PlayerPrefs.GetInt(AutoSellKey, 1) != 0;
+            set
+            {
+                PlayerPrefs.SetInt(AutoSellKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
 
         readonly Dictionary<string, OwnedItem> items = new Dictionary<string, OwnedItem>(StringComparer.Ordinal);
+        readonly List<OwnedItem> acquisitionOrder = new List<OwnedItem>();
         readonly HashSet<string> soldIds = new HashSet<string>(StringComparer.Ordinal);
         readonly Dictionary<string, PendingChange> pending = new Dictionary<string, PendingChange>(StringComparer.Ordinal);
         readonly HashSet<EffectLease> activeEffects = new HashSet<EffectLease>();
@@ -54,6 +67,8 @@ namespace OverlayHeroes.Runtime
         readonly Action<BigInteger> creditEssence;
         readonly Signal<long> changed = new Signal<long>();
         long revision;
+        internal long Revision => revision;
+        internal int Count => items.Count;
 
         internal CampaignInventory(Func<HeroClass, bool> isHeroPresent, Action<BigInteger> creditEssence,
             Func<bool> isCampaignRunning)
@@ -63,11 +78,14 @@ namespace OverlayHeroes.Runtime
             this.isCampaignRunning = isCampaignRunning;
         }
 
-        public InventorySnapshot Snapshot() => new InventorySnapshot(revision, items.Values.Select(Copy).ToArray(),
+        public InventorySnapshot Snapshot() => new InventorySnapshot(revision, acquisitionOrder.Select(Copy).ToArray(),
             items.Keys.Where(IsReserved).ToArray());
 
         internal RolledItem GetEquippedItem(HeroClass hero, int slot) =>
             items.Values.FirstOrDefault(item => item.hero == hero && item.slot == slot)?.item;
+
+        internal bool IsSlotAvailable(HeroClass hero, int slot) => GetEquippedItem(hero, slot) == null &&
+            !pending.Values.Any(change => change.Hero == hero && change.Slot == slot);
 
         internal void RosterChanged() => PublishChange();
 
@@ -81,25 +99,65 @@ namespace OverlayHeroes.Runtime
             return true;
         }
 
-        internal void GrantRewards(IEnumerable<RolledItem> rewards)
+        internal RolledItem[] PlanRewardClaim(IEnumerable<RolledItem> rewards, out OwnedItem[] autoSales)
+        {
+            RolledItem[] incoming = rewards.Where(CanAdd).GroupBy(item => item.instanceId)
+                .Select(group => group.First()).ToArray();
+            int claimCount = PreviewRewardClaim(incoming.Length, out int saleCount);
+            autoSales = saleCount > 0
+                ? acquisitionOrder.Where(CanBulkSell).OrderBy(item => item.item.essenceSaleValue).Take(saleCount).ToArray()
+                : Array.Empty<OwnedItem>();
+            return incoming.Take(claimCount).ToArray();
+        }
+
+        internal int PreviewRewardClaim(int rewardCount, out int saleCount)
+        {
+            int available = Capacity - Count;
+            int desired = Math.Min(Capacity, rewardCount);
+            int overflow = desired - available;
+            saleCount = rewardCount > 0 && overflow > 0 && AutoSell
+                ? acquisitionOrder.Where(CanBulkSell).Take(overflow).Count()
+                : 0;
+            int claimCount = Math.Min(desired, Math.Max(0, available + saleCount));
+            if (claimCount == 0)
+                saleCount = 0;
+            return claimCount;
+        }
+
+        internal void GrantRewards(IEnumerable<RolledItem> rewards, OwnedItem[] autoSales)
         {
             if (!isCampaignRunning())
                 return;
 
             bool changed = false;
+            BigInteger credit = BigInteger.Zero;
+            foreach (OwnedItem item in autoSales)
+            {
+                credit += RemoveSold(item);
+                changed = true;
+            }
             foreach (RolledItem reward in rewards)
                 changed |= AddItem(reward);
             if (changed)
-                PublishChange();
+                PublishChange(credit);
         }
+
+        bool CanAdd(RolledItem item) => IsValid(item) &&
+            !items.ContainsKey(item.instanceId) && !soldIds.Contains(item.instanceId);
 
         bool AddItem(RolledItem item)
         {
-            if (!IsValid(item) || items.ContainsKey(item.instanceId) || soldIds.Contains(item.instanceId))
+            if (Count >= Capacity || !CanAdd(item))
                 return false;
 
-            items.Add(item.instanceId, Copy(new OwnedItem { item = item }));
+            AddOwnedItem(Copy(new OwnedItem { item = item }));
             return true;
+        }
+
+        void AddOwnedItem(OwnedItem item)
+        {
+            items.Add(item.item.instanceId, item);
+            acquisitionOrder.Add(item);
         }
 
         public InventoryCommandResult Equip(long expectedRevision, string id, HeroClass hero, int slot,
@@ -140,8 +198,7 @@ namespace OverlayHeroes.Runtime
             if (!MatchesRevision(expectedRevision))
                 return 0;
 
-            OwnedItem[] eligible = items.Values.Where(item =>
-                item.hero == HeroClass.None && !item.favorite && !IsReserved(item.item.instanceId)).ToArray();
+            OwnedItem[] eligible = items.Values.Where(CanBulkSell).ToArray();
             if (eligible.Length == 0)
                 return 0;
 
@@ -152,6 +209,9 @@ namespace OverlayHeroes.Runtime
             PublishChange(total);
             return eligible.Length;
         }
+
+        bool CanBulkSell(OwnedItem item) =>
+            item.hero == HeroClass.None && !item.favorite && !IsReserved(item.item.instanceId);
 
         public bool SetFavorite(long expectedRevision, string id, bool favorite)
         {
@@ -190,23 +250,29 @@ namespace OverlayHeroes.Runtime
             PublishChange();
         }
 
-        internal InventorySave Capture(IEnumerable<RolledItem> incomingRewards = null)
+        internal InventorySave Capture(RolledItem[] incomingRewards = null, OwnedItem[] autoSales = null)
         {
-            IEnumerable<OwnedItem> owned = items.Values;
+            IEnumerable<OwnedItem> owned = acquisitionOrder;
+            IEnumerable<string> sold = soldIds;
+            if (autoSales != null)
+            {
+                var saleIds = new HashSet<string>(autoSales.Select(item => item.item.instanceId));
+                owned = owned.Where(item => !saleIds.Contains(item.item.instanceId));
+                sold = sold.Concat(saleIds);
+            }
             if (incomingRewards != null)
-                owned = owned.Concat(incomingRewards
-                    .Where(item => IsValid(item) && !items.ContainsKey(item.instanceId) && !soldIds.Contains(item.instanceId))
-                    .Select(item => new OwnedItem { item = item }));
+                owned = owned.Concat(incomingRewards.Select(item => new OwnedItem { item = item }));
             return new InventorySave
             {
                 items = owned.Select(Copy).ToArray(),
-                soldIds = soldIds.ToArray()
+                soldIds = sold.ToArray()
             };
         }
 
         internal void Restore(InventorySave save)
         {
             items.Clear();
+            acquisitionOrder.Clear();
             soldIds.Clear();
             pending.Clear();
             activeEffects.Clear();
@@ -225,7 +291,7 @@ namespace OverlayHeroes.Runtime
                     if (copy.hero == HeroClass.None || copy.slot < 0 || copy.slot >= SlotsPerHero ||
                         items.Values.Any(other => other.hero == copy.hero && other.slot == copy.slot))
                         Move(copy, HeroClass.None, 0);
-                    items.Add(copy.item.instanceId, copy);
+                    AddOwnedItem(copy);
                 }
             }
 
@@ -291,6 +357,7 @@ namespace OverlayHeroes.Runtime
         BigInteger RemoveSold(OwnedItem item)
         {
             items.Remove(item.item.instanceId);
+            acquisitionOrder.Remove(item);
             soldIds.Add(item.item.instanceId);
             return item.item.essenceSaleValue;
         }

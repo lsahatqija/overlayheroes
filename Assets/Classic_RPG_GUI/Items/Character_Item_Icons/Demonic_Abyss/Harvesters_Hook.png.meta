@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 4a27b2aa2a8a0ec4881273a732458c93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8648535690044137832
+    second: Harvesters_Hook_0
+  - first:
+      213: 7376828900298440649
+    second: Harvesters_Hook_1
+  - first:
+      213: -1011082365489746564
+    second: Harvesters_Hook_2
+  - first:
+      213: -1045438729351907974
+    second: Harvesters_Hook_3
+  - first:
+      213: 1028574900953302537
+    second: Harvesters_Hook_4
+  - first:
+      213: 4080924084672011558
+    second: Harvesters_Hook_5
+  - first:
+      213: 2679864716296393035
+    second: Harvesters_Hook_6
+  - first:
+      213: 1735990439880623629
+    second: Harvesters_Hook_7
+  - first:
+      213: 4693232574256313759
+    second: Harvesters_Hook_8
+  - first:
+      213: 7224061128894183044
+    second: Harvesters_Hook_9
+  - first:
+      213: -140147433238673220
+    second: Harvesters_Hook_10
+  - first:
+      213: -7072182085411921335
+    second: Harvesters_Hook_11
+  - first:
+      213: 4642990374413072728
+    second: Harvesters_Hook_12
+  - first:
+      213: 3820151304958370904
+    second: Harvesters_Hook_13
+  - first:
+      213: -1626156204474789038
+    second: Harvesters_Hook_14
+  - first:
+      213: -4672165483595097570
+    second: Harvesters_Hook_15
+  - first:
+      213: 2252564521816098034
+    second: Harvesters_Hook_16
+  - first:
+      213: -2383614459757012389
+    second: Harvesters_Hook_17
+  - first:
+      213: -2698242986134246259
+    second: Harvesters_Hook_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Harvesters_Hook_0
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 402
+        width: 157
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8616e506365c50870800000000000000
+      internalID: 8648535690044137832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_1
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 462
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfbf1bfcc2cf5660800000000000000
+      internalID: 7376828900298440649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_2
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 460
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d625e02f9e7f1f0800000000000000
+      internalID: -1011082365489746564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_3
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 461
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a753b8eb30bdd71f0800000000000000
+      internalID: -1045438729351907974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_4
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 463
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906443c3c6b364e00800000000000000
+      internalID: 1028574900953302537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_5
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 456
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d163655da52a830800000000000000
+      internalID: 4080924084672011558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_6
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 452
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4113fcc2cac03520800000000000000
+      internalID: 2679864716296393035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_7
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 425
+        width: 50
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d060f8e7b1a771810800000000000000
+      internalID: 1735990439880623629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_8
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 443
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95f6d41926b12140800000000000000
+      internalID: 4693232574256313759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_9
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 434
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486f17f6255014460800000000000000
+      internalID: 7224061128894183044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_10
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 447
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb840a9e6a81e0ef0800000000000000
+      internalID: -140147433238673220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_11
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 374
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94224240ddf8add90800000000000000
+      internalID: -7072182085411921335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_12
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 397
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859f27a55273f6040800000000000000
+      internalID: 4642990374413072728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_13
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 398
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854e9403f57e30530800000000000000
+      internalID: 3820151304958370904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_14
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 29
+        width: 261
+        height: 356
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2539bfa3c8bbe69e0800000000000000
+      internalID: -1626156204474789038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_15
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 49
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a19723f32292fb0800000000000000
+      internalID: -4672165483595097570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_16
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 46
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f40f7c7f77b24f10800000000000000
+      internalID: 2252564521816098034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_17
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 64
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ad2bc1743bbeed0800000000000000
+      internalID: -2383614459757012389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harvesters_Hook_18
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 72
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c67cdcc4aed8ad0800000000000000
+      internalID: -2698242986134246259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Harvesters_Hook_0: 8648535690044137832
+      Harvesters_Hook_1: 7376828900298440649
+      Harvesters_Hook_10: -140147433238673220
+      Harvesters_Hook_11: -7072182085411921335
+      Harvesters_Hook_12: 4642990374413072728
+      Harvesters_Hook_13: 3820151304958370904
+      Harvesters_Hook_14: -1626156204474789038
+      Harvesters_Hook_15: -4672165483595097570
+      Harvesters_Hook_16: 2252564521816098034
+      Harvesters_Hook_17: -2383614459757012389
+      Harvesters_Hook_18: -2698242986134246259
+      Harvesters_Hook_2: -1011082365489746564
+      Harvesters_Hook_3: -1045438729351907974
+      Harvesters_Hook_4: 1028574900953302537
+      Harvesters_Hook_5: 4080924084672011558
+      Harvesters_Hook_6: 2679864716296393035
+      Harvesters_Hook_7: 1735990439880623629
+      Harvesters_Hook_8: 4693232574256313759
+      Harvesters_Hook_9: 7224061128894183044
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

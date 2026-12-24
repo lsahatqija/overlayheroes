@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 28eb6b152032e9e47b0aace3115a0928
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5335645829077353440
+    second: Matrons_Broodstone_0
+  - first:
+      213: -3641900174732336140
+    second: Matrons_Broodstone_1
+  - first:
+      213: 2852491101974335888
+    second: Matrons_Broodstone_2
+  - first:
+      213: 1815081031966830872
+    second: Matrons_Broodstone_3
+  - first:
+      213: 4286657994091163828
+    second: Matrons_Broodstone_4
+  - first:
+      213: 6482250373682886071
+    second: Matrons_Broodstone_5
+  - first:
+      213: 6136341344278292720
+    second: Matrons_Broodstone_6
+  - first:
+      213: -7170783145478674894
+    second: Matrons_Broodstone_7
+  - first:
+      213: 8657636420843920670
+    second: Matrons_Broodstone_8
+  - first:
+      213: -837173898943493377
+    second: Matrons_Broodstone_9
+  - first:
+      213: -8712745605448650266
+    second: Matrons_Broodstone_10
+  - first:
+      213: 3805913915948814688
+    second: Matrons_Broodstone_11
+  - first:
+      213: 2705381803577286231
+    second: Matrons_Broodstone_12
+  - first:
+      213: 1693831945915083802
+    second: Matrons_Broodstone_13
+  - first:
+      213: 4266699944528661009
+    second: Matrons_Broodstone_14
+  - first:
+      213: 4412925119836672382
+    second: Matrons_Broodstone_15
+  - first:
+      213: -8555250128340691197
+    second: Matrons_Broodstone_16
+  - first:
+      213: -8350490814147461505
+    second: Matrons_Broodstone_17
+  - first:
+      213: 6282552586736780973
+    second: Matrons_Broodstone_18
+  - first:
+      213: -729630359628359461
+    second: Matrons_Broodstone_19
+  - first:
+      213: 5156356050472635050
+    second: Matrons_Broodstone_20
+  - first:
+      213: -1359538449742797178
+    second: Matrons_Broodstone_21
+  - first:
+      213: 3076173668711787113
+    second: Matrons_Broodstone_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Matrons_Broodstone_0
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 425
+        width: 17
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02cbc8e436af3f5b0800000000000000
+      internalID: -5335645829077353440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 431
+        width: 69
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f365a1361f557dc0800000000000000
+      internalID: -3641900174732336140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 467
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091942a4b85169720800000000000000
+      internalID: 2852491101974335888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_3
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 451
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811bee4f496703910800000000000000
+      internalID: 1815081031966830872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 436
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b07463ebb44d7b30800000000000000
+      internalID: 4286657994091163828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 442
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5f284de5495f950800000000000000
+      internalID: 6482250373682886071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_6
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 425
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8204ed0f9a82550800000000000000
+      internalID: 6136341344278292720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_7
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 406
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 236a26cb8b24c7c90800000000000000
+      internalID: -7170783145478674894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_8
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 404
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1dd2e2647a162870800000000000000
+      internalID: 8657636420843920670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_9
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 88
+        width: 222
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa8e3246c2c164f0800000000000000
+      internalID: -837173898943493377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_10
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 29
+        width: 54
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e133e0b80c161780800000000000000
+      internalID: -8712745605448650266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_11
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 48
+        width: 52
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06158ddba8251d430800000000000000
+      internalID: 3805913915948814688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 100
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e9708aa627b8520800000000000000
+      internalID: 2705381803577286231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_13
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 90
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c2a753e23b18710800000000000000
+      internalID: 1693831945915083802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_14
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 38
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a4fcc5efc563b30800000000000000
+      internalID: 4266699944528661009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_15
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 102
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71534c040cdd3d30800000000000000
+      internalID: 4412925119836672382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_16
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 80
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30753aff555a54980800000000000000
+      internalID: -8555250128340691197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_17
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 76
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ef39ae8d81d1c80800000000000000
+      internalID: -8350490814147461505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_18
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 111
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6482f8a4c103750800000000000000
+      internalID: 6282552586736780973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_19
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 111
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8d20dbd05dfd5f0800000000000000
+      internalID: -729630359628359461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 97
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa8bd3228e0f8740800000000000000
+      internalID: 5156356050472635050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_21
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 93
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 686689cabf2f12de0800000000000000
+      internalID: -1359538449742797178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matrons_Broodstone_22
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 71
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ae9f647a3c0ba20800000000000000
+      internalID: 3076173668711787113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Matrons_Broodstone_0: -5335645829077353440
+      Matrons_Broodstone_1: -3641900174732336140
+      Matrons_Broodstone_10: -8712745605448650266
+      Matrons_Broodstone_11: 3805913915948814688
+      Matrons_Broodstone_12: 2705381803577286231
+      Matrons_Broodstone_13: 1693831945915083802
+      Matrons_Broodstone_14: 4266699944528661009
+      Matrons_Broodstone_15: 4412925119836672382
+      Matrons_Broodstone_16: -8555250128340691197
+      Matrons_Broodstone_17: -8350490814147461505
+      Matrons_Broodstone_18: 6282552586736780973
+      Matrons_Broodstone_19: -729630359628359461
+      Matrons_Broodstone_2: 2852491101974335888
+      Matrons_Broodstone_20: 5156356050472635050
+      Matrons_Broodstone_21: -1359538449742797178
+      Matrons_Broodstone_22: 3076173668711787113
+      Matrons_Broodstone_3: 1815081031966830872
+      Matrons_Broodstone_4: 4286657994091163828
+      Matrons_Broodstone_5: 6482250373682886071
+      Matrons_Broodstone_6: 6136341344278292720
+      Matrons_Broodstone_7: -7170783145478674894
+      Matrons_Broodstone_8: 8657636420843920670
+      Matrons_Broodstone_9: -837173898943493377
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

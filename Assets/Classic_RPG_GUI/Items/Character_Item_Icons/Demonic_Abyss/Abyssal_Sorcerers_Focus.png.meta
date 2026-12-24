@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: f68d3b1dfac100e4aa4dab5b28b524f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4036847817358824667
+    second: Abyssal_Sorcerers_Focus_0
+  - first:
+      213: -1263275413182931064
+    second: Abyssal_Sorcerers_Focus_1
+  - first:
+      213: -2389372425037985819
+    second: Abyssal_Sorcerers_Focus_2
+  - first:
+      213: -7490063168344954781
+    second: Abyssal_Sorcerers_Focus_3
+  - first:
+      213: 5662010448167879118
+    second: Abyssal_Sorcerers_Focus_4
+  - first:
+      213: -6900303819094440062
+    second: Abyssal_Sorcerers_Focus_5
+  - first:
+      213: 1259484222615229864
+    second: Abyssal_Sorcerers_Focus_6
+  - first:
+      213: -7355668836506539012
+    second: Abyssal_Sorcerers_Focus_7
+  - first:
+      213: -6675368143107641286
+    second: Abyssal_Sorcerers_Focus_8
+  - first:
+      213: 6511968364483256764
+    second: Abyssal_Sorcerers_Focus_9
+  - first:
+      213: -9073382234087952548
+    second: Abyssal_Sorcerers_Focus_10
+  - first:
+      213: 6175550887760338767
+    second: Abyssal_Sorcerers_Focus_11
+  - first:
+      213: -2220756567052402594
+    second: Abyssal_Sorcerers_Focus_12
+  - first:
+      213: 1705678239398958891
+    second: Abyssal_Sorcerers_Focus_13
+  - first:
+      213: -1690157725637635539
+    second: Abyssal_Sorcerers_Focus_14
+  - first:
+      213: -2386146567799676123
+    second: Abyssal_Sorcerers_Focus_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_0
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 450
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b240a5c4c3af7c0800000000000000
+      internalID: -4036847817358824667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_1
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 455
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f1fbf64b1f77ee0800000000000000
+      internalID: -1263275413182931064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 450
+        width: 40
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e74f79507e37ded0800000000000000
+      internalID: -2389372425037985819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_3
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 460
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368ef818b33fd0890800000000000000
+      internalID: -7490063168344954781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_4
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 469
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1c8950180839e40800000000000000
+      internalID: 5662010448167879118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_5
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 460
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 287ca946c323d30a0800000000000000
+      internalID: -6900303819094440062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 29
+        width: 180
+        height: 415
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a590393a369a7110800000000000000
+      internalID: 1259484222615229864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_7
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 419
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfbed9a4a2a6be990800000000000000
+      internalID: -7355668836506539012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_8
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 105
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a303c1d9a045c53a0800000000000000
+      internalID: -6675368143107641286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_9
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 89
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb12b91c9b82f5a50800000000000000
+      internalID: 6511968364483256764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_10
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 72
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fe8d15eeed41280800000000000000
+      internalID: -9073382234087952548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_11
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 68
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f9d4d10d6f3b550800000000000000
+      internalID: 6175550887760338767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_12
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 83
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50c9381ba94e21e0800000000000000
+      internalID: -2220756567052402594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_13
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 79
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b271d785259cba710800000000000000
+      internalID: 1705678239398958891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_14
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 76
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d229cfcd08a5b88e0800000000000000
+      internalID: -1690157725637635539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Abyssal_Sorcerers_Focus_15
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 59
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5236844c654b2eed0800000000000000
+      internalID: -2386146567799676123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Abyssal_Sorcerers_Focus_0: -4036847817358824667
+      Abyssal_Sorcerers_Focus_1: -1263275413182931064
+      Abyssal_Sorcerers_Focus_10: -9073382234087952548
+      Abyssal_Sorcerers_Focus_11: 6175550887760338767
+      Abyssal_Sorcerers_Focus_12: -2220756567052402594
+      Abyssal_Sorcerers_Focus_13: 1705678239398958891
+      Abyssal_Sorcerers_Focus_14: -1690157725637635539
+      Abyssal_Sorcerers_Focus_15: -2386146567799676123
+      Abyssal_Sorcerers_Focus_2: -2389372425037985819
+      Abyssal_Sorcerers_Focus_3: -7490063168344954781
+      Abyssal_Sorcerers_Focus_4: 5662010448167879118
+      Abyssal_Sorcerers_Focus_5: -6900303819094440062
+      Abyssal_Sorcerers_Focus_6: 1259484222615229864
+      Abyssal_Sorcerers_Focus_7: -7355668836506539012
+      Abyssal_Sorcerers_Focus_8: -6675368143107641286
+      Abyssal_Sorcerers_Focus_9: 6511968364483256764
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,4 +1,5 @@
 ﻿using System;
+using OverlayHeroes.Combat;
 using OverlayHeroes.Loadouts;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,11 +14,13 @@ namespace OverlayHeroes.Runtime
         readonly VisualElement timerFill;
         readonly Label claimLabel;
         readonly Label saveError;
+        readonly Button claim;
+        readonly Label capacityMessage;
         CampaignGameMode campaign;
         Guid windowId;
         int itemCount = -1;
 
-        internal WaveRewardView(VisualElement root)
+        internal WaveRewardView(VisualElement root, Action openInventory = null)
         {
             layer = new VisualElement { name = "waveRewardLayer", pickingMode = PickingMode.Ignore };
             layer.StretchToParentSize();
@@ -43,10 +46,13 @@ namespace OverlayHeroes.Runtime
             saveError = new Label("Could not save rewards. Try again.");
             saveError.AddToClassList("reward-save-error");
             window.Add(saveError);
+            capacityMessage = new Label { name = "rewardCapacity" };
+            capacityMessage.AddToClassList("reward-save-error");
+            window.Add(capacityMessage);
 
             var footer = new VisualElement();
             footer.AddToClassList("reward-footer");
-            var claim = new Button(() =>
+            claim = new Button(() =>
             {
                 if (IsCurrentWindow(campaign, windowId))
                     campaign.ClaimWaveRewards();
@@ -64,6 +70,8 @@ namespace OverlayHeroes.Runtime
                     campaign.SellWaveRewards();
             }) { name = "sellAllRewards", text = "Sell All" };
             footer.Add(sellAll);
+            if (openInventory != null)
+                footer.Add(new Button(openInventory) { text = "Inventory" });
             window.Add(footer);
 
             window.RegisterCallback<PointerDownEvent>(_ => CancelCountdown(), TrickleDown.TrickleDown);
@@ -106,6 +114,17 @@ namespace OverlayHeroes.Runtime
             float remaining = campaign?.RewardTimeRemaining ?? 0f;
             claimLabel.text = remaining > 0f ? $"Claim ({Mathf.CeilToInt(remaining)}s)" : "Claim";
             saveError.style.display = campaign?.RewardSaveFailed == true ? DisplayStyle.Flex : DisplayStyle.None;
+            int pending = campaign?.WaveItems.Count ?? 0;
+            int sales = 0;
+            int claimCount = campaign?.Inventory.PreviewRewardClaim(pending, out sales) ?? 0;
+            claim.SetEnabled(claimCount > 0);
+            string capacity = claimCount == 0
+                ? "Inventory full. Sell items or enable Auto-Sell to claim."
+                : claimCount < pending ? $"{claimCount} of {pending} rewards fit. The rest will stay here." : "";
+            if (sales > 0)
+                capacity = (capacity + $" Auto-Sell will sell {sales} from inventory.").TrimStart();
+            capacityMessage.text = capacity;
+            capacityMessage.style.display = capacity.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             ToolkitView.SetPercentFill(timerFill, remaining / CampaignGameMode.RewardDuration);
         }
 
@@ -160,7 +179,7 @@ namespace OverlayHeroes.Runtime
             Close();
         }
 
-        internal void Show(RolledItem item)
+        internal void Show(RolledItem item, VisualElement actions = null)
         {
             Clear();
             ItemId = item.instanceId;
@@ -175,7 +194,7 @@ namespace OverlayHeroes.Runtime
             heading.Add(title);
             heading.Add(new Button(Close) { text = "Close" });
             Add(heading);
-            Add(new Label($"{item.rarity} · Level {item.level} · {item.essenceSaleValue} Essence"));
+            Add(new Label($"{item.itemTypeId} · {item.rarity} · Level {item.level} · {item.essenceSaleValue} Essence"));
 
             var properties = new ScrollView();
             properties.AddToClassList("item-inspector-properties");
@@ -187,10 +206,19 @@ namespace OverlayHeroes.Runtime
                         properties.Add(new Label($"Cooldown {effect.cooldownSeconds:0.##}s"));
                     if (effect.charges > 0)
                         properties.Add(new Label($"Charges {effect.charges}"));
+                    if (effect.modifiers == null)
+                        continue;
                     foreach (RolledItemModifier modifier in effect.modifiers)
-                        properties.Add(new Label($"{modifier.stat}  {modifier.operation}  {modifier.value:0.####}"));
+                    {
+                        string value = modifier.operation == ModifierOperation.Multiply
+                            ? $"×{modifier.value:0.####} ({modifier.value - 1f:+0.##%;-0.##%;0%})"
+                            : $"{modifier.operation} {modifier.value:+0.####;-0.####;0}";
+                        properties.Add(new Label($"{modifier.stat}  {value}"));
+                    }
                 }
             Add(properties);
+            if (actions != null)
+                Add(actions);
         }
 
         internal void Close()

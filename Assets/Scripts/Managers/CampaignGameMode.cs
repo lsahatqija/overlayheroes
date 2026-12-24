@@ -331,6 +331,8 @@ internal sealed class CampaignGameMode : IGameMode
         ResolveWaveRewards(sell: false, quitting: quitting);
     }
 
+    internal void OpenInventoryDuringRewards() => CancelRewardTimer(RewardWindowId);
+
     internal void SellWaveRewards(string itemId = null)
     {
         ResolveWaveRewards(sell: true, itemId: itemId);
@@ -350,12 +352,26 @@ internal sealed class CampaignGameMode : IGameMode
         try
         {
             BigInteger saleTotal = BigInteger.Zero;
+            OwnedItem[] autoSales = null;
             if (sell)
                 foreach (RolledItem item in selected)
                     saleTotal += item.essenceSaleValue;
+            else
+            {
+                selected = Inventory.PlanRewardClaim(selected, out autoSales);
+                rewardTimerCancelled = true;
+                if (selected.Length == 0)
+                {
+                    if (quitting)
+                        SaveParty();
+                    return;
+                }
+                foreach (OwnedItem item in autoSales)
+                    saleTotal += item.item.essenceSaleValue;
+            }
 
             RolledItem[] remaining = waveItems.Except(selected).ToArray();
-            RewardSaveFailed = !SaveParty(remaining, sell ? null : selected, saleTotal);
+            RewardSaveFailed = !SaveParty(remaining, sell ? null : selected, saleTotal, autoSales);
             if (RewardSaveFailed)
             {
                 rewardTimerCancelled = true;
@@ -368,7 +384,7 @@ internal sealed class CampaignGameMode : IGameMode
             if (sell)
                 economy.CreditEssence(saleTotal);
             else
-                Inventory.GrantRewards(selected);
+                Inventory.GrantRewards(selected, autoSales);
             if (running && waveItems.Count == 0 && !quitting)
                 BeginRest();
         }
@@ -592,7 +608,8 @@ internal sealed class CampaignGameMode : IGameMode
         return SaveParty();
     }
 
-    bool SaveParty(RolledItem[] pendingOverride = null, RolledItem[] claimed = null, BigInteger sale = default)
+    bool SaveParty(RolledItem[] pendingOverride = null, RolledItem[] claimed = null,
+        BigInteger sale = default, OwnedItem[] autoSales = null)
     {
         if (!running || savedProgression == null)
             return true;
@@ -613,7 +630,7 @@ internal sealed class CampaignGameMode : IGameMode
             dialogueRunId = dialogueRunId,
             progression = savedProgression,
             heroes = party,
-            inventory = Inventory.Capture(claimed),
+            inventory = Inventory.Capture(claimed, autoSales),
             waveRewards = CaptureWaveRewards(pendingOverride),
             essence = (economy.Essence.Value + sale).ToString(CultureInfo.InvariantCulture),
             essenceEarned = (economy.EssenceEarned + sale).ToString(CultureInfo.InvariantCulture)

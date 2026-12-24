@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 0a458417db3845b4dbd1f95d36957e7a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1506465232244420276
+    second: Feycap_Pendant_0
+  - first:
+      213: 2200539265320479436
+    second: Feycap_Pendant_1
+  - first:
+      213: -1158758904570490055
+    second: Feycap_Pendant_2
+  - first:
+      213: -8961662034244444145
+    second: Feycap_Pendant_3
+  - first:
+      213: 7189229978162392068
+    second: Feycap_Pendant_4
+  - first:
+      213: -622477274971839583
+    second: Feycap_Pendant_5
+  - first:
+      213: 6130079635920001309
+    second: Feycap_Pendant_6
+  - first:
+      213: -7583131826192314618
+    second: Feycap_Pendant_7
+  - first:
+      213: 1901516358265008886
+    second: Feycap_Pendant_8
+  - first:
+      213: -261942030220749404
+    second: Feycap_Pendant_9
+  - first:
+      213: 1671131566063855164
+    second: Feycap_Pendant_10
+  - first:
+      213: -4714500349265236003
+    second: Feycap_Pendant_11
+  - first:
+      213: 7810609858079596117
+    second: Feycap_Pendant_12
+  - first:
+      213: -3149254379701191545
+    second: Feycap_Pendant_13
+  - first:
+      213: -3616662851463192922
+    second: Feycap_Pendant_14
+  - first:
+      213: -2763082781878312347
+    second: Feycap_Pendant_15
+  - first:
+      213: 8200750987410339072
+    second: Feycap_Pendant_16
+  - first:
+      213: 2429693612440515137
+    second: Feycap_Pendant_17
+  - first:
+      213: 8543859656073746841
+    second: Feycap_Pendant_18
+  - first:
+      213: 7723145511150726113
+    second: Feycap_Pendant_19
+  - first:
+      213: 2323195388884183598
+    second: Feycap_Pendant_20
+  - first:
+      213: 7300802181192313927
+    second: Feycap_Pendant_21
+  - first:
+      213: 3717176508944261356
+    second: Feycap_Pendant_22
+  - first:
+      213: 1410736789683645473
+    second: Feycap_Pendant_23
+  - first:
+      213: -1250321672344861540
+    second: Feycap_Pendant_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Feycap_Pendant_0
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 445
+        width: 94
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4158955ad5f71be0800000000000000
+      internalID: -1506465232244420276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 429
+        width: 41
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccae9b78dc2e98e10800000000000000
+      internalID: 2200539265320479436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_2
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 467
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93351c86ae24befe0800000000000000
+      internalID: -1158758904570490055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_3
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 465
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0061cb5cd7c1a380800000000000000
+      internalID: -8961662034244444145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_4
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 449
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c65f0339645c360800000000000000
+      internalID: 7189229978162392068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_5
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 418
+        width: 45
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3ec8867348c57f0800000000000000
+      internalID: -622477274971839583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_6
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 114
+        width: 187
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d191ed743fa621550800000000000000
+      internalID: 6130079635920001309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_7
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 104
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f09def7cd43c690800000000000000
+      internalID: -7583131826192314618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_8
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 36
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2fafc9d0b836a10800000000000000
+      internalID: 1901516358265008886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_9
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 30
+        width: 46
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a592f08c156d5cf0800000000000000
+      internalID: -261942030220749404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_10
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 60
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36ad282e4d013710800000000000000
+      internalID: 1671131566063855164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_11
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 43
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf279c29eab29eb0800000000000000
+      internalID: -4714500349265236003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_12
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 71
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e9ff5984cd46c60800000000000000
+      internalID: 7810609858079596117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_13
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 58
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c319eb3d99b44d0800000000000000
+      internalID: -3149254379701191545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_14
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 55
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae5f2a6c480fcdc0800000000000000
+      internalID: -3616662851463192922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_15
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 46
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562252d69de87a9d0800000000000000
+      internalID: -2763082781878312347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_16
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 45
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005f608d29beec170800000000000000
+      internalID: 8200750987410339072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_17
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 43
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1427d8aa77108b120800000000000000
+      internalID: 2429693612440515137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_18
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 50
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99911130713e19670800000000000000
+      internalID: 8543859656073746841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_19
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 35
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebaac46cef1e2b60800000000000000
+      internalID: 7723145511150726113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_20
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 49
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a644ab5e5ad3020800000000000000
+      internalID: 2323195388884183598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_21
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 37
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c6d5907e8a15560800000000000000
+      internalID: 7300802181192313927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_22
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0ac072750169330800000000000000
+      internalID: 3717176508944261356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_23
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 29
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c2ba4c2a1f39310800000000000000
+      internalID: 1410736789683645473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Feycap_Pendant_24
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 33
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9489e04017f5aee0800000000000000
+      internalID: -1250321672344861540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Feycap_Pendant_0: -1506465232244420276
+      Feycap_Pendant_1: 2200539265320479436
+      Feycap_Pendant_10: 1671131566063855164
+      Feycap_Pendant_11: -4714500349265236003
+      Feycap_Pendant_12: 7810609858079596117
+      Feycap_Pendant_13: -3149254379701191545
+      Feycap_Pendant_14: -3616662851463192922
+      Feycap_Pendant_15: -2763082781878312347
+      Feycap_Pendant_16: 8200750987410339072
+      Feycap_Pendant_17: 2429693612440515137
+      Feycap_Pendant_18: 8543859656073746841
+      Feycap_Pendant_19: 7723145511150726113
+      Feycap_Pendant_2: -1158758904570490055
+      Feycap_Pendant_20: 2323195388884183598
+      Feycap_Pendant_21: 7300802181192313927
+      Feycap_Pendant_22: 3717176508944261356
+      Feycap_Pendant_23: 1410736789683645473
+      Feycap_Pendant_24: -1250321672344861540
+      Feycap_Pendant_3: -8961662034244444145
+      Feycap_Pendant_4: 7189229978162392068
+      Feycap_Pendant_5: -622477274971839583
+      Feycap_Pendant_6: 6130079635920001309
+      Feycap_Pendant_7: -7583131826192314618
+      Feycap_Pendant_8: 1901516358265008886
+      Feycap_Pendant_9: -261942030220749404
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

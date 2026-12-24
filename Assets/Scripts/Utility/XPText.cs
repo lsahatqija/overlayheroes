@@ -43,16 +43,19 @@ public class XPText : MonoBehaviour<EconomyManager>
         m_xpText = hud.Q<Label>("essence");
         essenceChanges = hud.Q("essenceChanges");
         essenceChangeSubscription = m_EconomyManager.EssenceChanged.Subscribe(ShowEssenceChange);
-        hud.Q<Button>("inventoryButton").SetEnabled(false);
         hud.Q<Label>("hideTooltip").text = $"Hide ({HideBehavior.Shortcut})";
         BindMenuButtons(hud);
         BindHealingPotion(hud);
-        var waveRewards = new WaveRewardView(hud);
+        InventoryView inventory = null;
+        var waveRewards = new WaveRewardView(hud, () => inventory.Open(game?.Campaign));
+        inventory = new InventoryView(hud, () => game?.Heroes?.GetHeroParty());
+        hud.Q<Button>("inventoryButton").clicked += () => inventory.Toggle(game?.Campaign);
         hud.schedule.Execute(() =>
         {
             if (game == null)
                 Service.TryGetFor(this, out game);
             waveRewards.Refresh(game?.Campaign);
+            inventory.Refresh(game?.Campaign);
         }).Every(33);
         UpdateText(m_EconomyManager.Essence.Value);
     }

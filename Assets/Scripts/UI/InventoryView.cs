@@ -1,0 +1,428 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace OverlayHeroes.Runtime
+{
+    internal sealed class InventoryView
+    {
+        const int Columns = 12;
+        const int MinimumRows = 3;
+        readonly Func<IReadOnlyList<Hero>> getParty;
+        readonly VisualElement layer;
+        readonly VisualElement window;
+        readonly VisualElement heroes;
+        readonly ScrollView grid;
+        readonly Label count;
+        readonly Button sellAll;
+        readonly DropdownField sort;
+        readonly Toggle descending;
+        readonly ItemInspectorView inspector;
+        readonly VisualElement confirmation;
+        readonly Label confirmationText;
+        readonly Label status;
+        CampaignGameMode campaign;
+        InventorySnapshot snapshot;
+        OwnedItem dragItem;
+        int dragPointer;
+        Vector2 dragStart;
+        VisualElement preview;
+        Action confirm;
+
+        internal InventoryView(VisualElement root, Func<IReadOnlyList<Hero>> getParty)
+        {
+            this.getParty = getParty;
+            layer = new VisualElement { name = "inventoryLayer", pickingMode = PickingMode.Ignore };
+            layer.StretchToParentSize();
+            layer.AddToClassList("inventory-layer");
+            layer.styleSheets.Add(Resources.Load<StyleSheet>("UI Toolkit/WaveRewards"));
+            layer.styleSheets.Add(Resources.Load<StyleSheet>("UI Toolkit/Inventory"));
+            root.Add(layer);
+
+            window = new VisualElement { name = "inventoryWindow", focusable = true };
+            window.AddToClassList("rpg-panel");
+            window.AddToClassList("inventory-window");
+            layer.Add(window);
+            var heading = Line(window);
+            var title = new Label("Inventory");
+            title.AddToClassList("rpg-title");
+            title.AddToClassList("inventory-grow");
+            heading.Add(title);
+            heading.Add(new Button(Close) { text = "Close" });
+            heroes = new VisualElement { name = "inventoryHeroes" };
+            heroes.AddToClassList("inventory-heroes");
+            window.Add(heroes);
+
+            var controls = Line(window);
+            controls.AddToClassList("inventory-controls");
+            count = new Label { name = "inventoryCount" };
+            controls.Add(count);
+            sort = new DropdownField(new List<string> { "Rarity", "Level", "Essence Value" }, 0) { label = "Sort" };
+            sort.RegisterValueChangedCallback(_ => BuildGrid());
+            controls.Add(sort);
+            descending = new Toggle("Highest first") { value = true };
+            descending.RegisterValueChangedCallback(_ => BuildGrid());
+            controls.Add(descending);
+            var autoSell = new Toggle("Auto-Sell")
+            {
+                value = CampaignInventory.AutoSell,
+                tooltip = "Sell the lowest-value unequipped items when claiming would exceed capacity. Favorites are protected."
+            };
+            autoSell.RegisterValueChangedCallback(evt => CampaignInventory.AutoSell = evt.newValue);
+            controls.Add(autoSell);
+            sellAll = new Button(() =>
+            {
+                long revision = snapshot.Revision;
+                Ask("Sell all unequipped items except Favorites?", () => campaign.Inventory.SellAll(revision));
+            }) { text = "Sell All" };
+            controls.Add(sellAll);
+
+            grid = new ScrollView(ScrollViewMode.VerticalAndHorizontal) { name = "inventoryGrid" };
+            grid.AddToClassList("inventory-grid");
+            window.Add(grid);
+            status = new Label { name = "inventoryStatus" };
+            window.Add(status);
+            inspector = new ItemInspectorView();
+            window.Add(inspector);
+            confirmation = Line(window);
+            confirmation.AddToClassList("inventory-controls");
+            confirmationText = new Label();
+            confirmation.Add(confirmationText);
+            confirmation.Add(new Button(() =>
+            {
+                Action action = confirm;
+                CancelConfirmation();
+                action?.Invoke();
+                Refresh(campaign);
+            }) { text = "Confirm" });
+            confirmation.Add(new Button(CancelConfirmation) { text = "Cancel" });
+            CancelConfirmation();
+
+            window.RegisterCallback<PointerMoveEvent>(MoveDrag);
+            window.RegisterCallback<PointerUpEvent>(FinishDrag);
+            window.RegisterCallback<PointerCancelEvent>(_ => CancelDrag());
+            window.RegisterCallback<PointerCaptureOutEvent>(_ => CancelDrag());
+            window.RegisterCallback<KeyDownEvent>(evt =>
+            {
+                if (evt.keyCode != KeyCode.Escape)
+                    return;
+                if (dragItem != null)
+                    CancelDrag();
+                else if (confirm != null)
+                    CancelConfirmation();
+                else if (inspector.ItemId != null)
+                    inspector.Close();
+                else
+                    Close();
+                evt.StopPropagation();
+            }, TrickleDown.TrickleDown);
+            Close();
+        }
+
+        internal void Toggle(CampaignGameMode current)
+        {
+            if (campaign != null)
+                Close();
+            else
+                Open(current);
+        }
+
+        internal void Open(CampaignGameMode current)
+        {
+            if (current == null)
+                return;
+            current.OpenInventoryDuringRewards();
+            campaign = current;
+            snapshot = null;
+            layer.style.display = DisplayStyle.Flex;
+            layer.BringToFront();
+            Refresh(current);
+            window.Focus();
+        }
+
+        void Close()
+        {
+            CancelDrag();
+            CancelConfirmation();
+            inspector.Close();
+            campaign = null;
+            snapshot = null;
+            layer.style.display = DisplayStyle.None;
+        }
+
+        internal void Refresh(CampaignGameMode current)
+        {
+            if (campaign == null)
+                return;
+            if (!ReferenceEquals(campaign, current))
+            {
+                Close();
+                return;
+            }
+            if (snapshot?.Revision == current.Inventory.Revision)
+                return;
+
+            CancelDrag();
+            if (confirm != null)
+                CancelConfirmation();
+            snapshot = current.Inventory.Snapshot();
+            count.text = $"{snapshot.Items.Count} / {CampaignInventory.Capacity}";
+            sellAll.SetEnabled(snapshot.Items.Any(item => item.hero == HeroClass.None &&
+                !item.favorite && !IsPending(item)));
+            status.text = snapshot.PendingItemIds.Count > 0 ? "Equipment changes pending until the active effect ends." : "";
+            status.style.display = snapshot.PendingItemIds.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            BuildHeroes();
+            BuildGrid();
+            if (inspector.ItemId != null)
+                Inspect(inspector.ItemId);
+        }
+
+        IEnumerable<Hero> LivingHeroes() => (getParty() ?? Array.Empty<Hero>())
+            .Where(hero => hero != null && hero.IsAlive);
+
+        void BuildHeroes()
+        {
+            heroes.Clear();
+            foreach (Hero hero in LivingHeroes())
+            {
+                var data = hero.GetHeroData();
+                var section = Line(heroes);
+                section.AddToClassList("inventory-hero");
+                var portrait = new VisualElement { tooltip = data.HeroName };
+                portrait.AddToClassList("inventory-portrait");
+                ToolkitView.SetSprite(portrait, data.heroPortrait);
+                if (data.heroPortrait == null)
+                    portrait.Add(new Label(data.HeroName));
+                section.Add(portrait);
+                for (int slot = 0; slot < CampaignInventory.SlotsPerHero; slot++)
+                {
+                    OwnedItem item = snapshot.Items.FirstOrDefault(owned => owned.hero == data.HeroClass &&
+                        owned.slot == slot);
+                    VisualElement cell = MakeSlot(item);
+                    cell.userData = new EquipmentSlot(data.HeroClass, slot, item?.item.instanceId);
+                    section.Add(cell);
+                }
+            }
+        }
+
+        void BuildGrid()
+        {
+            if (snapshot == null)
+                return;
+            grid.Clear();
+            Func<OwnedItem, int> key = sort.index switch
+            {
+                1 => item => item.item.level,
+                2 => item => item.item.essenceSaleValue,
+                _ => item => (int)item.item.rarity
+            };
+            IEnumerable<OwnedItem> items = snapshot.Items.Where(item => item.hero == HeroClass.None);
+            OwnedItem[] sorted = (descending.value ? items.OrderByDescending(key) : items.OrderBy(key)).ToArray();
+            int rows = Math.Max(MinimumRows, (sorted.Length + Columns - 1) / Columns);
+            for (int row = 0; row < rows; row++)
+            {
+                var line = Line(grid);
+                line.AddToClassList("inventory-grid-row");
+                for (int column = 0; column < Columns; column++)
+                {
+                    int index = row * Columns + column;
+                    line.Add(MakeSlot(index < sorted.Length ? sorted[index] : null));
+                }
+            }
+        }
+
+        VisualElement MakeSlot(OwnedItem item)
+        {
+            VisualElement slot = MakeIcon(item);
+            if (item == null)
+                return slot;
+
+            slot.tooltip = ItemInspectorView.DisplayName(item.item);
+            bool pending = IsPending(item);
+            slot.EnableInClassList("inventory-pending", pending);
+            slot.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (confirm != null)
+                    return;
+                if (evt.button == 1)
+                {
+                    Inspect(item.item.instanceId);
+                    window.Focus();
+                    evt.StopPropagation();
+                }
+                else if (evt.button == 0 && !pending && dragItem == null)
+                {
+                    window.Focus();
+                    dragItem = item;
+                    dragPointer = evt.pointerId;
+                    dragStart = evt.position;
+                    window.CapturePointer(dragPointer);
+                    layer.pickingMode = PickingMode.Position;
+                    evt.StopPropagation();
+                }
+            });
+            return slot;
+        }
+
+        static VisualElement MakeIcon(OwnedItem item)
+        {
+            if (item == null)
+            {
+                var empty = new VisualElement();
+                empty.AddToClassList("reward-item-slot");
+                ToolkitView.SetSprite(empty, RuntimeAssets.Catalog?.emptyItemSlot);
+                return empty;
+            }
+            var icon = ItemInspectorView.CreateIcon(item.item);
+            if (item.favorite)
+            {
+                var star = new Label("★") { pickingMode = PickingMode.Ignore };
+                star.AddToClassList("inventory-favorite");
+                icon.Add(star);
+            }
+            return icon;
+        }
+
+        void Inspect(string itemId)
+        {
+            OwnedItem item = snapshot.Items.FirstOrDefault(owned => owned.item.instanceId == itemId);
+            if (item == null)
+            {
+                inspector.Close();
+                return;
+            }
+            bool pending = IsPending(item);
+            long revision = snapshot.Revision;
+            var actions = new VisualElement();
+            actions.AddToClassList("inventory-line");
+            actions.AddToClassList("inventory-controls");
+            actions.Add(new Button(() => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite))
+                { text = item.favorite ? "Remove Favorite" : "Favorite" });
+            AddAction(actions, "Sell", !pending, () => campaign.Inventory.Sell(revision, itemId));
+            if (item.hero != HeroClass.None)
+                AddAction(actions, "Unequip", !pending, () => campaign.Inventory.Unequip(revision, itemId));
+            Hero[] party = LivingHeroes().ToArray();
+            for (int i = 0; i < 4; i++)
+            {
+                var data = i < party.Length ? party[i].GetHeroData() : null;
+                HeroClass hero = data?.HeroClass ?? HeroClass.None;
+                int freeSlot = hero == HeroClass.None ? -1 : Enumerable.Range(0, CampaignInventory.SlotsPerHero)
+                    .Where(slot => campaign.Inventory.IsSlotAvailable(hero, slot)).DefaultIfEmpty(-1).First();
+                string label = data == null ? $"Equip to Hero {i + 1}" : $"Equip to Hero {i + 1} ({data.HeroName})";
+                AddAction(actions, label, !pending && hero != item.hero && freeSlot >= 0,
+                    () => campaign.Inventory.Equip(revision, itemId, hero, freeSlot));
+            }
+            inspector.Show(item.item, actions);
+        }
+
+        bool IsPending(OwnedItem item) => snapshot.PendingItemIds.Contains(item.item.instanceId);
+
+        static void AddAction(VisualElement parent, string label, bool enabled, Action action)
+        {
+            var button = new Button(action) { text = label };
+            button.SetEnabled(enabled);
+            parent.Add(button);
+        }
+
+        void MoveDrag(PointerMoveEvent evt)
+        {
+            if (dragItem == null || evt.pointerId != dragPointer)
+                return;
+            Vector2 position = evt.position;
+            if (preview == null)
+            {
+                if ((position - dragStart).sqrMagnitude < 25f)
+                    return;
+                preview = MakeIcon(dragItem);
+                preview.AddToClassList("inventory-drag");
+                preview.usageHints = UsageHints.DynamicTransform;
+                ToolkitView.SetHierarchyPicking(preview, false);
+                layer.Add(preview);
+            }
+            Vector2 local = layer.WorldToLocal(position);
+            preview.style.translate = new Translate(local.x + 8f, local.y + 8f);
+            evt.StopPropagation();
+        }
+
+        void FinishDrag(PointerUpEvent evt)
+        {
+            if (dragItem == null || evt.pointerId != dragPointer || evt.button != 0)
+                return;
+            OwnedItem source = dragItem;
+            var target = preview != null ? window.panel.Pick(evt.position) : null;
+            CancelDrag();
+            long revision = snapshot.Revision;
+            string id = source.item.instanceId;
+            while (target != null && target != window)
+            {
+                if (target.userData is EquipmentSlot slot && source.hero == HeroClass.None)
+                {
+                    void Equip() => campaign.Inventory.Equip(revision, id, slot.Hero, slot.Index, slot.ItemId);
+                    if (slot.ItemId == null)
+                    {
+                        if (campaign.Inventory.IsSlotAvailable(slot.Hero, slot.Index))
+                            Equip();
+                    }
+                    else if (!snapshot.PendingItemIds.Contains(slot.ItemId))
+                        Ask("Replace Equipped Item?", Equip);
+                    break;
+                }
+                if (target == grid && source.hero != HeroClass.None)
+                {
+                    campaign.Inventory.Unequip(revision, id);
+                    break;
+                }
+                target = target.parent;
+            }
+            Refresh(campaign);
+            evt.StopPropagation();
+        }
+
+        void CancelDrag()
+        {
+            dragItem = null;
+            preview?.RemoveFromHierarchy();
+            preview = null;
+            layer.pickingMode = PickingMode.Ignore;
+            if (window.HasPointerCapture(dragPointer))
+                window.ReleasePointer(dragPointer);
+        }
+
+        void Ask(string prompt, Action action)
+        {
+            confirm = action;
+            confirmationText.text = prompt;
+            confirmation.style.display = DisplayStyle.Flex;
+        }
+
+        void CancelConfirmation()
+        {
+            confirm = null;
+            confirmation.style.display = DisplayStyle.None;
+        }
+
+        static VisualElement Line(VisualElement parent)
+        {
+            var line = new VisualElement();
+            line.AddToClassList("inventory-line");
+            parent.Add(line);
+            return line;
+        }
+
+        readonly struct EquipmentSlot
+        {
+            internal readonly HeroClass Hero;
+            internal readonly int Index;
+            internal readonly string ItemId;
+
+            internal EquipmentSlot(HeroClass hero, int index, string itemId)
+            {
+                Hero = hero;
+                Index = index;
+                ItemId = itemId;
+            }
+        }
+    }
+}
