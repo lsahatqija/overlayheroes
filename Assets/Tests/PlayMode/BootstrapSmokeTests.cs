@@ -101,6 +101,82 @@ namespace OverlayHeroes.Phase0.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator HealingPotionOpensPortraitPickerAndShowsRadialCooldown()
+        {
+            yield return LoadMainScene();
+            var hud = UnityEngine.Object.FindFirstObjectByType<XPText>().GetComponent<UIDocument>().rootVisualElement;
+            var potion = hud.Q<Button>("healingPotionButton");
+            var targets = hud.Q("healingPotionTargets");
+            Assert.That(potion.enabledInHierarchy, Is.False);
+
+            RecruitFirstHero();
+            yield return new WaitForSecondsRealtime(0.25f);
+            Click(potion);
+            yield return null;
+            yield return null;
+
+            var party = UnityEngine.Object.FindFirstObjectByType<HeroManager>().GetHeroParty();
+            Assert.That(targets.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(targets.childCount, Is.EqualTo(party.Count));
+            Assert.That(targets[0].userData, Is.SameAs(party[0]));
+            Assert.That(targets.worldBound.width, Is.GreaterThan(0f));
+            Assert.That(targets.worldBound.center.x, Is.EqualTo(potion.worldBound.center.x).Within(1f));
+            var portrait = (Button)targets[0];
+            Assert.That(portrait.enabledInHierarchy, Is.False);
+            Assert.That(portrait.resolvedStyle.backgroundImage.renderTexture, Is.Not.Null);
+            Assert.That(potion.worldBound.xMax, Is.LessThanOrEqualTo(hud.Q("essenceBox").worldBound.xMin));
+            if (GameSettings.CurrentMenuPlacement == MenuPlacement.Top)
+                Assert.That(targets.worldBound.yMin, Is.GreaterThanOrEqualTo(potion.worldBound.yMax));
+            else
+                Assert.That(targets.worldBound.yMax, Is.LessThanOrEqualTo(potion.worldBound.yMin));
+
+            yield return new WaitForSecondsRealtime(1.6f);
+            Hero hero = party[0];
+            var state = hero.GetCombatantState();
+            hero.TakeDamage(new DamageInfo(hero, hero, state.Health - state.MaximumHealth * 0.3f,
+                0f, 1f, DamageType.Physical, false) { FixedAmount = true });
+            yield return new WaitForSecondsRealtime(0.1f);
+            Assert.That(hero.HealthState, Is.EqualTo(ActorHealthState.Unhealthy));
+            Assert.That(portrait.resolvedStyle.backgroundImage.sprite, Is.SameAs(hero.GetHeroData().heroPortrait));
+            Assert.That(portrait.style.unityBackgroundImageTintColor.keyword, Is.EqualTo(StyleKeyword.Undefined));
+            Click(portrait);
+            yield return null;
+            yield return null;
+
+            var fill = potion.Q("healingPotionFill");
+            var tooltip = hud.Q<Label>("healingPotionTooltip");
+            Assert.That(potion.enabledInHierarchy, Is.False);
+            Assert.That(potion.text, Is.Empty);
+            Assert.That(fill.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(tooltip.text, Does.Contain("10s"));
+            Assert.That(tooltip.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(hud.Q("healingPotionBoost").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+        }
+
+        [Test]
+        public void HealingPotionCooldownRisesWithRepeatedUseAndDecaysAfterIdleWindows()
+        {
+            var first = default(HeroManager.HealingPotionCooldown).AfterUse(0);
+            Assert.That(first.Duration, Is.EqualTo(10f));
+            Assert.That(first.RemainingAt(9), Is.EqualTo(1f));
+            Assert.That(first.RemainingAt(10), Is.Zero);
+
+            var second = first.AfterUse(59);
+            Assert.That(second.Duration, Is.EqualTo(20f));
+            var third = second.AfterUse(118);
+            Assert.That(third.Duration, Is.EqualTo(30f));
+            var capped = third.AfterUse(177);
+            Assert.That(capped.Duration, Is.EqualTo(30f));
+            Assert.That(capped.TierDurationAt(236.999), Is.EqualTo(30f));
+            Assert.That(capped.TierDurationAt(237), Is.EqualTo(20f));
+            Assert.That(capped.TierDurationAt(297), Is.EqualTo(10f));
+            Assert.That(capped.AfterUse(236.999).Duration, Is.EqualTo(30f));
+            Assert.That(capped.AfterUse(237).Duration, Is.EqualTo(20f));
+            Assert.That(capped.AfterUse(297).Duration, Is.EqualTo(10f));
+            Assert.That(first.AfterUse(60).Duration, Is.EqualTo(10f));
+        }
+
         static void Click(Button button)
         {
             Assert.That(button.enabledInHierarchy, Is.True);

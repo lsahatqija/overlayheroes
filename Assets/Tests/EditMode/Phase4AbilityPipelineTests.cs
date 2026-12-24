@@ -35,8 +35,8 @@ namespace OverlayHeroes.Phase0.Tests
         [TestCase(.90f, ActorHealthState.Normal)]
         [TestCase(.50f, ActorHealthState.Normal)]
         [TestCase(.499f, ActorHealthState.Unhealthy)]
-        [TestCase(.10f, ActorHealthState.Unhealthy)]
-        [TestCase(.099f, ActorHealthState.Critical)]
+        [TestCase(.20f, ActorHealthState.Unhealthy)]
+        [TestCase(.199f, ActorHealthState.Critical)]
         public void ActorHealthStateUsesStrictThresholds(float health, ActorHealthState expected) =>
             Assert.That(AuthoredAbilityExecutor.ClassifyHealth(health), Is.EqualTo(expected));
 

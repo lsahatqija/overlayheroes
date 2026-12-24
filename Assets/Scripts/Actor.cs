@@ -371,10 +371,10 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         return 0f;
     }
 
-    internal void RestoreCastResources(float health, float stamina)
+    internal float RestoreCastResources(float health, float stamina)
     {
         if (!CanReceiveAbilityEffects)
-            return;
+            return 0f;
 
         float staminaBefore = CombatantState.Stamina;
         float appliedHealing = m_CombatResolver.RestoreHealth(CombatantState, health);
@@ -383,6 +383,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             ResourcesChanged?.Invoke();
         if (appliedHealing > 0f)
             CombatEvents.PublishHealing(new HealInfo(this, this, appliedHealing, 0f, 1f, false));
+        return appliedHealing;
     }
 
     public float Heal(HealInfo healInfo)
