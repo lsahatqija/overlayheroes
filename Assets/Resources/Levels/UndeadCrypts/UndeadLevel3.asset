@@ -55,6 +55,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: salvage
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}

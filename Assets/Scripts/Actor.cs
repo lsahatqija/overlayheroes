@@ -61,6 +61,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     protected float essenceMultiplier = 1.75f;
 
     internal bool IsDialogueActive => m_HeroManager != null && m_HeroManager.IsDialogueActive;
+    internal bool IsGameplayPaused => IsDialogueActive || m_GameManager?.CurrentGameState == GameState.Reward;
 
     private sealed class PendingCast
     {
@@ -92,7 +93,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void AdvanceCombat(float seconds)
     {
-        if (!IsInitialized || !IsAlive || IsDialogueActive || m_GameManager?.CurrentGameState == GameState.Reward)
+        if (!IsInitialized || !IsAlive || IsGameplayPaused)
             return;
 
         AdvanceActorEffects(seconds);
@@ -354,6 +355,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 attacker != null ? attacker.GetCombatantState() : null, CombatantState, damage.DamageAmount,
                 damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged, damage.FixedAmount,
                 damage.MinimumAmount));
+
+            if (result.Amount > 0f && this is Enemy enemy && attacker is Hero hero)
+                enemy.RecordHeroDamage(hero);
 
             if (result.Killed)
                 BeforeDeathTeardown();

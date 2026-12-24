@@ -47,6 +47,13 @@ public class XPText : MonoBehaviour<EconomyManager>
         hud.Q<Label>("hideTooltip").text = $"Hide ({HideBehavior.Shortcut})";
         BindMenuButtons(hud);
         BindHealingPotion(hud);
+        var waveRewards = new WaveRewardView(hud);
+        hud.schedule.Execute(() =>
+        {
+            if (game == null)
+                Service.TryGetFor(this, out game);
+            waveRewards.Refresh(game?.Campaign);
+        }).Every(33);
         UpdateText(m_EconomyManager.Essence.Value);
     }
 
@@ -94,7 +101,7 @@ public class XPText : MonoBehaviour<EconomyManager>
         var party = heroManager == null ? null : heroManager.GetHeroParty();
         float remaining = heroManager == null ? 0f : heroManager.HealingPotionCooldownRemaining;
         bool coolingDown = remaining > 0f;
-        bool available = !coolingDown && party?.Count > 0;
+        bool available = !coolingDown && party?.Count > 0 && game.CurrentGameState != GameState.Reward;
         potionButton.SetEnabled(available);
         potionButton.EnableInClassList("healing-potion-cooling-down", coolingDown);
         ToolkitView.SetVisible(potionFill, coolingDown);

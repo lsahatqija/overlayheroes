@@ -13,26 +13,52 @@ MonoBehaviour:
   m_Name: New Item Base
   m_EditorClassIdentifier: OverlayHeroes.Runtime:OverlayHeroes.Runtime:ItemBaseAsset
   itemId: salvage
-  nameKey: Salvage
-  sprite: {fileID: 0}
-  modifiers:
-  - stat: 0
-    operation: 0
-    value: 0
-    stackingGroup: 
-    stackingPolicy: 0
-  levelScaling: 0
-  icons:
-  - id: 
-    sprite: {fileID: 0}
+  nameKey: Salvage (test fixture)
+  sprite: {fileID: 21300000, guid: 20ec89cb344f4284ba5b473b86ff9056, type: 3}
+  modifiers: []
+  levelScaling: 1
+  icons: []
   rarityTiers:
   - rarity: 0
     rankModifier: 1
-    saleMultiplier: 0
+    saleMultiplier: 1
     positiveCount: 0
-    positiveEffects:
-    - affix: {fileID: 0}
-      weight: 1
+    positiveEffects: []
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 1
+    rankModifier: 1
+    saleMultiplier: 2
+    positiveCount: 0
+    positiveEffects: []
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 2
+    rankModifier: 1
+    saleMultiplier: 3
+    positiveCount: 0
+    positiveEffects: []
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 3
+    rankModifier: 1
+    saleMultiplier: 4
+    positiveCount: 0
+    positiveEffects: []
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 4
+    rankModifier: 1
+    saleMultiplier: 5
+    positiveCount: 0
+    positiveEffects: []
+    negativeCount: 0
+    negativeEffects: []
+  - rarity: 5
+    rankModifier: 1
+    saleMultiplier: 6
+    positiveCount: 0
+    positiveEffects: []
     negativeCount: 0
     negativeEffects: []
   essenceSaleValue: 30

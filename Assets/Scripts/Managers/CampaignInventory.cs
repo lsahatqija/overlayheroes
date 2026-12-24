@@ -75,12 +75,30 @@ namespace OverlayHeroes.Runtime
 
         public bool Grant(RolledItem item)
         {
-            if (!isCampaignRunning() || !IsValid(item) ||
-                items.ContainsKey(item.instanceId) || soldIds.Contains(item.instanceId))
+            if (!isCampaignRunning() || !AddItem(item))
+                return false;
+            PublishChange();
+            return true;
+        }
+
+        internal void GrantRewards(IEnumerable<RolledItem> rewards)
+        {
+            if (!isCampaignRunning())
+                return;
+
+            bool changed = false;
+            foreach (RolledItem reward in rewards)
+                changed |= AddItem(reward);
+            if (changed)
+                PublishChange();
+        }
+
+        bool AddItem(RolledItem item)
+        {
+            if (!IsValid(item) || items.ContainsKey(item.instanceId) || soldIds.Contains(item.instanceId))
                 return false;
 
             items.Add(item.instanceId, Copy(new OwnedItem { item = item }));
-            PublishChange();
             return true;
         }
 
@@ -172,11 +190,19 @@ namespace OverlayHeroes.Runtime
             PublishChange();
         }
 
-        internal InventorySave Capture() => new InventorySave
+        internal InventorySave Capture(IEnumerable<RolledItem> incomingRewards = null)
         {
-            items = items.Values.Select(Copy).ToArray(),
-            soldIds = soldIds.ToArray()
-        };
+            IEnumerable<OwnedItem> owned = items.Values;
+            if (incomingRewards != null)
+                owned = owned.Concat(incomingRewards
+                    .Where(item => IsValid(item) && !items.ContainsKey(item.instanceId) && !soldIds.Contains(item.instanceId))
+                    .Select(item => new OwnedItem { item = item }));
+            return new InventorySave
+            {
+                items = owned.Select(Copy).ToArray(),
+                soldIds = soldIds.ToArray()
+            };
+        }
 
         internal void Restore(InventorySave save)
         {

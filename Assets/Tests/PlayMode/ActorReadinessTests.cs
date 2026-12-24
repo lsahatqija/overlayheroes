@@ -12,6 +12,7 @@ using OverlayHeroes.Progression;
 using OverlayHeroes.Runtime;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Phase0.Tests
 {
@@ -419,8 +420,6 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(levels.curWaveInLevel, Is.EqualTo(1));
 
             RuntimeEvents.EnemyPartyWiped.Publish(first);
-            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
-            game.AdvanceWaveCountdown(1f);
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
             game.AdvanceWaveCountdown(7f);
             RuntimeEvents.EnemyPartyWiped.Publish(first);
@@ -1308,7 +1307,7 @@ namespace OverlayHeroes.Phase0.Tests
         {
             previousDialogueMode = GameSettings.CurrentDialogueMode;
             typeof(GameSettings).GetProperty(nameof(GameSettings.CurrentDialogueMode)).SetValue(null, DialogueMode.Full);
-            SetField(game, "progressionDelays", new ProgressionPresentationDelays { betweenWaves = 3.25f });
+            var delays = new ProgressionPresentationDelays { betweenWaves = 3.25f };
             Hero template = Template<Hero>("Resting hero");
             var data = Asset<HeroData>();
             data.HeroClass = HeroClass.Knight;
@@ -1321,14 +1320,13 @@ namespace OverlayHeroes.Phase0.Tests
             data.abilities = new List<Ability> { authored };
             SetField(template, "m_heroData", data);
             heroes.RecruitHeroAtLevel(template.gameObject, 1);
-            heroes.RecruitHeroAtLevel(template.gameObject, 1);
-            Hero hero = heroes.GetHeroParty()[0];
-            Hero retired = heroes.GetHeroParty()[1];
+            Hero hero = heroes.GetHeroParty().Single();
+            Hero retired = RecruitEquipmentFixture(HeroClass.Cleric);
             var retiredState = retired.CombatantState;
             var state = hero.CombatantState;
             var stats = new CombatStats
             {
-                MaximumHealth = 100f, MaximumStamina = 50f, HealthRegeneration = 40f, StaminaRegeneration = 20f
+                MaximumHealth = 100f, MaximumStamina = 50f, HealthRegeneration = 80f, StaminaRegeneration = 40f
             };
             state.UpdateBaseStatsAndResources(stats, 20f, 10f);
 
@@ -1346,6 +1344,8 @@ namespace OverlayHeroes.Phase0.Tests
             zone.levels = new List<LevelSO> { level };
             Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
             game.RequestGameStateChange(GameState.Menu);
+            Assert.That(game.ReplaceMode(() => new CampaignGameMode(levels, heroes, enemies, economy,
+                delays, itemDrops: RewardFixtureDrops(1f))), Is.True);
             game.StartGame(hero);
 
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -1361,6 +1361,8 @@ namespace OverlayHeroes.Phase0.Tests
             game.AdvanceWaveCountdown(4f);
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
             game.SkipReward();
+            Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            game.Campaign.ClaimWaveRewards();
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
             Assert.That(hero.Activity, Is.EqualTo(CombatActivity.Resting));
             Assert.That(retired.Activity, Is.EqualTo(CombatActivity.Resting));
@@ -1424,7 +1426,7 @@ namespace OverlayHeroes.Phase0.Tests
             dialogue.Queue.Skip();
             game.AdvanceWaveCountdown(4f);
             Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
-            game.SkipReward();
+            game.Campaign.ClaimWaveRewards();
             game.AdvanceWaveCountdown(2f);
             Assert.That(dialogue.Queue.IsActive, Is.True);
             typeof(GameManager).GetMethod("OnDisable", flags).Invoke(game, null);
@@ -1919,6 +1921,264 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(junior.currentLevel.Value, Is.EqualTo(2));
             settings.gameSettings.Leveling = LevelingMethod.Manual;
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator WaveRewardsUiShowsCountdownAndRightClickCancelsIt()
+        {
+            string key = "tests.wave-ui." + Guid.NewGuid();
+            try
+            {
+                StartRewardCampaign(key, 1f, boss: false);
+                game.AdvanceWaveCountdown(5f);
+                DefeatWaveEnemy();
+                var host = Root("Reward test UI", false);
+                var document = host.AddComponent<UIDocument>();
+                document.panelSettings = RuntimeAssets.Catalog.panelSettings;
+                host.SetActive(true);
+                VisualElement root = document.rootVisualElement;
+                var view = new WaveRewardView(root);
+                var campaign = game.Campaign;
+                view.Refresh(campaign);
+                yield return null;
+
+                Assert.That(root.Q<Label>("claimLabel").text, Is.EqualTo("Claim (10s)"));
+                Assert.That(root.Q("claimProgress").style.width.value.value, Is.EqualTo(100f));
+                VisualElement row = root.Q<ScrollView>("waveRewardItems").contentContainer[0];
+                using (var move = PointerMoveEvent.GetPooled(new Event { type = EventType.MouseMove }))
+                {
+                    move.target = row;
+                    row.SendEvent(move);
+                }
+                game.AdvanceWaveCountdown(2f);
+                view.Refresh(campaign);
+                Assert.That(root.Q<Label>("claimLabel").text, Is.EqualTo("Claim (8s)"));
+                Assert.That(root.Q("claimProgress").style.width.value.value, Is.EqualTo(80f));
+
+                using (var inspect = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 1 }))
+                {
+                    inspect.target = row;
+                    row.SendEvent(inspect);
+                }
+                var inspector = root.Q<ItemInspectorView>("itemInspector");
+                Assert.That(inspector.ItemId, Is.EqualTo(campaign.WaveItems.Single().instanceId));
+                Assert.That(inspector.Query<Button>().ToList().Select(button => button.text), Is.EqualTo(new[] { "Close" }));
+                game.AdvanceWaveCountdown(20f);
+                view.Refresh(campaign);
+                Assert.That(root.Q<Label>("claimLabel").text, Is.EqualTo("Claim"));
+                Assert.That(root.Q("claimProgress").style.width.value.value, Is.Zero);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
+        [TestCase("claim")]
+        [TestCase("sell-last")]
+        [TestCase("sell-all")]
+        [TestCase("timeout")]
+        [TestCase("quit")]
+        public void WaveRewardsResolveExactlyOnce(string action)
+        {
+            string key = "tests.wave-rewards." + Guid.NewGuid();
+            try
+            {
+                StartRewardCampaign(key, 1f, boss: false, enemyCount: 2);
+                game.AdvanceWaveCountdown(5f);
+                Enemy[] roster = enemies.m_Enemies.ToArray();
+                foreach (Enemy enemy in roster)
+                {
+                    FinishIntro(enemy);
+                    enemy.TakeDamage(new DamageInfo(null, enemy, 10000f, 0f, 1f, DamageType.Physical, false));
+                }
+                Assert.That(game.Inventory.Snapshot().Items, Is.Empty);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Fight));
+                FinishDeathPresentation(roster.Last());
+                CampaignGameMode campaign = game.Campaign;
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+                Assert.That(campaign.WaveItems, Has.Count.EqualTo(2));
+                Assert.That(campaign.RewardTimeRemaining, Is.EqualTo(10f));
+                string first = campaign.WaveItems[0].instanceId;
+                string second = campaign.WaveItems[1].instanceId;
+                game.SkipReward();
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+
+                if (action == "timeout")
+                {
+                    game.AdvanceWaveCountdown(9f);
+                    Assert.That(campaign.RewardTimeRemaining, Is.EqualTo(1f));
+                    game.AdvanceWaveCountdown(1f);
+                }
+                else if (action == "sell-all")
+                    campaign.SellWaveRewards();
+                else
+                {
+                    campaign.CancelRewardTimer(campaign.RewardWindowId);
+                    game.AdvanceWaveCountdown(20f);
+                    Assert.That(campaign.WaveItems, Has.Count.EqualTo(2));
+                    campaign.SellWaveRewards(first);
+                    campaign.SellWaveRewards(first);
+                    Assert.That(campaign.WaveItems.Single().instanceId, Is.EqualTo(second));
+                    if (action == "quit")
+                    {
+                        typeof(GameManager).GetMethod("OnApplicationQuit", BindingFlags.Instance | BindingFlags.NonPublic)
+                            .Invoke(game, null);
+                        new CampaignCheckpoint(key).TryRead(out CampaignRunSave saved, out var balance, out _);
+                        Assert.That(saved.waveRewards.pending, Is.Empty);
+                        Assert.That(saved.inventory.items.Single().item.instanceId, Is.EqualTo(second));
+                        Assert.That(balance, Is.EqualTo(new BigInteger(10)));
+                    }
+                    else if (action == "sell-last")
+                        campaign.SellWaveRewards(second);
+                    else
+                        campaign.ClaimWaveRewards();
+                }
+
+                campaign.ClaimWaveRewards();
+                campaign.SellWaveRewards();
+                Assert.That(campaign.WaveItems, Is.Empty);
+                int expectedOwned = action == "timeout" ? 2 : action is "claim" or "quit" ? 1 : 0;
+                Assert.That(game.Inventory.Snapshot().Items, Has.Count.EqualTo(expectedOwned));
+                Assert.That(economy.Essence.Value, Is.EqualTo(new BigInteger((2 - expectedOwned) * 10)));
+                if (action != "quit")
+                    Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
+        [Test]
+        public void WaveRewardsKeepTheLastDamagingHeroAcrossPlayerClicks()
+        {
+            string key = "tests.wave-credit." + Guid.NewGuid();
+            try
+            {
+                Hero hero = StartRewardCampaign(key, 0f, boss: false);
+                game.AdvanceWaveCountdown(5f);
+                Enemy enemy = enemies.m_Enemies.Single();
+                FinishIntro(enemy);
+                Assert.That(enemy.DropCredit, Is.Null);
+                using var bonus = hero.ApplyModifier(new CombatModifier("fixture-discovery", CombatStat.Discovery,
+                    ModifierOperation.Add, 100f, "fixture", ModifierStackingPolicy.Stack));
+                enemy.TakeDamage(new DamageInfo(hero, enemy, 1f, 0f, 1f, DamageType.Physical, false));
+                Assert.That(enemy.DropCredit.Value.Discovery, Is.EqualTo(hero.CombatantState.GetStat(CombatStat.Discovery)));
+                enemy.TakeDamage(new DamageInfo(null, enemy, 1f, 0f, 1f, DamageType.Physical, false));
+                Assert.That(enemy.DropCredit.Value.Luck, Is.EqualTo(hero.CombatantState.GetStat(CombatStat.Luck)));
+                bonus.Dispose();
+                Assert.That(enemy.DropCredit.Value.Discovery, Is.EqualTo(hero.CombatantState.GetStat(CombatStat.Discovery)));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void WaveRewardsRetainEarnedUniquesAcrossDefeatOrAbortAndReload(bool mutualWipe)
+        {
+            string key = "tests.wave-unique." + Guid.NewGuid();
+            try
+            {
+                Hero hero = StartRewardCampaign(key, 0f, boss: mutualWipe);
+                Assert.That(game.TryQueueUniqueReward("fixture:cycle0", "reward-fixture", 17), Is.True);
+                Assert.That(game.TryQueueUniqueReward("fixture:cycle0", "reward-fixture", 17), Is.False);
+                game.AdvanceWaveCountdown(5f);
+                Enemy corpse = DefeatWaveEnemy(finishPresentation: false);
+                if (mutualWipe)
+                {
+                    for (int hit = 0; hit < 2 && hero.IsAlive; hit++)
+                        hero.TakeDamage(new DamageInfo(hero, hero, 10000f, 0f, 1f, DamageType.Physical, false));
+                    Assert.That(hero.IsAlive, Is.False);
+                }
+                else
+                    game.ResetGame();
+                FinishDeathPresentation(corpse);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Menu));
+                Assert.That(new CampaignCheckpoint(key).TryRead(out var beforeVictory, out _, out _), Is.True);
+                Assert.That(beforeVictory.waveRewards.pending, Is.Empty);
+                Assert.That(beforeVictory.waveRewards.earned, Has.Length.EqualTo(1));
+                Assert.That(game.TryLoadGame(), Is.True);
+                Assert.That(game.Inventory.Snapshot().Items, Is.Empty);
+                game.AdvanceWaveCountdown(5f);
+                DefeatWaveEnemy();
+                Assert.That(game.Campaign.WaveItems, Has.Count.EqualTo(mutualWipe ? 2 : 1));
+                Assert.That(game.Campaign.WaveItems.All(item => item.rarity == ItemRarity.Unique), Is.True);
+                Assert.That(game.Campaign.WaveItems.Last().level, Is.EqualTo(17));
+                Assert.That(game.TryQueueUniqueReward("fixture:cycle0", "reward-fixture", 17), Is.False);
+                Assert.That(game.TryQueueUniqueReward("fixture:cycle1", "reward-fixture", 18), Is.True);
+
+                // Restart without the quit hook to exercise interruption at the victory checkpoint.
+                var disable = typeof(GameManager).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic);
+                var enable = typeof(GameManager).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic);
+                string[] rewardIds = game.Campaign.WaveItems.Select(item => item.instanceId).ToArray();
+                disable.Invoke(game, null);
+                enable.Invoke(game, null);
+                Assert.That(game.TryLoadGame(), Is.True);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+                Assert.That(game.Campaign.WaveItems.Select(item => item.instanceId), Is.EqualTo(rewardIds));
+                game.Campaign.ClaimWaveRewards();
+                Assert.That(game.Inventory.Snapshot().Items, Has.Count.EqualTo(rewardIds.Length));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
+        Hero StartRewardCampaign(string key, float discovery, bool boss, int enemyCount = 1)
+        {
+            Enemy prefab = EnemyTemplate("Reward fixture enemy", 1);
+            var wave = new EnemyWave
+            {
+                IsBossWave = boss,
+                BossUniqueTemplateId = boss ? "reward-fixture" : null,
+                m_Enemies = Enumerable.Repeat(prefab.gameObject, enemyCount).ToList()
+            };
+            var level = Asset<LevelSO>();
+            level.LevelId = "reward-test";
+            level.preBossWaveCount = boss ? 0 : 2;
+            level.Waves = boss ? new List<EnemyWave>() : new List<EnemyWave> { wave };
+            level.bossWave = boss ? wave : null;
+            var zone = Asset<ZoneSO>();
+            zone.levels = new List<LevelSO> { level };
+            Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+            game.RequestGameStateChange(GameState.Menu);
+            Assert.That(game.ReplaceMode(() => new CampaignGameMode(levels, heroes, enemies, economy,
+                new ProgressionPresentationDelays(), new CampaignCheckpoint(key), itemDrops: RewardFixtureDrops(discovery))),
+                Is.True);
+
+            var heroPrefab = Template<Hero>("Reward fixture hero");
+            var heroData = Asset<HeroData>();
+            heroData.HeroClass = HeroClass.Knight;
+            heroData.heroAttributes = new Attributes();
+            heroData.baseStats = Stats();
+            heroData.abilities = new List<Ability> { Asset<Ability>() };
+            SetField(heroPrefab, "m_heroData", heroData);
+            heroes.RecruitCatalog = Asset<RecruitList>();
+            heroes.RecruitCatalog.AddHeroPrefab(heroPrefab.gameObject);
+            heroes.RecruitHeroAtLevel(heroPrefab.gameObject, 1);
+            Hero hero = heroes.GetHeroParty().Single();
+            FinishIntro(hero);
+            return hero;
+        }
+
+        static CombatItemDrops RewardFixtureDrops(float discovery)
+        {
+            var empty = new ItemEffectPool(0, null);
+            var tiers = new[]
+            {
+                new ItemTierDefinition(ItemRarity.Common, empty, empty, 1f),
+                new ItemTierDefinition(ItemRarity.Unique, empty, empty, 2f)
+            };
+            var template = new ItemTemplate(new[] { "fixture-icon" }, 10, 1f, tiers);
+            var item = new ItemBaseDefinition("reward-fixture", "Reward fixture", null, template);
+            return new CombatItemDrops(new ItemCatalog(new[] { item }, null, null),
+                new ItemDropSettings { uncreditedDiscovery = discovery }, new SeededRandomSource(2));
         }
 
         private void AdvanceFixtureProgression()

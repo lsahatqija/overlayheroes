@@ -1,0 +1,90 @@
+﻿.reward-panel {
+    width: 440px;
+    max-width: 94%;
+    max-height: 90%;
+    padding: 14px;
+    color: #efe7d5;
+    background-color: #201a19;
+    border-color: #91754e;
+    border-width: 2px;
+    border-radius: 7px;
+}
+.reward-title {
+    font-size: 19px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+.reward-list {
+    min-height: 44px;
+    max-height: 210px;
+    flex-shrink: 1;
+}
+.reward-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 42px;
+    margin-bottom: 3px;
+    padding-left: 4px;
+    padding-right: 4px;
+    background-color: #302625;
+}
+.reward-item-slot {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    margin-right: 6px;
+}
+.reward-item-icon {
+    width: 27px;
+    height: 27px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.reward-item-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+}
+.reward-save-error {
+    color: #ffae9f;
+    white-space: normal;
+    margin-top: 4px;
+}
+.reward-footer {
+    flex-direction: row;
+    margin-top: 8px;
+}
+.reward-panel Button {
+    color: #fff1d2;
+    background-color: #45362a;
+    border-color: #846545;
+    min-height: 28px;
+}
+.reward-panel Button:hover {
+    background-color: #5a4736;
+}
+#claimRewards {
+    flex-grow: 1;
+    overflow: hidden;
+}
+.reward-progress {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: #426947;
+}
+#claimLabel {
+    -unity-text-align: middle-center;
+}
+.item-inspector {
+    padding: 6px;
+    margin-top: 6px;
+    background-color: #171416;
+    flex-shrink: 1;
+}
+.item-inspector-properties {
+    max-height: 104px;
+    flex-shrink: 1;
+}

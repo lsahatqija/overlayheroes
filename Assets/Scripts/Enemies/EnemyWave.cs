@@ -11,6 +11,8 @@ public class EnemyWave
 {
     public bool IsBossWave;
     public WaveRewardQuality RewardQuality;
+    [Tooltip("Optional item template ID for the guaranteed boss wave Unique reward.")]
+    public string BossUniqueTemplateId;
     public List<GameObject> m_Enemies;
     internal string AuthoredLabel { get; set; }
 }

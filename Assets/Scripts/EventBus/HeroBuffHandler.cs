@@ -41,7 +41,7 @@ public class HeroBuffHandler : MonoBehaviour
         while (remaining > 0f)
         {
             yield return null;
-            if (!buff.Target.IsDialogueActive)
+            if (!buff.Target.IsGameplayPaused)
                 remaining -= Time.deltaTime;
         }
 

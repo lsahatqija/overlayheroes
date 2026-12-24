@@ -4,6 +4,14 @@
 
 Capture defeated enemy identity, effective level, and credited hero's effective Discovery and Luck at the existing death boundary. Buffer combat rolls by encounter. Queue non-combat Unique rewards at the campaign level until the next wave victory.
 
+## Drop policy and save behavior
+
+Each defeated enemy gets one ordinary drop roll with the same base weighting. The defeated enemy supplies the effective item level. Use the directly credited hero's effective Discovery and Luck when available. Otherwise use the last hero who dealt damage to that enemy. Player click damage leaves that credit intact. If the previous hero is no longer active, use their last recorded effective stats.
+
+The runtime content catalog exposes drop and rarity tuning. Uncredited kills use 0.1% Discovery and zero Luck by default. Set a boss wave's **Boss Unique Template Id** to a template that supports Unique generation. The boss reward uses the highest effective enemy level in that wave. Non-combat event producers call `GameManager.TryQueueUniqueReward` with a stable ID for the occurrence, the template ID, and the reward level. Include the NG cycle in repeatable event IDs when it distinguishes occurrences.
+
+The victory checkpoint includes unresolved combat rewards and any queued non-combat rewards moved into the reward window. Reloading an interrupted victory reopens that window with its remaining items and a fresh countdown. A claim or sale saves the pending list and its inventory or Essence changes together. The Salvage template and its designation in Undead Crypts level 3 are test fixtures.
+
 ## Acceptance criteria
 
 - Each eligible defeat rolls under the agreed drop policy, including the final enemy. Discovery controls drop chance and Luck controls rarity. Read both values at the agreed point in kill processing, including equipment and tarot contributions.
@@ -21,5 +29,12 @@ Capture defeated enemy identity, effective level, and credited hero's effective 
 - EditMode tests for input capture, no-drop outcomes, independent Discovery and Luck roll behavior, ordinary rarity caps, guaranteed Unique event awards, and idempotent encounter commit.
 - PlayMode checks for final kill, boss, zero-drop and multi-drop waves, manual claim, auto-claim while paused, cancellation on deliberate window input, pointer movement leaving auto-claim active, quit after timer cancellation or partial sale, no-loot transition to rest and dialogue, countdown and fill, read-only inspection of unclaimed loot and its effect on the countdown, Skip being unavailable, single sales, selling the last item, Sell All, and selling then claiming the remaining items.
 - Verify defeat or abort discards combat loot, a mutual wipe also withholds the boss Unique, and queued non-combat Uniques survive those outcomes and reload. Verify a later victory shows the queued items even when the wave rolled no combat loot.
+
+## Verification status
+
+- Nine focused EditMode tests passed for generation, combat drop tuning, and fixture assets. Ten reward and rest PlayMode checks passed for final-kill delivery, boss and non-combat Uniques, duplicate actions, countdown and inspection, sales, quit, defeat or abort, and checkpoint recovery.
+- The non-combat Unique queue and occurrence keys are covered through a fixture caller. Connecting production events such as achievements belongs to the content branch.
+- Remaining direct coverage includes combat drops already buffered before an abort, the combined effect of equipment and tarot on a reward roll, and a real-time countdown and quit/reload pass in a standalone build. The PlayMode countdown tests advance the game clock explicitly, and the quit test invokes the quit handler.
+- The broader Unity runs reported 13 ability-migration failures and 5 recruitment-related failures.
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.

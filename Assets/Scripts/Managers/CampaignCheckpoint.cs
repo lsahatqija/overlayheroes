@@ -15,6 +15,7 @@ namespace OverlayHeroes.Runtime
         public CampaignSaveDto progression;
         public HeroSave[] heroes;
         public InventorySave inventory;
+        public WaveRewardSave waveRewards;
         public string essence;
         public string essenceEarned;
     }
