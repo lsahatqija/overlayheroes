@@ -62,20 +62,24 @@ namespace OverlayHeroes.Runtime
         readonly HashSet<string> soldIds = new HashSet<string>(StringComparer.Ordinal);
         readonly Dictionary<string, PendingChange> pending = new Dictionary<string, PendingChange>(StringComparer.Ordinal);
         readonly HashSet<EffectLease> activeEffects = new HashSet<EffectLease>();
+        readonly Dictionary<(string itemId, string effectId), ActiveEffectState> effectStates =
+            new Dictionary<(string itemId, string effectId), ActiveEffectState>();
         readonly Func<HeroClass, bool> isHeroPresent;
         readonly Func<bool> isCampaignRunning;
         readonly Action<BigInteger> creditEssence;
+        readonly Func<InventorySave, BigInteger, bool> saveChange;
         readonly Signal<long> changed = new Signal<long>();
         long revision;
         internal long Revision => revision;
         internal int Count => items.Count;
 
         internal CampaignInventory(Func<HeroClass, bool> isHeroPresent, Action<BigInteger> creditEssence,
-            Func<bool> isCampaignRunning)
+            Func<bool> isCampaignRunning, Func<InventorySave, BigInteger, bool> saveChange = null)
         {
             this.isHeroPresent = isHeroPresent;
             this.creditEssence = creditEssence;
             this.isCampaignRunning = isCampaignRunning;
+            this.saveChange = saveChange;
         }
 
         public InventorySnapshot Snapshot() => new InventorySnapshot(revision, acquisitionOrder.Select(Copy).ToArray(),
@@ -87,14 +91,27 @@ namespace OverlayHeroes.Runtime
         internal bool IsSlotAvailable(HeroClass hero, int slot) => GetEquippedItem(hero, slot) == null &&
             !pending.Values.Any(change => change.Hero == hero && change.Slot == slot);
 
+        internal ActiveEffectState GetEffectState(string itemId, EffectDefinition effect)
+        {
+            var key = (itemId, effect.Id);
+            if (!effectStates.TryGetValue(key, out ActiveEffectState state))
+            {
+                state = new ActiveEffectState(effect);
+                effectStates.Add(key, state);
+            }
+            return state;
+        }
+
         internal void RosterChanged() => PublishChange();
 
         public IDisposable Subscribe(Action<long> listener) => changed.Subscribe(listener);
 
         public bool Grant(RolledItem item)
         {
-            if (!isCampaignRunning() || !AddItem(item))
+            if (!isCampaignRunning() || Count >= Capacity || !CanAdd(item) ||
+                !SaveChange(added: new[] { item }))
                 return false;
+            AddItem(item);
             PublishChange();
             return true;
         }
@@ -142,7 +159,7 @@ namespace OverlayHeroes.Runtime
                 PublishChange(credit);
         }
 
-        bool CanAdd(RolledItem item) => IsValid(item) &&
+        internal bool CanAdd(RolledItem item) => IsValid(item) &&
             !items.ContainsKey(item.instanceId) && !soldIds.Contains(item.instanceId);
 
         bool AddItem(RolledItem item)
@@ -202,9 +219,12 @@ namespace OverlayHeroes.Runtime
             if (eligible.Length == 0)
                 return 0;
 
-            BigInteger total = BigInteger.Zero;
+            BigInteger total = SaleValue(eligible);
+            if (!SaveChange(removed: eligible, credit: total))
+                return 0;
+
             foreach (OwnedItem item in eligible)
-                total += RemoveSold(item);
+                RemoveSold(item);
 
             PublishChange(total);
             return eligible.Length;
@@ -219,6 +239,8 @@ namespace OverlayHeroes.Runtime
                 item.favorite == favorite)
                 return false;
 
+            if (!SaveChange(update: save => FindSavedItem(save, item).favorite = favorite))
+                return false;
             item.favorite = favorite;
             PublishChange();
             return true;
@@ -276,6 +298,7 @@ namespace OverlayHeroes.Runtime
             soldIds.Clear();
             pending.Clear();
             activeEffects.Clear();
+            effectStates.Clear();
 
             if (save?.soldIds != null)
                 soldIds.UnionWith(save.soldIds.Where(id => !string.IsNullOrWhiteSpace(id)));
@@ -322,8 +345,7 @@ namespace OverlayHeroes.Runtime
                 return InventoryCommandResult.Deferred;
             }
 
-            Commit(change);
-            return InventoryCommandResult.Applied;
+            return Commit(change) ? InventoryCommandResult.Applied : InventoryCommandResult.Rejected;
         }
 
         void CompleteEffect(EffectLease lease)
@@ -337,28 +359,58 @@ namespace OverlayHeroes.Runtime
                 return;
 
             pending.Remove(ready.Key);
-            Commit(ready.Value);
+            if (!Commit(ready.Value))
+                PublishChange();
         }
 
-        void Commit(PendingChange change)
+        bool Commit(PendingChange change)
         {
             if (change.Sell)
             {
+                BigInteger credit = change.Source.item.essenceSaleValue;
+                if (!SaveChange(removed: new[] { change.Source }, credit: credit))
+                    return false;
                 PublishChange(RemoveSold(change.Source));
-                return;
+                return true;
             }
 
+            if (!SaveChange(update: save =>
+            {
+                if (change.Displaced != null)
+                    Move(FindSavedItem(save, change.Displaced), HeroClass.None, 0);
+                Move(FindSavedItem(save, change.Source), change.Hero, change.Slot);
+            }))
+                return false;
             if (change.Displaced != null)
                 Move(change.Displaced, HeroClass.None, 0);
             Move(change.Source, change.Hero, change.Slot);
             PublishChange();
+            return true;
         }
+
+        bool SaveChange(RolledItem[] added = null, OwnedItem[] removed = null,
+            BigInteger credit = default, Action<InventorySave> update = null)
+        {
+            if (saveChange == null)
+                return true;
+            InventorySave save = Capture(added, removed);
+            update?.Invoke(save);
+            return saveChange(save, credit);
+        }
+
+        static OwnedItem FindSavedItem(InventorySave save, OwnedItem item) =>
+            Array.Find(save.items, entry => entry.item.instanceId == item.item.instanceId);
+
+        static BigInteger SaleValue(IEnumerable<OwnedItem> owned) =>
+            owned.Aggregate(BigInteger.Zero, (total, item) => total + item.item.essenceSaleValue);
 
         BigInteger RemoveSold(OwnedItem item)
         {
             items.Remove(item.item.instanceId);
             acquisitionOrder.Remove(item);
             soldIds.Add(item.item.instanceId);
+            foreach (var key in effectStates.Keys.Where(key => key.itemId == item.item.instanceId).ToArray())
+                effectStates.Remove(key);
             return item.item.essenceSaleValue;
         }
 

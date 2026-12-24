@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Loadouts;
+using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
@@ -55,7 +56,7 @@ namespace OverlayHeroes.Runtime
                         {
                             var equipped = new EquippedItem(item);
                             slots[slot] = equipped;
-                            equipped.Install(wearer.CombatantState.Modifiers);
+                            equipped.Install(wearer.CombatantState.Modifiers, inventory);
                         }
                     }
                 }
@@ -111,7 +112,7 @@ namespace OverlayHeroes.Runtime
 
             internal EquippedItem(RolledItem item) => Item = item;
 
-            internal void Install(ModifierSet target)
+            internal void Install(ModifierSet target, CampaignInventory inventory)
             {
                 if (Item.effects == null)
                     return;
@@ -119,19 +120,28 @@ namespace OverlayHeroes.Runtime
                 {
                     if (effect == null || effect.modifiers == null)
                         continue;
-                    var modifiers = effect.modifiers.Where(modifier => modifier != null)
+                    var modifiers = effect.modifiers.Where(modifier => modifier != null &&
+                        Enum.IsDefined(typeof(CombatStat), modifier.stat) &&
+                        Enum.IsDefined(typeof(ModifierOperation), modifier.operation) &&
+                        Enum.IsDefined(typeof(ModifierStackingPolicy), modifier.stackingPolicy) &&
+                        !float.IsNaN(modifier.value) && !float.IsInfinity(modifier.value))
                         .Select(modifier => modifier.CreateModifier(Item.instanceId)).ToArray();
+                    if (modifiers.Length == 0)
+                        continue;
                     if (effect.activation == EffectActivation.Passive)
                     {
                         foreach (CombatModifier modifier in modifiers)
                             passives.Add(target.Apply(modifier));
                     }
-                    else if (!string.IsNullOrWhiteSpace(effect.effectId) && !ActiveEffects.ContainsKey(effect.effectId))
+                    else if (effect.activation is EffectActivation.Active or EffectActivation.Triggered &&
+                        !string.IsNullOrWhiteSpace(effect.effectId) && !ActiveEffects.ContainsKey(effect.effectId) &&
+                        effect.cooldownSeconds >= 0 && !float.IsInfinity(effect.cooldownSeconds) && effect.charges >= 0)
                     {
                         var definition = new EffectDefinition(effect.effectId,
                             string.IsNullOrWhiteSpace(effect.nameKey) ? effect.effectId : effect.nameKey,
                             effect.activation, modifiers, effect.cooldownSeconds, effect.charges);
-                        ActiveEffects.Add(effect.effectId, new TimedEffect(definition));
+                        ActiveEffects.Add(effect.effectId,
+                            new TimedEffect(inventory.GetEffectState(Item.instanceId, definition)));
                     }
                 }
             }
@@ -150,11 +160,11 @@ namespace OverlayHeroes.Runtime
             readonly ActiveEffectState state;
             Activation active;
 
-            internal TimedEffect(EffectDefinition definition) => state = new ActiveEffectState(definition);
+            internal TimedEffect(ActiveEffectState state) => this.state = state;
 
             internal IDisposable TryStart(double now, float duration, ModifierSet target, IDisposable lease)
             {
-                if (active != null || !state.TryActivate(now, target))
+                if (active != null || !state.TryActivate(Time.timeAsDouble, target))
                 {
                     lease.Dispose();
                     return null;

@@ -62,14 +62,24 @@ namespace OverlayHeroes.Runtime
 
         internal bool Save(CampaignRunSave save)
         {
+            string previous = PlayerPrefs.HasKey(preferenceKey) ? PlayerPrefs.GetString(preferenceKey) : null;
+            bool staged = false;
             try
             {
                 PlayerPrefs.SetString(preferenceKey, JsonUtility.ToJson(save));
+                staged = true;
                 PlayerPrefs.Save();
                 return true;
             }
             catch (PlayerPrefsException exception)
             {
+                if (staged)
+                {
+                    if (previous == null)
+                        PlayerPrefs.DeleteKey(preferenceKey);
+                    else
+                        PlayerPrefs.SetString(preferenceKey, previous);
+                }
                 Debug.LogWarning($"Campaign checkpoint could not be saved. {exception.Message}");
                 return false;
             }

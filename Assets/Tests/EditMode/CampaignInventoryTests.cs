@@ -5,6 +5,7 @@ using System.Numerics;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Loadouts;
+using OverlayHeroes.Progression;
 using OverlayHeroes.Runtime;
 using UnityEngine;
 
@@ -191,6 +192,95 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(Find("worn").favorite, Is.True);
             inventory.Restore(null);
             Assert.That(inventory.Snapshot().Items, Is.Empty);
+        }
+
+        [Test]
+        public void CheckpointReadsOlderSavesAndDeletesQueuedRewardsWithTheCampaign()
+        {
+            string key = "tests.inventory-checkpoint." + Guid.NewGuid();
+            try
+            {
+                var checkpoint = new CampaignCheckpoint(key);
+                var old = new CampaignRunSave
+                {
+                    version = CampaignRunSave.CurrentVersion,
+                    progression = new CampaignSaveDto(),
+                    heroes = new[] { new HeroSave { heroClass = HeroClass.Knight, attributes = new Attributes(), level = 1 } },
+                    essence = "0",
+                    essenceEarned = "0"
+                };
+                Assert.That(checkpoint.Save(old), Is.True);
+                Assert.That(checkpoint.TryRead(out var saved, out _, out _), Is.True);
+                inventory.Restore(saved.inventory);
+                Assert.That(inventory.Snapshot().Items, Is.Empty);
+                Assert.That(saved.waveRewards?.earned, Is.Null.Or.Empty);
+
+                var unique = Item("earned");
+                unique.rarity = ItemRarity.Unique;
+                saved.waveRewards = new WaveRewardSave
+                {
+                    earned = new[] { unique },
+                    uniqueOccurrences = new[] { "fixture:cycle0" }
+                };
+                Assert.That(checkpoint.Save(saved), Is.True);
+                Assert.That(checkpoint.TryRead(out var restored, out _, out _), Is.True);
+                Assert.That(restored.waveRewards.earned.Single().instanceId, Is.EqualTo("earned"));
+                Assert.That(restored.waveRewards.uniqueOccurrences, Does.Contain("fixture:cycle0"));
+
+                PlayerPrefs.DeleteKey(key);
+                Assert.That(checkpoint.TryRead(out _, out _, out _), Is.False);
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void FavoriteWithMissingContentSurvivesRepeatedLoadsAndBulkSelling()
+        {
+            var item = Item("favorite");
+            item.itemTypeId = "removed-template";
+            item.iconId = "removed-icon";
+            item.effects.Add(new RolledItemEffect { effectId = "removed-affix", cooldownSeconds = 6 });
+            Assert.That(inventory.Grant(item), Is.True);
+            Grant("ordinary");
+            Assert.That(inventory.SetFavorite(Revision, "favorite", true), Is.True);
+            var saved = JsonUtility.FromJson<InventorySave>(JsonUtility.ToJson(inventory.Capture()));
+
+            inventory.Restore(saved);
+            inventory.Restore(saved);
+            Assert.That(inventory.SellAll(Revision), Is.EqualTo(1));
+            Assert.That(essence, Is.EqualTo(new BigInteger(10)));
+            OwnedItem favorite = inventory.Snapshot().Items.Single();
+            Assert.That(favorite.favorite, Is.True);
+            Assert.That(favorite.item.itemTypeId, Is.EqualTo("removed-template"));
+            Assert.That(favorite.item.iconId, Is.EqualTo("removed-icon"));
+            Assert.That(favorite.item.effects.Single().cooldownSeconds, Is.EqualTo(6));
+            Assert.That(favorite.item.essenceSaleValue, Is.EqualTo(10));
+        }
+
+        [Test]
+        public void FailedInventoryCheckpointLeavesOwnershipAndEssenceUntouched()
+        {
+            bool writable = true;
+            inventory = new CampaignInventory(party.Contains, amount => essence += amount, () => running,
+                (_, _) => writable);
+            Grant("owned");
+            long revision = Revision;
+            writable = false;
+            Assert.That(inventory.SetFavorite(revision, "owned", true), Is.False);
+            Assert.That(inventory.Equip(revision, "owned", HeroClass.Knight, 0), Is.EqualTo(InventoryCommandResult.Rejected));
+            Assert.That(inventory.Sell(revision, "owned"), Is.EqualTo(InventoryCommandResult.Rejected));
+            Assert.That(inventory.SellAll(revision), Is.Zero);
+            Assert.That(Find("owned").favorite, Is.False);
+            Assert.That(Find("owned").hero, Is.EqualTo(HeroClass.None));
+            Assert.That(essence, Is.EqualTo(BigInteger.Zero));
+            Assert.That(Revision, Is.EqualTo(revision));
+            writable = true;
+            Assert.That(inventory.Sell(revision, "owned"), Is.EqualTo(InventoryCommandResult.Applied));
+            Assert.That(essence, Is.EqualTo(new BigInteger(10)));
         }
 
         [Test]

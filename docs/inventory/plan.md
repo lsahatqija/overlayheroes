@@ -19,7 +19,8 @@ This branch delivers the inventory framework, including configurable generation,
 
 ## Implementation status
 
-- **04 Combat drops and wave rewards** — Implemented and exercised with fixtures. The combat drop and claim/sell flow, read-only inspection, and checkpoint recovery passed focused Unity tests. Production non-combat reward events belong to the content branch. Verification gaps are tracked in [step 04](04-wave-rewards.md#verification-status), and the wider save and gameplay pass belongs to [step 06](06-persistence-and-verification.md).
+- **04 Combat drops and wave rewards** — Implemented and exercised with fixtures. The combat drop and claim/sell flow, read-only inspection, and checkpoint recovery passed focused Unity tests. Production non-combat reward events belong to the content branch. Verification gaps are tracked in [step 04](04-wave-rewards.md#verification-status).
+- **06 Persistence and end-to-end verification** — Inventory commands, equipment assignments, Essence, and queued rewards persist through the campaign checkpoint. Unity tests cover campaign reload, reward resolution, roster changes, and the next wave. See [step 06](06-persistence-and-verification.md) for the save behavior.
 
 ## Existing integration points
 

@@ -486,8 +486,9 @@ namespace OverlayHeroes.Phase0.Tests
                     }
 
                     cleared++;
-                    Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
-                    game.AdvanceWaveCountdown(5f);
+                    if (game.CurrentGameState == GameState.Reward)
+                        game.Campaign.SellWaveRewards();
+                    Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Resting));
                     yield return null;
                 }
 

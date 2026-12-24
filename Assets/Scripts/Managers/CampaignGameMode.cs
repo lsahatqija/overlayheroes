@@ -40,6 +40,7 @@ internal sealed class CampaignGameMode : IGameMode
     bool loadingSave;
     string dialogueRunId;
     CampaignSaveDto savedProgression;
+    HeroSave[] lastSavedParty;
     IGameModeHost host;
     bool running;
     internal CampaignInventory Inventory { get; }
@@ -62,7 +63,8 @@ internal sealed class CampaignGameMode : IGameMode
             heroClass => m_HeroManager?.GetHeroParty()?.Any(hero =>
                 hero != null && hero.IsAlive && hero.GetHeroData()?.HeroClass == heroClass) == true,
             amount => this.economy.CreditEssence(amount),
-            () => running);
+            () => running,
+            (inventory, credit) => SaveParty(sale: credit, inventoryOverride: inventory));
     }
 
     public void Start(IGameModeHost host)
@@ -418,8 +420,7 @@ internal sealed class CampaignGameMode : IGameMode
         {
             if (source == null) return;
             foreach (RolledItem item in source)
-                if (item != null && !string.IsNullOrEmpty(item.instanceId) &&
-                    item.essenceSaleValue >= 0 && seen.Add(item.instanceId))
+                if (Inventory.CanAdd(item) && seen.Add(item.instanceId))
                     target.Add(item);
         }
 
@@ -530,6 +531,7 @@ internal sealed class CampaignGameMode : IGameMode
                 return false;
             SetDialogueRun(string.IsNullOrEmpty(save.dialogueRunId) ? dialogueRunId : save.dialogueRunId);
             savedProgression = save.progression;
+            lastSavedParty = save.heroes;
             RestoreWaveRewards(save.waveRewards);
             BeginRun();
             return true;
@@ -569,6 +571,7 @@ internal sealed class CampaignGameMode : IGameMode
 
         Inventory.Restore(null);
         RestoreWaveRewards(null);
+        lastSavedParty = null;
         economy.RestoreEssence(0, 0);
         if (!CanStartRun)
             return;
@@ -578,6 +581,8 @@ internal sealed class CampaignGameMode : IGameMode
     }
 
     public void HeroLevelCommitted() => SaveParty();
+
+    internal void HeroDepartureCommitted() => SaveParty();
 
     void BeginRun()
     {
@@ -609,7 +614,7 @@ internal sealed class CampaignGameMode : IGameMode
     }
 
     bool SaveParty(RolledItem[] pendingOverride = null, RolledItem[] claimed = null,
-        BigInteger sale = default, OwnedItem[] autoSales = null)
+        BigInteger sale = default, OwnedItem[] autoSales = null, InventorySave inventoryOverride = null)
     {
         if (!running || savedProgression == null)
             return true;
@@ -621,20 +626,26 @@ internal sealed class CampaignGameMode : IGameMode
                 level = hero.currentLevel.Value,
                 attributes = hero.GetAttributes()
             }).ToArray();
+        // A wiped party retries from its last saved roster. Inventory and earned rewards can still change.
         if (party.Length == 0)
-            return true;
+            party = lastSavedParty;
+        if (party == null || party.Length == 0)
+            return false;
 
-        return checkpoint.Save(new CampaignRunSave
+        bool saved = checkpoint.Save(new CampaignRunSave
         {
             version = CampaignRunSave.CurrentVersion,
             dialogueRunId = dialogueRunId,
             progression = savedProgression,
             heroes = party,
-            inventory = Inventory.Capture(claimed, autoSales),
+            inventory = inventoryOverride ?? Inventory.Capture(claimed, autoSales),
             waveRewards = CaptureWaveRewards(pendingOverride),
             essence = (economy.Essence.Value + sale).ToString(CultureInfo.InvariantCulture),
             essenceEarned = (economy.EssenceEarned + sale).ToString(CultureInfo.InvariantCulture)
         });
+        if (saved)
+            lastSavedParty = party;
+        return saved;
     }
 
     public void PartyWiped()

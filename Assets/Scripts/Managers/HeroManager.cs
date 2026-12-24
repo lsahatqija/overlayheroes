@@ -184,6 +184,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
 
                 GameObject prefab = catalog.Find(candidate => candidate != null && candidate.TryGetComponent(out Hero hero) &&
                     hero.GetHeroData()?.HeroClass == member.heroClass);
+                if (prefab == null)
+                    continue;
                 if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[staged.Count].position,
                         m_GameSettings.gameSettings.CharacterSize, out Hero restored, member.level))
                     return false;
@@ -192,7 +194,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
                 restored.RestoreAttributes(member.attributes);
             }
 
-            if (!canCommit())
+            if (staged.Count == 0 || !canCommit())
                 return false;
 
             ReplaceParty(staged);
@@ -235,6 +237,8 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(party, hero)) return;
+        if (party.Count > 0)
+            m_GameManager.Campaign?.HeroDepartureCommitted();
         if (party.Count == 0)
         {
             m_GameManager.GameOver(Unit.Value);
@@ -248,6 +252,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         EncounterLog.Add(EncounterEvent.Roster, "left the party.", hero);
         GameManager.DiscardActor(hero);
         m_GameManager.Inventory?.RosterChanged();
+        m_GameManager.Campaign?.HeroDepartureCommitted();
     }
 
     public IReadOnlyList<Hero> GetHeroParty()
