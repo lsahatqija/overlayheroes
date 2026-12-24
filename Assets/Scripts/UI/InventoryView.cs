@@ -9,7 +9,7 @@ namespace OverlayHeroes.Runtime
     internal sealed class InventoryView
     {
         const int Columns = 12;
-        const int MinimumRows = 3;
+        const int MinimumRows = 4;
         readonly Func<IReadOnlyList<Hero>> getParty;
         readonly VisualElement layer;
         readonly VisualElement window;
@@ -18,7 +18,9 @@ namespace OverlayHeroes.Runtime
         readonly Label count;
         readonly Button sellAll;
         readonly DropdownField sort;
-        readonly Toggle descending;
+        readonly Button sortDirection;
+        bool descending = true;
+        float gridSlotSize = 36f;
         readonly ItemInspectorView inspector;
         readonly VisualElement confirmation;
         readonly Label confirmationText;
@@ -34,54 +36,84 @@ namespace OverlayHeroes.Runtime
         internal InventoryView(VisualElement root, Func<IReadOnlyList<Hero>> getParty)
         {
             this.getParty = getParty;
-            layer = new VisualElement { name = "inventoryLayer", pickingMode = PickingMode.Ignore };
+            layer = new VisualElement { name = "inventoryLayer", pickingMode = PickingMode.Ignore, focusable = true };
             layer.StretchToParentSize();
             layer.AddToClassList("inventory-layer");
             layer.styleSheets.Add(Resources.Load<StyleSheet>("UI Toolkit/WaveRewards"));
             layer.styleSheets.Add(Resources.Load<StyleSheet>("UI Toolkit/Inventory"));
             root.Add(layer);
 
-            window = new VisualElement { name = "inventoryWindow", focusable = true };
+            var drawer = new VisualElement { pickingMode = PickingMode.Ignore };
+            drawer.AddToClassList("inventory-drawer");
+            layer.Add(drawer);
+            heroes = new VisualElement { name = "inventoryHeroes", pickingMode = PickingMode.Ignore };
+            heroes.AddToClassList("inventory-heroes");
+            drawer.Add(heroes);
+            window = new VisualElement { name = "inventoryWindow" };
             window.AddToClassList("rpg-panel");
             window.AddToClassList("inventory-window");
-            layer.Add(window);
-            var heading = Line(window);
+            drawer.Add(window);
             var title = new Label("Inventory");
             title.AddToClassList("rpg-title");
-            title.AddToClassList("inventory-grow");
-            heading.Add(title);
-            heading.Add(new Button(Close) { text = "Close" });
-            heroes = new VisualElement { name = "inventoryHeroes" };
-            heroes.AddToClassList("inventory-heroes");
-            window.Add(heroes);
+            window.Add(title);
 
-            var controls = Line(window);
-            controls.AddToClassList("inventory-controls");
-            count = new Label { name = "inventoryCount" };
-            controls.Add(count);
-            sort = new DropdownField(new List<string> { "Rarity", "Level", "Essence Value" }, 0) { label = "Sort" };
-            sort.RegisterValueChangedCallback(_ => BuildGrid());
-            controls.Add(sort);
-            descending = new Toggle("Highest first") { value = true };
-            descending.RegisterValueChangedCallback(_ => BuildGrid());
-            controls.Add(descending);
-            var autoSell = new Toggle("Auto-Sell")
+            var body = Line(window);
+            body.AddToClassList("inventory-body");
+            var actions = new VisualElement();
+            actions.AddToClassList("inventory-sidebar");
+            actions.AddToClassList("drawer-close-actions");
+            window.Add(actions);
+            actions.Add(CreateButton("Close", Close));
+            sellAll = CreateButton("Sell All", () =>
+            {
+                long revision = snapshot.Revision;
+                Ask("Sell all unequipped items except Favorites?", () => campaign.Inventory.SellAll(revision));
+            });
+            actions.Add(sellAll);
+            var autoSellRow = Line(actions);
+            autoSellRow.Add(new Label("Auto-Sell"));
+            var autoSell = new Toggle
             {
                 value = CampaignInventory.AutoSell,
                 tooltip = "Sell the lowest-value unequipped items when claiming would exceed capacity. Favorites are protected."
             };
+            autoSell.AddToClassList("rpg-toggle");
             autoSell.RegisterValueChangedCallback(evt => CampaignInventory.AutoSell = evt.newValue);
-            controls.Add(autoSell);
-            sellAll = new Button(() =>
+            autoSellRow.Add(autoSell);
+
+            var collection = new VisualElement();
+            collection.AddToClassList("inventory-collection");
+            body.Add(collection);
+            var controls = Line(collection);
+            controls.AddToClassList("inventory-sort-controls");
+            count = new Label { name = "inventoryCount" };
+            controls.Add(count);
+            sort = new DropdownField(new List<string> { "Rarity", "Level", "Value" }, 0);
+            sort.AddToClassList("rpg-dropdown");
+            sort.RegisterValueChangedCallback(_ => BuildGrid());
+            controls.Add(sort);
+            sortDirection = CreateButton("↓", () =>
             {
-                long revision = snapshot.Revision;
-                Ask("Sell all unequipped items except Favorites?", () => campaign.Inventory.SellAll(revision));
-            }) { text = "Sell All" };
-            controls.Add(sellAll);
+                descending = !descending;
+                UpdateSortDirection();
+                BuildGrid();
+            });
+            sortDirection.AddToClassList("inventory-sort-direction");
+            UpdateSortDirection();
+            controls.Add(sortDirection);
 
             grid = new ScrollView(ScrollViewMode.VerticalAndHorizontal) { name = "inventoryGrid" };
             grid.AddToClassList("inventory-grid");
-            window.Add(grid);
+            collection.Add(grid);
+            grid.contentViewport.RegisterCallback<GeometryChangedEvent>(evt =>
+            {
+                float slotSize = Mathf.Max(36f, Mathf.Floor(evt.newRect.width / Columns));
+                if (slotSize == gridSlotSize)
+                    return;
+                gridSlotSize = slotSize;
+                foreach (VisualElement row in grid.contentContainer.Children())
+                    SizeGridRow(row);
+            });
             status = new Label { name = "inventoryStatus" };
             window.Add(status);
             inspector = new ItemInspectorView();
@@ -90,21 +122,21 @@ namespace OverlayHeroes.Runtime
             confirmation.AddToClassList("inventory-controls");
             confirmationText = new Label();
             confirmation.Add(confirmationText);
-            confirmation.Add(new Button(() =>
+            confirmation.Add(CreateButton("Confirm", () =>
             {
                 Action action = confirm;
                 CancelConfirmation();
                 action?.Invoke();
                 Refresh(campaign);
-            }) { text = "Confirm" });
-            confirmation.Add(new Button(CancelConfirmation) { text = "Cancel" });
+            }));
+            confirmation.Add(CreateButton("Cancel", CancelConfirmation));
             CancelConfirmation();
 
-            window.RegisterCallback<PointerMoveEvent>(MoveDrag);
-            window.RegisterCallback<PointerUpEvent>(FinishDrag);
-            window.RegisterCallback<PointerCancelEvent>(_ => CancelDrag());
-            window.RegisterCallback<PointerCaptureOutEvent>(_ => CancelDrag());
-            window.RegisterCallback<KeyDownEvent>(evt =>
+            layer.RegisterCallback<PointerMoveEvent>(MoveDrag);
+            layer.RegisterCallback<PointerUpEvent>(FinishDrag);
+            layer.RegisterCallback<PointerCancelEvent>(_ => CancelDrag());
+            layer.RegisterCallback<PointerCaptureOutEvent>(_ => CancelDrag());
+            layer.RegisterCallback<KeyDownEvent>(evt =>
             {
                 if (evt.keyCode != KeyCode.Escape)
                     return;
@@ -139,7 +171,7 @@ namespace OverlayHeroes.Runtime
             layer.style.display = DisplayStyle.Flex;
             layer.BringToFront();
             Refresh(current);
-            window.Focus();
+            layer.Focus();
         }
 
         void Close()
@@ -189,6 +221,7 @@ namespace OverlayHeroes.Runtime
             {
                 var data = hero.GetHeroData();
                 var section = Line(heroes);
+                section.AddToClassList("rpg-panel");
                 section.AddToClassList("inventory-hero");
                 var portrait = new VisualElement { tooltip = data.HeroName };
                 portrait.AddToClassList("inventory-portrait");
@@ -219,7 +252,7 @@ namespace OverlayHeroes.Runtime
                 _ => item => (int)item.item.rarity
             };
             IEnumerable<OwnedItem> items = snapshot.Items.Where(item => item.hero == HeroClass.None);
-            OwnedItem[] sorted = (descending.value ? items.OrderByDescending(key) : items.OrderBy(key)).ToArray();
+            OwnedItem[] sorted = (descending ? items.OrderByDescending(key) : items.OrderBy(key)).ToArray();
             int rows = Math.Max(MinimumRows, (sorted.Length + Columns - 1) / Columns);
             for (int row = 0; row < rows; row++)
             {
@@ -230,7 +263,24 @@ namespace OverlayHeroes.Runtime
                     int index = row * Columns + column;
                     line.Add(MakeSlot(index < sorted.Length ? sorted[index] : null));
                 }
+                SizeGridRow(line);
             }
+        }
+
+        void SizeGridRow(VisualElement row)
+        {
+            row.style.height = gridSlotSize;
+            foreach (VisualElement cell in row.Children())
+            {
+                cell.style.width = gridSlotSize;
+                cell.style.height = gridSlotSize;
+            }
+        }
+
+        void UpdateSortDirection()
+        {
+            sortDirection.text = descending ? "↓" : "↑";
+            sortDirection.tooltip = descending ? "Switch to ascending order" : "Switch to descending order";
         }
 
         VisualElement MakeSlot(OwnedItem item)
@@ -249,16 +299,16 @@ namespace OverlayHeroes.Runtime
                 if (evt.button == 1)
                 {
                     Inspect(item.item.instanceId);
-                    window.Focus();
+                    layer.Focus();
                     evt.StopPropagation();
                 }
                 else if (evt.button == 0 && !pending && dragItem == null)
                 {
-                    window.Focus();
+                    layer.Focus();
                     dragItem = item;
                     dragPointer = evt.pointerId;
                     dragStart = evt.position;
-                    window.CapturePointer(dragPointer);
+                    layer.CapturePointer(dragPointer);
                     layer.pickingMode = PickingMode.Position;
                     evt.StopPropagation();
                 }
@@ -298,8 +348,8 @@ namespace OverlayHeroes.Runtime
             var actions = new VisualElement();
             actions.AddToClassList("inventory-line");
             actions.AddToClassList("inventory-controls");
-            actions.Add(new Button(() => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite))
-                { text = item.favorite ? "Remove Favorite" : "Favorite" });
+            actions.Add(CreateButton(item.favorite ? "Remove Favorite" : "Favorite",
+                () => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite)));
             AddAction(actions, "Sell", !pending, () => campaign.Inventory.Sell(revision, itemId));
             if (item.hero != HeroClass.None)
                 AddAction(actions, "Unequip", !pending, () => campaign.Inventory.Unequip(revision, itemId));
@@ -321,9 +371,16 @@ namespace OverlayHeroes.Runtime
 
         static void AddAction(VisualElement parent, string label, bool enabled, Action action)
         {
-            var button = new Button(action) { text = label };
+            var button = CreateButton(label, action);
             button.SetEnabled(enabled);
             parent.Add(button);
+        }
+
+        static Button CreateButton(string label, Action action)
+        {
+            var button = new Button(action) { text = label };
+            button.AddToClassList("rpg-button");
+            return button;
         }
 
         void MoveDrag(PointerMoveEvent evt)
@@ -355,7 +412,7 @@ namespace OverlayHeroes.Runtime
             CancelDrag();
             long revision = snapshot.Revision;
             string id = source.item.instanceId;
-            while (target != null && target != window)
+            while (target != null && target != layer)
             {
                 if (target.userData is EquipmentSlot slot && source.hero == HeroClass.None)
                 {
@@ -386,8 +443,8 @@ namespace OverlayHeroes.Runtime
             preview?.RemoveFromHierarchy();
             preview = null;
             layer.pickingMode = PickingMode.Ignore;
-            if (window.HasPointerCapture(dragPointer))
-                window.ReleasePointer(dragPointer);
+            if (layer.HasPointerCapture(dragPointer))
+                layer.ReleasePointer(dragPointer);
         }
 
         void Ask(string prompt, Action action)

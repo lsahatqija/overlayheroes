@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: a7f7682c649a50348a6510043546d6b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5413179998565322683
+    second: Map_Swamp_0
+  - first:
+      213: 1778342694522516482
+    second: Map_Swamp_1
+  - first:
+      213: 3636869801819042724
+    second: Map_Swamp_2
+  - first:
+      213: -1074907370135207511
+    second: Map_Swamp_3
+  - first:
+      213: -7704219611591809366
+    second: Map_Swamp_4
+  - first:
+      213: -8023625647697715849
+    second: Map_Swamp_5
+  - first:
+      213: 3851312179782396703
+    second: Map_Swamp_6
+  - first:
+      213: 7302068382934896660
+    second: Map_Swamp_7
+  - first:
+      213: 345274296218893130
+    second: Map_Swamp_8
+  - first:
+      213: 7729027968707045674
+    second: Map_Swamp_9
+  - first:
+      213: 3805706671534595740
+    second: Map_Swamp_10
+  - first:
+      213: 3760109830335024696
+    second: Map_Swamp_11
+  - first:
+      213: 225765844871275798
+    second: Map_Swamp_12
+  - first:
+      213: 3891350494049141580
+    second: Map_Swamp_13
+  - first:
+      213: 4074600974681686349
+    second: Map_Swamp_14
+  - first:
+      213: -2763670834816433604
+    second: Map_Swamp_15
+  - first:
+      213: 5713232093723039606
+    second: Map_Swamp_16
+  - first:
+      213: -105675744855458478
+    second: Map_Swamp_17
+  - first:
+      213: -4861010551993039683
+    second: Map_Swamp_18
+  - first:
+      213: -8774922294128913285
+    second: Map_Swamp_19
+  - first:
+      213: 5422391832510355702
+    second: Map_Swamp_20
+  - first:
+      213: 2235311255728825877
+    second: Map_Swamp_21
+  - first:
+      213: 3878119304044371640
+    second: Map_Swamp_22
+  - first:
+      213: 6210298114064738729
+    second: Map_Swamp_23
+  - first:
+      213: 8832418429088308181
+    second: Map_Swamp_24
+  - first:
+      213: 2297708566005307102
+    second: Map_Swamp_25
+  - first:
+      213: -298778783846320487
+    second: Map_Swamp_26
+  - first:
+      213: 7673872573511114684
+    second: Map_Swamp_27
+  - first:
+      213: 7927665266534047087
+    second: Map_Swamp_28
+  - first:
+      213: -7268951842218853793
+    second: Map_Swamp_29
+  - first:
+      213: 271986199698378878
+    second: Map_Swamp_30
+  - first:
+      213: -7052473019009178014
+    second: Map_Swamp_31
+  - first:
+      213: -5713279914714076829
+    second: Map_Swamp_32
+  - first:
+      213: -137091877195378355
+    second: Map_Swamp_33
+  - first:
+      213: 9039839550317687751
+    second: Map_Swamp_34
+  - first:
+      213: -659670860273918417
+    second: Map_Swamp_35
+  - first:
+      213: -7120153420604391031
+    second: Map_Swamp_36
+  - first:
+      213: -6826436786911407308
+    second: Map_Swamp_37
+  - first:
+      213: 821858903417841788
+    second: Map_Swamp_38
+  - first:
+      213: -2427117725050770055
+    second: Map_Swamp_39
+  - first:
+      213: 8561399106104738984
+    second: Map_Swamp_40
+  - first:
+      213: -9001208833328339031
+    second: Map_Swamp_41
+  - first:
+      213: -8105350061991033172
+    second: Map_Swamp_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Map_Swamp_0
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 449
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540b348b87580e4b0800000000000000
+      internalID: -5413179998565322683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_1
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 476
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204fce33241fda810800000000000000
+      internalID: 1778342694522516482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 420
+        width: 51
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3f4c7d0d1c87230800000000000000
+      internalID: 3636869801819042724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_3
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 457
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a144a421792511f0800000000000000
+      internalID: -1074907370135207511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 463
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6e87bf41d151590800000000000000
+      internalID: -7704219611591809366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_5
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 418
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d93420cfa56a090800000000000000
+      internalID: -8023625647697715849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 462
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ba01bb50c927530800000000000000
+      internalID: 3851312179782396703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_7
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 439
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410127a9188265560800000000000000
+      internalID: 7302068382934896660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_8
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 459
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b3330a429aac400800000000000000
+      internalID: 345274296218893130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_9
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 430
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a29a7d5ccf5034b60800000000000000
+      internalID: 7729027968707045674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_10
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 451
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e5724ed0690d430800000000000000
+      internalID: 3805706671534595740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_11
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 418
+        width: 22
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ec29108f79e2430800000000000000
+      internalID: 3760109830335024696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_12
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 450
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615e7f9f6d4122300800000000000000
+      internalID: 225765844871275798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_13
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 438
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43075638aad00630800000000000000
+      internalID: 3891350494049141580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_14
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 449
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41cc519ff3eb8830800000000000000
+      internalID: 4074600974681686349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_15
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 431
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32c8aea40875a9d0800000000000000
+      internalID: -2763670834816433604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_16
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 434
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67719b9b15a794f40800000000000000
+      internalID: 5713232093723039606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_17
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 433
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25df38e4870988ef0800000000000000
+      internalID: -105675744855458478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_18
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 431
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4870f58a83a8cb0800000000000000
+      internalID: -4861010551993039683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_19
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 430
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b745ace3aa6393680800000000000000
+      internalID: -8774922294128913285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_20
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 434
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f852c184a4304b40800000000000000
+      internalID: 5422391832510355702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_21
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 435
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51626207ebb650f10800000000000000
+      internalID: 2235311255728825877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_22
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 439
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be562ab5f8d1d530800000000000000
+      internalID: 3878119304044371640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_23
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 422
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a96b1e2b396f2650800000000000000
+      internalID: 6210298114064738729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_24
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 373
+        width: 55
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db1c6dd3cd039a70800000000000000
+      internalID: 8832418429088308181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_25
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 384
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed65e1a54c913ef10800000000000000
+      internalID: 2297708566005307102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_26
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 72
+        width: 265
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996ba6277468adbf0800000000000000
+      internalID: -298778783846320487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_27
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 59
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf1ebb92721f7a60800000000000000
+      internalID: 7673872573511114684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_28
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 79
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6dd6fdae89b40e60800000000000000
+      internalID: 7927665266534047087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_29
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 29
+        width: 139
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5abf13efce7f1b90800000000000000
+      internalID: -7268951842218853793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_30
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 81
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7094d0f10a46c300800000000000000
+      internalID: 271986199698378878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_31
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 81
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2666ee1a725902e90800000000000000
+      internalID: -7052473019009178014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_32
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 79
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369e715103a56b0b0800000000000000
+      internalID: -5713279914714076829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_33
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 69
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d419d2ef9a3f81ef0800000000000000
+      internalID: -137091877195378355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_34
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 73
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c376370d26f37d70800000000000000
+      internalID: 9039839550317687751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_35
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 29
+        width: 46
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e52b009d068d6f0800000000000000
+      internalID: -659670860273918417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_36
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 57
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981c79a2032203d90800000000000000
+      internalID: -7120153420604391031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_37
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 50
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4339c7a09ef9341a0800000000000000
+      internalID: -6826436786911407308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_38
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 38
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7866b97154d76b00800000000000000
+      internalID: 821858903417841788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_39
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 39
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d6b4ad945215ed0800000000000000
+      internalID: -2427117725050770055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_40
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 49
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a448b3702330d670800000000000000
+      internalID: 8561399106104738984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_41
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 47
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a72b5ca148451380800000000000000
+      internalID: -9001208833328339031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Swamp_42
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 29
+        width: 50
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca685d60013048f80800000000000000
+      internalID: -8105350061991033172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Map_Swamp_0: -5413179998565322683
+      Map_Swamp_1: 1778342694522516482
+      Map_Swamp_10: 3805706671534595740
+      Map_Swamp_11: 3760109830335024696
+      Map_Swamp_12: 225765844871275798
+      Map_Swamp_13: 3891350494049141580
+      Map_Swamp_14: 4074600974681686349
+      Map_Swamp_15: -2763670834816433604
+      Map_Swamp_16: 5713232093723039606
+      Map_Swamp_17: -105675744855458478
+      Map_Swamp_18: -4861010551993039683
+      Map_Swamp_19: -8774922294128913285
+      Map_Swamp_2: 3636869801819042724
+      Map_Swamp_20: 5422391832510355702
+      Map_Swamp_21: 2235311255728825877
+      Map_Swamp_22: 3878119304044371640
+      Map_Swamp_23: 6210298114064738729
+      Map_Swamp_24: 8832418429088308181
+      Map_Swamp_25: 2297708566005307102
+      Map_Swamp_26: -298778783846320487
+      Map_Swamp_27: 7673872573511114684
+      Map_Swamp_28: 7927665266534047087
+      Map_Swamp_29: -7268951842218853793
+      Map_Swamp_3: -1074907370135207511
+      Map_Swamp_30: 271986199698378878
+      Map_Swamp_31: -7052473019009178014
+      Map_Swamp_32: -5713279914714076829
+      Map_Swamp_33: -137091877195378355
+      Map_Swamp_34: 9039839550317687751
+      Map_Swamp_35: -659670860273918417
+      Map_Swamp_36: -7120153420604391031
+      Map_Swamp_37: -6826436786911407308
+      Map_Swamp_38: 821858903417841788
+      Map_Swamp_39: -2427117725050770055
+      Map_Swamp_4: -7704219611591809366
+      Map_Swamp_40: 8561399106104738984
+      Map_Swamp_41: -9001208833328339031
+      Map_Swamp_42: -8105350061991033172
+      Map_Swamp_5: -8023625647697715849
+      Map_Swamp_6: 3851312179782396703
+      Map_Swamp_7: 7302068382934896660
+      Map_Swamp_8: 345274296218893130
+      Map_Swamp_9: 7729027968707045674
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1998,20 +1998,28 @@ namespace OverlayHeroes.Phase0.Tests
 
                 var grid = root.Q<ScrollView>("inventoryGrid");
                 var heroSections = root.Q("inventoryHeroes");
-                Assert.That(grid.contentContainer.childCount, Is.EqualTo(3));
+                Assert.That(grid.contentContainer.childCount, Is.EqualTo(4));
                 Assert.That(grid.contentContainer[0].childCount, Is.EqualTo(12));
                 Assert.That(RuntimeAssets.Catalog.emptyItemSlot, Is.Not.Null);
                 Assert.That(grid.contentContainer[0][0].resolvedStyle.backgroundImage.sprite,
                     Is.EqualTo(RuntimeAssets.Catalog.emptyItemSlot));
                 Assert.That(heroSections.childCount, Is.EqualTo(1));
+                Assert.That(heroSections[0].ClassListContains("rpg-panel"), Is.True);
+                Assert.That(heroSections.worldBound.yMax,
+                    Is.EqualTo(root.Q("inventoryWindow").worldBound.yMin).Within(1f));
                 Assert.That(heroSections[0].childCount, Is.EqualTo(3));
                 Assert.That(heroSections[0][0].ClassListContains("inventory-portrait"), Is.True);
+                var sortControls = root.Q(className: "inventory-sort-controls");
+                Assert.That(sortControls[0].worldBound.center.y,
+                    Is.EqualTo(sortControls[1].worldBound.center.y).Within(1f));
+                Assert.That(sortControls[1].worldBound.center.y,
+                    Is.EqualTo(sortControls[2].worldBound.center.y).Within(1f));
 
                 for (int i = 0; i < 36; i++)
                     Assert.That(campaign.Inventory.Grant(new RolledItem
                         { instanceId = $"grid-{i}", nameKey = $"Grid {i}", level = i + 1 }), Is.True);
                 inventory.Refresh(campaign);
-                Assert.That(grid.contentContainer.childCount, Is.EqualTo(3));
+                Assert.That(grid.contentContainer.childCount, Is.EqualTo(4));
                 Assert.That(campaign.Inventory.Grant(new RolledItem
                     { instanceId = "grid-36", nameKey = "Overflow row", level = 37 }), Is.True);
                 inventory.Refresh(campaign);
@@ -2021,13 +2029,7 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(firstCell.tooltip, Is.EqualTo("Overflow row"));
                 yield return null;
 
-                float heroTop = heroSections.worldBound.yMin;
-                grid.scrollOffset = new Vector2(0, 100);
-                yield return null;
-                Assert.That(grid.scrollOffset.y, Is.GreaterThan(0),
-                    $"Grid {grid.layout}, viewport {grid.contentViewport.layout}, content {grid.contentContainer.layout}");
-                Assert.That(heroSections.worldBound.yMin, Is.EqualTo(heroTop));
-                grid.scrollOffset = Vector2.zero;
+                Assert.That(firstCell.worldBound.xMax, Is.EqualTo(grid.contentContainer[0][1].worldBound.xMin).Within(1f));
                 using (var inspect = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 1 }))
                 {
                     inspect.target = firstCell;
@@ -2052,6 +2054,19 @@ namespace OverlayHeroes.Phase0.Tests
                 yield return null;
                 DragInventoryItem(heroSections[0][1], grid.contentContainer[0][0], window);
                 Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0), Is.Null);
+                for (int i = 37; i < 49; i++)
+                    Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
+                inventory.Refresh(campaign);
+                Assert.That(grid.contentContainer.childCount, Is.EqualTo(5));
+                for (int i = 49; i < CampaignInventory.Capacity; i++)
+                    Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
+                inventory.Refresh(campaign);
+                yield return null;
+                float heroTop = heroSections.worldBound.yMin;
+                grid.scrollOffset = new Vector2(0, 100);
+                yield return null;
+                Assert.That(grid.scrollOffset.y, Is.GreaterThan(0));
+                Assert.That(heroSections.worldBound.yMin, Is.EqualTo(heroTop));
                 inventory.Toggle(campaign);
 
                 game.AdvanceWaveCountdown(5f);
@@ -2087,7 +2102,7 @@ namespace OverlayHeroes.Phase0.Tests
                 move.target = window;
                 window.SendEvent(move);
             }
-            Assert.That(window.parent.Q(className: "inventory-drag"), Is.Not.Null,
+            Assert.That(window.panel.visualTree.Q(className: "inventory-drag"), Is.Not.Null,
                 $"Expected a drag preview from {start} to {end}.");
             using (var up = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, mousePosition = end }))
             {

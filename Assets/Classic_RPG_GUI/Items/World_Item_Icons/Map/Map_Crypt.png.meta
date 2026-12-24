@@ -1,0 +1,1404 @@
+fileFormatVersion: 2
+guid: 551513e5e910d754cb5232e5b0643c6c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6167583325132746939
+    second: Map_Crypt_0
+  - first:
+      213: 4111308469199426377
+    second: Map_Crypt_1
+  - first:
+      213: 9159385810001158629
+    second: Map_Crypt_2
+  - first:
+      213: 6549093979877868975
+    second: Map_Crypt_3
+  - first:
+      213: -9189623020945337186
+    second: Map_Crypt_4
+  - first:
+      213: -7533057687342926662
+    second: Map_Crypt_5
+  - first:
+      213: 5873540049455409171
+    second: Map_Crypt_6
+  - first:
+      213: 7335303325380836942
+    second: Map_Crypt_7
+  - first:
+      213: 806281093498125127
+    second: Map_Crypt_8
+  - first:
+      213: 5758737048931586590
+    second: Map_Crypt_9
+  - first:
+      213: -4111571980889718111
+    second: Map_Crypt_10
+  - first:
+      213: 331852455015795814
+    second: Map_Crypt_11
+  - first:
+      213: -8916728044860801594
+    second: Map_Crypt_12
+  - first:
+      213: -432310127861476874
+    second: Map_Crypt_13
+  - first:
+      213: -9185108826505592520
+    second: Map_Crypt_14
+  - first:
+      213: -4151694062280179538
+    second: Map_Crypt_15
+  - first:
+      213: 6012524613491638322
+    second: Map_Crypt_16
+  - first:
+      213: 8147328717591517977
+    second: Map_Crypt_17
+  - first:
+      213: 6939277374924595993
+    second: Map_Crypt_18
+  - first:
+      213: -4319143936782148427
+    second: Map_Crypt_19
+  - first:
+      213: -1242068642222418958
+    second: Map_Crypt_20
+  - first:
+      213: -6844197476921813102
+    second: Map_Crypt_21
+  - first:
+      213: -2568057532795296474
+    second: Map_Crypt_22
+  - first:
+      213: -8736888989259891029
+    second: Map_Crypt_23
+  - first:
+      213: -1950226624364296522
+    second: Map_Crypt_24
+  - first:
+      213: -2257958383190261843
+    second: Map_Crypt_25
+  - first:
+      213: -816209682051151704
+    second: Map_Crypt_26
+  - first:
+      213: -5131470130858646356
+    second: Map_Crypt_27
+  - first:
+      213: 4713946321779149238
+    second: Map_Crypt_28
+  - first:
+      213: -3322399389906488464
+    second: Map_Crypt_29
+  - first:
+      213: -4886350464621879582
+    second: Map_Crypt_30
+  - first:
+      213: 8880792403932253145
+    second: Map_Crypt_31
+  - first:
+      213: -1350771908712572078
+    second: Map_Crypt_32
+  - first:
+      213: -3131965407477330734
+    second: Map_Crypt_33
+  - first:
+      213: 314984691503683609
+    second: Map_Crypt_34
+  - first:
+      213: 1966730466595512774
+    second: Map_Crypt_35
+  - first:
+      213: -6606231853974878210
+    second: Map_Crypt_36
+  - first:
+      213: -1527230336074061992
+    second: Map_Crypt_37
+  - first:
+      213: 5388771865367007998
+    second: Map_Crypt_38
+  - first:
+      213: 7328223653603270637
+    second: Map_Crypt_39
+  - first:
+      213: -2274003817124610657
+    second: Map_Crypt_40
+  - first:
+      213: -5313676505025269573
+    second: Map_Crypt_41
+  - first:
+      213: -5710875055255247402
+    second: Map_Crypt_42
+  - first:
+      213: 3691762129791759802
+    second: Map_Crypt_43
+  - first:
+      213: 2950971963074347568
+    second: Map_Crypt_44
+  - first:
+      213: -1972832167231495726
+    second: Map_Crypt_45
+  - first:
+      213: -8531984877166233637
+    second: Map_Crypt_46
+  - first:
+      213: 32724470032947123
+    second: Map_Crypt_47
+  - first:
+      213: 1331709454022879986
+    second: Map_Crypt_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Map_Crypt_0
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 476
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f07de94a7586aa0800000000000000
+      internalID: -6167583325132746939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_1
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 465
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943dfa4254d4e0930800000000000000
+      internalID: 4111308469199426377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_2
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 429
+        width: 72
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e16fdd9ddcac1f70800000000000000
+      internalID: 9159385810001158629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 466
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5054fa64e03ea50800000000000000
+      internalID: 6549093979877868975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 456
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e941dc81d86e77080800000000000000
+      internalID: -9189623020945337186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_5
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 447
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab43669f1f3357790800000000000000
+      internalID: -7533057687342926662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_6
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 461
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318e1dd3e81038150800000000000000
+      internalID: 5873540049455409171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_7
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 464
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ef015a28b3cc560800000000000000
+      internalID: 7335303325380836942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_8
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 464
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74bb117f16c703b00800000000000000
+      internalID: 806281093498125127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_9
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 462
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12d27cb5d42bef40800000000000000
+      internalID: 5758737048931586590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_10
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 437
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a28e924113c0f6c0800000000000000
+      internalID: -4111571980889718111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_11
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 452
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66cce03bc0afa9400800000000000000
+      internalID: 331852455015795814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_12
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 448
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdfe47061b614480800000000000000
+      internalID: -8916728044860801594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_13
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 444
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1530caa30200af0800000000000000
+      internalID: -432310127861476874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_14
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 443
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83144d4ef20f78080800000000000000
+      internalID: -9185108826505592520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_15
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 450
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea001b93f383266c0800000000000000
+      internalID: -4151694062280179538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_16
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 441
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230467eb747c07350800000000000000
+      internalID: 6012524613491638322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_17
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 439
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b91606d40211170800000000000000
+      internalID: 8147328717591517977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_18
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 437
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9132942b1044d4060800000000000000
+      internalID: 6939277374924595993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_19
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 452
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc515a29715f04c0800000000000000
+      internalID: -4319143936782148427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_20
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 439
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f35ea1962943cee0800000000000000
+      internalID: -1242068642222418958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_21
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 430
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297537728a68401a0800000000000000
+      internalID: -6844197476921813102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_22
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 431
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62568f2b74d6c5cd0800000000000000
+      internalID: -2568057532795296474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_23
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 432
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae742911c550c680800000000000000
+      internalID: -8736888989259891029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_24
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 429
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6c147c7376fe4e0800000000000000
+      internalID: -1950226624364296522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_25
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 434
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf345c40de1aa0e0800000000000000
+      internalID: -2257958383190261843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_26
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 428
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a84b1f5e9d3ca4f0800000000000000
+      internalID: -816209682051151704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_27
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 419
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4a4aa8a1b59c8b0800000000000000
+      internalID: -5131470130858646356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_28
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 434
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9c7ef343d4b6140800000000000000
+      internalID: 4713946321779149238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_29
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 410
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07336a29b5774e1d0800000000000000
+      internalID: -3322399389906488464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_30
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 429
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eed5243422303cb0800000000000000
+      internalID: -4886350464621879582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_31
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 415
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db8e5093a9ee3b70800000000000000
+      internalID: 8880792403932253145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_32
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 409
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b5c901b18114de0800000000000000
+      internalID: -1350771908712572078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_33
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 419
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc80864e060984d0800000000000000
+      internalID: -3131965407477330734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_34
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 383
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91853c678ec0f5400800000000000000
+      internalID: 314984691503683609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_35
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 29
+        width: 251
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c12d5e60fa3b4b10800000000000000
+      internalID: 1966730466595512774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_36
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 29
+        width: 44
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef705ff4123f154a0800000000000000
+      internalID: -6606231853974878210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_37
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 38
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857ea18d9103ecae0800000000000000
+      internalID: -1527230336074061992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_38
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 41
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2d1dae573c8ca40800000000000000
+      internalID: 5388771865367007998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_39
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 34
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def53ab169413b560800000000000000
+      internalID: 7328223653603270637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_40
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 39
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9db766939d1170e0800000000000000
+      internalID: -2274003817124610657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_41
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 34
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb031aa2f570246b0800000000000000
+      internalID: -5313676505025269573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_42
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 52
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d52fde0565eeb0b0800000000000000
+      internalID: -5710875055255247402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_43
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 41
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab53a75e816cb3330800000000000000
+      internalID: 3691762129791759802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_44
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 57
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0320f219d55f3f820800000000000000
+      internalID: 2950971963074347568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_45
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 39
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1e3bea8971f94e0800000000000000
+      internalID: -1972832167231495726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_46
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 69
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7708765fc489980800000000000000
+      internalID: -8531984877166233637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_47
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 40
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7d6cb6bb2447000800000000000000
+      internalID: 32724470032947123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Crypt_48
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 43
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa201751be2b7210800000000000000
+      internalID: 1331709454022879986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Map_Crypt_0: -6167583325132746939
+      Map_Crypt_1: 4111308469199426377
+      Map_Crypt_10: -4111571980889718111
+      Map_Crypt_11: 331852455015795814
+      Map_Crypt_12: -8916728044860801594
+      Map_Crypt_13: -432310127861476874
+      Map_Crypt_14: -9185108826505592520
+      Map_Crypt_15: -4151694062280179538
+      Map_Crypt_16: 6012524613491638322
+      Map_Crypt_17: 8147328717591517977
+      Map_Crypt_18: 6939277374924595993
+      Map_Crypt_19: -4319143936782148427
+      Map_Crypt_2: 9159385810001158629
+      Map_Crypt_20: -1242068642222418958
+      Map_Crypt_21: -6844197476921813102
+      Map_Crypt_22: -2568057532795296474
+      Map_Crypt_23: -8736888989259891029
+      Map_Crypt_24: -1950226624364296522
+      Map_Crypt_25: -2257958383190261843
+      Map_Crypt_26: -816209682051151704
+      Map_Crypt_27: -5131470130858646356
+      Map_Crypt_28: 4713946321779149238
+      Map_Crypt_29: -3322399389906488464
+      Map_Crypt_3: 6549093979877868975
+      Map_Crypt_30: -4886350464621879582
+      Map_Crypt_31: 8880792403932253145
+      Map_Crypt_32: -1350771908712572078
+      Map_Crypt_33: -3131965407477330734
+      Map_Crypt_34: 314984691503683609
+      Map_Crypt_35: 1966730466595512774
+      Map_Crypt_36: -6606231853974878210
+      Map_Crypt_37: -1527230336074061992
+      Map_Crypt_38: 5388771865367007998
+      Map_Crypt_39: 7328223653603270637
+      Map_Crypt_4: -9189623020945337186
+      Map_Crypt_40: -2274003817124610657
+      Map_Crypt_41: -5313676505025269573
+      Map_Crypt_42: -5710875055255247402
+      Map_Crypt_43: 3691762129791759802
+      Map_Crypt_44: 2950971963074347568
+      Map_Crypt_45: -1972832167231495726
+      Map_Crypt_46: -8531984877166233637
+      Map_Crypt_47: 32724470032947123
+      Map_Crypt_48: 1331709454022879986
+      Map_Crypt_5: -7533057687342926662
+      Map_Crypt_6: 5873540049455409171
+      Map_Crypt_7: 7335303325380836942
+      Map_Crypt_8: 806281093498125127
+      Map_Crypt_9: 5758737048931586590
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

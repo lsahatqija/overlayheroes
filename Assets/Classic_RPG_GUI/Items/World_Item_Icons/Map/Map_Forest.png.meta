@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: a56807768b191bd4ebcdb528529ca215
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 134369302836876226
+    second: Map_Forest_0
+  - first:
+      213: -7812201312897405760
+    second: Map_Forest_1
+  - first:
+      213: 7575001409820965120
+    second: Map_Forest_2
+  - first:
+      213: 5237621191717911284
+    second: Map_Forest_3
+  - first:
+      213: 7912009764688356561
+    second: Map_Forest_4
+  - first:
+      213: 9117427980781904338
+    second: Map_Forest_5
+  - first:
+      213: 2488785287507846693
+    second: Map_Forest_6
+  - first:
+      213: 3752612377048759541
+    second: Map_Forest_7
+  - first:
+      213: 5403575357926397653
+    second: Map_Forest_8
+  - first:
+      213: 2756855225674782220
+    second: Map_Forest_9
+  - first:
+      213: -4428373344584611675
+    second: Map_Forest_10
+  - first:
+      213: -7605177053019986281
+    second: Map_Forest_11
+  - first:
+      213: 1326502971031051772
+    second: Map_Forest_12
+  - first:
+      213: -4786606777928960000
+    second: Map_Forest_13
+  - first:
+      213: -2175391957104069698
+    second: Map_Forest_14
+  - first:
+      213: 1321418900979645074
+    second: Map_Forest_15
+  - first:
+      213: -8714568204098135809
+    second: Map_Forest_16
+  - first:
+      213: -230116484399849635
+    second: Map_Forest_17
+  - first:
+      213: 4035436198941901115
+    second: Map_Forest_18
+  - first:
+      213: -8426182030584436938
+    second: Map_Forest_19
+  - first:
+      213: -1749798362217912438
+    second: Map_Forest_20
+  - first:
+      213: -4992140983720627615
+    second: Map_Forest_21
+  - first:
+      213: -7273785055789191967
+    second: Map_Forest_22
+  - first:
+      213: -104633087705158788
+    second: Map_Forest_23
+  - first:
+      213: 7530876753509485448
+    second: Map_Forest_24
+  - first:
+      213: 736828664706479913
+    second: Map_Forest_25
+  - first:
+      213: -1385867361505491744
+    second: Map_Forest_26
+  - first:
+      213: -5681288058210408476
+    second: Map_Forest_27
+  - first:
+      213: 2117677380514742516
+    second: Map_Forest_28
+  - first:
+      213: 6942328488525543661
+    second: Map_Forest_29
+  - first:
+      213: -7517631184649906463
+    second: Map_Forest_30
+  - first:
+      213: 8410316297445620979
+    second: Map_Forest_31
+  - first:
+      213: 8094190938887731043
+    second: Map_Forest_32
+  - first:
+      213: 6041820523507882359
+    second: Map_Forest_33
+  - first:
+      213: 9045433188734690156
+    second: Map_Forest_34
+  - first:
+      213: -7768174822284885041
+    second: Map_Forest_35
+  - first:
+      213: -4405455789467889950
+    second: Map_Forest_36
+  - first:
+      213: 6519047882414066957
+    second: Map_Forest_37
+  - first:
+      213: 5067574122933386482
+    second: Map_Forest_38
+  - first:
+      213: -4528313511026167464
+    second: Map_Forest_39
+  - first:
+      213: -8672793777812578520
+    second: Map_Forest_40
+  - first:
+      213: 2153195904666287977
+    second: Map_Forest_41
+  - first:
+      213: -4853620738384192470
+    second: Map_Forest_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Map_Forest_0
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 462
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c31f444b206dd100800000000000000
+      internalID: 134369302836876226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_1
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 443
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cce8e6fb4c759390800000000000000
+      internalID: -7812201312897405760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_2
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 468
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009367de5afcf1960800000000000000
+      internalID: 7575001409820965120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 429
+        width: 30
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa776849b4cfa840800000000000000
+      internalID: 5237621191717911284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_4
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 441
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4ebab16fa1dcd60800000000000000
+      internalID: 7912009764688356561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_5
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 454
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d166bb317c978e70800000000000000
+      internalID: 9117427980781904338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_6
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 444
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526af186801f98220800000000000000
+      internalID: 2488785287507846693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_7
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 423
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcb9b12315f31430800000000000000
+      internalID: 3752612377048759541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_8
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 430
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6d14e982b5dfa40800000000000000
+      internalID: 5403575357926397653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_9
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 435
+        width: 12
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c065687a831524620800000000000000
+      internalID: 2756855225674782220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_10
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 435
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8c937d7e14b82c0800000000000000
+      internalID: -4428373344584611675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_11
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 381
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796aac4a3cbf47690800000000000000
+      internalID: -7605177053019986281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_12
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 439
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd5ecd8c6fa86210800000000000000
+      internalID: 1326502971031051772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_13
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 443
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008311afe7e829db0800000000000000
+      internalID: -4786606777928960000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_14
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 441
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3f19d6a847fc1e0800000000000000
+      internalID: -2175391957104069698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_15
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 420
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29af0604d7f965210800000000000000
+      internalID: 1321418900979645074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_16
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 451
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff811dfd362af0780800000000000000
+      internalID: -8714568204098135809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_17
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 420
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f9262d6467eccf0800000000000000
+      internalID: -230116484399849635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_18
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 452
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b314faf97dfb00830800000000000000
+      internalID: 4035436198941901115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_19
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 430
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6372c364610301b80800000000000000
+      internalID: -8426182030584436938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_20
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 431
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a87e07f09a777b7e0800000000000000
+      internalID: -1749798362217912438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_21
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 394
+        width: 20
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162b9ac893a58bab0800000000000000
+      internalID: -4992140983720627615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_22
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 399
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ece329a7035e0b90800000000000000
+      internalID: -7273785055789191967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_23
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 132
+        width: 261
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7be497d2c44c8ef0800000000000000
+      internalID: -104633087705158788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_24
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 29
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b0e2cc18c038860800000000000000
+      internalID: 7530876753509485448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_25
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 71
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927b72444cdb93a00800000000000000
+      internalID: 736828664706479913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_26
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 89
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e448a33af864cce0800000000000000
+      internalID: -1385867361505491744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_27
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 29
+        width: 55
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e723bf9c920821b0800000000000000
+      internalID: -5681288058210408476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_28
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 71
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0067e8b50836d10800000000000000
+      internalID: 2117677380514742516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_29
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 46
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de8b3a07afa185060800000000000000
+      internalID: 6942328488525543661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_30
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 29
+        width: 73
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e61b8684420ca790800000000000000
+      internalID: -7517631184649906463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_31
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 71
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcbceddc1277b470800000000000000
+      internalID: 8410316297445620979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_32
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 72
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367b69826c7545070800000000000000
+      internalID: 8094190938887731043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_33
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 40
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7791a5451cbd8d350800000000000000
+      internalID: 6041820523507882359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_34
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 54
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c636f067f85d78d70800000000000000
+      internalID: 9045433188734690156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_35
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 57
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3839c1826e13490800000000000000
+      internalID: -7768174822284885041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_36
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 46
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee0413fc4dacd2c0800000000000000
+      internalID: -4405455789467889950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_37
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 40
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d8d09728f487a50800000000000000
+      internalID: 6519047882414066957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_38
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcf76ec0d3a35640800000000000000
+      internalID: 5067574122933386482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_39
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 42
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 851feaf8ad23821c0800000000000000
+      internalID: -4528313511026167464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_40
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f534f620c04a780800000000000000
+      internalID: -8672793777812578520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_41
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 40
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fb5756440b1ed10800000000000000
+      internalID: 2153195904666287977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Forest_42
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 29
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c142e67a974acb0800000000000000
+      internalID: -4853620738384192470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Map_Forest_0: 134369302836876226
+      Map_Forest_1: -7812201312897405760
+      Map_Forest_10: -4428373344584611675
+      Map_Forest_11: -7605177053019986281
+      Map_Forest_12: 1326502971031051772
+      Map_Forest_13: -4786606777928960000
+      Map_Forest_14: -2175391957104069698
+      Map_Forest_15: 1321418900979645074
+      Map_Forest_16: -8714568204098135809
+      Map_Forest_17: -230116484399849635
+      Map_Forest_18: 4035436198941901115
+      Map_Forest_19: -8426182030584436938
+      Map_Forest_2: 7575001409820965120
+      Map_Forest_20: -1749798362217912438
+      Map_Forest_21: -4992140983720627615
+      Map_Forest_22: -7273785055789191967
+      Map_Forest_23: -104633087705158788
+      Map_Forest_24: 7530876753509485448
+      Map_Forest_25: 736828664706479913
+      Map_Forest_26: -1385867361505491744
+      Map_Forest_27: -5681288058210408476
+      Map_Forest_28: 2117677380514742516
+      Map_Forest_29: 6942328488525543661
+      Map_Forest_3: 5237621191717911284
+      Map_Forest_30: -7517631184649906463
+      Map_Forest_31: 8410316297445620979
+      Map_Forest_32: 8094190938887731043
+      Map_Forest_33: 6041820523507882359
+      Map_Forest_34: 9045433188734690156
+      Map_Forest_35: -7768174822284885041
+      Map_Forest_36: -4405455789467889950
+      Map_Forest_37: 6519047882414066957
+      Map_Forest_38: 5067574122933386482
+      Map_Forest_39: -4528313511026167464
+      Map_Forest_4: 7912009764688356561
+      Map_Forest_40: -8672793777812578520
+      Map_Forest_41: 2153195904666287977
+      Map_Forest_42: -4853620738384192470
+      Map_Forest_5: 9117427980781904338
+      Map_Forest_6: 2488785287507846693
+      Map_Forest_7: 3752612377048759541
+      Map_Forest_8: 5403575357926397653
+      Map_Forest_9: 2756855225674782220
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

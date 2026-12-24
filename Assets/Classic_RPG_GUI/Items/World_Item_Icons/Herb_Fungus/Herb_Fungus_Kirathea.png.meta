@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 9ce888ee0e923e440b329e43f1a74107
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7617633275281890551
+    second: Herb_Fungus_Kirathea_0
+  - first:
+      213: 2918456033829949418
+    second: Herb_Fungus_Kirathea_1
+  - first:
+      213: 4696083951964815259
+    second: Herb_Fungus_Kirathea_2
+  - first:
+      213: 7355918739504976082
+    second: Herb_Fungus_Kirathea_3
+  - first:
+      213: -6136657396138149695
+    second: Herb_Fungus_Kirathea_4
+  - first:
+      213: 9166588458262435448
+    second: Herb_Fungus_Kirathea_5
+  - first:
+      213: 4065775286373473660
+    second: Herb_Fungus_Kirathea_6
+  - first:
+      213: 99764824481073147
+    second: Herb_Fungus_Kirathea_7
+  - first:
+      213: -2598864358626648583
+    second: Herb_Fungus_Kirathea_8
+  - first:
+      213: -6135763432613779445
+    second: Herb_Fungus_Kirathea_9
+  - first:
+      213: 300643191193705729
+    second: Herb_Fungus_Kirathea_10
+  - first:
+      213: 2497063314785954714
+    second: Herb_Fungus_Kirathea_11
+  - first:
+      213: 2070826167574627195
+    second: Herb_Fungus_Kirathea_12
+  - first:
+      213: -7100688321146076129
+    second: Herb_Fungus_Kirathea_13
+  - first:
+      213: -4080759531012386078
+    second: Herb_Fungus_Kirathea_14
+  - first:
+      213: 459984992602509851
+    second: Herb_Fungus_Kirathea_15
+  - first:
+      213: 2218873877191373801
+    second: Herb_Fungus_Kirathea_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_0
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 418
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903a0a565eab84690800000000000000
+      internalID: -7617633275281890551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 415
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef8705dc40708820800000000000000
+      internalID: 2918456033829949418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_2
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 439
+        width: 58
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f76403977db2140800000000000000
+      internalID: 4696083951964815259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_3
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 466
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d055d8ce19751660800000000000000
+      internalID: 7355918739504976082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_4
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 428
+        width: 59
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c879e29c9636daa0800000000000000
+      internalID: -6136657396138149695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_5
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 29
+        width: 240
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8769de8d2a3463f70800000000000000
+      internalID: 9166588458262435448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_6
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 43
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d5ad0e4198c6830800000000000000
+      internalID: 4065775286373473660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_7
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 54
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7064c449f626100800000000000000
+      internalID: 99764824481073147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_8
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 33
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd92ac92aafeebd0800000000000000
+      internalID: -2598864358626648583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_9
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 54
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08693daaa369daa0800000000000000
+      internalID: -6135763432613779445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_10
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 55
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d9d37b3691c2400800000000000000
+      internalID: 300643191193705729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_11
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 56
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9be973dad957a220800000000000000
+      internalID: 2497063314785954714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_12
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 62
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b738edd7d6d0dbc10800000000000000
+      internalID: 2070826167574627195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_13
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 59
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14c25dc799457d90800000000000000
+      internalID: -7100688321146076129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_14
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 88
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2973cc3da3e57c0800000000000000
+      internalID: -4080759531012386078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_15
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 103
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b125516e9e1326600800000000000000
+      internalID: 459984992602509851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Herb_Fungus_Kirathea_16
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 90
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3b26309060bce10800000000000000
+      internalID: 2218873877191373801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Herb_Fungus_Kirathea_0: -7617633275281890551
+      Herb_Fungus_Kirathea_1: 2918456033829949418
+      Herb_Fungus_Kirathea_10: 300643191193705729
+      Herb_Fungus_Kirathea_11: 2497063314785954714
+      Herb_Fungus_Kirathea_12: 2070826167574627195
+      Herb_Fungus_Kirathea_13: -7100688321146076129
+      Herb_Fungus_Kirathea_14: -4080759531012386078
+      Herb_Fungus_Kirathea_15: 459984992602509851
+      Herb_Fungus_Kirathea_16: 2218873877191373801
+      Herb_Fungus_Kirathea_2: 4696083951964815259
+      Herb_Fungus_Kirathea_3: 7355918739504976082
+      Herb_Fungus_Kirathea_4: -6136657396138149695
+      Herb_Fungus_Kirathea_5: 9166588458262435448
+      Herb_Fungus_Kirathea_6: 4065775286373473660
+      Herb_Fungus_Kirathea_7: 99764824481073147
+      Herb_Fungus_Kirathea_8: -2598864358626648583
+      Herb_Fungus_Kirathea_9: -6135763432613779445
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

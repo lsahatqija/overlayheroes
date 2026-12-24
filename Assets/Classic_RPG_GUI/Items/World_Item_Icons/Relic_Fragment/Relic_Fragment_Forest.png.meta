@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 649f9673ccc71c040a68cca006c25bb0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3273494297166388394
+    second: Relic_Fragment_Forest_0
+  - first:
+      213: -6174051652961664855
+    second: Relic_Fragment_Forest_1
+  - first:
+      213: 3750049406640977874
+    second: Relic_Fragment_Forest_2
+  - first:
+      213: -9152696116232843404
+    second: Relic_Fragment_Forest_3
+  - first:
+      213: 6756062981277397275
+    second: Relic_Fragment_Forest_4
+  - first:
+      213: 6870471302495983000
+    second: Relic_Fragment_Forest_5
+  - first:
+      213: 4518384286070234341
+    second: Relic_Fragment_Forest_6
+  - first:
+      213: 4458981365653743867
+    second: Relic_Fragment_Forest_7
+  - first:
+      213: 8121305342099409056
+    second: Relic_Fragment_Forest_8
+  - first:
+      213: -7716296173743456129
+    second: Relic_Fragment_Forest_9
+  - first:
+      213: 7050826673893644696
+    second: Relic_Fragment_Forest_10
+  - first:
+      213: -4306344118247160330
+    second: Relic_Fragment_Forest_11
+  - first:
+      213: 3172658054174186724
+    second: Relic_Fragment_Forest_12
+  - first:
+      213: -2501036400807311902
+    second: Relic_Fragment_Forest_13
+  - first:
+      213: 2513944491144226786
+    second: Relic_Fragment_Forest_14
+  - first:
+      213: -5321261876861006551
+    second: Relic_Fragment_Forest_15
+  - first:
+      213: -150375703210713677
+    second: Relic_Fragment_Forest_16
+  - first:
+      213: -1961613668006254421
+    second: Relic_Fragment_Forest_17
+  - first:
+      213: -712304698550045941
+    second: Relic_Fragment_Forest_18
+  - first:
+      213: 137735668944609753
+    second: Relic_Fragment_Forest_19
+  - first:
+      213: 5293020172480545055
+    second: Relic_Fragment_Forest_20
+  - first:
+      213: -6300240881275028990
+    second: Relic_Fragment_Forest_21
+  - first:
+      213: 7907296908612276038
+    second: Relic_Fragment_Forest_22
+  - first:
+      213: -2703204753796907181
+    second: Relic_Fragment_Forest_23
+  - first:
+      213: -8387028705123215714
+    second: Relic_Fragment_Forest_24
+  - first:
+      213: 8026284930061729696
+    second: Relic_Fragment_Forest_25
+  - first:
+      213: -1243012292997489840
+    second: Relic_Fragment_Forest_26
+  - first:
+      213: 3169485385061196216
+    second: Relic_Fragment_Forest_27
+  - first:
+      213: 7529462109541484020
+    second: Relic_Fragment_Forest_28
+  - first:
+      213: -6803734104877410425
+    second: Relic_Fragment_Forest_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_0
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 402
+        width: 106
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653612bc7463292d0800000000000000
+      internalID: -3273494297166388394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_1
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 474
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a08e40bbbc515aa0800000000000000
+      internalID: -6174051652961664855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 474
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7fff4111ada0430800000000000000
+      internalID: 3750049406640977874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_3
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 434
+        width: 54
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f08d610671bf080800000000000000
+      internalID: -9152696116232843404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_4
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 452
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11b43f7c7b52cd50800000000000000
+      internalID: 6756062981277397275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_5
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 425
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895d9c09f31d85f50800000000000000
+      internalID: 6870471302495983000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_6
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 101
+        width: 222
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec5ce9919684be30800000000000000
+      internalID: 4518384286070234341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 101
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8a0e76deb71ed30800000000000000
+      internalID: 4458981365653743867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_8
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 89
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8415c1e2ca4b070800000000000000
+      internalID: 8121305342099409056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_9
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 81
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70c05e33853ae490800000000000000
+      internalID: -7716296173743456129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_10
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 61
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8999746c08199d160800000000000000
+      internalID: 7050826673893644696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_11
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 58
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5094727dacc34c0800000000000000
+      internalID: -4306344118247160330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_12
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 80
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec95d8d0bb870c20800000000000000
+      internalID: 3172658054174186724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_13
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 61
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e50f8ff4a88a4dd0800000000000000
+      internalID: -2501036400807311902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_14
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 71
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7a3bbf13353e220800000000000000
+      internalID: 2513944491144226786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_15
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 77
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d0fd824841726b0800000000000000
+      internalID: -5321261876861006551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_16
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 71
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd964b3812c9edf0800000000000000
+      internalID: -150375703210713677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_17
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 58
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8afe313c2f6c4e0800000000000000
+      internalID: -1961613668006254421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_18
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03351f86a26d16f0800000000000000
+      internalID: -712304698550045941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_19
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 66
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d128547cd559e100800000000000000
+      internalID: 137735668944609753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_20
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 71
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f110ea1adc5947940800000000000000
+      internalID: 5293020172480545055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_21
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 79
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a35307c4c0198a0800000000000000
+      internalID: -6300240881275028990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_22
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 90
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f016bc4ac5cbd60800000000000000
+      internalID: 7907296908612276038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_23
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 82
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35fb9ce39994c7ad0800000000000000
+      internalID: -2703204753796907181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_24
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 60
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96502e34d94b9b80800000000000000
+      internalID: -8387028705123215714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_25
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 58
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af766a6e97136f60800000000000000
+      internalID: 8026284930061729696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_26
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 60
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bd070c7eeefbee0800000000000000
+      internalID: -1243012292997489840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_27
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 71
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b16d514a264cfb20800000000000000
+      internalID: 3169485385061196216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_28
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 29
+        width: 23
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5cbf455e50e7860800000000000000
+      internalID: 7529462109541484020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_Fragment_Forest_29
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 60
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787529c11e74491a0800000000000000
+      internalID: -6803734104877410425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Relic_Fragment_Forest_0: -3273494297166388394
+      Relic_Fragment_Forest_1: -6174051652961664855
+      Relic_Fragment_Forest_10: 7050826673893644696
+      Relic_Fragment_Forest_11: -4306344118247160330
+      Relic_Fragment_Forest_12: 3172658054174186724
+      Relic_Fragment_Forest_13: -2501036400807311902
+      Relic_Fragment_Forest_14: 2513944491144226786
+      Relic_Fragment_Forest_15: -5321261876861006551
+      Relic_Fragment_Forest_16: -150375703210713677
+      Relic_Fragment_Forest_17: -1961613668006254421
+      Relic_Fragment_Forest_18: -712304698550045941
+      Relic_Fragment_Forest_19: 137735668944609753
+      Relic_Fragment_Forest_2: 3750049406640977874
+      Relic_Fragment_Forest_20: 5293020172480545055
+      Relic_Fragment_Forest_21: -6300240881275028990
+      Relic_Fragment_Forest_22: 7907296908612276038
+      Relic_Fragment_Forest_23: -2703204753796907181
+      Relic_Fragment_Forest_24: -8387028705123215714
+      Relic_Fragment_Forest_25: 8026284930061729696
+      Relic_Fragment_Forest_26: -1243012292997489840
+      Relic_Fragment_Forest_27: 3169485385061196216
+      Relic_Fragment_Forest_28: 7529462109541484020
+      Relic_Fragment_Forest_29: -6803734104877410425
+      Relic_Fragment_Forest_3: -9152696116232843404
+      Relic_Fragment_Forest_4: 6756062981277397275
+      Relic_Fragment_Forest_5: 6870471302495983000
+      Relic_Fragment_Forest_6: 4518384286070234341
+      Relic_Fragment_Forest_7: 4458981365653743867
+      Relic_Fragment_Forest_8: 8121305342099409056
+      Relic_Fragment_Forest_9: -7716296173743456129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

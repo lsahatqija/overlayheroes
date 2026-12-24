@@ -1,4 +1,4 @@
-﻿# Inventory menu and interactions
+# Inventory menu and interactions
 
 ## Scope
 
@@ -6,7 +6,7 @@ Build the UI Toolkit inventory menu and item inspect window using the existing s
 
 ## Acceptance criteria
 
-- Automatically pack items into 12 columns and at least three rows. Use the empty slot sprite for vacant cells and the rarity-specific slot sprite for each item. Extra rows scroll vertically while hero portraits and two equipment slots per hero stay visible.
+- Automatically pack items into 12 columns and at least four rows. Use the empty slot sprite for vacant cells and the rarity-specific slot sprite for each item. Extra rows scroll vertically while hero portraits and two equipment slots per hero stay visible.
 - Open the inventory from the existing HUD button in a Tarot-style drawer. Put a separate horizontal section for each living hero above the grid, with the portrait followed by two item slots. Sort the grid by rarity, level, or Essence value in either direction. Break ties by acquisition order.
 - Support dragging an item from grid to hero slot and dragging equipped items back to the grid. Dropping onto an occupied hero slot opens **Replace Equipped Item?**. On confirmation, return the displaced item to the inventory. Invalid drops and cancellation preserve state and clean up the drag preview. Reflect deferred changes while the previous item remains equipped.
 - Right-clicking an item in the inventory grid or a hero equipment slot opens the item inspect window for that instance. Show the rolled item name colored by rarity, the icon over the matching rarity slot sprite, and the item type, rarity, level, and Essence sale value.
@@ -21,7 +21,7 @@ Build the UI Toolkit inventory menu and item inspect window using the existing s
 
 ## Testing requirements
 
-- PlayMode or manual checks at 0, 36, and 37 inventory items, including scrolling while the hero panels remain visible.
+- PlayMode or manual checks for four default rows, a fifth row at 49 items, and scrolling while the hero panels remain visible.
 - Right-click an inventory item and an equipped item. Check rarity name color and slot art for all six ranks. Verify the window shows instance-specific stats, positive and negative effects, triggered effect details, and the correct actions before and after equipping or selling.
 - Verify toggling Favorite updates the star in both grid and equipment slots, inventory Sell All preserves Favorites, and the old Settings action is removed. Verify the reward inspector shows the same properties with no item actions.
 - Exercise drag, cancel, replacement confirmation and cancellation, disabled equip actions, equipped sales, combat equipment changes, missing heroes, and resize. Verify pointer behavior in the Windows overlay build.

@@ -192,7 +192,10 @@ namespace OverlayHeroes.Runtime
             title.AddToClassList("reward-item-name");
             title.style.color = RarityColor(item.rarity);
             heading.Add(title);
-            heading.Add(new Button(Close) { text = "Close" });
+            var close = new Button(Close) { text = "Close" };
+            if (actions != null)
+                close.AddToClassList("rpg-button");
+            heading.Add(close);
             Add(heading);
             Add(new Label($"{item.itemTypeId} · {item.rarity} · Level {item.level} · {item.essenceSaleValue} Essence"));
 

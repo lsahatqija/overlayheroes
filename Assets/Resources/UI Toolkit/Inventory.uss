@@ -1,14 +1,19 @@
 .inventory-layer {
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 12px;
+}
+
+.inventory-drawer {
+    width: 38%;
+    min-width: 500px;
+    max-width: 96%;
+    height: 29.167%;
+    min-height: 305px;
 }
 
 .inventory-window {
-    width: 640px;
-    max-width: 96%;
-    max-height: 90%;
-    padding: 10px;
+    height: 100%;
+    padding: 18px;
     color: #efe7d5;
 }
 
@@ -17,19 +22,58 @@
     align-items: center;
 }
 
-.inventory-grow {
+.inventory-body {
+    align-items: stretch;
     flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    padding-left: 120px;
+}
+
+.inventory-sidebar {
+    width: 108px;
+}
+
+.inventory-collection {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.inventory-window .rpg-dropdown {
+    width: 104px;
+    flex-shrink: 0;
+}
+
+.inventory-sort-controls {
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.inventory-sort-controls > * {
+    margin: 0 5px 0 0;
+}
+
+.inventory-window .inventory-sort-direction {
+    width: 32px;
+    height: 30px;
+    padding: 0;
 }
 
 .inventory-heroes {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
     flex-direction: row;
-    flex-wrap: wrap;
 }
 
-.inventory-hero {
-    background-color: #302625;
-    padding: 3px;
-    margin: 2px;
+.inventory-heroes .inventory-hero {
+    flex-basis: 25%;
+    flex-shrink: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 7px 0;
 }
 
 .inventory-portrait {
@@ -54,18 +98,29 @@
 
 .inventory-grid {
     min-height: 48px;
-    max-height: 136px;
+    flex-grow: 1;
     flex-shrink: 1;
 }
 
 .inventory-grid-row {
-    height: 40px;
     flex-shrink: 0;
 }
 
-.inventory-window .reward-item-slot {
-    margin: 2px;
+.inventory-window .reward-item-slot,
+.inventory-hero .reward-item-slot {
+    margin: 0;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+.inventory-grid .reward-item-icon {
+    width: 75%;
+    height: 75%;
+}
+
+.inventory-window .item-inspector .rpg-button,
+.inventory-window > .inventory-controls .rpg-button {
+    height: 30px;
+    padding: 0 10px;
 }
 
 .inventory-favorite {

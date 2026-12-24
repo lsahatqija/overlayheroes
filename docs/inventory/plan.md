@@ -1,4 +1,4 @@
-﻿# Inventory system plan
+# Inventory system plan
 
 Build a shared inventory for procedurally generated combat loot. Each item can be equipped by one hero at a time, each hero has two slots, and only equipped items affect gameplay. Loot is generated from defeated enemies during combat and awarded during the reward phase after a successful wave.
 
@@ -36,7 +36,7 @@ The table records confirmed rules and the decisions still open.
 | --- | --- |
 | Ownership and lifetime | Inventory belongs to a campaign save. Equipment stays saved to its hero and is re-equipped when that hero returns. A returning hero is the same authored hero recruited again. Only one live roster entry per authored hero type is allowed. Heroes remain eligible to return throughout the campaign. Gear stays assigned across departures and deaths. Deleting the save or replacing it by starting a new campaign deletes its items. |
 | Hero and slot identity | Two interchangeable slots per hero. Use stable authored hero identity across departures and returns, and decide whether Hero 1–4 follows current party order. |
-| Grid behavior | Pack items automatically into 12 columns and at least three rows. Use the slot sprite for each item's rarity. Sort by rarity, level, or Essence value, with acquisition order for ties. Scroll horizontally within the grid if the overlay is too narrow. |
+| Grid behavior | Pack items automatically into 12 columns and at least four rows. Use the slot sprite for each item's rarity. Sort by rarity, level, or Essence value, with acquisition order for ties. Scroll horizontally within the grid if the overlay is too narrow. |
 | Full equipment and transfers | Dropping onto an occupied slot opens **Replace Equipped Item?**. Confirming returns the displaced item to inventory. **Equip to Hero** is disabled for heroes without a free slot. Direct swaps between equipped items are out of scope. |
 | When changes are allowed | Players can change equipment during combat. Passive-only gear can be removed immediately. Queue removal during an active effect until it ends. A replacement takes effect only after the original item is unequipped. |
 | Favorites and bulk selling | Mark or unmark owned items as Favorites. Save the flag with the item and show a small star in the upper-right corner of its slot. Move **Sell Loot** from Settings to Inventory under **Sell All**. Bulk selling skips Favorites. The plan scopes inventory Sell All to unequipped items in the grid. |
