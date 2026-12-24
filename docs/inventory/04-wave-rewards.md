@@ -35,6 +35,6 @@ The victory checkpoint includes unresolved combat rewards and any queued non-com
 - Nine focused EditMode tests passed for generation, combat drop tuning, and fixture assets. Ten reward and rest PlayMode checks passed for final-kill delivery, boss and non-combat Uniques, duplicate actions, countdown and inspection, sales, quit, defeat or abort, and checkpoint recovery.
 - The non-combat Unique queue and occurrence keys are covered through a fixture caller. Connecting production events such as achievements belongs to the content branch.
 - Remaining direct coverage includes combat drops already buffered before an abort, the combined effect of equipment and tarot on a reward roll, and a real-time countdown and quit/reload pass in a standalone build. The PlayMode countdown tests advance the game clock explicitly, and the quit test invokes the quit handler.
-- The broader Unity runs reported 13 ability-migration failures and 5 recruitment-related failures.
+- The broader PlayMode run reported five recruitment-related failures. Review the recruitment fixtures in [step 07](07-hero-recruitment.md) and the campaign save/load case in [step 06](06-persistence-and-verification.md).
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.
