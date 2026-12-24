@@ -2,21 +2,23 @@
 
 ## Scope
 
-Capture defeated enemy identity, effective level, and credited hero's effective Discovery and Luck at the existing death boundary. Buffer rolls by encounter and connect delivery to the campaign reward lifecycle.
+Capture defeated enemy identity, effective level, and credited hero's effective Discovery and Luck at the existing death boundary. Buffer combat rolls by encounter. Queue non-combat Unique rewards at the campaign level until the next wave victory.
 
 ## Acceptance criteria
 
 - Each eligible defeat rolls under the agreed drop policy, including the final enemy. Discovery controls drop chance and Luck controls rarity. Read both values at the agreed point in kill processing, including equipment and tarot contributions.
 - Pending loot stays outside inventory until the chosen victory reward commit. Old callbacks and repeated reward actions cannot regrant loot or leak it into another encounter.
-- Exclude Unique from ordinary drops. Designated boss defeats, achievements, and other approved events guarantee a generated Unique item. Each distinct occurrence can grant another Unique, including in later NG cycles. Guard against repeated delivery of the same occurrence.
-- Open a modal list of earned items after a successful wave with loot. If no items were earned, skip the modal and proceed to rest and any scheduled dialogue. Present Unique rewards in the same modal, including rewards earned outside combat. Pause gameplay using the same behavior as dialogue. Claim grants remaining items to inventory. Per-item Sell and Sell All convert the selected pending rewards to their Essence values without moving them through inventory.
+- Exclude Unique from ordinary drops. Winning a designated boss wave guarantees its generated Unique reward. Designated non-combat events such as achievements earn a generated Unique immediately and add it to the durable campaign reward queue. Each distinct occurrence can earn another Unique, including in later NG cycles. Deduplicate delivery of the same occurrence.
+- After a successful wave, show combat loot and any queued non-combat Uniques in the same modal. If the combined list is empty, proceed directly to rest and any scheduled dialogue. Pause gameplay using the same behavior as dialogue. Claim grants remaining items to inventory. Per-item Sell and Sell All convert the selected pending rewards to their Essence values without moving them through inventory.
 - Auto-claim after 10 seconds using a timer that advances while gameplay is paused. Show the countdown and colored progress fill on Claim. Deliberate input directed at the reward window cancels timed auto-claim for that window. Keep manual actions available after cancellation. On quit with the modal open, auto-claim the remaining items even if timed auto-claim was canceled.
-- Ensure sold rewards cannot be claimed and duplicate actions cannot double-credit inventory or Essence. Resolve existing reward skip behavior and pending loot on failure or reset according to the agreed rules. Preserve existing kill-based Essence awards.
+- Hide or disable the existing Skip action while the modal is open. Claiming the remaining items, selling the last individually listed item, or using Sell All closes the modal and advances to rest and any scheduled dialogue. Sold rewards cannot also be claimed, and duplicate actions cannot double-credit inventory or Essence.
+- Discard pending combat drops on defeat or abort before victory. A mutual wipe in the same combat resolution counts as defeat and grants no combat loot or boss Unique. Keep non-combat Uniques queued through defeat, abort, and reload until they can be presented after a victory. Preserve existing kill-based Essence awards.
 - Coordinate reward commit and checkpoint ordering with task 06.
 
 ## Testing requirements
 
 - EditMode tests for input capture, no-drop outcomes, independent Discovery and Luck roll behavior, ordinary rarity caps, guaranteed Unique event awards, and idempotent encounter commit.
-- PlayMode checks for final kill, boss, zero-drop and multi-drop waves, manual claim, auto-claim while paused, cancellation on deliberate window input, pointer movement leaving auto-claim active, quit after timer cancellation or partial sale, no-loot transition to rest and dialogue, Unique rewards from outside combat, countdown and fill, single sales, Sell All, selling then claiming the remaining items, failure or restart, and simultaneous wipe resolution.
+- PlayMode checks for final kill, boss, zero-drop and multi-drop waves, manual claim, auto-claim while paused, cancellation on deliberate window input, pointer movement leaving auto-claim active, quit after timer cancellation or partial sale, no-loot transition to rest and dialogue, countdown and fill, Skip being unavailable, single sales, selling the last item, Sell All, and selling then claiming the remaining items.
+- Verify defeat or abort discards combat loot, a mutual wipe also withholds the boss Unique, and queued non-combat Uniques survive those outcomes and reload. Verify a later victory shows the queued items even when the wave rolled no combat loot.
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.
