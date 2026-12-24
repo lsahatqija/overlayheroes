@@ -11,6 +11,9 @@ namespace OverlayHeroes.Runtime
         [SerializeField] private string nameKey;
         [SerializeField] private ItemAffixKind kind;
         [SerializeField] private List<CombatModifierDefinition> modifiers = new List<CombatModifierDefinition>();
+        [SerializeField] private EffectActivation activation;
+        [SerializeField, Min(0)] private float cooldownSeconds;
+        [SerializeField, Min(0)] private int charges;
 
         public string AffixId => affixId;
         public string NameKey => nameKey;
@@ -19,5 +22,9 @@ namespace OverlayHeroes.Runtime
 
         public ItemAffixDefinition CreateDefinition() => new ItemAffixDefinition(affixId, nameKey, kind,
             LoadoutAuthoring.CreateModifiers(affixId, modifiers));
+
+        public ItemEffectRoll CreateRoll(IReadOnlyList<CombatModifierDefinition> tierModifiers, float weight) =>
+            new ItemEffectRoll(kind, LoadoutAuthoring.Create(affixId, nameKey, activation,
+                tierModifiers.Count == 0 ? modifiers : tierModifiers, cooldownSeconds, charges), weight);
     }
 }

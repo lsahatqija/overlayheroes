@@ -11,6 +11,12 @@ Extend the existing Core item catalog and Unity item authoring assets. Define th
 - Each generated instance has stable identity, a type, an icon reference, level, rarity, Essence sale value based on level and rarity, and its rolled effects or resolved values. Existing items retain their rolls if balance data changes under the agreed save contract.
 - Generate level and effect variations for Unique event rewards. Support configurable scaling and eligibility rules for items with multiple attribute or stat modifiers and conditional effects. Validate missing icons, empty pools, invalid weights, and unsupported effect combinations.
 
+## Roll rules
+
+Each tier specifies an exact count for each pool. Every draw uses the full weighted pool, so a single entry can satisfy several draws. Rolls with the same effect ID share one effect entry and one prefix or suffix. Keep effects in first-roll order within their prefix or suffix group when displaying the item name. Additive modifiers sum and multipliers compound. Repeated entries share their activation, cooldown, and charges.
+
+Level 1 uses the authored effect values. Each additional level adds the template's level scaling factor to the scale applied to additive values and to the distance of a multiplier from 1. Multipliers have a floor of zero. Essence sale value is base cost times that same level scale times the tier's sale multiplier, rounded to the nearest integer with halves rounded up. Ordinary callers supply a level and an eligible Common through Legendary tier. Designated event callers supply a level and a type with a Unique tier.
+
 ## Testing requirements
 
 - EditMode tests with controlled random input for eligible pools, rarity and level boundaries, tier-specific positive and negative rolls, authored counts, scaling, icon selection, sale values, and invalid data. Verify ordinary generation excludes Unique and designated event generation produces it.

@@ -15,6 +15,14 @@ namespace OverlayHeroes.Runtime
         public IReadOnlyList<ItemAffixAsset> Prefixes => prefixes;
         public IReadOnlyList<ItemAffixAsset> Suffixes => suffixes;
 
+        public Sprite ResolveIcon(RolledItem item)
+        {
+            foreach (ItemBaseAsset itemBase in baseItems)
+                if (itemBase != null && itemBase.ItemId == item.itemTypeId)
+                    return itemBase.ResolveIcon(item.iconId);
+            return null;
+        }
+
         public ItemCatalog CreateCatalog()
         {
             var bases = new List<ItemBaseDefinition>();
