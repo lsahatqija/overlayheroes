@@ -1587,6 +1587,55 @@
     background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Transparent_Icons/Mini_spark.png?fileID=-481802554432022031&guid=08752b9278b3f1148becc856ce1657a5&type=3#Mini_spark_3");
 }
 
+.healing-potion-button {
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Framed_Icons/Mini_potion_flask.png?fileID=2107192320423199612&guid=8935f1f030351474b9fa152a1bd98c86&type=3#Mini_potion_flask_0");
+}
+
+.healing-potion-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("project://database/Assets/Classic_RPG_GUI/New%20Icons/Monochrome_Dark_Icons/Mini_potion_flask.png?fileID=2107192320423199612&guid=0a85b6fd21c30a44a8edfb356bb84865&type=3#Mini_potion_flask_0");
+}
+
+.healing-potion-button.healing-potion-cooling-down {
+    opacity: 1;
+}
+
+.healing-potion-targets {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 100%;
+    flex-direction: row;
+    padding: 4px;
+    background-color: rgb(36, 23, 17);
+    border-width: 1px;
+    border-color: rgb(122, 83, 52);
+    border-radius: 4px;
+}
+
+.hud-controls-top .healing-potion-targets {
+    top: 100%;
+    bottom: auto;
+}
+
+.healing-potion-target {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--ivory);
+    font-size: 10px;
+    white-space: normal;
+}
+
+.healing-potion-target:disabled {
+    opacity: 1;
+}
+
 .essence-amount,
 .essence-tooltip,
 .hud-tooltip {
@@ -1685,6 +1734,7 @@
 }
 
 .hud-button:hover > .hud-tooltip,
+.healing-potion-control:hover > .hud-tooltip,
 .inventory-control:hover > .hud-tooltip {
     display: flex;
 }

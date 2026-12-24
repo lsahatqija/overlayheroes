@@ -195,7 +195,7 @@ namespace OverlayHeroes.Runtime
     {
         public static ActorHealthState ClassifyHealth(float health)
         {
-            if (health < .10f) return ActorHealthState.Critical;
+            if (health < .20f) return ActorHealthState.Critical;
             if (health < .50f) return ActorHealthState.Unhealthy;
             return health > .90f ? ActorHealthState.Healthy : ActorHealthState.Normal;
         }

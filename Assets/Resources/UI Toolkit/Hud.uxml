@@ -1,6 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
   <ui:VisualElement name="root" class="hud-controls" picking-mode="Ignore">
+    <ui:VisualElement class="healing-potion-control">
+      <ui:Button name="healingPotionButton" class="hud-button healing-potion-button">
+        <ui:VisualElement name="healingPotionFill" class="healing-potion-fill is-hidden" picking-mode="Ignore" />
+      </ui:Button>
+      <ui:Label name="healingPotionTooltip" text="Healing Potion" class="hud-tooltip" picking-mode="Ignore" />
+      <ui:VisualElement name="healingPotionTargets" class="healing-potion-targets is-hidden" />
+    </ui:VisualElement>
     <ui:VisualElement name="essenceBox" class="essence-hud">
       <ui:VisualElement class="essence-icon" picking-mode="Ignore" />
       <ui:Label name="essence" class="essence-amount" picking-mode="Ignore" />
