@@ -8,8 +8,9 @@ namespace OverlayHeroes.Runtime
 {
     internal sealed class InventoryView
     {
-        const int Columns = 12;
-        const int MinimumRows = 4;
+        const int Columns = 9;
+        const int MinimumRows = 3;
+        const float MinimumSlotSize = 48f;
         readonly Func<IReadOnlyList<Hero>> getParty;
         readonly VisualElement layer;
         readonly VisualElement window;
@@ -20,8 +21,11 @@ namespace OverlayHeroes.Runtime
         readonly DropdownField sort;
         readonly Button sortDirection;
         bool descending = true;
-        float gridSlotSize = 36f;
+        float gridSlotSize = MinimumSlotSize;
         readonly ItemInspectorView inspector;
+        readonly VisualElement contextLayer;
+        readonly VisualElement contextMenu;
+        readonly VisualElement confirmationLayer;
         readonly VisualElement confirmation;
         readonly Label confirmationText;
         readonly Label status;
@@ -32,6 +36,8 @@ namespace OverlayHeroes.Runtime
         Vector2 dragStart;
         VisualElement preview;
         Action confirm;
+        string contextItemId;
+        Vector2 contextPosition;
 
         internal InventoryView(VisualElement root, Func<IReadOnlyList<Hero>> getParty)
         {
@@ -110,7 +116,7 @@ namespace OverlayHeroes.Runtime
             collection.Add(grid);
             grid.contentViewport.RegisterCallback<GeometryChangedEvent>(evt =>
             {
-                float slotSize = Mathf.Max(36f, Mathf.Floor(evt.newRect.width / Columns));
+                float slotSize = Mathf.Max(MinimumSlotSize, Mathf.Floor(evt.newRect.width / Columns));
                 if (slotSize == gridSlotSize)
                     return;
                 gridSlotSize = slotSize;
@@ -121,9 +127,30 @@ namespace OverlayHeroes.Runtime
             status = new Label { name = "inventoryStatus" };
             window.Add(status);
             inspector = new ItemInspectorView();
-            window.Add(inspector);
-            confirmation = Line(window);
+            layer.Add(inspector);
+            contextLayer = new VisualElement { name = "inventoryContextLayer" };
+            contextLayer.StretchToParentSize();
+            layer.Add(contextLayer);
+            contextMenu = new VisualElement { name = "inventoryItemMenu" };
+            contextMenu.AddToClassList("rpg-panel");
+            contextMenu.AddToClassList("inventory-item-menu");
+            contextLayer.Add(contextMenu);
+            contextMenu.RegisterCallback<GeometryChangedEvent>(_ => PositionContextMenu());
+            contextLayer.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.target == contextLayer)
+                    CloseContextMenu();
+            });
+            CloseContextMenu();
+
+            confirmationLayer = new VisualElement { name = "inventoryConfirmation" };
+            confirmationLayer.StretchToParentSize();
+            confirmationLayer.AddToClassList("item-inspector-overlay");
+            layer.Add(confirmationLayer);
+            confirmation = Line(confirmationLayer);
+            confirmation.AddToClassList("rpg-panel");
             confirmation.AddToClassList("inventory-controls");
+            confirmation.AddToClassList("inventory-confirmation-panel");
             confirmationText = new Label();
             confirmation.Add(confirmationText);
             confirmation.Add(CreateButton("Confirm", () =>
@@ -148,6 +175,8 @@ namespace OverlayHeroes.Runtime
                     CancelDrag();
                 else if (confirm != null)
                     CancelConfirmation();
+                else if (contextItemId != null)
+                    CloseContextMenu();
                 else if (inspector.ItemId != null)
                     inspector.Close();
                 else
@@ -182,6 +211,7 @@ namespace OverlayHeroes.Runtime
         {
             CancelDrag();
             CancelConfirmation();
+            CloseContextMenu();
             inspector.Close();
             campaign = null;
             snapshot = null;
@@ -211,8 +241,10 @@ namespace OverlayHeroes.Runtime
             status.style.display = snapshot.PendingItemIds.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             BuildHeroes();
             BuildGrid();
-            if (inspector.ItemId != null)
-                Inspect(inspector.ItemId);
+            if (inspector.ItemId != null && !snapshot.Items.Any(item => item.item.instanceId == inspector.ItemId))
+                inspector.Close();
+            if (contextItemId != null)
+                OpenContextMenu(contextItemId, contextPosition);
         }
 
         IEnumerable<Hero> LivingHeroes() => (getParty() ?? Array.Empty<Hero>())
@@ -293,6 +325,7 @@ namespace OverlayHeroes.Runtime
             if (item == null)
                 return slot;
 
+            slot.AddToClassList("inventory-item-slot");
             slot.tooltip = ItemInspectorView.DisplayName(item.item);
             bool pending = IsPending(item);
             slot.EnableInClassList("inventory-pending", pending);
@@ -302,12 +335,13 @@ namespace OverlayHeroes.Runtime
                     return;
                 if (evt.button == 1)
                 {
-                    Inspect(item.item.instanceId);
+                    OpenContextMenu(item.item.instanceId, layer.WorldToLocal(evt.position));
                     layer.Focus();
                     evt.StopPropagation();
                 }
                 else if (evt.button == 0 && !pending && dragItem == null)
                 {
+                    CloseContextMenu();
                     layer.Focus();
                     dragItem = item;
                     dragPointer = evt.pointerId;
@@ -329,7 +363,7 @@ namespace OverlayHeroes.Runtime
                 ToolkitView.SetSprite(empty, RuntimeAssets.Catalog?.emptyItemSlot);
                 return empty;
             }
-            var icon = ItemInspectorView.CreateIcon(item.item);
+            var icon = ItemInspectorView.CreateIcon(item.item, showLevel: true);
             if (item.favorite)
             {
                 var star = new Label("★") { pickingMode = PickingMode.Ignore };
@@ -339,22 +373,27 @@ namespace OverlayHeroes.Runtime
             return icon;
         }
 
-        void Inspect(string itemId)
+        void OpenContextMenu(string itemId, Vector2 position)
         {
             OwnedItem item = snapshot.Items.FirstOrDefault(owned => owned.item.instanceId == itemId);
             if (item == null)
             {
-                inspector.Close();
+                CloseContextMenu();
                 return;
             }
+            contextItemId = itemId;
+            contextPosition = position;
+            contextLayer.style.display = DisplayStyle.Flex;
+            contextLayer.BringToFront();
+            contextMenu.Clear();
+            PositionContextMenu();
+
             bool pending = IsPending(item);
             long revision = snapshot.Revision;
-            var actions = new VisualElement();
-            actions.AddToClassList("inventory-line");
-            actions.AddToClassList("inventory-controls");
-            actions.Add(CreateButton(item.favorite ? "Remove Favorite" : "Favorite",
-                () => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite)));
-            AddAction(actions, "Sell", !pending, () =>
+            AddAction(contextMenu, "Inspect", true, () => inspector.Show(item.item));
+            AddAction(contextMenu, item.favorite ? "Remove Favorite" : "Favorite", true,
+                () => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite));
+            AddAction(contextMenu, $"Sell ({item.item.essenceSaleValue})", !pending, () =>
             {
                 void Sell() => campaign.Inventory.Sell(revision, itemId);
                 if (item.favorite)
@@ -363,10 +402,9 @@ namespace OverlayHeroes.Runtime
                     Sell();
             });
             if (item.hero != HeroClass.None)
-                AddAction(actions, "Unequip", !pending, () => campaign.Inventory.Unequip(revision, itemId));
+                AddAction(contextMenu, "Unequip", !pending, () => campaign.Inventory.Unequip(revision, itemId));
             var equipActions = new VisualElement { name = "inventoryEquipActions" };
-            equipActions.style.flexDirection = FlexDirection.Column;
-            actions.Add(equipActions);
+            contextMenu.Add(equipActions);
             foreach (Hero member in LivingHeroes())
             {
                 HeroClass hero = member.GetHeroData()?.HeroClass ?? HeroClass.None;
@@ -377,14 +415,36 @@ namespace OverlayHeroes.Runtime
                 AddAction(equipActions, $"Equip to {hero}", !pending && hero != item.hero && freeSlot >= 0,
                     () => campaign.Inventory.Equip(revision, itemId, hero, freeSlot));
             }
-            inspector.Show(item.item, actions);
+        }
+
+        void PositionContextMenu()
+        {
+            if (contextItemId == null)
+                return;
+            float width = contextMenu.layout.width;
+            float height = contextMenu.layout.height;
+            contextMenu.style.left = Mathf.Clamp(contextPosition.x, 0, Mathf.Max(0, layer.layout.width - width));
+            contextMenu.style.top = Mathf.Clamp(contextPosition.y, 0, Mathf.Max(0, layer.layout.height - height));
+        }
+
+        void CloseContextMenu()
+        {
+            contextItemId = null;
+            contextLayer.style.display = DisplayStyle.None;
+            contextMenu.Clear();
         }
 
         bool IsPending(OwnedItem item) => snapshot.PendingItemIds.Contains(item.item.instanceId);
 
-        static void AddAction(VisualElement parent, string label, bool enabled, Action action)
+        void AddAction(VisualElement parent, string label, bool enabled, Action action)
         {
-            var button = CreateButton(label, action);
+            var button = CreateButton(label, () =>
+            {
+                CloseContextMenu();
+                layer.Focus();
+                action();
+                Refresh(campaign);
+            });
             button.SetEnabled(enabled);
             parent.Add(button);
         }
@@ -427,8 +487,10 @@ namespace OverlayHeroes.Runtime
             string id = source.item.instanceId;
             while (target != null && target != layer)
             {
-                if (target.userData is EquipmentSlot slot && source.hero == HeroClass.None)
+                if (target.userData is EquipmentSlot slot)
                 {
+                    if (slot.ItemId == id)
+                        break;
                     void Equip() => campaign.Inventory.Equip(revision, id, slot.Hero, slot.Index, slot.ItemId);
                     if (slot.ItemId == null)
                     {
@@ -464,13 +526,14 @@ namespace OverlayHeroes.Runtime
         {
             confirm = action;
             confirmationText.text = prompt;
-            confirmation.style.display = DisplayStyle.Flex;
+            confirmationLayer.style.display = DisplayStyle.Flex;
+            confirmationLayer.BringToFront();
         }
 
         void CancelConfirmation()
         {
             confirm = null;
-            confirmation.style.display = DisplayStyle.None;
+            confirmationLayer.style.display = DisplayStyle.None;
         }
 
         static VisualElement Line(VisualElement parent)

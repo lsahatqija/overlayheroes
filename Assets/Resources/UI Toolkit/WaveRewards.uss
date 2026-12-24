@@ -1,32 +1,36 @@
 ﻿.reward-panel {
-    width: 440px;
+    width: 500px;
     max-width: 94%;
     max-height: 90%;
-    padding: 14px;
-    color: #efe7d5;
-    background-color: #201a19;
-    border-color: #91754e;
-    border-width: 2px;
-    border-radius: 7px;
+    padding: 24px;
 }
 .reward-title {
-    font-size: 19px;
-    -unity-font-style: bold;
     margin-bottom: 8px;
 }
 .reward-list {
-    min-height: 44px;
-    max-height: 210px;
-    flex-shrink: 1;
+    height: 288px;
+    min-height: 288px;
+    flex-shrink: 0;
+}
+.reward-list .unity-scroll-view__content-and-vertical-scroll-container,
+.reward-list .unity-scroll-view__content-viewport {
+    flex-grow: 1;
 }
 .reward-row {
     flex-direction: row;
     align-items: center;
-    min-height: 42px;
-    margin-bottom: 3px;
-    padding-left: 4px;
-    padding-right: 4px;
-    background-color: #302625;
+    min-height: 64px;
+    margin-bottom: 4px;
+    padding: 3px 5px;
+    background-color: rgba(65, 41, 24, 0.13);
+}
+.reward-row .reward-item-slot {
+    width: 56px;
+    height: 56px;
+}
+.reward-list .reward-row {
+    height: 68px;
+    flex-shrink: 0;
 }
 .reward-item-slot {
     width: 36px;
@@ -35,19 +39,23 @@
     justify-content: center;
     align-items: center;
     margin-right: 6px;
+    overflow: hidden;
 }
 .reward-item-icon {
-    width: 27px;
-    height: 27px;
+    width: 122.2%;
+    height: 122.2%;
+    flex-shrink: 0;
     -unity-background-scale-mode: scale-to-fit;
 }
 .reward-item-name {
     flex-grow: 1;
     flex-shrink: 1;
     white-space: normal;
+    -unity-font-style: bold;
+    font-size: 17px;
 }
 .reward-save-error {
-    color: #ffae9f;
+    color: var(--danger);
     white-space: normal;
     margin-top: 4px;
 }
@@ -55,14 +63,9 @@
     flex-direction: row;
     margin-top: 8px;
 }
-.reward-panel Button {
-    color: #fff1d2;
-    background-color: #45362a;
-    border-color: #846545;
-    min-height: 28px;
-}
-.reward-panel Button:hover {
-    background-color: #5a4736;
+.reward-panel .reward-sell-button {
+    height: 42px;
+    flex-shrink: 0;
 }
 #claimRewards {
     flex-grow: 1;
@@ -73,18 +76,83 @@
     height: 100%;
     left: 0;
     top: 0;
-    background-color: #426947;
+    background-color: rgba(76, 126, 61, 0.78);
 }
 #claimLabel {
     -unity-text-align: middle-center;
 }
+.item-inspector-overlay {
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(23, 16, 13, 0.28);
+}
 .item-inspector {
-    padding: 6px;
-    margin-top: 6px;
-    background-color: #171416;
+    width: 546px;
+    min-height: 250px;
+    max-width: 94%;
+    max-height: 90%;
+    padding: 24px;
     flex-shrink: 1;
 }
+.item-inspector .item-inspector-slot {
+    width: 84px;
+    height: 84px;
+}
+.item-slot-level {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    margin: 0;
+    padding: 0;
+    color: #f3e7d2;
+    font-size: 19.5px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #1e1612;
+}
 .item-inspector-properties {
-    max-height: 104px;
+    min-height: 54px;
+    max-height: 234px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    background-color: #251c19;
+    border-width: 1px;
+    border-color: #664b38;
+    color: #f3e7d2;
+    flex-grow: 1;
     flex-shrink: 1;
+}
+.item-effect-line {
+    flex-direction: row;
+    align-items: center;
+    min-height: 23px;
+}
+.item-effect-value {
+    margin-right: 6px;
+    -unity-font-style: bold;
+}
+.item-effect-negative {
+    color: #ff8b83;
+}
+.item-effect-positive {
+    color: #a8df98;
+}
+.item-effect-stat {
+    flex-shrink: 1;
+    white-space: normal;
+}
+.item-effect-note {
+    color: #dcc5ab;
+    font-size: 13px;
+    white-space: normal;
+}
+.item-inspector .item-inspector-close {
+    position: relative;
+    right: auto;
+    top: auto;
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin-top: 8px;
 }

@@ -117,6 +117,10 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
+.inventory-item-slot:hover .reward-item-icon {
+    -unity-background-image-tint-color: rgb(218, 218, 218);
+}
+
 .inventory-hero .reward-item-slot {
     width: 48px;
     max-width: 28%;
@@ -124,16 +128,26 @@
     margin-left: 4px;
 }
 
-.inventory-grid .reward-item-icon,
-.inventory-hero .reward-item-icon {
-    width: 75%;
-    height: 75%;
+.inventory-item-menu {
+    position: absolute;
+    width: 224px;
+    max-width: 96%;
+    padding: 8px;
 }
 
-.inventory-window .item-inspector .rpg-button,
-.inventory-window > .inventory-controls .rpg-button {
-    height: 30px;
+.inventory-item-menu .rpg-button {
+    height: 28px;
+    margin: 1px 2px;
     padding: 0 10px;
+}
+
+.inventory-confirmation-panel {
+    max-width: 94%;
+    justify-content: center;
+}
+
+.inventory-confirmation-panel Label {
+    white-space: normal;
 }
 
 .inventory-favorite {

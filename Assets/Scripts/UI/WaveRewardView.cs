@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Loadouts;
 using UnityEngine;
@@ -33,16 +34,18 @@ namespace OverlayHeroes.Runtime
             root.Add(layer);
 
             var window = new VisualElement { name = "waveRewardWindow" };
+            window.AddToClassList("rpg-panel");
             window.AddToClassList("reward-panel");
             layer.Add(window);
             var title = new Label("Wave rewards");
+            title.AddToClassList("rpg-title");
             title.AddToClassList("reward-title");
             window.Add(title);
             list = new ScrollView { name = "waveRewardItems" };
             list.AddToClassList("reward-list");
             window.Add(list);
             inspector = new ItemInspectorView();
-            window.Add(inspector);
+            layer.Add(inspector);
             saveError = new Label("Could not save rewards. Try again.");
             saveError.AddToClassList("reward-save-error");
             window.Add(saveError);
@@ -57,6 +60,7 @@ namespace OverlayHeroes.Runtime
                 if (IsCurrentWindow(campaign, windowId))
                     campaign.ClaimWaveRewards();
             }) { name = "claimRewards", tooltip = "Claim remaining items" };
+            claim.AddToClassList("rpg-button");
             timerFill = new VisualElement { name = "claimProgress", pickingMode = PickingMode.Ignore };
             timerFill.AddToClassList("reward-progress");
             claim.Add(timerFill);
@@ -69,9 +73,18 @@ namespace OverlayHeroes.Runtime
                 if (IsCurrentWindow(campaign, windowId))
                     campaign.SellWaveRewards();
             }) { name = "sellAllRewards", text = "Sell All" };
+            sellAll.AddToClassList("rpg-button");
             footer.Add(sellAll);
             if (openInventory != null)
-                footer.Add(new Button(openInventory) { text = "Inventory" });
+            {
+                var inventory = new Button(() =>
+                {
+                    inspector.Close();
+                    openInventory();
+                }) { text = "Inventory" };
+                inventory.AddToClassList("rpg-button");
+                footer.Add(inventory);
+            }
             window.Add(footer);
 
             window.RegisterCallback<PointerDownEvent>(_ => CancelCountdown(), TrickleDown.TrickleDown);
@@ -90,6 +103,7 @@ namespace OverlayHeroes.Runtime
             if (current?.ShowsWaveRewards != true)
             {
                 layer.style.display = DisplayStyle.None;
+                inspector.Close();
                 campaign = null;
                 windowId = Guid.Empty;
                 return;
@@ -154,7 +168,9 @@ namespace OverlayHeroes.Runtime
                             inspector.Close();
                         current.SellWaveRewards(item.instanceId);
                     }
-                }) { text = $"Sell +{item.essenceSaleValue}", tooltip = "Sell for Essence" };
+                }) { name = "sellRewardItem", text = $"Sell ({item.essenceSaleValue})" };
+                sell.AddToClassList("rpg-button");
+                sell.AddToClassList("reward-sell-button");
                 row.Add(sell);
                 row.RegisterCallback<PointerDownEvent>(evt =>
                 {
@@ -170,58 +186,103 @@ namespace OverlayHeroes.Runtime
 
     internal sealed class ItemInspectorView : VisualElement
     {
+        readonly VisualElement window;
         internal string ItemId { get; private set; }
 
         internal ItemInspectorView()
         {
             name = "itemInspector";
-            AddToClassList("item-inspector");
+            AddToClassList("item-inspector-overlay");
+            this.StretchToParentSize();
+            focusable = true;
+            window = new VisualElement { name = "itemInspectorWindow" };
+            window.AddToClassList("item-inspector");
+            window.AddToClassList("rpg-panel");
+            Add(window);
+            RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.target == this)
+                    Close();
+            });
+            RegisterCallback<KeyDownEvent>(evt =>
+            {
+                if (evt.keyCode != KeyCode.Escape)
+                    return;
+                Close();
+                evt.StopPropagation();
+            });
             Close();
         }
 
-        internal void Show(RolledItem item, VisualElement actions = null)
+        internal void Show(RolledItem item)
         {
-            Clear();
+            window.Clear();
             ItemId = item.instanceId;
             style.display = DisplayStyle.Flex;
+            BringToFront();
+            Focus();
 
             var heading = new VisualElement();
             heading.AddToClassList("reward-row");
-            heading.Add(CreateIcon(item));
+            var slot = CreateIcon(item, showLevel: true);
+            slot.AddToClassList("item-inspector-slot");
+            heading.Add(slot);
             var title = new Label(DisplayName(item));
             title.AddToClassList("reward-item-name");
             title.style.color = RarityColor(item.rarity);
             heading.Add(title);
-            var close = new Button(Close) { text = "Close" };
-            if (actions != null)
-                close.AddToClassList("rpg-button");
-            heading.Add(close);
-            Add(heading);
-            Add(new Label($"{item.itemTypeId} · {item.rarity} · Level {item.level} · {item.essenceSaleValue} Essence"));
+            window.Add(heading);
 
             var properties = new ScrollView();
             properties.AddToClassList("item-inspector-properties");
             if (item.effects != null)
                 foreach (RolledItemEffect effect in item.effects)
                 {
-                    properties.Add(new Label($"{effect.nameKey} · {effect.activation}"));
-                    if (effect.cooldownSeconds > 0)
-                        properties.Add(new Label($"Cooldown {effect.cooldownSeconds:0.##}s"));
-                    if (effect.charges > 0)
-                        properties.Add(new Label($"Charges {effect.charges}"));
-                    if (effect.modifiers == null)
+                    if (effect.modifiers != null)
+                        foreach (RolledItemModifier modifier in effect.modifiers)
+                            properties.Add(CreateEffectLine(modifier));
+
+                    if (effect.activation == EffectActivation.Passive && effect.cooldownSeconds <= 0 && effect.charges <= 0)
                         continue;
-                    foreach (RolledItemModifier modifier in effect.modifiers)
-                    {
-                        string value = modifier.operation == ModifierOperation.Multiply
-                            ? $"×{modifier.value:0.####} ({modifier.value - 1f:+0.##%;-0.##%;0%})"
-                            : $"{modifier.operation} {modifier.value:+0.####;-0.####;0}";
-                        properties.Add(new Label($"{modifier.stat}  {value}"));
-                    }
+                    string details = effect.activation.ToString();
+                    if (effect.cooldownSeconds > 0)
+                        details += $" · Cooldown {effect.cooldownSeconds:0.##}s";
+                    if (effect.charges > 0)
+                        details += $" · Charges {effect.charges}";
+                    var note = new Label(details);
+                    note.AddToClassList("item-effect-note");
+                    properties.Add(note);
                 }
-            Add(properties);
-            if (actions != null)
-                Add(actions);
+            if (properties.contentContainer.childCount == 0)
+                properties.Add(new Label("No effects"));
+            window.Add(properties);
+
+            var close = new Button(Close) { name = "closeItemInspector", tooltip = "Close item inspector" };
+            close.AddToClassList("close-button");
+            close.AddToClassList("item-inspector-close");
+            window.Add(close);
+        }
+
+        static VisualElement CreateEffectLine(RolledItemModifier modifier)
+        {
+            bool multiplier = modifier.operation == ModifierOperation.Multiply;
+            bool absolute = modifier.operation == ModifierOperation.Override;
+            float amount = multiplier ? modifier.value - 1f : modifier.value;
+            bool percent = multiplier || (!absolute &&
+                modifier.stat is CombatStat.AttackSpeed or CombatStat.ActionSpeedMultiplier);
+            string number = absolute ? $"= {amount:0.####}" :
+                percent ? amount.ToString("+0.##%;-0.##%;0%") : amount.ToString("+0.####;-0.####;0");
+            var line = new VisualElement();
+            line.AddToClassList("item-effect-line");
+            var value = new Label(number);
+            value.AddToClassList("item-effect-value");
+            if (!absolute && amount != 0f)
+                value.AddToClassList(amount < 0 ? "item-effect-negative" : "item-effect-positive");
+            line.Add(value);
+            var stat = new Label(Regex.Replace(modifier.stat.ToString(), "(?<!^)([A-Z])", " $1"));
+            stat.AddToClassList("item-effect-stat");
+            line.Add(stat);
+            return line;
         }
 
         internal void Close()
@@ -240,7 +301,7 @@ namespace OverlayHeroes.Runtime
             return result;
         }
 
-        internal static VisualElement CreateIcon(RolledItem item)
+        internal static VisualElement CreateIcon(RolledItem item, bool showLevel = false)
         {
             var slot = new VisualElement();
             slot.AddToClassList("reward-item-slot");
@@ -252,17 +313,23 @@ namespace OverlayHeroes.Runtime
             icon.AddToClassList("reward-item-icon");
             ToolkitView.SetSprite(icon, content?.items?.ResolveIcon(item));
             slot.Add(icon);
+            if (showLevel)
+            {
+                var level = new Label(item.level.ToString()) { name = "itemSlotLevel", pickingMode = PickingMode.Ignore };
+                level.AddToClassList("item-slot-level");
+                slot.Add(level);
+            }
             return slot;
         }
 
         internal static Color RarityColor(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Uncommon => new Color(.53f, .85f, .54f),
-            ItemRarity.Rare => new Color(.49f, .76f, 1f),
-            ItemRarity.Epic => new Color(.80f, .62f, 1f),
-            ItemRarity.Legendary => new Color(1f, .75f, .37f),
-            ItemRarity.Unique => new Color(1f, .59f, .51f),
-            _ => new Color(.92f, .90f, .86f)
+            ItemRarity.Uncommon => new Color(.12f, .31f, .14f),
+            ItemRarity.Rare => new Color(.11f, .24f, .43f),
+            ItemRarity.Epic => new Color(.32f, .16f, .43f),
+            ItemRarity.Legendary => new Color(.43f, .24f, .06f),
+            ItemRarity.Unique => new Color(.48f, .13f, .11f),
+            _ => new Color(.16f, .10f, .07f)
         };
     }
 }

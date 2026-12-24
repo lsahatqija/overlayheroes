@@ -1973,8 +1973,10 @@ namespace OverlayHeroes.Phase0.Tests
                 var host = Root("Reward test UI", false);
                 var document = host.AddComponent<UIDocument>();
                 document.panelSettings = RuntimeAssets.Catalog.panelSettings;
+                document.visualTreeAsset = RuntimeAssets.Catalog.hud;
                 host.SetActive(true);
                 VisualElement root = document.rootVisualElement;
+                root.StretchToParentSize();
                 var view = new WaveRewardView(root);
                 var campaign = game.Campaign;
                 view.Refresh(campaign);
@@ -1982,7 +1984,11 @@ namespace OverlayHeroes.Phase0.Tests
 
                 Assert.That(root.Q<Label>("claimLabel").text, Is.EqualTo("Claim (10s)"));
                 Assert.That(root.Q("claimProgress").style.width.value.value, Is.EqualTo(100f));
-                VisualElement row = root.Q<ScrollView>("waveRewardItems").contentContainer[0];
+                var rewardList = root.Q<ScrollView>("waveRewardItems");
+                VisualElement row = rewardList.contentContainer[0];
+                Assert.That(rewardList.contentViewport.resolvedStyle.height,
+                    Is.GreaterThanOrEqualTo(4 * (row.resolvedStyle.height + row.resolvedStyle.marginBottom) - 1f),
+                    $"Reward list height: {rewardList.resolvedStyle.height}");
                 using (var move = PointerMoveEvent.GetPooled(new Event { type = EventType.MouseMove }))
                 {
                     move.target = row;
@@ -2000,7 +2006,29 @@ namespace OverlayHeroes.Phase0.Tests
                 }
                 var inspector = root.Q<ItemInspectorView>("itemInspector");
                 Assert.That(inspector.ItemId, Is.EqualTo(campaign.WaveItems.Single().instanceId));
-                Assert.That(inspector.Query<Button>().ToList().Select(button => button.text), Is.EqualTo(new[] { "Close" }));
+                var rewardWindow = root.Q("waveRewardWindow");
+                Assert.That(rewardWindow.ClassListContains("rpg-panel"), Is.True);
+                Assert.That(rewardWindow.resolvedStyle.backgroundImage.sprite, Is.Not.Null);
+                Assert.That(rewardWindow.Contains(inspector), Is.False);
+                var sellButton = rewardWindow.Q<Button>("sellRewardItem");
+                Assert.That(sellButton.text, Is.EqualTo($"Sell ({campaign.WaveItems.Single().essenceSaleValue})"));
+                Assert.That(sellButton.ClassListContains("rpg-button"), Is.True);
+                Assert.That(row.Q(className: "reward-item-slot").resolvedStyle.width, Is.GreaterThan(36));
+                var slot = row.Q(className: "reward-item-slot");
+                Assert.That(slot.Q(className: "reward-item-icon").resolvedStyle.width,
+                    Is.EqualTo(slot.resolvedStyle.width * 1.222f).Within(1f));
+                var close = inspector.Query<Button>().ToList().Single();
+                Assert.That(close.name, Is.EqualTo("closeItemInspector"));
+                Assert.That(close.text, Is.Null.Or.Empty);
+                yield return null;
+                Assert.That(close.resolvedStyle.backgroundImage.sprite, Is.Not.Null);
+                var inspectedSlot = inspector.Q(className: "item-inspector-slot");
+                Assert.That(inspectedSlot.resolvedStyle.width, Is.EqualTo(84).Within(1f));
+                Assert.That(inspectedSlot.resolvedStyle.height, Is.EqualTo(84).Within(1f));
+                Assert.That(inspectedSlot.Q<Label>("itemSlotLevel").text,
+                    Is.EqualTo(campaign.WaveItems.Single().level.ToString()));
+                Assert.That(close.worldBound.yMin,
+                    Is.GreaterThan(inspector.Q(className: "item-inspector-properties").worldBound.yMin));
                 game.AdvanceWaveCountdown(20f);
                 view.Refresh(campaign);
                 Assert.That(root.Q<Label>("claimLabel").text, Is.EqualTo("Claim"));
@@ -2036,8 +2064,9 @@ namespace OverlayHeroes.Phase0.Tests
 
                 var grid = root.Q<ScrollView>("inventoryGrid");
                 var heroSections = root.Q("inventoryHeroes");
-                Assert.That(grid.contentContainer.childCount, Is.EqualTo(4));
-                Assert.That(grid.contentContainer[0].childCount, Is.EqualTo(12));
+                Assert.That(grid.contentContainer.childCount, Is.EqualTo(3));
+                Assert.That(grid.contentContainer[0].childCount, Is.EqualTo(9));
+                Assert.That(grid.contentContainer[0][0].resolvedStyle.width, Is.GreaterThanOrEqualTo(48f));
                 Assert.That(RuntimeAssets.Catalog.emptyItemSlot, Is.Not.Null);
                 Assert.That(grid.contentContainer[0][0].resolvedStyle.backgroundImage.sprite,
                     Is.EqualTo(RuntimeAssets.Catalog.emptyItemSlot));
@@ -2053,13 +2082,13 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(sortControls[1].worldBound.center.y,
                     Is.EqualTo(sortControls[2].worldBound.center.y).Within(1f));
 
-                for (int i = 0; i < 36; i++)
+                for (int i = 0; i < 27; i++)
                     Assert.That(campaign.Inventory.Grant(new RolledItem
                         { instanceId = $"grid-{i}", nameKey = $"Grid {i}", level = i + 1 }), Is.True);
                 inventory.Refresh(campaign);
-                Assert.That(grid.contentContainer.childCount, Is.EqualTo(4));
+                Assert.That(grid.contentContainer.childCount, Is.EqualTo(3));
                 Assert.That(campaign.Inventory.Grant(new RolledItem
-                    { instanceId = "grid-36", nameKey = "Overflow row", level = 37 }), Is.True);
+                    { instanceId = "grid-27", nameKey = "Overflow row", level = 28 }), Is.True);
                 inventory.Refresh(campaign);
                 Assert.That(grid.contentContainer.childCount, Is.EqualTo(4));
                 root.Q<DropdownField>().value = "Level";
@@ -2073,41 +2102,62 @@ namespace OverlayHeroes.Phase0.Tests
                     inspect.target = firstCell;
                     firstCell.SendEvent(inspect);
                 }
-                var inspector = root.Q("inventoryWindow").Q<ItemInspectorView>();
-                Assert.That(inspector.ItemId, Is.EqualTo("grid-36"));
-                Assert.That(inspector.Query<Button>().ToList().Single(button =>
+                var menu = root.Q("inventoryItemMenu");
+                var inspector = root.Q("inventoryLayer").Q<ItemInspectorView>();
+                Assert.That(inspector.ItemId, Is.Null);
+                Assert.That(menu.Query<Button>().ToList().Single(button =>
                     button.text == $"Equip to {heroes.GetHeroParty()[0].GetHeroData().HeroClass}")
                     .enabledSelf, Is.True);
                 var window = root.Q("inventoryWindow");
+                Assert.That(window.Contains(menu), Is.False);
+                SubmitInventoryButton(menu.Query<Button>().ToList().Single(button => button.text == "Inspect"));
+                Assert.That(inspector.ItemId, Is.EqualTo("grid-27"));
+                Assert.That(window.Contains(inspector), Is.False);
+                SubmitInventoryButton(inspector.Q<Button>());
                 yield return null;
                 DragInventoryItem(firstCell, root.Q<Label>("inventoryCount"), window);
                 Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0), Is.Null);
                 Assert.That(grid.contentContainer[0][0].tooltip, Is.EqualTo("Overflow row"));
                 Assert.That(root.Q(className: "inventory-drag"), Is.Null);
                 DragInventoryItem(firstCell, heroSections[0][1], window);
-                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-36"));
+                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-27"));
                 yield return null;
                 DragInventoryItem(grid.contentContainer[0][0], heroSections[0][1], window);
-                var buttons = window.Query<Button>().ToList();
+                var buttons = root.Q("inventoryConfirmation").Query<Button>().ToList();
                 SubmitInventoryButton(buttons.Single(button => button.text == "Cancel"));
-                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-36"));
+                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-27"));
                 DragInventoryItem(grid.contentContainer[0][0], heroSections[0][1], window);
                 SubmitInventoryButton(buttons.Single(button => button.text == "Confirm"));
-                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-35"));
+                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("grid-26"));
+                var clericPrefab = Template<Hero>("Inventory transfer cleric");
+                var clericData = Asset<HeroData>();
+                clericData.HeroClass = HeroClass.Cleric;
+                clericData.positionPreference = 10;
+                clericData.heroAttributes = new Attributes();
+                clericData.baseStats = Stats();
+                clericData.abilities = new List<Ability> { Asset<Ability>() };
+                SetField(clericPrefab, "m_heroData", clericData);
+                heroes.RecruitHeroAtLevel(clericPrefab.gameObject, 1);
+                inventory.Refresh(campaign);
                 yield return null;
-                DragInventoryItem(heroSections[0][1], grid.contentContainer[0][0], window);
+                Assert.That(heroSections.childCount, Is.EqualTo(2));
+                DragInventoryItem(heroSections[0][1], heroSections[1][1], window);
                 Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Knight, 0), Is.Null);
-                for (int i = 37; i < 49; i++)
+                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Cleric, 0)?.instanceId, Is.EqualTo("grid-26"));
+                yield return null;
+                DragInventoryItem(heroSections[1][1], grid.contentContainer[0][0], window);
+                Assert.That(campaign.Inventory.GetEquippedItem(HeroClass.Cleric, 0), Is.Null);
+                for (int i = 28; i < 37; i++)
                     Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
                 inventory.Refresh(campaign);
                 Assert.That(grid.contentContainer.childCount, Is.EqualTo(5));
                 yield return null;
                 Assert.That(grid.contentViewport.worldBound.height,
-                    Is.LessThanOrEqualTo(4 * grid.contentContainer[0].worldBound.height + 1f));
-                Assert.That(grid.contentContainer[4].worldBound.yMin,
+                    Is.LessThanOrEqualTo(3 * grid.contentContainer[0].worldBound.height + 1f));
+                Assert.That(grid.contentContainer[3].worldBound.yMin,
                     Is.GreaterThanOrEqualTo(grid.contentViewport.worldBound.yMax - 1f));
                 Assert.That(grid.verticalScroller.highValue, Is.GreaterThan(0f));
-                for (int i = 49; i < CampaignInventory.Capacity; i++)
+                for (int i = 37; i < CampaignInventory.Capacity; i++)
                     Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
                 inventory.Refresh(campaign);
                 yield return null;
@@ -2121,9 +2171,9 @@ namespace OverlayHeroes.Phase0.Tests
                 yield return null;
                 yield return null;
                 Assert.That(window.worldBound.width, Is.LessThan(originalWidth));
-                Assert.That(grid.contentContainer[0].childCount, Is.EqualTo(12));
+                Assert.That(grid.contentContainer[0].childCount, Is.EqualTo(9));
                 Assert.That(grid.contentViewport.worldBound.height,
-                    Is.LessThanOrEqualTo(4 * grid.contentContainer[0].worldBound.height + 1f));
+                    Is.LessThanOrEqualTo(3 * grid.contentContainer[0].worldBound.height + 1f));
                 root.style.width = StyleKeyword.Null;
                 inventory.Toggle(campaign);
 
@@ -2165,7 +2215,7 @@ namespace OverlayHeroes.Phase0.Tests
                         modifiers = new List<RolledItemModifier>
                         {
                             new RolledItemModifier { stat = CombatStat.Luck, value = (int)rarity + 1 },
-                            new RolledItemModifier { stat = CombatStat.Discovery, value = -2 }
+                            new RolledItemModifier { stat = CombatStat.AttackSpeed, value = -.12f }
                         }
                     });
                     Assert.That(inventory.Grant(item), Is.True);
@@ -2184,9 +2234,12 @@ namespace OverlayHeroes.Phase0.Tests
 
                 var grid = root.Q<ScrollView>("inventoryGrid");
                 var inspector = root.Q<ItemInspectorView>();
+                var menu = root.Q("inventoryItemMenu");
+                Button Action(string label) => menu.Query<Button>().ToList().Single(button => button.text == label);
                 for (int rarity = 5; rarity >= 0; rarity--)
                 {
-                    InspectInventorySlot(grid.contentContainer[0][5 - rarity]);
+                    OpenInventoryItemMenu(grid.contentContainer[0][5 - rarity]);
+                    SubmitInventoryButton(Action("Inspect"));
                     Assert.That(inspector.ItemId, Is.EqualTo(((ItemRarity)rarity).ToString()));
                     Assert.That(inspector.Q<Label>(className: "reward-item-name").style.color.value,
                         Is.EqualTo(ItemInspectorView.RarityColor((ItemRarity)rarity)));
@@ -2195,34 +2248,39 @@ namespace OverlayHeroes.Phase0.Tests
                     Assert.That(inspector.Q(className: "reward-item-slot").style.backgroundImage.value.sprite,
                         Is.EqualTo(sprite));
                     var text = inspector.Query<Label>().ToList().Select(label => label.text).ToArray();
-                    Assert.That(text.Any(label => label.Contains($"Level {rarity + 1}") &&
-                        label.Contains($"{rarity + 10} Essence")), Is.True);
-                    Assert.That(text, Does.Contain("Cooldown 3s"));
-                    Assert.That(text.Any(label => label.Contains("Triggered")), Is.True);
-                    Assert.That(text.Any(label => label.Contains($"+{rarity + 1}")), Is.True);
-                    Assert.That(text.Any(label => label.Contains("-2")), Is.True);
+                    Assert.That(text.Any(label => label.Contains("Essence") || label.Contains("Level ")), Is.False);
+                    Assert.That(text, Does.Contain("Triggered · Cooldown 3s"));
+                    Assert.That(text, Does.Contain($"+{rarity + 1}"));
+                    var penalty = inspector.Q<Label>(className: "item-effect-negative");
+                    Assert.That(penalty.text, Is.EqualTo("-12%"));
+                    Assert.That(penalty.parent.Q<Label>(className: "item-effect-stat").text, Is.EqualTo("Attack Speed"));
+                    SubmitInventoryButton(inspector.Q<Button>());
                 }
 
-                Button Action(string label) => inspector.Query<Button>().ToList().Single(button => button.text == label);
+                OpenInventoryItemMenu(grid.contentContainer[0][5]);
+                Assert.That(Action("Sell (10)").enabledSelf, Is.True);
+                Assert.That(grid.contentContainer[0][5].Q<Label>("itemSlotLevel").text, Is.EqualTo("1"));
                 SubmitInventoryButton(Action("Favorite"));
                 view.Refresh(campaign);
                 Assert.That(grid.contentContainer[0][5].Q(className: "inventory-favorite"), Is.Not.Null);
+                OpenInventoryItemMenu(grid.contentContainer[0][5]);
                 var equip = Action("Equip to Knight");
-                Assert.That(inspector.Q("inventoryEquipActions").Query<Button>().ToList()
+                Assert.That(menu.Q("inventoryEquipActions").Query<Button>().ToList()
                     .Select(button => button.text), Is.EqualTo(new[] { "Equip to Knight" }));
                 SubmitInventoryButton(equip);
                 view.Refresh(campaign);
                 var equipped = root.Q("inventoryHeroes")[0][1];
                 Assert.That(equipped.Q(className: "inventory-favorite"), Is.Not.Null);
+                Assert.That(equipped.Q<Label>("itemSlotLevel").text, Is.EqualTo("1"));
                 Assert.That(inventory.Equip(inventory.Revision, "Rare", HeroClass.Knight, 1),
                     Is.EqualTo(InventoryCommandResult.Applied));
                 view.Refresh(campaign);
-                InspectInventorySlot(grid.contentContainer[0][0]);
+                OpenInventoryItemMenu(grid.contentContainer[0][0]);
                 Assert.That(Action("Equip to Knight").enabledSelf, Is.False);
                 Assert.That(inventory.Unequip(inventory.Revision, "Rare"), Is.EqualTo(InventoryCommandResult.Applied));
                 view.Refresh(campaign);
                 equipped = root.Q("inventoryHeroes")[0][1];
-                InspectInventorySlot(equipped);
+                OpenInventoryItemMenu(equipped);
                 Assert.That(Action("Unequip").enabledSelf, Is.True);
                 SubmitInventoryButton(Action("Remove Favorite"));
                 view.Refresh(campaign);
@@ -2231,18 +2289,18 @@ namespace OverlayHeroes.Phase0.Tests
                 using (var effect = inventory.BeginEffect("Common", HeroClass.Knight))
                 {
                     Assert.That(effect, Is.Not.Null);
-                    SubmitInventoryButton(Action("Sell"));
+                    OpenInventoryItemMenu(root.Q("inventoryHeroes")[0][1]);
+                    SubmitInventoryButton(Action("Sell (10)"));
                     view.Refresh(campaign);
-                    Assert.That(inspector.ItemId, Is.EqualTo("Common"));
-                    Assert.That(Action("Sell").enabledSelf, Is.False);
+                    OpenInventoryItemMenu(root.Q("inventoryHeroes")[0][1]);
+                    Assert.That(Action("Sell (10)").enabledSelf, Is.False);
                     Assert.That(inventory.GetEquippedItem(HeroClass.Knight, 0)?.instanceId, Is.EqualTo("Common"));
                 }
                 view.Refresh(campaign);
                 Assert.That(inspector.ItemId, Is.Null);
                 Assert.That(inventory.GetEquippedItem(HeroClass.Knight, 0), Is.Null);
 
-                InspectInventorySlot(grid.contentContainer[0][0]);
-                Assert.That(inspector.ItemId, Is.EqualTo("Unique"));
+                OpenInventoryItemMenu(grid.contentContainer[0][0]);
                 SubmitInventoryButton(Action("Favorite"));
                 view.Refresh(campaign);
                 SubmitInventoryButton(root.Q("inventoryWindow").Query<Button>().ToList()
@@ -2250,13 +2308,15 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
                 Assert.That(grid.contentContainer[0][0].Q(className: "inventory-favorite"), Is.Not.Null);
 
-                Button Confirmation(string label) => root.Q("inventoryWindow").Query<Button>().ToList()
+                Button Confirmation(string label) => root.Q("inventoryConfirmation").Query<Button>().ToList()
                     .Single(button => button.text == label);
-                SubmitInventoryButton(Action("Sell"));
+                OpenInventoryItemMenu(grid.contentContainer[0][0]);
+                SubmitInventoryButton(Action("Sell (15)"));
                 Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
                 SubmitInventoryButton(Confirmation("Cancel"));
                 Assert.That(inventory.Snapshot().Items.Single().item.instanceId, Is.EqualTo("Unique"));
-                SubmitInventoryButton(Action("Sell"));
+                OpenInventoryItemMenu(grid.contentContainer[0][0]);
+                SubmitInventoryButton(Action("Sell (15)"));
                 SubmitInventoryButton(Confirmation("Confirm"));
                 Assert.That(inventory.Snapshot().Items, Is.Empty);
             }
@@ -2266,7 +2326,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
         }
 
-        static void InspectInventorySlot(VisualElement slot)
+        static void OpenInventoryItemMenu(VisualElement slot)
         {
             using var evt = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 1 });
             evt.target = slot;

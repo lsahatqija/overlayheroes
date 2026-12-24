@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: Item Catalog
   m_EditorClassIdentifier: OverlayHeroes.Runtime:OverlayHeroes.Runtime:ItemCatalogAsset
   baseItems:
-  - {fileID: 11400000, guid: 491b5b6a6aa894e43a1130ac43fe7782, type: 2}
   - {fileID: 11400000, guid: 80b327dc51484f28b976f28d84b15962, type: 2}
   - {fileID: 11400000, guid: b156fcd1ca664880a4f91e3cb51b2fe0, type: 2}
