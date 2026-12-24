@@ -11,12 +11,16 @@ Build the UI Toolkit inventory menu and item inspect window using the existing s
 - Right-clicking an item in the inventory grid or a hero equipment slot opens the item inspect window for that instance. Show the rolled item name colored by rarity, the icon over the matching rarity slot sprite, and the item type, rarity, level, and Essence sale value.
 - List every rolled effect with its resolved value. Show positive and negative effects with their direction and show authored trigger conditions and cooldowns where applicable. Display the selected instance's rolled properties so two items from the same template can show different values.
 - The inspect window offers Sell, Unequip for equipped items, and Equip to Hero 1–4. Disable Equip to Hero for any hero without a free slot. Selling an equipped item follows the existing unequip and deferred sale rules. Refresh the actions if the item moves and close the window if the item is sold.
+- Let the player mark or unmark Favorites on owned items through the inspect window. Show a small star in the top-right corner of the item slot while a Favorite is in the grid or equipped.
+- Move the Settings **Sell Loot** action to the inventory menu and label it **Sell All**. Connect it to the favorite-aware inventory bulk-sale command.
+- Use the same inspector for right-click on an unclaimed reward. Show the rolled properties and effects in read-only mode there.
 - Refresh the view when inventory, equipment, or roster changes. Route all mutations through the same commands and integrate with overlay picking.
 
 ## Testing requirements
 
 - PlayMode or manual checks at 0, 36, and 37 inventory items, including scrolling while the hero panels remain visible.
 - Right-click an inventory item and an equipped item. Check rarity name color and slot art for all six ranks. Verify the window shows instance-specific stats, positive and negative effects, triggered effect details, and the correct actions before and after equipping or selling.
+- Verify toggling Favorite updates the star in both grid and equipment slots, inventory Sell All preserves Favorites, and the old Settings action is removed. Verify the reward inspector shows the same properties with no item actions.
 - Exercise drag, cancel, replacement confirmation and cancellation, disabled equip actions, equipped sales, combat equipment changes, missing heroes, and resize. Verify pointer behavior in the Windows overlay build.
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.
