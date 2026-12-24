@@ -38,6 +38,7 @@
     flex-grow: 1;
     flex-shrink: 1;
     min-width: 0;
+    min-height: 0;
 }
 
 .inventory-window .rpg-dropdown {
@@ -73,13 +74,17 @@
     flex-shrink: 1;
     min-width: 0;
     justify-content: center;
-    padding: 7px 0;
+    padding: 9px 0;
 }
 
 .inventory-portrait {
-    width: 36px;
-    height: 36px;
-    margin-right: 4px;
+    width: 48px;
+    max-width: 28%;
+    height: 48px;
+    flex-shrink: 0;
+    margin-right: 2px;
+    border-width: 2px;
+    border-color: #795734;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -97,7 +102,7 @@
 }
 
 .inventory-grid {
-    min-height: 48px;
+    min-height: 0;
     flex-grow: 1;
     flex-shrink: 1;
 }
@@ -112,7 +117,15 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.inventory-grid .reward-item-icon {
+.inventory-hero .reward-item-slot {
+    width: 48px;
+    max-width: 28%;
+    height: 48px;
+    margin-left: 4px;
+}
+
+.inventory-grid .reward-item-icon,
+.inventory-hero .reward-item-icon {
     width: 75%;
     height: 75%;
 }

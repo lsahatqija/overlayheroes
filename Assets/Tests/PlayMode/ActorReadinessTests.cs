@@ -2058,6 +2058,12 @@ namespace OverlayHeroes.Phase0.Tests
                     Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
                 inventory.Refresh(campaign);
                 Assert.That(grid.contentContainer.childCount, Is.EqualTo(5));
+                yield return null;
+                Assert.That(grid.contentViewport.worldBound.height,
+                    Is.LessThanOrEqualTo(4 * grid.contentContainer[0].worldBound.height + 1f));
+                Assert.That(grid.contentContainer[4].worldBound.yMin,
+                    Is.GreaterThanOrEqualTo(grid.contentViewport.worldBound.yMax - 1f));
+                Assert.That(grid.verticalScroller.highValue, Is.GreaterThan(0f));
                 for (int i = 49; i < CampaignInventory.Capacity; i++)
                     Assert.That(campaign.Inventory.Grant(new RolledItem { instanceId = $"grid-{i}" }), Is.True);
                 inventory.Refresh(campaign);

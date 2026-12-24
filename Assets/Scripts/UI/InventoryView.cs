@@ -104,6 +104,8 @@ namespace OverlayHeroes.Runtime
 
             grid = new ScrollView(ScrollViewMode.VerticalAndHorizontal) { name = "inventoryGrid" };
             grid.AddToClassList("inventory-grid");
+            grid.style.maxHeight = gridSlotSize * MinimumRows;
+            grid.contentViewport.style.overflow = Overflow.Hidden;
             collection.Add(grid);
             grid.contentViewport.RegisterCallback<GeometryChangedEvent>(evt =>
             {
@@ -111,6 +113,7 @@ namespace OverlayHeroes.Runtime
                 if (slotSize == gridSlotSize)
                     return;
                 gridSlotSize = slotSize;
+                grid.style.maxHeight = gridSlotSize * MinimumRows;
                 foreach (VisualElement row in grid.contentContainer.Children())
                     SizeGridRow(row);
             });
