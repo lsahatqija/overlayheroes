@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 0ec03f2f5066402439fa53d51e08fab1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4000678384389708962
+    second: Helm_Imperial_0
+  - first:
+      213: -5705350215338793796
+    second: Helm_Imperial_1
+  - first:
+      213: -4098232764203452475
+    second: Helm_Imperial_2
+  - first:
+      213: 2340812816085979100
+    second: Helm_Imperial_3
+  - first:
+      213: -8242649982672497220
+    second: Helm_Imperial_4
+  - first:
+      213: -1434233457529787894
+    second: Helm_Imperial_5
+  - first:
+      213: 2223413020017370829
+    second: Helm_Imperial_6
+  - first:
+      213: -7455982801484107891
+    second: Helm_Imperial_7
+  - first:
+      213: 103431590175205606
+    second: Helm_Imperial_8
+  - first:
+      213: 2008172778507155955
+    second: Helm_Imperial_9
+  - first:
+      213: 7437598882243999300
+    second: Helm_Imperial_10
+  - first:
+      213: -2684006603509073363
+    second: Helm_Imperial_11
+  - first:
+      213: -5800920135111712722
+    second: Helm_Imperial_12
+  - first:
+      213: 2469446524963172188
+    second: Helm_Imperial_13
+  - first:
+      213: -3934489573297288905
+    second: Helm_Imperial_14
+  - first:
+      213: -1801849026567637951
+    second: Helm_Imperial_15
+  - first:
+      213: 866918315624019717
+    second: Helm_Imperial_16
+  - first:
+      213: -4492416739736232407
+    second: Helm_Imperial_17
+  - first:
+      213: -7026783401020941698
+    second: Helm_Imperial_18
+  - first:
+      213: 6375820124578765797
+    second: Helm_Imperial_19
+  - first:
+      213: 1904764452497118272
+    second: Helm_Imperial_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Helm_Imperial_0
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 38
+        width: 239
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2acd12a4bc3458730800000000000000
+      internalID: 4000678384389708962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_1
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 467
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb46887153682d0b0800000000000000
+      internalID: -5705350215338793796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 467
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c739caa3072027c0800000000000000
+      internalID: -4098232764203452475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_3
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf8c74aadc3c7020800000000000000
+      internalID: 2340812816085979100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_4
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 51
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb51dee13893c9d80800000000000000
+      internalID: -8242649982672497220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 46
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ae4fee444981ce0800000000000000
+      internalID: -1434233457529787894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_6
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 55
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc62d1f8c562bde10800000000000000
+      internalID: 2223413020017370829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_7
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 29
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f2e124527078890800000000000000
+      internalID: -7455982801484107891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_8
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 42
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e862f6bb767f6100800000000000000
+      internalID: 103431590175205606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_9
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 47
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9378690867edb10800000000000000
+      internalID: 2008172778507155955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 60
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446fefdf6c8a73760800000000000000
+      internalID: 7437598882243999300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_11
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 39
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2af90fe63e70cad0800000000000000
+      internalID: -2684006603509073363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_12
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 39
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2061482fddfe7fa0800000000000000
+      internalID: -5800920135111712722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_13
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 31
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fa040e78c354220800000000000000
+      internalID: 2469446524963172188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_14
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 38
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73903233492e569c0800000000000000
+      internalID: -3934489573297288905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_15
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 31
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1447d806bdb8ef6e0800000000000000
+      internalID: -1801849026567637951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_16
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 48
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507bc0c6d99e70c00800000000000000
+      internalID: 866918315624019717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_17
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 31
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ed00de6cab7a1c0800000000000000
+      internalID: -4492416739736232407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_18
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 29
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a198ce9b9db7e90800000000000000
+      internalID: -7026783401020941698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_19
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 30
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ebdd4d6f967b7850800000000000000
+      internalID: 6375820124578765797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Imperial_20
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 29
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044d1eb7d251f6a10800000000000000
+      internalID: 1904764452497118272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Helm_Imperial_0: 4000678384389708962
+      Helm_Imperial_1: -5705350215338793796
+      Helm_Imperial_10: 7437598882243999300
+      Helm_Imperial_11: -2684006603509073363
+      Helm_Imperial_12: -5800920135111712722
+      Helm_Imperial_13: 2469446524963172188
+      Helm_Imperial_14: -3934489573297288905
+      Helm_Imperial_15: -1801849026567637951
+      Helm_Imperial_16: 866918315624019717
+      Helm_Imperial_17: -4492416739736232407
+      Helm_Imperial_18: -7026783401020941698
+      Helm_Imperial_19: 6375820124578765797
+      Helm_Imperial_2: -4098232764203452475
+      Helm_Imperial_20: 1904764452497118272
+      Helm_Imperial_3: 2340812816085979100
+      Helm_Imperial_4: -8242649982672497220
+      Helm_Imperial_5: -1434233457529787894
+      Helm_Imperial_6: 2223413020017370829
+      Helm_Imperial_7: -7455982801484107891
+      Helm_Imperial_8: 103431590175205606
+      Helm_Imperial_9: 2008172778507155955
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,21 @@
+﻿# Inventory, equipment, and selling
+
+## Scope
+
+Provide shared commands for UI and reward callers. Keep one authoritative owner and location for each item instance. Integrate selling with the existing economy.
+
+## Acceptance criteria
+
+- Grant places items in shared inventory. Equip and unequip move items between inventory and hero slots, enforcing single ownership and two slots per hero.
+- Support equipment changes during combat. A confirmed replacement moves the displaced item into inventory. Keep gear assigned to its saved hero across departures and re-equip it on return. Rejected actions preserve inventory, equipment, and balances.
+- Sell removes the item and grants its assigned Essence value exactly once. Selling an equipped item also unequips it as part of the same operation. Repeated or stale commands cannot duplicate an item or payout.
+- Track deferred removals and replacements while an active effect is running. Decide when an equipped sale commits and credits Essence if unequip is deferred.
+- Expose current inventory and equipment snapshots and change notifications so drag and context actions can share command behavior.
+
+## Testing requirements
+
+- EditMode tests for grant, equip, third-item attempt, unequip, replacement, transfer, duplicate requests, and selling both equipped and unequipped items.
+- Verify passive removal and deferred active-effect replacement, including repeated commands while a replacement is queued.
+- Verify hero departure, return, and party reorder preserve ownership and restore the correct equipment.
+
+See the [inventory plan](plan.md) for dependencies and open design decisions.

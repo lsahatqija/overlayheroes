@@ -1,0 +1,46 @@
+﻿# Inventory system plan
+
+Build a shared inventory for procedurally generated combat loot. Each item can be equipped by one hero at a time, each hero has two slots, and only equipped items affect gameplay. Loot is generated from defeated enemies during combat and awarded during the reward phase after a successful wave.
+
+This branch delivers the inventory framework, including configurable generation, effects, and rewards. Exact item types, effects, and balance values belong in a separate branch. Use clearly identified fixtures to verify the framework.
+
+## Tasks
+
+| Task | Depends on |
+| --- | --- |
+| [01 Item definitions and generation](01-item-generation.md) | Configurable item and loot contracts |
+| [02 Inventory, equipment, and selling](02-inventory-state.md) | Item instance contract from 01, ownership and economy decisions |
+| [03 Equipped effects](03-equipped-effects.md) | Contracts from 01 and 02, effect rules |
+| [04 Combat drops and wave rewards](04-wave-rewards.md) | 01 and 02, reward and drop rules. Integrate effective Discovery and Luck from 03 |
+| [05 Inventory menu and interactions](05-inventory-menu.md) | Read and command contracts from 02, UI and interaction rules |
+| [07 Hero identity and recruitment](07-hero-recruitment.md) | Define the identity contract alongside 02 and 06 |
+| [06 Persistence and end-to-end verification](06-persistence-and-verification.md) | Persistence contract agreed alongside 02, integration with 03–05 |
+
+## Existing integration points
+
+- `Assets/Scripts/Core/LoadoutSystem.cs`, `Assets/Scripts/Items`, and `LoadoutAuthoring` provide item bases, affixes, effect definitions, and runtime modifier primitives.
+- `EnemyManager.EnemyDied` has both the defeated enemy and the credited damage. `EconomyManager` already uses effective Discovery for Essence. The existing campaign reward phase has a timer and a skip path, and its wave reward quality is a separate concept from item rarity.
+- `ToolkitView` is the existing menu foundation. `Assets/Classic_RPG_GUI/Items/Item_Slots` contains an empty slot sprite and one for each of the six rarities.
+- The campaign already captures and saves progression at victory. Item ownership and the reward commit must agree with that checkpoint if items persist.
+
+## Decisions to resolve
+
+The table records confirmed rules and the decisions still open.
+
+| Topic | Confirmed rules and remaining decisions |
+| --- | --- |
+| Ownership and lifetime | Inventory belongs to a campaign save. Equipment stays saved to its hero and is re-equipped when that hero returns. A returning hero is the same authored hero recruited again. Only one live roster entry per authored hero type is allowed. Decide how permanent removal or campaign reset is handled. |
+| Hero and slot identity | Two interchangeable slots per hero. Use stable authored hero identity across departures and returns, and decide whether Hero 1–4 follows current party order. |
+| Grid behavior | Pack items automatically into 12 columns and at least three rows. Use the slot sprite for each item's rarity. Decide packing order and how a narrow overlay handles 12 columns. |
+| Full equipment and transfers | Dropping onto an occupied slot opens **Replace Equipped Item?**. Confirming returns the displaced item to inventory. **Equip to Hero** is disabled for heroes without a free slot. Decide whether direct cross-hero swaps are supported. |
+| When changes are allowed | Players can change equipment during combat. Passive-only gear can be removed immediately. Queue removal during an active effect until it ends. A replacement takes effect only after the original item is unequipped. |
+| Selling | Each item has an Essence value based on level and rarity. Selling grants Essence and unequips the item if equipped. Tune the price curve in the follow-up branch. Decide whether selling requires confirmation. |
+| Drop rules | Effective Discovery affects drop chance. Effective Luck affects rarity. Both can be modified by equipped items and tarot cards. Ordinary drops range from Common through Legendary. Expose configurable drop and rarity tuning. Decide enemy weighting, level source, kill credit, and how many items a kill may generate. |
+| Reward delivery | Pause gameplay like dialogue and show earned items with per-item **Sell**, plus **Claim** and **Sell All**. Claim adds remaining items to inventory. Auto-claim after 10 seconds unless any user action cancels it. Show the countdown and colored progress fill on Claim. Define input coverage for cancellation, handling of empty rewards and skip, and pending loot on defeat, abort, or simultaneous wipe. |
+| Generation and balance | Unique items are guaranteed by designated events such as boss defeats and achievements. Generate their level and effect variations. An eligible event can grant another Unique each time it occurs, including in later NG cycles. Deduplicate delivery of the same event occurrence. Defer the exact eligible events, Unique rolls, item pools, scaling, and affix rules to the content branch. |
+| Effect rules | Support passive modifiers and effects with a tracked active lifetime. Use test fixtures to exercise both. Exact item effects, including emergency healing behavior, belong to the follow-up branch. Define how a queued removal or replacement resolves if combat or the hero ends before the effect does. |
+| Menu details | Decide menu entry point, how empty hero positions appear, and whether Hero 1–4 labels also show names. Decide which requested actions appear disabled or hidden when invalid, and which item details are visible on hover or selection. |
+
+## Definition of done
+
+A credited kill can generate a rolled item, a successful wave awards it once, and the player can inspect, equip, unequip, and sell it through the inventory menu. Equipment follows the agreed slot and ownership rules, and its effects update only the equipped hero. Verify loss, skip, timeout, party changes, overflow, and campaign save and reload.

@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 9d711ab003c690d46bfe4c83827c23fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3759624322438797648
+    second: Helm_Heroic_0
+  - first:
+      213: 7070696502552841508
+    second: Helm_Heroic_1
+  - first:
+      213: 2775739097967131293
+    second: Helm_Heroic_2
+  - first:
+      213: 1526372098076592909
+    second: Helm_Heroic_3
+  - first:
+      213: -2577616704587479306
+    second: Helm_Heroic_4
+  - first:
+      213: -3592681384896075721
+    second: Helm_Heroic_5
+  - first:
+      213: 5763127065090355184
+    second: Helm_Heroic_6
+  - first:
+      213: -9039273048129796213
+    second: Helm_Heroic_7
+  - first:
+      213: 3278412893319554589
+    second: Helm_Heroic_8
+  - first:
+      213: -8617567495776771663
+    second: Helm_Heroic_9
+  - first:
+      213: 380691736174986783
+    second: Helm_Heroic_10
+  - first:
+      213: 7178833799710987291
+    second: Helm_Heroic_11
+  - first:
+      213: -9116737583896107284
+    second: Helm_Heroic_12
+  - first:
+      213: 6149066210159331320
+    second: Helm_Heroic_13
+  - first:
+      213: -8103528114505659752
+    second: Helm_Heroic_14
+  - first:
+      213: 1650518539812264766
+    second: Helm_Heroic_15
+  - first:
+      213: 1193425181042336154
+    second: Helm_Heroic_16
+  - first:
+      213: 6087140354720050279
+    second: Helm_Heroic_17
+  - first:
+      213: 2588187059252475747
+    second: Helm_Heroic_18
+  - first:
+      213: -8248199562627575121
+    second: Helm_Heroic_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Helm_Heroic_0
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 445
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6ed1c199123dbc0800000000000000
+      internalID: -3759624322438797648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 118
+        width: 243
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d4245c109202260800000000000000
+      internalID: 7070696502552841508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 113
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a7e7bc008658620800000000000000
+      internalID: 2775739097967131293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_3
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 108
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b4cec0653ce2510800000000000000
+      internalID: 1526372098076592909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_4
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 94
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f643f393477a3cd0800000000000000
+      internalID: -2577616704587479306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_5
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 106
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7386c16b05b342ec0800000000000000
+      internalID: -3592681384896075721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_6
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 84
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff6626088dbaff40800000000000000
+      internalID: 5763127065090355184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_7
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 69
+        width: 32
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87067a0e0d0e8280800000000000000
+      internalID: -9039273048129796213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_8
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 96
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d166f5d18234f7d20800000000000000
+      internalID: 3278412893319554589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_9
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 82
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1e54a3500486880800000000000000
+      internalID: -8617567495776771663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_10
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 44
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1603a7fd1d784500800000000000000
+      internalID: 380691736174986783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_11
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 83
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1457554e4750a360800000000000000
+      internalID: 7178833799710987291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_12
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 72
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce66b615877da7180800000000000000
+      internalID: -9116737583896107284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_13
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 81
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f787e4932fd55550800000000000000
+      internalID: 6149066210159331320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_14
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 29
+        width: 41
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89acf7b3d1c7a8f80800000000000000
+      internalID: -8103528114505659752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 55
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bd4bcfdd1d7e610800000000000000
+      internalID: 1650518539812264766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_16
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 60
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91e80e01e5ef8010800000000000000
+      internalID: 1193425181042336154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_17
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 50
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ca80dc6edd97450800000000000000
+      internalID: 6087140354720050279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_18
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 41
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367b107ea661be320800000000000000
+      internalID: 2588187059252475747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Heroic_19
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 38
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa21d09d232888d80800000000000000
+      internalID: -8248199562627575121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Helm_Heroic_0: -3759624322438797648
+      Helm_Heroic_1: 7070696502552841508
+      Helm_Heroic_10: 380691736174986783
+      Helm_Heroic_11: 7178833799710987291
+      Helm_Heroic_12: -9116737583896107284
+      Helm_Heroic_13: 6149066210159331320
+      Helm_Heroic_14: -8103528114505659752
+      Helm_Heroic_15: 1650518539812264766
+      Helm_Heroic_16: 1193425181042336154
+      Helm_Heroic_17: 6087140354720050279
+      Helm_Heroic_18: 2588187059252475747
+      Helm_Heroic_19: -8248199562627575121
+      Helm_Heroic_2: 2775739097967131293
+      Helm_Heroic_3: 1526372098076592909
+      Helm_Heroic_4: -2577616704587479306
+      Helm_Heroic_5: -3592681384896075721
+      Helm_Heroic_6: 5763127065090355184
+      Helm_Heroic_7: -9039273048129796213
+      Helm_Heroic_8: 3278412893319554589
+      Helm_Heroic_9: -8617567495776771663
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
