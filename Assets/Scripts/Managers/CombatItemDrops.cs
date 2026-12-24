@@ -10,6 +10,7 @@ namespace OverlayHeroes.Runtime
     [Serializable]
     public sealed class ItemDropSettings
     {
+        [Range(0f, 1f), Tooltip("Flat item drop chance added after scaling Discovery.")] public float baseDropChance = 0.10f;
         [Range(0.0001f, 1f)] public float uncreditedDiscovery = 0.001f;
         [Min(0f)] public float discoveryMultiplier = 1f;
         [Min(0f)] public float luckRarityBonus = 0.002f;
@@ -74,15 +75,25 @@ namespace OverlayHeroes.Runtime
         internal RolledItem Roll(EnemyDropInput input)
         {
             float draw = random.NextUnit();
-            float chance = Mathf.Clamp01((input.Credit?.Discovery ?? settings.uncreditedDiscovery)
+            float chance = Mathf.Clamp01(settings.baseDropChance + (input.Credit?.Discovery ?? settings.uncreditedDiscovery)
                 * settings.discoveryMultiplier);
             if (!Passes(draw, chance))
                 return null;
 
+            return GenerateOrdinary(input, guarantee: false);
+        }
+
+        internal RolledItem GenerateGuaranteed(EnemyDropInput input) => GenerateOrdinary(input, guarantee: true);
+
+        private RolledItem GenerateOrdinary(EnemyDropInput input, bool guarantee)
+        {
             ItemRarity rarity = RollRarity(input.Credit?.Luck ?? 0f, random.NextUnit());
             // A catalog may omit tiers while content is being authored.
             while (rarity > ItemRarity.Common && ordinaryTemplates[rarity].Length == 0)
                 rarity--;
+            if (guarantee)
+                while (rarity < ItemRarity.Legendary && ordinaryTemplates[rarity].Length == 0)
+                    rarity++;
 
             string[] candidates = ordinaryTemplates[rarity];
             if (candidates.Length == 0)
@@ -132,6 +143,7 @@ namespace OverlayHeroes.Runtime
     [Serializable]
     internal sealed class WaveRewardSave
     {
+        public int consecutiveDryWaves;
         public RolledItem[] pending;
         public RolledItem[] earned;
         public string[] uniqueOccurrences;

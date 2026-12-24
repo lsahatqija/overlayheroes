@@ -21,9 +21,6 @@ namespace OverlayHeroes.Runtime
         public ItemAffixKind Kind => kind;
         public IReadOnlyList<CombatModifierDefinition> Modifiers => modifiers;
 
-        public ItemAffixDefinition CreateDefinition() => new ItemAffixDefinition(affixId, nameKey, kind,
-            LoadoutAuthoring.CreateModifiers(affixId, modifiers));
-
         public ItemEffectRoll CreateRoll(float weight)
         {
             if (modifiers.Contains(null))

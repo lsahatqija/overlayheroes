@@ -2458,6 +2458,43 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void ThirdDryVictoryForcesAnItemAndKeepsTheStreakAcrossReload()
+        {
+            string key = "tests.wave-drop-grace." + Guid.NewGuid();
+            try
+            {
+                StartRewardCampaign(key, 0f, boss: false, waveCount: 5);
+                for (int wave = 1; wave < CampaignGameMode.DryWavesBeforeGuaranteedDrop; wave++)
+                {
+                    game.AdvanceWaveCountdown(30f);
+                    DefeatWaveEnemy();
+                    Assert.That(game.Campaign.WaveItems, Is.Empty);
+                    Assert.That(new CampaignCheckpoint(key).TryRead(out var saved, out _, out _), Is.True);
+                    Assert.That(saved.waveRewards.consecutiveDryWaves, Is.EqualTo(wave));
+                }
+
+                game.ResetGame();
+                Assert.That(game.TryLoadGame(), Is.True);
+                game.AdvanceWaveCountdown(30f);
+                int lastKillLevel = enemies.m_Enemies.Single().currentLevel.Value;
+                DefeatWaveEnemy();
+                var item = game.Campaign.WaveItems.Single();
+                Assert.That(item.rarity, Is.EqualTo(ItemRarity.Common));
+                Assert.That(item.level, Is.EqualTo(lastKillLevel));
+                Assert.That(new CampaignCheckpoint(key).TryRead(out var after, out _, out _), Is.True);
+                Assert.That(after.waveRewards.consecutiveDryWaves, Is.Zero);
+                game.Campaign.ClaimWaveRewards();
+                game.AdvanceWaveCountdown(30f);
+                DefeatWaveEnemy();
+                Assert.That(game.Campaign.WaveItems, Is.Empty);
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
+        [Test]
         public void WaveRewardsKeepTheLastDamagingHeroAcrossPlayerClicks()
         {
             string key = "tests.wave-credit." + Guid.NewGuid();
@@ -2665,7 +2702,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         Hero StartRewardCampaign(string key, float discovery, bool boss, int enemyCount = 1,
-            bool withGearEffects = false)
+            bool withGearEffects = false, int waveCount = 2)
         {
             Enemy prefab = EnemyTemplate("Reward fixture enemy", 1);
             var wave = new EnemyWave
@@ -2676,7 +2713,7 @@ namespace OverlayHeroes.Phase0.Tests
             };
             var level = Asset<LevelSO>();
             level.LevelId = "reward-test";
-            level.preBossWaveCount = boss ? 0 : 2;
+            level.preBossWaveCount = boss ? 0 : waveCount;
             level.Waves = boss ? new List<EnemyWave>() : new List<EnemyWave> { wave };
             level.bossWave = boss ? wave : null;
             var zone = Asset<ZoneSO>();
@@ -2722,7 +2759,7 @@ namespace OverlayHeroes.Phase0.Tests
             var template = new ItemTemplate(new[] { "fixture-icon" }, 10, 1f, tiers);
             var item = new ItemBaseDefinition("reward-fixture", "Reward fixture", null, template);
             return new CombatItemDrops(new ItemCatalog(new[] { item }, null, null),
-                new ItemDropSettings { uncreditedDiscovery = discovery }, new SeededRandomSource(2));
+                new ItemDropSettings { baseDropChance = 0f, uncreditedDiscovery = discovery }, new SeededRandomSource(2));
         }
 
         private void AdvanceFixtureProgression()

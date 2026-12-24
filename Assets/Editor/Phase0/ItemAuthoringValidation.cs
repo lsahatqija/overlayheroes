@@ -50,28 +50,7 @@ namespace OverlayHeroes.EditorTools
                 foreach (string issue in Validate(item))
                     issues.Add($"{item.name}: {issue}");
             }
-            ValidateAffixes(asset.Prefixes, ItemAffixKind.Prefix, issues);
-            ValidateAffixes(asset.Suffixes, ItemAffixKind.Suffix, issues);
             return issues;
-        }
-
-        private static void ValidateAffixes(IReadOnlyList<ItemAffixAsset> assets, ItemAffixKind kind, List<string> issues)
-        {
-            var ids = new HashSet<string>(StringComparer.Ordinal);
-            foreach (ItemAffixAsset affix in assets)
-            {
-                if (affix == null)
-                {
-                    issues.Add($"{kind} list contains a missing affix.");
-                    continue;
-                }
-                if (affix.Kind != kind)
-                    issues.Add($"{affix.name} is listed as {kind} but is authored as {affix.Kind}.");
-                if (!string.IsNullOrWhiteSpace(affix.AffixId) && !ids.Add(affix.AffixId))
-                    issues.Add($"Duplicate {kind} affix ID '{affix.AffixId}'.");
-                foreach (string issue in Validate(affix))
-                    issues.Add($"{affix.name}: {issue}");
-            }
         }
 
         internal static IEnumerable<string> General(SerializedObject source)
@@ -88,20 +67,10 @@ namespace OverlayHeroes.EditorTools
 
         internal static IEnumerable<string> Icons(SerializedObject source)
         {
-            var ids = new HashSet<string>(StringComparer.Ordinal)
-            {
-                source.FindProperty("itemId").stringValue
-            };
+            var ids = new HashSet<string>(StringComparer.Ordinal);
             var icons = source.FindProperty("icons");
-            if (icons.arraySize == 0 && source.FindProperty("sprite").objectReferenceValue == null)
-            {
-                foreach (SerializedProperty tier in source.FindProperty("rarityTiers"))
-                {
-                    if (tier.FindPropertyRelative("disabled").boolValue) continue;
-                    yield return "An enabled tier requires at least one icon or a legacy sprite.";
-                    break;
-                }
-            }
+            if (icons.arraySize == 0)
+                yield return "Add at least one icon to the pool.";
             for (int i = 0; i < icons.arraySize; i++)
             {
                 var icon = icons.GetArrayElementAtIndex(i);
@@ -109,7 +78,7 @@ namespace OverlayHeroes.EditorTools
                 if (string.IsNullOrWhiteSpace(id))
                     yield return $"Icon {i + 1} needs an ID.";
                 else if (!ids.Add(id))
-                    yield return $"Icon {i + 1} uses a duplicate or reserved ID '{id}'.";
+                    yield return $"Icon {i + 1} uses a duplicate ID '{id}'.";
                 if (icon.FindPropertyRelative("sprite").objectReferenceValue == null)
                     yield return $"Icon {i + 1} needs a sprite.";
             }
@@ -118,12 +87,17 @@ namespace OverlayHeroes.EditorTools
         internal static IEnumerable<string> TierLayout(SerializedProperty tiers)
         {
             var seen = new HashSet<ItemRarity>();
+            bool anyEnabled = false;
             for (int i = 0; i < tiers.arraySize; i++)
             {
-                var rarity = (ItemRarity)tiers.GetArrayElementAtIndex(i).FindPropertyRelative("rarity").intValue;
+                var tier = tiers.GetArrayElementAtIndex(i);
+                anyEnabled |= !tier.FindPropertyRelative("disabled").boolValue;
+                var rarity = (ItemRarity)tier.FindPropertyRelative("rarity").intValue;
                 if (!Enum.IsDefined(typeof(ItemRarity), rarity) || !seen.Add(rarity))
                     yield return $"Tier entry {i + 1} has a duplicate or unknown rarity ({rarity}).";
             }
+            if (!anyEnabled)
+                yield return "Enable at least one rarity tier.";
         }
 
         internal static IEnumerable<string> Tier(SerializedProperty tier)

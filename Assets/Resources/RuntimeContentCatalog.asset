@@ -29,6 +29,7 @@ MonoBehaviour:
   recruits: {fileID: 11400000, guid: 2ad868bacc451f74598030d74aecd1e1, type: 2}
   items: {fileID: 11400000, guid: f5acafc43d60a9340b693deb0fa54376, type: 2}
   itemDropSettings:
+    baseDropChance: 0.1
     uncreditedDiscovery: 0.001
     discoveryMultiplier: 1
     luckRarityBonus: 0.002

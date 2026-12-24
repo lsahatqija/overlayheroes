@@ -11,7 +11,7 @@ Build a Unity editor for creating and editing basic item templates. Extend the e
 - Each pool entry references an affix asset and sets its relative roll weight for that item and rarity. The affix supplies the prefix or suffix, modifier values, and effect parameters. Reuse an affix across templates and rarity pools. The rarity's rank modifier scales the shared base values.
 - The generator uses the selected rarity's pools, counts, and effect values, applies the template's level scaling to the values for the rolled item level, and chooses an icon from the template pool. It uses the authored base cost as an input to the agreed item value calculation.
 - Report invalid data in the editor, including missing effect references or icons, negative counts or cost, and a count that the selected pool cannot satisfy under the approved roll rules. A zero-count pool may be empty.
-- Saved templates load back into the editor with their tier assignments and values intact. Define how existing single-sprite and flat-modifier assets are preserved when extending the schema.
+- Saved templates load back into the editor with their tier assignments and values intact. Every template uses an icon pool and at least one enabled rarity. All generated modifiers come from affixes.
 
 ## Testing requirements
 
@@ -25,8 +25,14 @@ Build a Unity editor for creating and editing basic item templates. Extend the e
 2. Use **Assets > Create > Items > Base Definition** to create a template. Give the item and its icons stable IDs. Enable the rarities this template can roll, then set the rank and sale multipliers and the two weighted pools for each enabled tier. Disabled tiers retain their settings. Every draw uses the full pool, so one entry can satisfy multiple rolls.
 3. Add the template to **Base Items** on the item catalog used by the runtime content catalog. The template's pools reference affixes directly. Inspect the catalog for duplicate item IDs and errors on referenced content.
 
-Templates with no enabled tiers retain their legacy definition and are ineligible for generation. The legacy sprite is the sole candidate when a generated template has an empty icon pool. Keep the legacy sprite and stable IDs if existing items still reference them. Flat base modifiers remain serialized for legacy callers. Generation reads the tier pools, and existing rolls keep their saved effect values and sale value.
+Keep stable item and icon IDs for assets referenced by saves. Generation reads the tier pools, and existing rolls keep their saved effect values and sale value.
 
 The sample catalog in [ItemFixtures](../../Assets/Tests/EditMode/ItemFixtures) demonstrates a Common and Rare template with two icons and shared affix settings.
+
+## Playable test loot
+
+The runtime item catalog contains **Guard Charm**, which raises maximum health and reduces attack speed, and **Crypt Relic**, which rolls Strength or maximum health and can reduce attack speed at Rare and above. Both can drop from Common through Legendary. The designated boss in Undead Crypts level 3 awards the Unique **Salvage** fixture.
+
+Defeat enemies and win the wave to open the reward window. Right-click a reward to inspect the roll, claim it, and open Inventory to test equipping, Favorites, and sales. To fill the grid quickly in a local test session, temporarily raise **Discovery Multiplier** on the Runtime Content Catalog, then restore it after testing.
 
 See the [inventory plan](plan.md) for dependencies and open design decisions.

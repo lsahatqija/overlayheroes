@@ -8,9 +8,11 @@ Capture defeated enemy identity, effective level, and credited hero's effective 
 
 Each defeated enemy gets one ordinary drop roll with the same base weighting. The defeated enemy supplies the effective item level. Use the directly credited hero's effective Discovery and Luck when available. Otherwise use the last hero who dealt damage to that enemy. Player click damage leaves that credit intact. If the previous hero is no longer active, use their last recorded effective stats.
 
-The runtime content catalog exposes drop and rarity tuning. Uncredited kills use 0.1% Discovery and zero Luck by default. Set a boss wave's **Boss Unique Template Id** to a template that supports Unique generation. The boss reward uses the highest effective enemy level in that wave. Non-combat event producers call `GameManager.TryQueueUniqueReward` with a stable ID for the occurrence, the template ID, and the reward level. Include the NG cycle in repeatable event IDs when it distinguishes occurrences.
+The runtime content catalog exposes drop and rarity tuning. Each kill's item drop chance is the base chance (10% by default) plus effective Discovery times the Discovery multiplier, capped at 100%. Uncredited kills use 0.1% Discovery and zero Luck by default. Set a boss wave's **Boss Unique Template Id** to a template that supports Unique generation. The boss reward uses the highest effective enemy level in that wave. Non-combat event producers call `GameManager.TryQueueUniqueReward` with a stable ID for the occurrence, the template ID, and the reward level. Include the NG cycle in repeatable event IDs when it distinguishes occurrences.
 
 The victory checkpoint includes unresolved combat rewards and any queued non-combat rewards moved into the reward window. Reloading an interrupted victory reopens that window with its remaining items and a fresh countdown. A claim or sale saves the pending list and its inventory or Essence changes together. The Salvage template and its designation in Undead Crypts level 3 are test fixtures.
+
+After three consecutive victorious waves without a combat item drop, the third wave awards one guaranteed ordinary item using the last kill's level and credited Luck. A normal drop or a boss Unique resets the streak. Defeat, abort, and skipped waves leave the streak alone. The streak is saved with the victory checkpoint.
 
 ## Acceptance criteria
 

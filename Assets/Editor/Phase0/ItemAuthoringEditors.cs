@@ -11,7 +11,6 @@ namespace OverlayHeroes.EditorTools
     internal sealed class ItemBaseAssetEditor : Editor
     {
         private readonly HashSet<ItemRarity> expanded = new HashSet<ItemRarity>();
-        private bool showLegacy;
 
         public override void OnInspectorGUI()
         {
@@ -38,14 +37,6 @@ namespace OverlayHeroes.EditorTools
             if (layoutIssues.Count > 0)
                 EditorGUILayout.PropertyField(tiers, new GUIContent("Repair Rarity Entries"), true);
 
-            EditorGUILayout.Space();
-            showLegacy = EditorGUILayout.Foldout(showLegacy, "Legacy Fields", true);
-            if (showLegacy)
-            {
-                EditorGUILayout.HelpBox("The legacy sprite is used when the icon pool is empty. Flat modifiers are preserved for legacy callers. Generated items use the tier affixes.", MessageType.Info);
-                ItemAuthoringGUI.Field(serializedObject, "sprite", "Legacy Sprite");
-                ItemAuthoringGUI.Field(serializedObject, "modifiers", "Flat Modifiers");
-            }
             serializedObject.ApplyModifiedProperties();
         }
 

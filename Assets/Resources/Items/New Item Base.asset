@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverlayHeroes.Runtime:OverlayHeroes.Runtime:ItemBaseAsset
   itemId: salvage
   nameKey: Salvage (test fixture)
-  sprite: {fileID: 21300000, guid: 20ec89cb344f4284ba5b473b86ff9056, type: 3}
-  modifiers: []
   levelScaling: 1
-  icons: []
+  icons:
+  - id: salvage
+    sprite: {fileID: 21300000, guid: 20ec89cb344f4284ba5b473b86ff9056, type: 3}
+  - id: binding
+    sprite: {fileID: 21300000, guid: 5c4ee8a95feae2e40a67a460d20cc97f, type: 3}
   rarityTiers:
   - rarity: 0
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 1
     positiveCount: 0
@@ -27,6 +30,7 @@ MonoBehaviour:
     negativeCount: 0
     negativeEffects: []
   - rarity: 1
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 2
     positiveCount: 0
@@ -34,6 +38,7 @@ MonoBehaviour:
     negativeCount: 0
     negativeEffects: []
   - rarity: 2
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 3
     positiveCount: 0
@@ -41,6 +46,7 @@ MonoBehaviour:
     negativeCount: 0
     negativeEffects: []
   - rarity: 3
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 4
     positiveCount: 0
@@ -48,6 +54,7 @@ MonoBehaviour:
     negativeCount: 0
     negativeEffects: []
   - rarity: 4
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 5
     positiveCount: 0
@@ -55,10 +62,15 @@ MonoBehaviour:
     negativeCount: 0
     negativeEffects: []
   - rarity: 5
+    disabled: 0
     rankModifier: 1
     saleMultiplier: 6
-    positiveCount: 0
-    positiveEffects: []
-    negativeCount: 0
-    negativeEffects: []
+    positiveCount: 1
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
+      weight: 1
+    negativeCount: 1
+    negativeEffects:
+    - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
+      weight: 1
   essenceSaleValue: 30

@@ -14,5 +14,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemCatalogAsset
   baseItems:
   - {fileID: 11400000, guid: 67fa41b574ad49eeb29c8b4911db7059, type: 2}
-  prefixes: []
-  suffixes: []

@@ -27,7 +27,10 @@ internal sealed class CampaignGameMode : IGameMode
     readonly List<RolledItem> waveItems = new List<RolledItem>();
     readonly HashSet<string> uniqueOccurrences = new HashSet<string>(StringComparer.Ordinal);
     string bossUniqueTemplateId;
+    internal const int DryWavesBeforeGuaranteedDrop = 3;
     int highestDefeatedLevel;
+    EnemyDropInput? lastDefeatedEnemy;
+    int consecutiveDryWaves;
     bool rewardTimerCancelled;
     bool resolvingRewards;
     internal const float RewardDuration = 10f;
@@ -161,6 +164,7 @@ internal sealed class CampaignGameMode : IGameMode
         {
             var input = new EnemyDropInput(enemyClass, enemy.currentLevel.Value,
                 hasDirectCredit ? DropStats.Read(killer) : enemy.DropCredit);
+            lastDefeatedEnemy = input;
             highestDefeatedLevel = Mathf.Max(highestDefeatedLevel, input.Level);
             RolledItem item = itemDrops?.Roll(input);
             if (item != null)
@@ -208,6 +212,7 @@ internal sealed class CampaignGameMode : IGameMode
         activeEncounter = encounter;
         combatDrops.Clear();
         highestDefeatedLevel = 0;
+        lastDefeatedEnemy = null;
         encounterLifetime = EncounterLifetime.Active;
         bool wasResting = waitingForNextWave;
         if (wasResting)
@@ -401,6 +406,7 @@ internal sealed class CampaignGameMode : IGameMode
         pending = pendingOverride ?? waveItems.ToArray(),
         earned = earnedUniques.ToArray(),
         uniqueOccurrences = uniqueOccurrences.ToArray(),
+        consecutiveDryWaves = consecutiveDryWaves,
         restLevelKey = m_LevelManager.GetLevelSaveKey(restDialogueLevel),
         restContext = restContext,
         restDelay = waveSecondsRemaining,
@@ -412,6 +418,7 @@ internal sealed class CampaignGameMode : IGameMode
         waveItems.Clear();
         earnedUniques.Clear();
         uniqueOccurrences.Clear();
+        consecutiveDryWaves = Mathf.Clamp(save?.consecutiveDryWaves ?? 0, 0, DryWavesBeforeGuaranteedDrop);
         if (save == null)
             return;
 
@@ -488,6 +495,7 @@ internal sealed class CampaignGameMode : IGameMode
         rewardSecondsRemaining = 0f;
         RewardWindowId = Guid.Empty;
         combatDrops.Clear();
+        lastDefeatedEnemy = null;
         waveItems.Clear();
         PendingReward = WaveRewardQuality.None;
         restDialogueLevel = null;
@@ -715,11 +723,34 @@ internal sealed class CampaignGameMode : IGameMode
             if (unique != null)
                 combatDrops.Add(unique);
         }
+        ApplyGuaranteedDrop();
         waveItems.AddRange(combatDrops);
         waveItems.AddRange(earnedUniques);
         combatDrops.Clear();
         earnedUniques.Clear();
         ScheduleFollowingWave(result, completedLevel, true, reward);
+    }
+
+    private void ApplyGuaranteedDrop()
+    {
+        if (combatDrops.Count > 0)
+        {
+            consecutiveDryWaves = 0;
+            return;
+        }
+        if (lastDefeatedEnemy is not EnemyDropInput lastKill || itemDrops == null)
+            return;
+
+        consecutiveDryWaves = Mathf.Min(consecutiveDryWaves + 1, DryWavesBeforeGuaranteedDrop);
+        if (consecutiveDryWaves < DryWavesBeforeGuaranteedDrop)
+            return;
+
+        RolledItem item = itemDrops.GenerateGuaranteed(lastKill);
+        if (item != null)
+        {
+            combatDrops.Add(item);
+            consecutiveDryWaves = 0;
+        }
     }
 
     private void SkipFailedWave(EnemyWave wave, Guid encounter)

@@ -100,17 +100,45 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(content.itemRaritySlots, Has.Length.EqualTo(6));
             foreach (Sprite frame in content.itemRaritySlots)
                 Assert.That(frame != null, Is.True);
-            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0));
+            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0, 0, 0));
             RolledItem item = generator.GenerateUnique("salvage", 1);
             Assert.That(content.items.ResolveIcon(item) != null, Is.True);
+            Assert.That(item.effects.Count, Is.EqualTo(2));
         }
 
         [Test]
-        public void CombatDropUsesDiscoveryForEligibilityAndLuckForOrdinaryRarity()
+        public void PlayableFixturesCoverOrdinaryRaritiesAndRollHealthAndSpeedModifiers()
+        {
+            var items = RuntimeAssets.Catalog.items;
+            Assert.That(ItemAuthoringValidation.Validate(items), Is.Empty);
+            var catalog = items.CreateCatalog();
+            for (ItemRarity rarity = ItemRarity.Common; rarity <= ItemRarity.Legendary; rarity++)
+            {
+                var generator = new ItemGenerator(catalog, new FixedRandom(0, 0, 0));
+                var charm = generator.GenerateOrdinary("fixture.guard-charm", rarity, 10);
+                var health = charm.effects[0].modifiers[0];
+                var speed = charm.effects[1].modifiers[0];
+                Assert.That(items.ResolveIcon(charm), Is.Not.Null);
+                Assert.That(health.stat, Is.EqualTo(CombatStat.MaximumHealth));
+                Assert.That(health.value, Is.GreaterThan(0));
+                Assert.That(speed.stat, Is.EqualTo(CombatStat.AttackSpeed));
+                Assert.That(speed.value, Is.LessThan(0));
+
+                var relic = new ItemGenerator(catalog, new FixedRandom(0, 0, 0))
+                    .GenerateOrdinary("fixture.crypt-relic", rarity, 10);
+                Assert.That(items.ResolveIcon(relic), Is.Not.Null);
+                Assert.That(relic.effects[0].modifiers[0].stat, Is.EqualTo(CombatStat.Strength));
+                Assert.That(relic.effects.Count, Is.EqualTo(rarity >= ItemRarity.Rare ? 2 : 1));
+            }
+        }
+
+        [Test]
+        public void CombatDropAddsBaseChanceAfterDiscoveryScalingAndUsesLuckForRarity()
         {
             var settings = new ItemDropSettings
             {
                 uncreditedDiscovery = 0.004f,
+                discoveryMultiplier = 2f,
                 luckRarityBonus = 0.02f
             };
             CombatItemDrops Roller(params float[] draws)
@@ -124,18 +152,21 @@ namespace OverlayHeroes.Phase0.Tests
                     settings, new FixedRandom(draws));
             }
 
-            var credited = new EnemyDropInput(default, 23, new DropStats(.5f, 0f));
-            Assert.That(Roller(.6f).Roll(credited), Is.Null);
-            var lucky = new EnemyDropInput(default, 23, new DropStats(.5f, 100f));
-            Assert.That(Roller(.6f).Roll(lucky), Is.Null);
-            Assert.That(Roller(.4f, .5f, 0, 0).Roll(credited).rarity, Is.EqualTo(ItemRarity.Common));
-            RolledItem rolled = Roller(.4f, .5f, 0, 0).Roll(lucky);
+            var credited = new EnemyDropInput(default, 23, new DropStats(.25f, 0f));
+            Assert.That(Roller(.61f).Roll(credited), Is.Null);
+            var lucky = new EnemyDropInput(default, 23, new DropStats(.25f, 100f));
+            Assert.That(Roller(.61f).Roll(lucky), Is.Null);
+            Assert.That(Roller(.55f, .5f, 0, 0).Roll(credited).rarity, Is.EqualTo(ItemRarity.Common));
+            RolledItem rolled = Roller(.55f, .5f, 0, 0).Roll(lucky);
             Assert.That(rolled.rarity, Is.EqualTo(ItemRarity.Legendary));
+            RolledItem forced = Roller(.5f, 0, 0).GenerateGuaranteed(lucky);
+            Assert.That(forced.rarity, Is.EqualTo(ItemRarity.Legendary));
+            Assert.That(forced.level, Is.EqualTo(23));
             Assert.That(rolled.level, Is.EqualTo(23));
 
             var uncredited = new EnemyDropInput(default, 12, null);
-            Assert.That(Roller(.005f).Roll(uncredited), Is.Null);
-            Assert.That(Roller(.003f, .9f, 0, 0).Roll(uncredited).level, Is.EqualTo(12));
+            Assert.That(Roller(.11f).Roll(uncredited), Is.Null);
+            Assert.That(Roller(.105f, .9f, 0, 0).Roll(uncredited).level, Is.EqualTo(12));
             Assert.That(Roller(0).GenerateUnique("fixture", 14).rarity, Is.EqualTo(ItemRarity.Unique));
             Assert.That(Roller().GenerateUnique("ineligible", 14), Is.Null);
         }

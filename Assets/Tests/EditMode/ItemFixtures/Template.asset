@@ -14,8 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
   itemId: fixture.authoring
   nameKey: Authoring (test fixture)
-  sprite: {fileID: 0}
-  modifiers: []
   levelScaling: 1.05
   icons:
   - id: first

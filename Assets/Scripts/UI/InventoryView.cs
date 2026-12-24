@@ -68,6 +68,7 @@ namespace OverlayHeroes.Runtime
             {
                 long revision = snapshot.Revision;
                 campaign.Inventory.SellAll(revision);
+                Refresh(campaign);
             });
             actions.Add(sellAll);
             var autoSellRow = Line(actions);

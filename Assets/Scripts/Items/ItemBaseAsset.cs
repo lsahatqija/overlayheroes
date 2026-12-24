@@ -10,24 +10,19 @@ namespace OverlayHeroes.Runtime
     {
         [SerializeField] private string itemId;
         [SerializeField] private string nameKey;
-        [SerializeField] private Sprite sprite;
-        [SerializeField] private List<CombatModifierDefinition> modifiers = new List<CombatModifierDefinition>();
         [SerializeField, Min(0)] private float levelScaling = 1f;
         [SerializeField] private List<ItemIconEntry> icons = new List<ItemIconEntry>();
         [SerializeField] private List<ItemTierAuthoring> rarityTiers = new List<ItemTierAuthoring>();
 
         public string ItemId => itemId;
         public string NameKey => nameKey;
-        public Sprite Sprite => sprite;
         [Min(0)] public int essenceSaleValue = 10;
-        public IReadOnlyList<CombatModifierDefinition> Modifiers => modifiers;
 
         public ItemBaseDefinition CreateDefinition() => new ItemBaseDefinition(itemId, nameKey,
-            LoadoutAuthoring.CreateModifiers(itemId, modifiers), CreateTemplate());
+            null, CreateTemplate());
 
         public Sprite ResolveIcon(string iconId)
         {
-            if (iconId == itemId) return sprite;
             foreach (ItemIconEntry icon in icons)
                 if (icon != null && icon.id == iconId) return icon.sprite;
             return null;
@@ -41,14 +36,12 @@ namespace OverlayHeroes.Runtime
                 if (tier == null) throw new ArgumentException("Missing rarity tier.");
                 if (!tier.disabled) tiers.Add(tier.CreateDefinition());
             }
-            if (tiers.Count == 0) return null;
 
             var iconIds = new List<string>();
-            if (icons.Count == 0 && sprite != null) iconIds.Add(itemId);
             foreach (ItemIconEntry icon in icons)
             {
-                if (icon == null || icon.sprite == null || icon.id == itemId)
-                    throw new ArgumentException("Each icon entry needs a sprite and an ID distinct from the base item ID.");
+                if (icon == null || icon.sprite == null)
+                    throw new ArgumentException("Each icon entry needs a sprite.");
                 iconIds.Add(icon.id);
             }
             return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers);
