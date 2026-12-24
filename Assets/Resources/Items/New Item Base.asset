@@ -15,5 +15,24 @@ MonoBehaviour:
   itemId: salvage
   nameKey: Salvage
   sprite: {fileID: 0}
-  modifiers: []
+  modifiers:
+  - stat: 0
+    operation: 0
+    value: 0
+    stackingGroup: 
+    stackingPolicy: 0
+  levelScaling: 0
+  icons:
+  - id: 
+    sprite: {fileID: 0}
+  rarityTiers:
+  - rarity: 0
+    rankModifier: 1
+    saleMultiplier: 0
+    positiveCount: 0
+    positiveEffects:
+    - affix: {fileID: 0}
+      weight: 1
+    negativeCount: 0
+    negativeEffects: []
   essenceSaleValue: 30

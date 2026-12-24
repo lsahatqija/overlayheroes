@@ -56,15 +56,19 @@ namespace OverlayHeroes.Loadouts
 
     public sealed class ItemTierDefinition
     {
-        public ItemTierDefinition(ItemRarity rarity, ItemEffectPool positive, ItemEffectPool negative, float saleMultiplier)
+        public ItemTierDefinition(ItemRarity rarity, ItemEffectPool positive, ItemEffectPool negative,
+            float saleMultiplier, float rankModifier = 1f)
         {
             if (!Enum.IsDefined(typeof(ItemRarity), rarity)) throw new ArgumentOutOfRangeException(nameof(rarity));
             if (!(saleMultiplier >= 0f) || float.IsInfinity(saleMultiplier))
                 throw new ArgumentOutOfRangeException(nameof(saleMultiplier));
+            if (!(rankModifier > 0f) || float.IsInfinity(rankModifier))
+                throw new ArgumentOutOfRangeException(nameof(rankModifier));
             Rarity = rarity;
             Positive = positive ?? throw new ArgumentNullException(nameof(positive));
             Negative = negative ?? throw new ArgumentNullException(nameof(negative));
             SaleMultiplier = saleMultiplier;
+            RankModifier = rankModifier;
             var effects = new Dictionary<string, ItemEffectRoll>(StringComparer.Ordinal);
             foreach (ItemEffectRoll entry in Positive.Entries) ValidateStack(effects, entry);
             foreach (ItemEffectRoll entry in Negative.Entries) ValidateStack(effects, entry);
@@ -74,6 +78,7 @@ namespace OverlayHeroes.Loadouts
         public ItemEffectPool Positive { get; }
         public ItemEffectPool Negative { get; }
         public float SaleMultiplier { get; }
+        public float RankModifier { get; }
 
         private static void ValidateStack(Dictionary<string, ItemEffectRoll> effects, ItemEffectRoll entry)
         {
@@ -114,7 +119,7 @@ namespace OverlayHeroes.Loadouts
                 new HashSet<string>(icons, StringComparer.Ordinal).Count != icons.Count)
                 throw new ArgumentException("A template requires distinct, nonempty icon IDs.", nameof(iconIds));
             if (baseCost < 0) throw new ArgumentOutOfRangeException(nameof(baseCost));
-            if (!(levelScaling >= 0f) || float.IsInfinity(levelScaling))
+            if (!(levelScaling > 0f) || float.IsInfinity(levelScaling))
                 throw new ArgumentOutOfRangeException(nameof(levelScaling));
             if (tiers == null || tiers.Count == 0)
                 throw new ArgumentException("A template requires at least one eligible rarity.", nameof(tiers));
@@ -202,8 +207,9 @@ namespace OverlayHeroes.Loadouts
             if (template == null || !template.TryGetTier(rarity, out ItemTierDefinition tier))
                 throw new ArgumentException($"Item type '{itemTypeId}' is not eligible for {rarity} generation.", nameof(itemTypeId));
 
-            double scale = 1d + (level - 1) * (double)template.LevelScaling;
-            double saleValue = template.BaseCost * scale * tier.SaleMultiplier;
+            double levelFactor = 1d + level / 1000d;
+            double scale = template.LevelScaling * (double)tier.RankModifier * levelFactor;
+            double saleValue = template.BaseCost * levelFactor * tier.SaleMultiplier;
             var item = new RolledItem
             {
                 instanceId = Guid.NewGuid().ToString("N"),
@@ -269,10 +275,10 @@ namespace OverlayHeroes.Loadouts
             for (int i = 0; i < effect.Modifiers.Count; i++)
             {
                 RolledItemModifier modifier = rolled.modifiers[i];
-                double authored = effect.Modifiers[i].Value;
+                double scaled = effect.Modifiers[i].Value * scale;
                 double value = modifier.operation == ModifierOperation.Multiply
-                    ? modifier.value * Math.Max(0d, 1d + (authored - 1d) * scale)
-                    : modifier.value + authored * scale;
+                    ? modifier.value * scaled
+                    : modifier.value + scaled;
                 if (Math.Abs(value) > float.MaxValue)
                     throw new InvalidOperationException($"Rolled effect '{effect.Id}' exceeds the modifier range.");
                 modifier.value = (float)value;

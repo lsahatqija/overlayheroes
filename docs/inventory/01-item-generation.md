@@ -6,7 +6,7 @@ Extend the existing Core item catalog and Unity item authoring assets. Define th
 
 ## Acceptance criteria
 
-- Generate from the authored icon pool and the selected tier's independent positive and negative effect pools and integer counts. Each chosen effect carries its prefix or suffix and tier-specific base values. Use the template's level scaling and base cost when resolving effect values and item value.
+- Generate from the authored icon pool and the selected tier's independent positive and negative effect pools and integer counts. Each pool entry sets a roll weight and references a reusable affix asset that supplies the prefix or suffix and base values. Use the template's scaling and the rarity rank modifier to resolve effect values. Use base cost to calculate Essence sale value.
 - Support Common, Uncommon, Rare, Epic, Legendary, and Unique with separate generation eligibility for ordinary loot and guaranteed Unique event rewards.
 - Each generated instance has stable identity, a type, an icon reference, level, rarity, Essence sale value based on level and rarity, and its rolled effects or resolved values. Existing items retain their rolls if balance data changes under the agreed save contract.
 - Generate level and effect variations for Unique event rewards. Support configurable scaling and eligibility rules for items with multiple attribute or stat modifiers and conditional effects. Validate missing icons, empty pools, invalid weights, and unsupported effect combinations.
@@ -15,7 +15,7 @@ Extend the existing Core item catalog and Unity item authoring assets. Define th
 
 Each tier specifies an exact count for each pool. Every draw uses the full weighted pool, so a single entry can satisfy several draws. Rolls with the same effect ID share one effect entry and one prefix or suffix. Keep effects in first-roll order within their prefix or suffix group when displaying the item name. Additive modifiers sum and multipliers compound. Repeated entries share their activation, cooldown, and charges.
 
-Level 1 uses the authored effect values. Each additional level adds the template's level scaling factor to the scale applied to additive values and to the distance of a multiplier from 1. Multipliers have a floor of zero. Essence sale value is base cost times that same level scale times the tier's sale multiplier, rounded to the nearest integer with halves rounded up. Ordinary callers supply a level and an eligible Common through Legendary tier. Designated event callers supply a level and a type with a Unique tier.
+Each rolled modifier uses `authored value × template scaling × rarity rank modifier × (1 + item level / 1000)`. For example, a level 50 Epic item with template scaling of 1.05 and a rank modifier of 1.1 applies a factor of 1.21275 to each authored value before stacking. Essence sale value uses `base cost × (1 + item level / 1000) × tier sale multiplier`, rounded to the nearest integer with halves rounded up. Ordinary callers supply a level and an eligible Common through Legendary tier. Designated event callers supply a level and a type with a Unique tier.
 
 ## Testing requirements
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using OverlayHeroes.Loadouts;
 using UnityEngine;
@@ -23,8 +24,12 @@ namespace OverlayHeroes.Runtime
         public ItemAffixDefinition CreateDefinition() => new ItemAffixDefinition(affixId, nameKey, kind,
             LoadoutAuthoring.CreateModifiers(affixId, modifiers));
 
-        public ItemEffectRoll CreateRoll(IReadOnlyList<CombatModifierDefinition> tierModifiers, float weight) =>
-            new ItemEffectRoll(kind, LoadoutAuthoring.Create(affixId, nameKey, activation,
-                tierModifiers.Count == 0 ? modifiers : tierModifiers, cooldownSeconds, charges), weight);
+        public ItemEffectRoll CreateRoll(float weight)
+        {
+            if (modifiers.Contains(null))
+                throw new ArgumentException($"Affix '{affixId}' contains a missing modifier.");
+            return new ItemEffectRoll(kind, LoadoutAuthoring.Create(affixId, nameKey, activation,
+                modifiers, cooldownSeconds, charges), weight);
+        }
     }
 }
