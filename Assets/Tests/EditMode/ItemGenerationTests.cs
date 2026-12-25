@@ -165,30 +165,50 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void BasicItemsRollDistinctAffixesAndShareTheirIconPoolAcrossRarities()
+        public void OrdinaryItemsRollDistinctAffixesAndShareTheirIconPoolAcrossRarities()
         {
             var items = RuntimeAssets.Catalog.items;
             var catalog = items.CreateCatalog();
-            var basicItems = items.BaseItems
+            var ordinaryItems = items.BaseItems
                 .Where(item => catalog.FindBase(item.ItemId).Template.TryGetTier(ItemRarity.Common, out _) &&
                     !catalog.FindBase(item.ItemId).Template.ExcludeFromOrdinaryDrops)
                 .ToArray();
-            Assert.That(basicItems.Select(item => item.ItemId), Is.EquivalentTo(new[]
+            var equipmentIds = new[]
             {
                 "boots", "breastplate", "gloves", "helm", "potion", "ring", "scroll", "sword", "talisman", "tome"
-            }));
-
-            var iconIds = new[] { "basic", "mercantile", "magical", "heroic", "imperial", "gothic" };
-            foreach (var item in basicItems)
+            };
+            var worldFolders = new[]
             {
-                Assert.That(catalog.FindBase(item.ItemId).Template.IconIds, Is.EqualTo(iconIds));
+                ("candle", "Candle"), ("coin", "Coin"), ("gemstone", "Gemstone"), ("herb-fungus", "Herb_Fungus"),
+                ("key", "Key"), ("lantern", "Lantern"), ("map", "Map"), ("monster-trophy", "Monster_Trophy"),
+                ("relic-fragment", "Relic_Fragment"), ("tool", "Tool")
+            };
+            Assert.That(ordinaryItems.Select(item => item.ItemId),
+                Is.EquivalentTo(equipmentIds.Concat(worldFolders.Select(folder => folder.Item1))));
+
+            foreach (var item in ordinaryItems)
+            {
+                var iconIds = catalog.FindBase(item.ItemId).Template.IconIds;
+                string worldFolder = worldFolders.FirstOrDefault(folder => folder.Item1 == item.ItemId).Item2;
+                if (worldFolder == null)
+                {
+                    Assert.That(iconIds, Is.EquivalentTo(new[] { "basic", "mercantile", "magical", "heroic", "imperial", "gothic" }));
+                }
+                else
+                {
+                    string path = $"Assets/Classic_RPG_GUI/Items/World_Item_Icons/{worldFolder}";
+                    var expectedIcons = AssetDatabase.FindAssets("t:Texture2D", new[] { path })
+                        .Select(AssetDatabase.GUIDToAssetPath);
+                    Assert.That(iconIds.Select(id => AssetDatabase.GetAssetPath(item.ResolveIcon(id))),
+                        Is.EquivalentTo(expectedIcons));
+                }
                 float? drawbackValue = null;
                 for (ItemRarity rarity = ItemRarity.Common; rarity <= ItemRarity.Legendary; rarity++)
                 {
                     int positiveCount = rarity < ItemRarity.Rare ? 1 : rarity == ItemRarity.Legendary ? 3 : 2;
-                    for (int index = 0; index < iconIds.Length; index++)
+                    for (int index = 0; index < iconIds.Count; index++)
                     {
-                        float iconDraw = (index + 0.5f) / iconIds.Length;
+                        float iconDraw = (index + 0.5f) / iconIds.Count;
                         var clean = new ItemGenerator(catalog, new FixedRandom(iconDraw, 0, 0, 0, 0))
                             .GenerateOrdinary(item.ItemId, rarity, 10);
                         Assert.That(clean.effects.Count, Is.EqualTo(positiveCount));
@@ -199,7 +219,7 @@ namespace OverlayHeroes.Phase0.Tests
 
                     var mixed = new ItemGenerator(catalog, new FixedRandom(1, 1, 0, 0, 0, 0))
                         .GenerateOrdinary(item.ItemId, rarity, 10);
-                    Assert.That(mixed.iconId, Is.EqualTo("gothic"));
+                    Assert.That(mixed.iconId, Is.EqualTo(iconIds[iconIds.Count - 1]));
                     Assert.That(mixed.effects.Count, Is.EqualTo(positiveCount + (rarity == ItemRarity.Epic ? 2 : 1)));
                     var drawback = mixed.effects[mixed.effects.Count - 1];
                     float value = drawback.modifiers[0].value;

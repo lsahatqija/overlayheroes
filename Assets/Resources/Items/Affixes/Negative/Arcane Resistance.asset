@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arcane Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.arcane_resistance
-  nameKey:
+  nameKey: 
   kind: 1
   prefixName: Exposed
   suffixName: Exposure
