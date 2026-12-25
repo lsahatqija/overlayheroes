@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Discovery
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.discovery
-  nameKey: of Obscurity
+  nameKey:
   kind: 1
+  prefixName: Obscured
+  suffixName: Obscurity
   modifiers:
   - stat: 17
     operation: 0

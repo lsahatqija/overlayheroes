@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Healing Efficiency
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.healing_efficiency
-  nameKey: of Withering
+  nameKey:
   kind: 1
+  prefixName: Blighted
+  suffixName: Withering
   modifiers:
   - stat: 6
     operation: 0

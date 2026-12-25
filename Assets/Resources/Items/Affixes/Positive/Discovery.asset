@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Discovery
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.discovery
-  nameKey: Seeking
+  nameKey:
   kind: 0
+  prefixName: Seeking
+  suffixName: Discovery
   modifiers:
   - stat: 17
     operation: 0

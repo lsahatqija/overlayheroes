@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Critical Chance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.critical_chance
-  nameKey: Precise
+  nameKey:
   kind: 0
+  prefixName: Precise
+  suffixName: Precision
   modifiers:
   - stat: 16
     operation: 0

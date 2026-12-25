@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Action Speed Multiplier
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.action_speed_multiplier
-  nameKey: Hastened
+  nameKey:
   kind: 0
+  prefixName: Hastened
+  suffixName: Haste
   modifiers:
   - stat: 19
     operation: 0

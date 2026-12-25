@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Health Regeneration
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.health_regeneration
-  nameKey: of Decay
+  nameKey:
   kind: 1
+  prefixName: Withered
+  suffixName: Decay
   modifiers:
   - stat: 0
     operation: 0

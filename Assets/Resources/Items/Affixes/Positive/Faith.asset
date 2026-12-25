@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Faith
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.faith
-  nameKey: Devout
+  nameKey:
   kind: 0
+  prefixName: Devout
+  suffixName: Faith
   modifiers:
   - stat: 26
     operation: 0

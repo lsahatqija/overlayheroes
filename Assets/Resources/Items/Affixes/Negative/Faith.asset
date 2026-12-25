@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Faith
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.faith
-  nameKey: of Doubt
+  nameKey:
   kind: 1
+  prefixName: Doubtful
+  suffixName: Doubt
   modifiers:
   - stat: 26
     operation: 0

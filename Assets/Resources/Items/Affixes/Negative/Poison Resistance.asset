@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Poison Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.poison_resistance
-  nameKey: of Poisoning
+  nameKey:
   kind: 1
+  prefixName: Tainted
+  suffixName: Poison
   modifiers:
   - stat: 10
     operation: 0

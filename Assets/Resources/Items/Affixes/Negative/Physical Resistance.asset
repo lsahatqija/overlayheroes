@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Physical Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.physical_resistance
-  nameKey: of Frailty
+  nameKey:
   kind: 1
+  prefixName: Brittle
+  suffixName: Frailty
   modifiers:
   - stat: 7
     operation: 0

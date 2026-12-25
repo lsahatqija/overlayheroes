@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Maximum Stamina
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.maximum_stamina
-  nameKey: Tireless
+  nameKey: 
   kind: 0
+  prefixName: Tireless
+  suffixName: Stamina
   modifiers:
   - stat: 21
-    operation: 0
-    value: 5
+    operation: 1
+    value: 1.05
     stackingGroup: 
     stackingPolicy: 0
   activation: 0

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Curse Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.curse_resistance
-  nameKey: of Malediction
+  nameKey:
   kind: 1
+  prefixName: Hexed
+  suffixName: Malediction
   modifiers:
   - stat: 12
     operation: 0

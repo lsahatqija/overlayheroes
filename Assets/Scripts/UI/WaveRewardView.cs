@@ -294,11 +294,38 @@ namespace OverlayHeroes.Runtime
         internal static string DisplayName(RolledItem item)
         {
             string result = item.nameKey;
-            if (item.effects == null)
+            if (item.effects == null || item.effects.Count == 0)
                 return result;
+
+            if (item.effects.Exists(effect => !string.IsNullOrWhiteSpace(effect.prefixName)))
+            {
+                result = $"{AffixName(item.effects[0], true)} {result}";
+                if (item.effects.Count >= 2)
+                {
+                    string suffix = AffixName(item.effects[1], false);
+                    if (item.effects.Count >= 3)
+                        suffix = $"{AffixName(item.effects[2], true)} {suffix}";
+                    if (item.effects.Count >= 4)
+                        suffix += $" and {AffixName(item.effects[3], false)}";
+                    result += $" of {suffix}";
+                }
+                return result;
+            }
+
+            // Older saved rolls carry only their original name fragment and placement.
             foreach (RolledItemEffect effect in item.effects)
                 result = effect.kind == ItemAffixKind.Prefix ? $"{effect.nameKey} {result}" : $"{result} {effect.nameKey}";
             return result;
+        }
+
+        private static string AffixName(RolledItemEffect effect, bool prefix)
+        {
+            string name = prefix ? effect.prefixName : effect.suffixName;
+            if (!string.IsNullOrWhiteSpace(name))
+                return name;
+
+            name = effect.nameKey ?? string.Empty;
+            return name.StartsWith("of ", StringComparison.OrdinalIgnoreCase) ? name.Substring(3) : name;
         }
 
         internal static VisualElement CreateIcon(RolledItem item, bool showLevel = false)

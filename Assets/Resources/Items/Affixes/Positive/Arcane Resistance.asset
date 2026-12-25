@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Arcane Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.arcane_resistance
-  nameKey: Warded
+  nameKey: 
   kind: 0
+  prefixName: Warded
+  suffixName: Warding
   modifiers:
   - stat: 8
-    operation: 0
-    value: 0.02
+    operation: 1
+    value: 1.02
     stackingGroup: 
     stackingPolicy: 0
   activation: 0

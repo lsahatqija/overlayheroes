@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Dexterity
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.dexterity
-  nameKey: Nimble
+  nameKey:
   kind: 0
+  prefixName: Nimble
+  suffixName: Dexterity
   modifiers:
   - stat: 24
     operation: 0

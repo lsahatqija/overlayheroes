@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Dodge Chance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.dodge_chance
-  nameKey: Elusive
+  nameKey:
   kind: 0
+  prefixName: Elusive
+  suffixName: Evasion
   modifiers:
   - stat: 5
     operation: 0

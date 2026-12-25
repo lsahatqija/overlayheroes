@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Endurance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.endurance
-  nameKey: of Weariness
+  nameKey:
   kind: 1
+  prefixName: Spent
+  suffixName: Weariness
   modifiers:
   - stat: 27
     operation: 0

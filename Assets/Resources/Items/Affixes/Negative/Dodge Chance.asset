@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Dodge Chance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.dodge_chance
-  nameKey: of Clumsiness
+  nameKey:
   kind: 1
+  prefixName: Clumsy
+  suffixName: Clumsiness
   modifiers:
   - stat: 5
     operation: 0

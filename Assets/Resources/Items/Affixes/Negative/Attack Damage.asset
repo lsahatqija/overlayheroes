@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Attack Damage
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.attack_damage
-  nameKey: of Weakness
+  nameKey:
   kind: 1
+  prefixName: Feeble
+  suffixName: Weakness
   modifiers:
   - stat: 2
     operation: 0

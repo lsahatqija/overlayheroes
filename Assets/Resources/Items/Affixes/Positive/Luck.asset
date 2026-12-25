@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Luck
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.luck
-  nameKey: Fortunate
+  nameKey:
   kind: 0
+  prefixName: Lucky
+  suffixName: Fortune
   modifiers:
   - stat: 30
     operation: 0

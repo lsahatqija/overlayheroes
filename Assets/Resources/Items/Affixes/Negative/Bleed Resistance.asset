@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Bleed Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.bleed_resistance
-  nameKey: of Hemorrhage
+  nameKey:
   kind: 1
+  prefixName: Bleeding
+  suffixName: Hemorrhage
   modifiers:
   - stat: 13
     operation: 0

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Attack Speed
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.attack_speed
-  nameKey: Swift
+  nameKey:
   kind: 0
+  prefixName: Swift
+  suffixName: Speed
   modifiers:
   - stat: 3
     operation: 0

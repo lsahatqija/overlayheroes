@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Vitality
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.vitality
-  nameKey: of Enervation
+  nameKey:
   kind: 1
+  prefixName: Withering
+  suffixName: Enervation
   modifiers:
   - stat: 22
     operation: 0

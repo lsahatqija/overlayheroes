@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Test Sturdy
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: fixture.sturdy
-  nameKey: Sturdy
+  nameKey:
   kind: 0
+  prefixName: Sturdy
+  suffixName: Health
   modifiers:
   - stat: 20
     operation: 0

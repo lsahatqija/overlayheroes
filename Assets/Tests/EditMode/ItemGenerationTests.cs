@@ -13,6 +13,37 @@ namespace OverlayHeroes.Phase0.Tests
     {
         private const string FixtureCatalog = "Assets/Tests/EditMode/ItemFixtures/Catalog.asset";
 
+        [TestCase(0, "Ring")]
+        [TestCase(1, "Brittle Ring")]
+        [TestCase(2, "Brittle Ring of Vigor")]
+        [TestCase(3, "Brittle Ring of Warded Vigor")]
+        [TestCase(4, "Brittle Ring of Warded Vigor and Taint")]
+        public void ItemNameUsesAffixOrderRegardlessOfLegacyKind(int count, string expected)
+        {
+            var item = new RolledItem { nameKey = "Ring" };
+            var effects = new[]
+            {
+                new RolledItemEffect { prefixName = "Brittle", suffixName = "Frailty", kind = ItemAffixKind.Suffix },
+                new RolledItemEffect { prefixName = "Robust", suffixName = "Vigor", kind = ItemAffixKind.Prefix },
+                new RolledItemEffect { prefixName = "Warded", suffixName = "Warding", kind = ItemAffixKind.Prefix },
+                new RolledItemEffect { prefixName = "Tainted", suffixName = "Taint", kind = ItemAffixKind.Suffix }
+            };
+            for (int i = 0; i < count; i++)
+                item.effects.Add(effects[i]);
+
+            var restored = JsonUtility.FromJson<RolledItem>(JsonUtility.ToJson(item));
+            Assert.That(ItemInspectorView.DisplayName(restored), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void LegacyItemNameUsesSavedNameFragments()
+        {
+            var item = new RolledItem { nameKey = "Ring" };
+            item.effects.Add(new RolledItemEffect { nameKey = "Sturdy", kind = ItemAffixKind.Prefix });
+            item.effects.Add(new RolledItemEffect { nameKey = "of Slowness", kind = ItemAffixKind.Suffix });
+            Assert.That(ItemInspectorView.DisplayName(item), Is.EqualTo("Sturdy Ring of Slowness"));
+        }
+
         [Test]
         public void AuthoredCatalogUsesWeightedPoolsAndPreservesDisabledTierSettings()
         {
@@ -276,7 +307,8 @@ namespace OverlayHeroes.Phase0.Tests
                 AssetDatabase.CreateAsset(affix, folder + "/Affix.asset");
                 var authoredAffix = new SerializedObject(affix);
                 authoredAffix.FindProperty("affixId").stringValue = "fixture-affix";
-                authoredAffix.FindProperty("nameKey").stringValue = "fixture.prefix";
+                authoredAffix.FindProperty("prefixName").stringValue = "Restorative";
+                authoredAffix.FindProperty("suffixName").stringValue = "Renewal";
                 SerializedProperty modifiers = authoredAffix.FindProperty("modifiers");
                 modifiers.arraySize = 1;
                 SerializedProperty affixValue = modifiers.GetArrayElementAtIndex(0).FindPropertyRelative("value");
@@ -333,6 +365,8 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(nextCommon.effects[0].modifiers[0].value, Is.EqualTo(4 * 1.05 * 1.001).Within(0.0001));
                 Assert.That(restored.instanceId, Is.EqualTo(rare.instanceId));
                 Assert.That(restored.essenceSaleValue, Is.EqualTo(10));
+                Assert.That(restored.effects[0].prefixName, Is.EqualTo("Restorative"));
+                Assert.That(restored.effects[0].suffixName, Is.EqualTo("Renewal"));
                 Assert.That(restored.effects[0].modifiers[0].value, Is.EqualTo(rare.effects[0].modifiers[0].value));
 
                 rareTier.FindPropertyRelative("negativeCount").intValue = 1;

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Constitution
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.constitution
-  nameKey: of Sickness
+  nameKey:
   kind: 1
+  prefixName: Sickly
+  suffixName: Sickness
   modifiers:
   - stat: 29
     operation: 0

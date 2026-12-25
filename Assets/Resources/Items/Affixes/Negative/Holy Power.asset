@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Holy Power
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.holy_power
-  nameKey: of Impiety
+  nameKey:
   kind: 1
+  prefixName: Hollow
+  suffixName: Impiety
   modifiers:
   - stat: 15
     operation: 0

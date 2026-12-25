@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Stamina Regeneration
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.stamina_regeneration
-  nameKey: of Exhaustion
+  nameKey:
   kind: 1
+  prefixName: Drained
+  suffixName: Exhaustion
   modifiers:
   - stat: 1
     operation: 0

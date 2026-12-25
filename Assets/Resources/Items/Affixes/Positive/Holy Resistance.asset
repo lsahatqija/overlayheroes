@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Holy Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.holy_resistance
-  nameKey: Blessed
+  nameKey:
   kind: 0
+  prefixName: Blessed
+  suffixName: Grace
   modifiers:
   - stat: 9
     operation: 0

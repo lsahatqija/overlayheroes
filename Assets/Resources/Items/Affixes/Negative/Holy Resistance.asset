@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Holy Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.holy_resistance
-  nameKey: of Profanation
+  nameKey:
   kind: 1
+  prefixName: Profaned
+  suffixName: Profanation
   modifiers:
   - stat: 9
     operation: 0

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Arcane Power
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.arcane_power
-  nameKey: of Arcane Weakness
+  nameKey:
   kind: 1
+  prefixName: Faded
+  suffixName: Dimming
   modifiers:
   - stat: 14
     operation: 0

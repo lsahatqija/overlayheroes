@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Vitality
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.vitality
-  nameKey: Vigorous
+  nameKey:
   kind: 0
+  prefixName: Vigorous
+  suffixName: Vitality
   modifiers:
   - stat: 22
     operation: 0

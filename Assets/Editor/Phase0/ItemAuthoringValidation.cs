@@ -149,9 +149,9 @@ namespace OverlayHeroes.EditorTools
                 }
                 Check(() =>
                 {
-                    var roll = affix.CreateRoll(1);
+                    var roll = affix.CreateRoll(Positive(weight) ? weight : 1);
                     if (Positive(weight))
-                        rolls.Add(new ItemEffectRoll(roll.Kind, roll.Effect, weight));
+                        rolls.Add(roll);
                 }, issues, $"{affix.name} in {label}: ");
             }
             if (count > 0 && rolls.Count == 0)

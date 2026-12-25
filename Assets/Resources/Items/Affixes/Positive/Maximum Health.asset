@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Maximum Health
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.maximum_health
-  nameKey: Stalwart
+  nameKey: 
   kind: 0
+  prefixName: Stalwart
+  suffixName: Health
   modifiers:
   - stat: 20
-    operation: 0
-    value: 5
+    operation: 1
+    value: 1.05
     stackingGroup: 
     stackingPolicy: 0
   activation: 0

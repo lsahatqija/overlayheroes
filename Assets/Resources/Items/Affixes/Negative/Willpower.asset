@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Willpower
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.willpower
-  nameKey: of Submission
+  nameKey:
   kind: 1
+  prefixName: Wavering
+  suffixName: Submission
   modifiers:
   - stat: 28
     operation: 0

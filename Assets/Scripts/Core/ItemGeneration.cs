@@ -8,7 +8,8 @@ namespace OverlayHeroes.Loadouts
 
     public sealed class ItemEffectRoll
     {
-        public ItemEffectRoll(ItemAffixKind kind, EffectDefinition effect, float weight)
+        public ItemEffectRoll(ItemAffixKind kind, EffectDefinition effect, float weight,
+            string prefixName = null, string suffixName = null)
         {
             Kind = kind;
             if (effect == null) throw new ArgumentNullException(nameof(effect));
@@ -31,11 +32,17 @@ namespace OverlayHeroes.Loadouts
             Effect = new EffectDefinition(effect.Id, effect.LocalizationKey, effect.Activation,
                 new List<CombatModifier>(effect.Modifiers).AsReadOnly(), effect.CooldownSeconds, effect.Charges);
             Weight = weight;
+            if (string.IsNullOrWhiteSpace(prefixName) != string.IsNullOrWhiteSpace(suffixName))
+                throw new ArgumentException($"Effect '{effect.Id}' requires both a prefix and a suffix name.");
+            PrefixName = prefixName;
+            SuffixName = suffixName;
         }
 
         public ItemAffixKind Kind { get; }
         public EffectDefinition Effect { get; }
         public float Weight { get; }
+        public string PrefixName { get; }
+        public string SuffixName { get; }
     }
 
     public sealed class ItemEffectPool
@@ -91,6 +98,7 @@ namespace OverlayHeroes.Loadouts
 
             EffectDefinition previous = existing.Effect;
             if (existing.Kind != entry.Kind || previous.LocalizationKey != effect.LocalizationKey ||
+                existing.PrefixName != entry.PrefixName || existing.SuffixName != entry.SuffixName ||
                 previous.Activation != effect.Activation || previous.Charges != effect.Charges ||
                 previous.CooldownSeconds != effect.CooldownSeconds || previous.Modifiers.Count != effect.Modifiers.Count)
                 throw new ArgumentException($"Conflicting definitions for effect '{effect.Id}'.");
@@ -159,6 +167,8 @@ namespace OverlayHeroes.Loadouts
     {
         public string effectId;
         public string nameKey;
+        public string prefixName;
+        public string suffixName;
         public ItemAffixKind kind;
         public EffectActivation activation;
         public float cooldownSeconds;
@@ -257,6 +267,8 @@ namespace OverlayHeroes.Loadouts
                 {
                     effectId = effect.Id,
                     nameKey = effect.LocalizationKey,
+                    prefixName = entry.PrefixName,
+                    suffixName = entry.SuffixName,
                     kind = entry.Kind,
                     activation = effect.Activation,
                     cooldownSeconds = (float)effect.CooldownSeconds,

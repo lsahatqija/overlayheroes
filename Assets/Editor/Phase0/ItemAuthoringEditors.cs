@@ -133,10 +133,7 @@ namespace OverlayHeroes.EditorTools
                 {
                     var entry = pool.GetArrayElementAtIndex(i);
                     var affix = entry.FindPropertyRelative("affix");
-                    string affixLabel = affix.objectReferenceValue is ItemAffixAsset asset
-                        ? $"Affix {i + 1} ({asset.Kind})"
-                        : $"Affix {i + 1}";
-                    EditorGUILayout.PropertyField(affix, new GUIContent(affixLabel));
+                    EditorGUILayout.PropertyField(affix, new GUIContent($"Affix {i + 1}"));
                     EditorGUILayout.PropertyField(entry.FindPropertyRelative("weight"), new GUIContent("Relative Weight"));
                     if (GUILayout.Button($"Remove Affix {i + 1}", EditorStyles.miniButton))
                     {

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Arcane Power
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.arcane_power
-  nameKey: Mystic
+  nameKey:
   kind: 0
+  prefixName: Mystic
+  suffixName: Sorcery
   modifiers:
   - stat: 14
     operation: 0

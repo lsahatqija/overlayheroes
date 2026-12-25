@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Attack Speed
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.attack_speed
-  nameKey: of Slowness
+  nameKey:
   kind: 1
+  prefixName: Sluggish
+  suffixName: Slowness
   modifiers:
   - stat: 3
     operation: 0

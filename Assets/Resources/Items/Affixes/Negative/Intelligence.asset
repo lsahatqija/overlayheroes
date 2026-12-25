@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Intelligence
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.intelligence
-  nameKey: of Folly
+  nameKey:
   kind: 1
+  prefixName: Foolish
+  suffixName: Folly
   modifiers:
   - stat: 25
     operation: 0

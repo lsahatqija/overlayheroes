@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Dexterity
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.dexterity
-  nameKey: of Awkwardness
+  nameKey:
   kind: 1
+  prefixName: Awkward
+  suffixName: Awkwardness
   modifiers:
   - stat: 24
     operation: 0

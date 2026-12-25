@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Alchemy Efficiency
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.alchemy_efficiency
-  nameKey: of Waste
+  nameKey:
   kind: 1
+  prefixName: Wasteful
+  suffixName: Waste
   modifiers:
   - stat: 4
     operation: 0

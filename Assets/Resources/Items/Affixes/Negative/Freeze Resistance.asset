@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Freeze Resistance
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.freeze_resistance
-  nameKey: of Frostbite
+  nameKey:
   kind: 1
+  prefixName: Chilled
+  suffixName: Frostbite
   modifiers:
   - stat: 11
     operation: 0

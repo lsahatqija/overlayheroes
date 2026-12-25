@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Maximum Stamina
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.maximum_stamina
-  nameKey: of Fatigue
+  nameKey:
   kind: 1
+  prefixName: Weary
+  suffixName: Fatigue
   modifiers:
   - stat: 21
     operation: 0

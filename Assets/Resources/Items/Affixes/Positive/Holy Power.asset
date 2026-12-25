@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Holy Power
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.holy_power
-  nameKey: Sacred
+  nameKey:
   kind: 0
+  prefixName: Sacred
+  suffixName: Radiance
   modifiers:
   - stat: 15
     operation: 0

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Critical Damage
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.negative.critical_damage
-  nameKey: of Blunted Strikes
+  nameKey:
   kind: 1
+  prefixName: Blunted
+  suffixName: Dullness
   modifiers:
   - stat: 18
     operation: 0

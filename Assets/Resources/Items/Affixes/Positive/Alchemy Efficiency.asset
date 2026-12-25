@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Alchemy Efficiency
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemAffixAsset
   affixId: affix.positive.alchemy_efficiency
-  nameKey: Alchemical
+  nameKey:
   kind: 0
+  prefixName: Alchemical
+  suffixName: Alchemy
   modifiers:
   - stat: 4
     operation: 0
