@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.EditorTools;
@@ -62,7 +63,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(rare.effects[0].kind, Is.EqualTo(ItemAffixKind.Prefix));
             Assert.That(rare.effects[0].modifiers[0].value, Is.EqualTo(4 * 1.21275f).Within(0.0001));
             Assert.That(rare.effects[1].kind, Is.EqualTo(ItemAffixKind.Suffix));
-            Assert.That(rare.effects[1].modifiers[0].value, Is.EqualTo(-3 * 1.21275f).Within(0.0001));
+            Assert.That(rare.effects[1].modifiers[0].value, Is.EqualTo(-3 * 1.05f * 1.05f).Within(0.0001));
             var weighted = new ItemGenerator(catalog.CreateCatalog(), new FixedRandom(0, .75f, .85f, 0))
                 .GenerateOrdinary("fixture.authoring", ItemRarity.Rare, 50);
             Assert.That(weighted.effects[0].effectId, Is.EqualTo("fixture.prefix"));
@@ -160,6 +161,52 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(items.ResolveIcon(relic), Is.Not.Null);
                 Assert.That(relic.effects[0].modifiers[0].stat, Is.EqualTo(CombatStat.Strength));
                 Assert.That(relic.effects.Count, Is.EqualTo(rarity >= ItemRarity.Rare ? 2 : 1));
+            }
+        }
+
+        [Test]
+        public void BasicItemsRollDistinctAffixesAndShareTheirIconPoolAcrossRarities()
+        {
+            var items = RuntimeAssets.Catalog.items;
+            var catalog = items.CreateCatalog();
+            var basicItems = items.BaseItems
+                .Where(item => catalog.FindBase(item.ItemId).Template.TryGetTier(ItemRarity.Common, out _) &&
+                    !catalog.FindBase(item.ItemId).Template.ExcludeFromOrdinaryDrops)
+                .ToArray();
+            Assert.That(basicItems.Select(item => item.ItemId), Is.EquivalentTo(new[]
+            {
+                "boots", "breastplate", "gloves", "helm", "potion", "ring", "scroll", "sword", "talisman", "tome"
+            }));
+
+            var iconIds = new[] { "basic", "mercantile", "magical", "heroic", "imperial", "gothic" };
+            foreach (var item in basicItems)
+            {
+                Assert.That(catalog.FindBase(item.ItemId).Template.IconIds, Is.EqualTo(iconIds));
+                float? drawbackValue = null;
+                for (ItemRarity rarity = ItemRarity.Common; rarity <= ItemRarity.Legendary; rarity++)
+                {
+                    int positiveCount = rarity < ItemRarity.Rare ? 1 : rarity == ItemRarity.Legendary ? 3 : 2;
+                    for (int index = 0; index < iconIds.Length; index++)
+                    {
+                        float iconDraw = (index + 0.5f) / iconIds.Length;
+                        var clean = new ItemGenerator(catalog, new FixedRandom(iconDraw, 0, 0, 0, 0))
+                            .GenerateOrdinary(item.ItemId, rarity, 10);
+                        Assert.That(clean.effects.Count, Is.EqualTo(positiveCount));
+                        Assert.That(clean.iconId, Is.EqualTo(iconIds[index]));
+                        Assert.That(items.ResolveIcon(clean), Is.Not.Null);
+                    }
+                    if (rarity < ItemRarity.Rare) continue;
+
+                    var mixed = new ItemGenerator(catalog, new FixedRandom(1, 1, 0, 0, 0, 0))
+                        .GenerateOrdinary(item.ItemId, rarity, 10);
+                    Assert.That(mixed.iconId, Is.EqualTo("gothic"));
+                    Assert.That(mixed.effects.Count, Is.EqualTo(positiveCount + (rarity == ItemRarity.Epic ? 2 : 1)));
+                    var drawback = mixed.effects[mixed.effects.Count - 1];
+                    float value = drawback.modifiers[0].value;
+                    Assert.That(value, Is.LessThan(0));
+                    drawbackValue ??= value;
+                    Assert.That(value, Is.EqualTo(drawbackValue.Value));
+                }
             }
         }
 

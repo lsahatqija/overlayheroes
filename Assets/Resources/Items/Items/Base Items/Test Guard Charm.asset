@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
   itemId: fixture.guard-charm
   nameKey: Guard Charm (test)
+  excludeFromOrdinaryDrops: 1
   levelScaling: 1
   icons:
   - id: binding
@@ -24,10 +25,13 @@ MonoBehaviour:
     rankModifier: 1
     saleMultiplier: 1
     positiveCount: 1
+    distinctPositives: 0
     positiveEffects:
     - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
       weight: 3
     negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
     negativeEffects:
     - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
       weight: 1
@@ -36,10 +40,13 @@ MonoBehaviour:
     rankModifier: 1.15
     saleMultiplier: 2
     positiveCount: 1
+    distinctPositives: 0
     positiveEffects:
     - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
       weight: 3
     negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
     negativeEffects:
     - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
       weight: 1
@@ -48,10 +55,13 @@ MonoBehaviour:
     rankModifier: 1.3
     saleMultiplier: 3
     positiveCount: 1
+    distinctPositives: 0
     positiveEffects:
     - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
       weight: 3
     negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
     negativeEffects:
     - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
       weight: 1
@@ -60,10 +70,13 @@ MonoBehaviour:
     rankModifier: 1.45
     saleMultiplier: 4
     positiveCount: 1
+    distinctPositives: 0
     positiveEffects:
     - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
       weight: 3
     negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
     negativeEffects:
     - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
       weight: 1
@@ -72,10 +85,13 @@ MonoBehaviour:
     rankModifier: 1.6
     saleMultiplier: 5
     positiveCount: 1
+    distinctPositives: 0
     positiveEffects:
     - affix: {fileID: 11400000, guid: 4c5ef93d74134a4db3401ff7690412fc, type: 2}
       weight: 3
     negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
     negativeEffects:
     - affix: {fileID: 11400000, guid: a62ef00e1c594a55910df57255d85ac9, type: 2}
       weight: 1

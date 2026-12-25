@@ -10,6 +10,7 @@ namespace OverlayHeroes.Runtime
     {
         [SerializeField] private string itemId;
         [SerializeField] private string nameKey;
+        [SerializeField] private bool excludeFromOrdinaryDrops;
         [SerializeField, Min(0)] private float levelScaling = 1f;
         [SerializeField] private List<ItemIconEntry> icons = new List<ItemIconEntry>();
         [SerializeField] private List<ItemTierAuthoring> rarityTiers = new List<ItemTierAuthoring>();
@@ -44,7 +45,7 @@ namespace OverlayHeroes.Runtime
                     throw new ArgumentException("Each icon entry needs a sprite.");
                 iconIds.Add(icon.id);
             }
-            return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers);
+            return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers, excludeFromOrdinaryDrops);
         }
 
         [Serializable]
@@ -63,13 +64,16 @@ namespace OverlayHeroes.Runtime
             [Min(0)] public float rankModifier = 1f;
             [Min(0)] public float saleMultiplier = 1f;
             [Min(0)] public int positiveCount;
+            public bool distinctPositives;
             public List<ItemAffixEntry> positiveEffects = new List<ItemAffixEntry>();
             [Min(0)] public int negativeCount;
+            [Range(0, 1)] public float skipNegativeChance;
+            public bool bonusPositiveWithNegative;
             public List<ItemAffixEntry> negativeEffects = new List<ItemAffixEntry>();
 
             public ItemTierDefinition CreateDefinition() => new ItemTierDefinition(rarity,
                 CreatePool(positiveCount, positiveEffects), CreatePool(negativeCount, negativeEffects), saleMultiplier,
-                rankModifier);
+                rankModifier, skipNegativeChance, bonusPositiveWithNegative, distinctPositives);
 
             private static ItemEffectPool CreatePool(int count, List<ItemAffixEntry> entries)
             {

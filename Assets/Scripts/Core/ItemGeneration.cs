@@ -64,7 +64,8 @@ namespace OverlayHeroes.Loadouts
     public sealed class ItemTierDefinition
     {
         public ItemTierDefinition(ItemRarity rarity, ItemEffectPool positive, ItemEffectPool negative,
-            float saleMultiplier, float rankModifier = 1f)
+            float saleMultiplier, float rankModifier = 1f,
+            float skipNegativeChance = 0f, bool bonusPositiveWithNegative = false, bool distinctPositives = false)
         {
             if (!Enum.IsDefined(typeof(ItemRarity), rarity)) throw new ArgumentOutOfRangeException(nameof(rarity));
             if (!(saleMultiplier >= 0f) || float.IsInfinity(saleMultiplier))
@@ -74,6 +75,22 @@ namespace OverlayHeroes.Loadouts
             Rarity = rarity;
             Positive = positive ?? throw new ArgumentNullException(nameof(positive));
             Negative = negative ?? throw new ArgumentNullException(nameof(negative));
+            if (!(skipNegativeChance >= 0f && skipNegativeChance <= 1f))
+                throw new ArgumentOutOfRangeException(nameof(skipNegativeChance));
+            if (bonusPositiveWithNegative && Negative.Count == 0)
+                throw new ArgumentException("A bonus positive requires a negative roll.");
+            if (distinctPositives)
+            {
+                var positiveIds = new HashSet<string>(StringComparer.Ordinal);
+                foreach (ItemEffectRoll entry in Positive.Entries)
+                    if (!positiveIds.Add(entry.Effect.Id))
+                        throw new ArgumentException("Distinct positive pools require unique effect IDs.");
+                if (positiveIds.Count < Positive.Count + (bonusPositiveWithNegative ? 1 : 0))
+                    throw new ArgumentException("The pool needs enough distinct positive effects for every roll.");
+            }
+            SkipNegativeChance = skipNegativeChance;
+            BonusPositiveWithNegative = bonusPositiveWithNegative;
+            DistinctPositives = distinctPositives;
             SaleMultiplier = saleMultiplier;
             RankModifier = rankModifier;
             var effects = new Dictionary<string, ItemEffectRoll>(StringComparer.Ordinal);
@@ -86,6 +103,9 @@ namespace OverlayHeroes.Loadouts
         public ItemEffectPool Negative { get; }
         public float SaleMultiplier { get; }
         public float RankModifier { get; }
+        public float SkipNegativeChance { get; }
+        public bool BonusPositiveWithNegative { get; }
+        public bool DistinctPositives { get; }
 
         private static void ValidateStack(Dictionary<string, ItemEffectRoll> effects, ItemEffectRoll entry)
         {
@@ -120,7 +140,7 @@ namespace OverlayHeroes.Loadouts
         private readonly Dictionary<ItemRarity, ItemTierDefinition> tiers = new Dictionary<ItemRarity, ItemTierDefinition>();
 
         public ItemTemplate(IReadOnlyList<string> iconIds, int baseCost, float levelScaling,
-            IReadOnlyList<ItemTierDefinition> tiers)
+            IReadOnlyList<ItemTierDefinition> tiers, bool excludeFromOrdinaryDrops = false)
         {
             var icons = new List<string>(iconIds ?? Array.Empty<string>());
             if (icons.Count == 0 || icons.Exists(string.IsNullOrWhiteSpace) ||
@@ -140,11 +160,13 @@ namespace OverlayHeroes.Loadouts
             IconIds = icons.AsReadOnly();
             BaseCost = baseCost;
             LevelScaling = levelScaling;
+            ExcludeFromOrdinaryDrops = excludeFromOrdinaryDrops;
         }
 
         public IReadOnlyList<string> IconIds { get; }
         public int BaseCost { get; }
         public float LevelScaling { get; }
+        public bool ExcludeFromOrdinaryDrops { get; }
         public bool TryGetTier(ItemRarity rarity, out ItemTierDefinition tier) => tiers.TryGetValue(rarity, out tier);
     }
 
@@ -219,7 +241,8 @@ namespace OverlayHeroes.Loadouts
                 throw new ArgumentException($"Item type '{itemTypeId}' is not eligible for {rarity} generation.", nameof(itemTypeId));
 
             double levelFactor = 1d + level / 1000d;
-            double scale = template.LevelScaling * (double)tier.RankModifier * levelFactor;
+            double levelScale = template.LevelScaling * levelFactor;
+            double scale = levelScale * tier.RankModifier;
             double saleValue = template.BaseCost * levelFactor * tier.SaleMultiplier;
             var item = new RolledItem
             {
@@ -232,21 +255,28 @@ namespace OverlayHeroes.Loadouts
                 essenceSaleValue = (int)Math.Min(int.MaxValue, Math.Round(saleValue, MidpointRounding.AwayFromZero))
             };
             var byEffect = new Dictionary<string, RolledItemEffect>(StringComparer.Ordinal);
-            Roll(tier.Positive, scale, item, byEffect);
-            Roll(tier.Negative, scale, item, byEffect);
+            bool rollNegative = tier.Negative.Count > 0 &&
+                (tier.SkipNegativeChance == 0f || Draw() >= tier.SkipNegativeChance);
+            int positiveCount = tier.Positive.Count + (rollNegative && tier.BonusPositiveWithNegative ? 1 : 0);
+            Roll(tier.Positive, positiveCount, scale, item, byEffect, tier.DistinctPositives);
+            if (rollNegative)
+                Roll(tier.Negative, tier.Negative.Count, rarity == ItemRarity.Unique ? scale : levelScale, item, byEffect);
             return item;
         }
 
-        private void Roll(ItemEffectPool pool, double scale, RolledItem item, Dictionary<string, RolledItemEffect> byEffect)
+        private void Roll(ItemEffectPool pool, int count, double scale, RolledItem item,
+            Dictionary<string, RolledItemEffect> byEffect, bool distinct = false)
         {
-            if (pool.Count == 0) return;
-            double total = 0;
-            foreach (ItemEffectRoll entry in pool.Entries) total += entry.Weight;
-            for (int roll = 0; roll < pool.Count; roll++)
+            if (count == 0) return;
+            var remaining = distinct ? new List<ItemEffectRoll>(pool.Entries) : null;
+            IReadOnlyList<ItemEffectRoll> entries = remaining ?? pool.Entries;
+            for (int roll = 0; roll < count; roll++)
             {
+                double total = 0;
+                foreach (ItemEffectRoll entry in entries) total += entry.Weight;
                 double target = Draw() * total;
-                ItemEffectRoll selected = pool.Entries[pool.Entries.Count - 1];
-                foreach (ItemEffectRoll entry in pool.Entries)
+                ItemEffectRoll selected = entries[entries.Count - 1];
+                foreach (ItemEffectRoll entry in entries)
                 {
                     target -= entry.Weight;
                     if (target >= 0) continue;
@@ -254,6 +284,7 @@ namespace OverlayHeroes.Loadouts
                     break;
                 }
                 Stack(selected, scale, item, byEffect);
+                remaining?.Remove(selected);
             }
         }
 

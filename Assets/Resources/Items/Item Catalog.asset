@@ -15,3 +15,13 @@ MonoBehaviour:
   baseItems:
   - {fileID: 11400000, guid: 80b327dc51484f28b976f28d84b15962, type: 2}
   - {fileID: 11400000, guid: b156fcd1ca664880a4f91e3cb51b2fe0, type: 2}
+  - {fileID: 11400000, guid: 580d3e794bb81984a896551ca8ed06f6, type: 2}
+  - {fileID: 11400000, guid: 39bbf944d86463444a4480c341a53664, type: 2}
+  - {fileID: 11400000, guid: a0a6a74276f1d984abf0bf7f0e0e4f2d, type: 2}
+  - {fileID: 11400000, guid: 5ac86382d7cb23e4092d8b9e7f76cc64, type: 2}
+  - {fileID: 11400000, guid: 0737e233da47cc845adad08b00c16ec3, type: 2}
+  - {fileID: 11400000, guid: f6761b03716437a41b5e713ed1e46455, type: 2}
+  - {fileID: 11400000, guid: 84fd852efdd3df44a94bde189c168339, type: 2}
+  - {fileID: 11400000, guid: 284e1f3211727394885d1dfe3e38d5ea, type: 2}
+  - {fileID: 11400000, guid: 5ce3a7758993a5a4c8da67bfa025ed60, type: 2}
+  - {fileID: 11400000, guid: 538d4b924fa12c940a16bcbef1178062, type: 2}

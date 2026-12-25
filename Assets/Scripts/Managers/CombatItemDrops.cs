@@ -68,7 +68,8 @@ namespace OverlayHeroes.Runtime
             {
                 ItemRarity tier = rarity;
                 ordinaryTemplates.Add(tier, catalog.BaseItems.Where(item =>
-                    item.Template?.TryGetTier(tier, out _) == true).Select(item => item.Id).ToArray());
+                    item.Template != null && !item.Template.ExcludeFromOrdinaryDrops &&
+                    item.Template.TryGetTier(tier, out _)).Select(item => item.Id).ToArray());
             }
         }
 

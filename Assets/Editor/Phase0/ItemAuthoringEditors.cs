@@ -20,6 +20,7 @@ namespace OverlayHeroes.EditorTools
             ItemAuthoringGUI.Field(serializedObject, "nameKey", "Name or Localization Key");
             ItemAuthoringGUI.Field(serializedObject, "essenceSaleValue", "Base Cost");
             ItemAuthoringGUI.Field(serializedObject, "levelScaling", "Level Scaling");
+            ItemAuthoringGUI.Field(serializedObject, "excludeFromOrdinaryDrops", "Exclude from Ordinary Drops");
             ItemAuthoringGUI.Errors(ItemAuthoringValidation.General(serializedObject));
 
             EditorGUILayout.Space();
@@ -113,6 +114,9 @@ namespace OverlayHeroes.EditorTools
             {
                 EditorGUILayout.PropertyField(tier.FindPropertyRelative("rankModifier"));
                 EditorGUILayout.PropertyField(tier.FindPropertyRelative("saleMultiplier"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("distinctPositives"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("skipNegativeChance"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("bonusPositiveWithNegative"));
                 DrawPool(tier, "positive", "Positive");
                 DrawPool(tier, "negative", "Negative");
             }
@@ -173,6 +177,9 @@ namespace OverlayHeroes.EditorTools
             tier.FindPropertyRelative("saleMultiplier").floatValue = 1;
             tier.FindPropertyRelative("positiveCount").intValue = 0;
             tier.FindPropertyRelative("negativeCount").intValue = 0;
+            tier.FindPropertyRelative("distinctPositives").boolValue = false;
+            tier.FindPropertyRelative("skipNegativeChance").floatValue = 0;
+            tier.FindPropertyRelative("bonusPositiveWithNegative").boolValue = false;
             tier.FindPropertyRelative("positiveEffects").ClearArray();
             tier.FindPropertyRelative("negativeEffects").ClearArray();
             return tier;
