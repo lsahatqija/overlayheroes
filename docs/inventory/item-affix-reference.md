@@ -1,6 +1,6 @@
 # Item and affix reference
 
-The [runtime item catalog](../../Assets/Resources/Items/Item%20Catalog.asset) contains 20 ordinary item types: 10 equipment items and 10 world items. The tables list all affixes each type can roll, using the stat names shown in the Unity affix assets.
+The [runtime item catalog](../../Assets/Resources/Items/Item%20Catalog.asset) contains 41 ordinary item types across equipment, world items, and enemy signature items. The tables list all affixes each type can roll, using the stat names shown in the Unity affix assets.
 
 ## Rarity and rolls
 
@@ -49,6 +49,46 @@ The **Excluded drawbacks** column lists the stats to remove from that shared poo
 | Monster Trophy | Physical Resistance, Bleed Resistance, Poison Resistance, Endurance | Physical Resistance, Poison Resistance |
 | Relic Fragment | Faith, Holy Resistance, Arcane Resistance, Curse Resistance | Holy Resistance, Arcane Resistance |
 | Tool | Dexterity, Strength, Alchemy Efficiency, Discovery | None |
+
+## Enemy signature items
+
+Each signature item can drop only from its listed enemy on a Rare, Epic, or Legendary roll. The regular item pool is still eligible on those kills. Each signature item uses one character icon at all three rarities and follows the same affix rules as other items of that rarity. The enemies that headline boss encounters are reserved for Unique items.
+
+### Undead Crypts
+
+| Enemy | Item | Possible positive affixes | Excluded drawbacks |
+| --- | --- | --- | --- |
+| Acolyte | Acolyte's Binding | Arcane Power, Curse Resistance, Willpower, Intelligence | None |
+| Skeleton Archer | Archer's Bone Arrowhead | Dexterity, Critical Chance, Critical Damage, Attack Damage | Critical Chance, Attack Damage |
+| Skeleton Soldier | Crypt Warrior's Buckle | Physical Resistance, Constitution, Maximum Stamina, Endurance | Physical Resistance, Maximum Stamina |
+| Ghoul | Ghoul's Claw | Attack Speed, Attack Damage, Critical Chance, Strength | Attack Speed, Attack Damage, Critical Chance |
+| Wraith | Wraith's Shroud | Dodge Chance, Curse Resistance, Arcane Resistance, Freeze Resistance | Dodge Chance, Arcane Resistance |
+
+### Cursed Swamp
+
+| Enemy | Item | Possible positive affixes | Excluded drawbacks |
+| --- | --- | --- | --- |
+| Bog Zombie | Bogbound Fetish | Poison Resistance, Curse Resistance, Vitality, Maximum Health | Poison Resistance, Maximum Health |
+| Drowner | Drowner's Grasp | Strength, Endurance, Maximum Stamina, Physical Resistance | Maximum Stamina, Physical Resistance |
+| Fungal Fey | Feycap Pendant | Dodge Chance, Luck, Poison Resistance, Arcane Power | Dodge Chance, Poison Resistance |
+| Swamp Hag | Hag's Crooked Staff Head | Arcane Power, Curse Resistance, Alchemy Efficiency, Willpower | None |
+| Plague Rat | Ratbone Charm | Dodge Chance, Poison Resistance, Discovery, Action Speed Multiplier | Dodge Chance, Poison Resistance |
+| Hollowcap Sentinel | Sentinel's Cap Fragment | Physical Resistance, Poison Resistance, Constitution, Maximum Health | Physical Resistance, Poison Resistance, Maximum Health |
+| Fungal Mage | Sporecaster's Focus | Arcane Power, Intelligence, Poison Resistance, Alchemy Efficiency | Poison Resistance |
+| Fungal Thrall | Thrall's Splintered Axe | Strength, Attack Damage, Critical Damage, Poison Resistance | Attack Damage, Poison Resistance |
+| ZombieBara | ZombieBara's Crowncap | Maximum Health, Vitality, Poison Resistance, Health Regeneration | Maximum Health, Poison Resistance |
+
+### Demonic Abyss
+
+| Enemy | Item | Possible positive affixes | Excluded drawbacks |
+| --- | --- | --- | --- |
+| Sorcerer | Abyssal Sorcerer's Focus | Arcane Power, Intelligence, Willpower, Arcane Resistance | Arcane Resistance |
+| Succubus | Enchanter's Mirror | Arcane Power, Willpower, Curse Resistance, Dodge Chance | Dodge Chance |
+| Hellhound | Hellhound Fang | Attack Speed, Critical Chance, Critical Damage, Attack Damage | Attack Speed, Critical Chance, Attack Damage |
+| Hellknight | Hellknight's Gauntlet | Strength, Attack Damage, Physical Resistance, Arcane Resistance | Attack Damage, Physical Resistance, Arcane Resistance |
+| Imp | Imp's Lucky Horn | Luck, Dodge Chance, Discovery, Arcane Power | Dodge Chance |
+| Jailer | Jailer's Shackle | Strength, Physical Resistance, Maximum Stamina, Endurance | Physical Resistance, Maximum Stamina |
+| Incubus | Velvet Hidden Dagger | Dexterity, Critical Chance, Critical Damage, Attack Speed | Critical Chance, Attack Speed |
 
 ## Test items
 

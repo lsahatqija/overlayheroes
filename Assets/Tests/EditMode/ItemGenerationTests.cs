@@ -231,6 +231,59 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void EnemySignatureItemsRollOnlyForTheirSourceAtRareThroughLegendary()
+        {
+            var items = RuntimeAssets.Catalog.items;
+            var catalog = items.CreateCatalog();
+            var signatures = items.BaseItems.Where(item => item.DropSource != EnemyClass.None).ToArray();
+            Assert.That(signatures.Select(item => item.DropSource), Is.EquivalentTo(new[]
+            {
+                EnemyClass.Acolyte, EnemyClass.SkeletonArcher, EnemyClass.SkeletonSoldier, EnemyClass.Ghoul, EnemyClass.Wraith,
+                EnemyClass.BogZombie, EnemyClass.Drowner, EnemyClass.FungalFey, EnemyClass.SwampHag, EnemyClass.PlagueRat,
+                EnemyClass.HollowcapSentinel, EnemyClass.FungalMage, EnemyClass.FungalThrall, EnemyClass.ZombieBara,
+                EnemyClass.Sorcerer, EnemyClass.Succubus, EnemyClass.Hellhound, EnemyClass.HellKnight, EnemyClass.Imp,
+                EnemyClass.Jailer, EnemyClass.Incubus
+            }));
+            var sources = signatures.ToDictionary(item => item.ItemId, item => item.DropSource);
+            var settings = new ItemDropSettings();
+            RolledItem Roll(EnemyClass enemy, float rarityDraw, float drawbackDraw) =>
+                new CombatItemDrops(catalog, settings, new FixedRandom(0, rarityDraw, 1, 0, drawbackDraw, 0, 0, 0, 0), sources)
+                    .Roll(new EnemyDropInput(enemy, 10, null));
+
+            var tiers = new[]
+            {
+                (ItemRarity.Rare, .05f, 2, 3), (ItemRarity.Epic, .015f, 2, 4), (ItemRarity.Legendary, 0f, 3, 4)
+            };
+            foreach (var item in signatures)
+            {
+                var template = catalog.FindBase(item.ItemId).Template;
+                Assert.That(template.TryGetTier(ItemRarity.Common, out _), Is.False);
+                Assert.That(template.TryGetTier(ItemRarity.Uncommon, out _), Is.False);
+                Assert.That(template.TryGetTier(ItemRarity.Unique, out _), Is.False);
+                Assert.That(sources.ContainsKey(Roll(item.DropSource, .2f, 0).itemTypeId), Is.False);
+                float? drawback = null;
+                foreach (var (rarity, draw, cleanCount, mixedCount) in tiers)
+                {
+                    var clean = Roll(item.DropSource, draw, 0);
+                    var mixed = Roll(item.DropSource, draw, 1);
+                    Assert.That(clean.itemTypeId, Is.EqualTo(item.ItemId));
+                    Assert.That(mixed.itemTypeId, Is.EqualTo(item.ItemId));
+                    Assert.That(clean.rarity, Is.EqualTo(rarity));
+                    Assert.That(clean.effects.Count, Is.EqualTo(cleanCount));
+                    Assert.That(mixed.effects.Count, Is.EqualTo(mixedCount));
+                    Assert.That(AssetDatabase.GetAssetPath(items.ResolveIcon(clean)),
+                        Does.StartWith("Assets/Classic_RPG_GUI/Items/Character_Item_Icons/"));
+                    float value = mixed.effects.Last().modifiers[0].value;
+                    Assert.That(value, Is.LessThan(0));
+                    drawback ??= value;
+                    Assert.That(value, Is.EqualTo(drawback.Value));
+                }
+            }
+            foreach (var (_, draw, _, _) in tiers)
+                Assert.That(sources.ContainsKey(Roll(EnemyClass.Lich, draw, 0).itemTypeId), Is.False);
+        }
+
+        [Test]
         public void CombatDropAddsBaseChanceAfterDiscoveryScalingAndUsesLuckForRarity()
         {
             var settings = new ItemDropSettings

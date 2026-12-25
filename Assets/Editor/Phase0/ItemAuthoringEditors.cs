@@ -21,6 +21,7 @@ namespace OverlayHeroes.EditorTools
             ItemAuthoringGUI.Field(serializedObject, "essenceSaleValue", "Base Cost");
             ItemAuthoringGUI.Field(serializedObject, "levelScaling", "Level Scaling");
             ItemAuthoringGUI.Field(serializedObject, "excludeFromOrdinaryDrops", "Exclude from Ordinary Drops");
+            ItemAuthoringGUI.Field(serializedObject, "dropSource", "Drop Source (None = Any Enemy)");
             ItemAuthoringGUI.Errors(ItemAuthoringValidation.General(serializedObject));
 
             EditorGUILayout.Space();

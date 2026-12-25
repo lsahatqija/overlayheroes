@@ -11,12 +11,14 @@ namespace OverlayHeroes.Runtime
         [SerializeField] private string itemId;
         [SerializeField] private string nameKey;
         [SerializeField] private bool excludeFromOrdinaryDrops;
+        [SerializeField] private EnemyClass dropSource;
         [SerializeField, Min(0)] private float levelScaling = 1f;
         [SerializeField] private List<ItemIconEntry> icons = new List<ItemIconEntry>();
         [SerializeField] private List<ItemTierAuthoring> rarityTiers = new List<ItemTierAuthoring>();
 
         public string ItemId => itemId;
         public string NameKey => nameKey;
+        public EnemyClass DropSource => dropSource;
         [Min(0)] public int essenceSaleValue = 10;
 
         public ItemBaseDefinition CreateDefinition() => new ItemBaseDefinition(itemId, nameKey,

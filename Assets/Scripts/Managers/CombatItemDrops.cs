@@ -56,20 +56,32 @@ namespace OverlayHeroes.Runtime
         readonly ItemDropSettings settings;
         readonly IRandomSource random;
         readonly ItemGenerator generator;
-        readonly Dictionary<ItemRarity, string[]> ordinaryTemplates = new Dictionary<ItemRarity, string[]>();
+        readonly Dictionary<(EnemyClass, ItemRarity), string[]> ordinaryTemplates =
+            new Dictionary<(EnemyClass, ItemRarity), string[]>();
 
-        internal CombatItemDrops(ItemCatalog catalog, ItemDropSettings settings, IRandomSource random)
+        internal CombatItemDrops(ItemCatalog catalog, ItemDropSettings settings, IRandomSource random,
+            IReadOnlyDictionary<string, EnemyClass> dropSources = null)
         {
             this.catalog = catalog;
             this.settings = settings;
             this.random = random;
             generator = new ItemGenerator(catalog, random);
+            var sources = dropSources == null
+                ? new[] { EnemyClass.None }
+                : dropSources.Values.Append(EnemyClass.None).Distinct().ToArray();
             for (ItemRarity rarity = ItemRarity.Common; rarity <= ItemRarity.Legendary; rarity++)
             {
                 ItemRarity tier = rarity;
-                ordinaryTemplates.Add(tier, catalog.BaseItems.Where(item =>
+                var eligible = catalog.BaseItems.Where(item =>
                     item.Template != null && !item.Template.ExcludeFromOrdinaryDrops &&
-                    item.Template.TryGetTier(tier, out _)).Select(item => item.Id).ToArray());
+                    item.Template.TryGetTier(tier, out _))
+                    .Select(item => (item.Id, Source: dropSources != null && dropSources.TryGetValue(item.Id, out var source)
+                        ? source : EnemyClass.None))
+                    .ToArray();
+                foreach (EnemyClass enemy in sources)
+                    ordinaryTemplates.Add((enemy, tier), eligible
+                        .Where(item => item.Source == EnemyClass.None || item.Source == enemy)
+                        .Select(item => item.Id).ToArray());
             }
         }
 
@@ -90,19 +102,23 @@ namespace OverlayHeroes.Runtime
         {
             ItemRarity rarity = RollRarity(input.Credit?.Luck ?? 0f, random.NextUnit());
             // A catalog may omit tiers while content is being authored.
-            while (rarity > ItemRarity.Common && ordinaryTemplates[rarity].Length == 0)
+            while (rarity > ItemRarity.Common && Candidates(input.Enemy, rarity).Length == 0)
                 rarity--;
             if (guarantee)
-                while (rarity < ItemRarity.Legendary && ordinaryTemplates[rarity].Length == 0)
+                while (rarity < ItemRarity.Legendary && Candidates(input.Enemy, rarity).Length == 0)
                     rarity++;
 
-            string[] candidates = ordinaryTemplates[rarity];
+            string[] candidates = Candidates(input.Enemy, rarity);
             if (candidates.Length == 0)
                 return null;
 
             int index = Mathf.Min(candidates.Length - 1, (int)(random.NextUnit() * candidates.Length));
             return generator.GenerateOrdinary(candidates[index], rarity, input.Level);
         }
+
+        private string[] Candidates(EnemyClass enemy, ItemRarity rarity) =>
+            ordinaryTemplates.TryGetValue((enemy, rarity), out var candidates)
+                ? candidates : ordinaryTemplates[(EnemyClass.None, rarity)];
 
         ItemRarity RollRarity(float luck, float draw)
         {
@@ -131,7 +147,9 @@ namespace OverlayHeroes.Runtime
             try
             {
                 return new CombatItemDrops(content.items.CreateCatalog(),
-                    content.itemDropSettings ?? new ItemDropSettings(), new SeededRandomSource(Guid.NewGuid().GetHashCode()));
+                    content.itemDropSettings ?? new ItemDropSettings(), new SeededRandomSource(Guid.NewGuid().GetHashCode()),
+                    content.items.BaseItems.Where(item => item != null && item.DropSource != EnemyClass.None)
+                        .ToDictionary(item => item.ItemId, item => item.DropSource, StringComparer.Ordinal));
             }
             catch (ArgumentException exception)
             {
