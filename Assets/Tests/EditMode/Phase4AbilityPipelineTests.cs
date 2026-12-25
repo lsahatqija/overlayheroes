@@ -48,34 +48,34 @@ namespace OverlayHeroes.Phase0.Tests
         [TestCase("Enemy/Nuke", 4, 1)]
         [TestCase("Enemy/Ranged Hit", 1, 1)]
         [TestCase("Hero/Bard/Bard-DirgeOfDissonance", 4, 2)]
-        [TestCase("Hero/Bard/Bard-AriaOfValor", 4, 1, AbilityTargetSide.Allies)]
-        [TestCase("Hero/Bard/Bard-Quillshot", 1, 1)]
+        [TestCase("Hero/Bard/Bard-AriaOfValor", 4, 1, AbilityTargetSide.Allies, AbilityAnimation.Ability)]
+        [TestCase("Hero/Bard/Bard-Quillshot", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ultimate)]
         [TestCase("Hero/Herald/Herald-ScytheCleave", 2, 1)]
-        [TestCase("Hero/Herald/Herald-SoulHarvest", 4, 2)]
-        [TestCase("Hero/Herald/Herald-SoulClaim", 1, 1)]
-        [TestCase("Hero/Knight/Knight-MeleeStrike", 1, 1)]
+        [TestCase("Hero/Herald/Herald-SoulHarvest", 4, 2, AbilityTargetSide.Enemies, AbilityAnimation.Ultimate)]
+        [TestCase("Hero/Herald/Herald-SoulClaim", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
+        [TestCase("Hero/Knight/Knight-MeleeStrike", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
         [TestCase("Hero/Knight/Knight-Shield Bash", 2, 2)]
         [TestCase("Hero/Cleric/Cleric-Holy Strike", 1, 1)]
-        [TestCase("Hero/Cleric/Cleric-Healing Spell", 1, 1, AbilityTargetSide.Allies)]
-        [TestCase("Hero/Ranger/Ranger-ArrowVolley", 3, 1)]
+        [TestCase("Hero/Cleric/Cleric-Healing Spell", 1, 1, AbilityTargetSide.Allies, AbilityAnimation.Ability)]
+        [TestCase("Hero/Ranger/Ranger-ArrowVolley", 3, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
         [TestCase("Hero/Ranger/Ranger-Heartpiercer", 1, 1)]
-        [TestCase("Hero/Ranger/Ranger-SpiritDraught", 1, 1, AbilityTargetSide.Allies)]
-        [TestCase("Hero/Rogue/Rogue-Back Stab", 1, 1)]
+        [TestCase("Hero/Ranger/Ranger-SpiritDraught", 1, 1, AbilityTargetSide.Allies, AbilityAnimation.Ultimate)]
+        [TestCase("Hero/Rogue/Rogue-Back Stab", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
         [TestCase("Hero/Rogue/Rogue-Knife Throw", 1, 1)]
         [TestCase("Hero/Sorceress/Sorceress-Magic Arrow", 1, 1)]
-        [TestCase("Hero/Sorceress/Sorceress-Magic Blast", 1, 1)]
-        [TestCase("Hero/Sorceress/Sorceress-Target Curse", 1, 1)]
-        [TestCase("Hero/Warden/Warden-BlastCharge", 1, 1)]
-        [TestCase("Hero/Warden/Warden-PickSwing", 1, 1)]
+        [TestCase("Hero/Sorceress/Sorceress-Magic Blast", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
+        [TestCase("Hero/Sorceress/Sorceress-Target Curse", 1, 1, AbilityTargetSide.Enemies, AbilityAnimation.Ultimate)]
+        [TestCase("Hero/Warden/Warden-BlastCharge", 3, 2, AbilityTargetSide.Enemies, AbilityAnimation.Ability)]
+        [TestCase("Hero/Warden/Warden-PickSwing", 2, 1)]
         public void MigratedAssetLoadsAsAuthoredAbility(string path, int maximumTargets, int minimumTargets,
-            AbilityTargetSide side = AbilityTargetSide.Enemies)
+            AbilityTargetSide side = AbilityTargetSide.Enemies, AbilityAnimation animation = AbilityAnimation.Attack)
         {
             var ability = AssetDatabase.LoadAssetAtPath<Ability>($"Assets/Resources/Abilities/{path}.asset");
 
             Assert.That(ability, Is.Not.Null);
             Assert.That(ability, Is.TypeOf<Ability>());
             Assert.That(ability.ValidateAuthoredDefinition(), Is.Empty);
-            Assert.That(ability.animation, Is.EqualTo(AbilityAnimation.Attack));
+            Assert.That(ability.animation, Is.EqualTo(animation));
             Assert.That(ability.targeting.side, Is.EqualTo(side));
             Assert.That(ability.targeting.maximumTargets, Is.EqualTo(maximumTargets));
             Assert.That(ability.conditions.minimumValidTargets, Is.EqualTo(minimumTargets));

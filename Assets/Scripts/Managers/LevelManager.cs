@@ -239,6 +239,26 @@ namespace OverlayHeroes.Runtime
         public ZoneSO GetCurrentZone() => zones[currentZone];
         internal ZoneSO CurrentCampaignZone => chaosSeed == 0 ? GetCurrentZone() : null;
         public LevelSO GetCurrentLevel() => CurrentLevel;
+
+        internal string GetLevelSaveKey(LevelSO level)
+        {
+            if (level == null) return null;
+            foreach (var entry in runtimeZones)
+                if (entry.Levels.Contains(level)) return LevelSaveKey(entry.Zone, level);
+            return null;
+        }
+
+        internal LevelSO FindSavedLevel(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            foreach (var entry in runtimeZones)
+                foreach (LevelSO level in entry.Levels)
+                    if (LevelSaveKey(entry.Zone, level) == key) return level;
+            return null;
+        }
+
+        static string LevelSaveKey(ZoneSO zone, LevelSO level) => string.IsNullOrEmpty(level.LevelId)
+            ? $"asset:{zone.name}/{level.name}" : $"id:{level.LevelId}";
         internal string CurrentZoneName => chaosSeed == 0 ? GetCurrentZone().ZoneName
             : $"[Chaos Zone {(ulong)progression.Campaign.Cycle + 1}]";
         internal string CurrentLevelName

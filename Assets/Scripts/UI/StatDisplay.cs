@@ -60,7 +60,7 @@ namespace OverlayHeroes.Runtime
             yield return ("Crit", s.s_CriticalChance.ToString("0.##%"), "Chance for a critical hit when the ability can crit. Approaches 80%.", "critical_chance", CombatStat.CriticalChance);
             yield return ("Crit damage", $"{s.s_CriticalDamageMultiplier:0.##}×", "Damage multiplier when an attack crits. Capped at 3×.", "critical_damage", CombatStat.CriticalDamage);
             yield return ("Dodge", s.s_DodgeChance.ToString("0.##%"), "Chance to avoid a dodgeable effect. Approaches 80%.", "dodge_chance", CombatStat.DodgeChance);
-            yield return ( "Discovery", s.s_ItemDropChance.ToString("0.##%"), "Chance of an item or extra Essence on an enemy kill credited to this actor.", "discovery", CombatStat.Discovery);
+            yield return ( "Discovery", s.s_ItemDropChance.ToString("0.##%"), "Chance of extra Essence on a credited kill. Item drops add scaled Discovery to a base chance.", "discovery", CombatStat.Discovery);
             yield return Resistance("Armor", s.s_PhysicalResistance, "physical", CombatStat.PhysicalResistance);
             yield return Resistance("Arcane resist", s.s_ArcaneResistance, "arcane", CombatStat.ArcaneResistance);
             yield return Resistance("Holy resist", s.s_MiracleResistance, "holy", CombatStat.HolyResistance);

@@ -15,4 +15,12 @@ MonoBehaviour:
   affixId: 
   nameKey: 
   kind: 0
-  modifiers: []
+  modifiers:
+  - stat: 0
+    operation: 0
+    value: 0
+    stackingGroup: 
+    stackingPolicy: 0
+  activation: 0
+  cooldownSeconds: 0
+  charges: 0

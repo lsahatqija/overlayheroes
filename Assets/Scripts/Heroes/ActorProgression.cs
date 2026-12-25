@@ -75,6 +75,24 @@ namespace OverlayHeroes.Runtime
             return result;
         }
 
+        internal static ActorStats DeriveWithModifiers(ActorStats authored, Attributes starting, Attributes current,
+            int level, ModifierSet modifiers)
+        {
+            Attributes effective = current.Copy();
+            foreach (AttributeList attribute in Attributes.Kinds)
+            {
+                var stat = CombatStat.Vitality + ((int)attribute - (int)AttributeList.Vitality);
+                float value = modifiers.Evaluate(stat, current[attribute]);
+                effective[attribute] = (int)Math.Min(int.MaxValue,
+                    Math.Max(0d, Math.Round(value, MidpointRounding.AwayFromZero)));
+            }
+
+            ActorStats stats = Derive(authored, starting, effective, level);
+            // Luck itself is evaluated by CombatantState when read.
+            stats.Luck = current.Luck;
+            return stats;
+        }
+
         internal static ActorStats Derive(ActorStats authored, Attributes starting, Attributes current, int level)
         {
             int vitality = current.Vitality - starting.Vitality;
@@ -88,6 +106,7 @@ namespace OverlayHeroes.Runtime
             int luck = current.Luck - starting.Luck;
 
             ActorStats stats = authored.Copy();
+            stats.Luck = current.Luck;
             stats.s_MaximumHealth += 3f * (level - 1) + 4f * vitality + 0.5f * (willpower + endurance + constitution);
             stats.s_MaximumStamina += 2f * endurance;
             // This logarithmic curve reaches half its cap at level 100 and its cap at 500.

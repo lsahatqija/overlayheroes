@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: c833ec6509f0dd5409a726d2112bea0d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8923935450578202433
+    second: Revenant_Kings_Crown_0
+  - first:
+      213: -7009791967226193403
+    second: Revenant_Kings_Crown_1
+  - first:
+      213: 5996479635825145062
+    second: Revenant_Kings_Crown_2
+  - first:
+      213: 5052964002497763730
+    second: Revenant_Kings_Crown_3
+  - first:
+      213: -5196998940409696320
+    second: Revenant_Kings_Crown_4
+  - first:
+      213: 8367157229581224616
+    second: Revenant_Kings_Crown_5
+  - first:
+      213: -4813984790771777713
+    second: Revenant_Kings_Crown_6
+  - first:
+      213: 6285736133314518139
+    second: Revenant_Kings_Crown_7
+  - first:
+      213: -2384788267009505275
+    second: Revenant_Kings_Crown_8
+  - first:
+      213: 1165594668610562238
+    second: Revenant_Kings_Crown_9
+  - first:
+      213: 6587170789360633936
+    second: Revenant_Kings_Crown_10
+  - first:
+      213: -251595029130112926
+    second: Revenant_Kings_Crown_11
+  - first:
+      213: 7237535063353939534
+    second: Revenant_Kings_Crown_12
+  - first:
+      213: -155291482559759510
+    second: Revenant_Kings_Crown_13
+  - first:
+      213: -3621271891651528913
+    second: Revenant_Kings_Crown_14
+  - first:
+      213: -5691449370055286683
+    second: Revenant_Kings_Crown_15
+  - first:
+      213: -2581956130499425959
+    second: Revenant_Kings_Crown_16
+  - first:
+      213: -3726551573529037047
+    second: Revenant_Kings_Crown_17
+  - first:
+      213: 7806732179844513894
+    second: Revenant_Kings_Crown_18
+  - first:
+      213: 4551900095039358063
+    second: Revenant_Kings_Crown_19
+  - first:
+      213: -5465955480736511830
+    second: Revenant_Kings_Crown_20
+  - first:
+      213: -4897786650618750464
+    second: Revenant_Kings_Crown_21
+  - first:
+      213: -4774023398703792248
+    second: Revenant_Kings_Crown_22
+  - first:
+      213: -8749385143644820133
+    second: Revenant_Kings_Crown_23
+  - first:
+      213: 480050030319157080
+    second: Revenant_Kings_Crown_24
+  - first:
+      213: -5684662503998992911
+    second: Revenant_Kings_Crown_25
+  - first:
+      213: 1433751060807437846
+    second: Revenant_Kings_Crown_26
+  - first:
+      213: -1682999484488974785
+    second: Revenant_Kings_Crown_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_0
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 454
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14faa32e20038db70800000000000000
+      internalID: 8923935450578202433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_1
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 471
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a9814685738be90800000000000000
+      internalID: -7009791967226193403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_2
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 472
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4b8344576c73350800000000000000
+      internalID: 5996479635825145062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 461
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29917bf0dfbbf1640800000000000000
+      internalID: 5052964002497763730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_4
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 465
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf6cc2affc80e7b0800000000000000
+      internalID: -5196998940409696320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_5
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 457
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aac7015b2d1e1470800000000000000
+      internalID: 8367157229581224616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 463
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f3aef965a413db0800000000000000
+      internalID: -4813984790771777713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_7
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 408
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c9c02c5bb6b3750800000000000000
+      internalID: 6285736133314518139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_8
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 431
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5080160d4b787eed0800000000000000
+      internalID: -2384788267009505275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_9
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 402
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb82f9eec260d2010800000000000000
+      internalID: 1165594668610562238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_10
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 36
+        width: 268
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0588baebee45a6b50800000000000000
+      internalID: 6587170789360633936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_11
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 122
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260127d67a7228cf0800000000000000
+      internalID: -251595029130112926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_12
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 69
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4655a44bc3e07460800000000000000
+      internalID: 7237535063353939534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_13
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 80
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bb169283b48ddf0800000000000000
+      internalID: -155291482559759510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_14
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 59
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27f00f9668aebdc0800000000000000
+      internalID: -3621271891651528913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_15
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 46
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560ebb8d3f8e301b0800000000000000
+      internalID: -5691449370055286683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 29
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95980ff349c0b2cd0800000000000000
+      internalID: -2581956130499425959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_17
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 34
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907f0a68611a84cc0800000000000000
+      internalID: -3726551573529037047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_18
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 36
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6604e344e85175c60800000000000000
+      internalID: 7806732179844513894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_19
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 58
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6443e9f4099b2f30800000000000000
+      internalID: 4551900095039358063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_20
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 74
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8c99c33760524b0800000000000000
+      internalID: -5465955480736511830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_21
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 61
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a1838adf0970cb0800000000000000
+      internalID: -4897786650618750464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_22
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 70
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f7bd243034fbdb0800000000000000
+      internalID: -4774023398703792248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_23
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 63
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d68fd6190f39680800000000000000
+      internalID: -8749385143644820133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_24
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 84
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fb69b85fa79a600800000000000000
+      internalID: 480050030319157080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_25
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 70
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd482d32950c11b0800000000000000
+      internalID: -5684662503998992911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_26
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 67
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e44c35ef4b5e310800000000000000
+      internalID: 1433751060807437846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Revenant_Kings_Crown_27
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 70
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e7ed1c2e8c4a8e0800000000000000
+      internalID: -1682999484488974785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Revenant_Kings_Crown_0: 8923935450578202433
+      Revenant_Kings_Crown_1: -7009791967226193403
+      Revenant_Kings_Crown_10: 6587170789360633936
+      Revenant_Kings_Crown_11: -251595029130112926
+      Revenant_Kings_Crown_12: 7237535063353939534
+      Revenant_Kings_Crown_13: -155291482559759510
+      Revenant_Kings_Crown_14: -3621271891651528913
+      Revenant_Kings_Crown_15: -5691449370055286683
+      Revenant_Kings_Crown_16: -2581956130499425959
+      Revenant_Kings_Crown_17: -3726551573529037047
+      Revenant_Kings_Crown_18: 7806732179844513894
+      Revenant_Kings_Crown_19: 4551900095039358063
+      Revenant_Kings_Crown_2: 5996479635825145062
+      Revenant_Kings_Crown_20: -5465955480736511830
+      Revenant_Kings_Crown_21: -4897786650618750464
+      Revenant_Kings_Crown_22: -4774023398703792248
+      Revenant_Kings_Crown_23: -8749385143644820133
+      Revenant_Kings_Crown_24: 480050030319157080
+      Revenant_Kings_Crown_25: -5684662503998992911
+      Revenant_Kings_Crown_26: 1433751060807437846
+      Revenant_Kings_Crown_27: -1682999484488974785
+      Revenant_Kings_Crown_3: 5052964002497763730
+      Revenant_Kings_Crown_4: -5196998940409696320
+      Revenant_Kings_Crown_5: 8367157229581224616
+      Revenant_Kings_Crown_6: -4813984790771777713
+      Revenant_Kings_Crown_7: 6285736133314518139
+      Revenant_Kings_Crown_8: -2384788267009505275
+      Revenant_Kings_Crown_9: 1165594668610562238
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

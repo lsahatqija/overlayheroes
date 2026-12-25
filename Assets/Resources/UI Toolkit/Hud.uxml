@@ -22,8 +22,8 @@
       <ui:Label text="Tarot" class="hud-tooltip" picking-mode="Ignore" />
     </ui:Button>
     <ui:VisualElement class="inventory-control">
-      <ui:Button name="inventoryButton" focusable="false" class="hud-button inventory-icon" picking-mode="Ignore" />
-      <ui:Label text="Items" class="hud-tooltip" picking-mode="Ignore" />
+      <ui:Button name="inventoryButton" focusable="false" class="hud-button inventory-icon" />
+      <ui:Label text="Inventory" class="hud-tooltip" picking-mode="Ignore" />
     </ui:VisualElement>
     <ui:Button name="settingsButton" class="hud-button settings-icon">
       <ui:Label text="Settings" class="hud-tooltip" picking-mode="Ignore" />

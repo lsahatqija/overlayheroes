@@ -88,6 +88,10 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     }
 
     internal RecruitList RecruitCatalog { get; set; }
+    internal event System.Action RosterChanged;
+
+    internal bool HasRecruited(HeroClass heroClass) =>
+        party?.Exists(member => member != null && member.GetHeroData()?.HeroClass == heroClass) == true;
     internal LevelingMethod Leveling => m_GameSettings?.gameSettings?.Leveling ?? LevelingMethod.Manual;
 
     private void Update() => m_GameManager?.AutoLevelHeroes();
@@ -125,6 +129,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (!ReferenceEquals(recruitingMode, m_GameManager.ActiveMode) ||
             startsNewParty != recruitingMode.StartsNewPartyOnRecruit ||
             (!startsNewParty && slot != party.Count) ||
+            m_GameManager.GetRecruitmentCost(prefab, out _) != price ||
             (cost > 0 && !economy.TryCommitEssenceCharge(cost)))
         {
             GameManager.DiscardActor(hero);
@@ -145,6 +150,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             EncounterLog.Begin();
         EncounterLog.Add(EncounterEvent.Recruitment, cost.ToString(), hero);
         m_GameManager.RecruitmentCommitted(recruitingMode, hero);
+        RosterChanged?.Invoke();
         RuntimeEvents.HeroRecruited.Publish(hero);
         TryPlayQuip(hero, QuipTrigger.OnRecruit);
     }
@@ -169,6 +175,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
             return false;
 
         var staged = new List<Hero>(saved.Length);
+        var restoredClasses = new HashSet<HeroClass>();
         try
         {
             foreach (HeroSave member in saved)
@@ -176,8 +183,14 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
                 if (member?.attributes == null || member.level < 1 || !canCommit())
                     return false;
 
+                // Older saves could contain multiple recruits of the same authored hero.
+                if (!restoredClasses.Add(member.heroClass))
+                    continue;
+
                 GameObject prefab = catalog.Find(candidate => candidate != null && candidate.TryGetComponent(out Hero hero) &&
                     hero.GetHeroData()?.HeroClass == member.heroClass);
+                if (prefab == null)
+                    continue;
                 if (!m_GameManager.TryCreateActor(prefab, m_HeroContainer, m_heroSlots[staged.Count].position,
                         m_GameSettings.gameSettings.CharacterSize, out Hero restored, member.level))
                     return false;
@@ -186,12 +199,13 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
                 restored.RestoreAttributes(member.attributes);
             }
 
-            if (!canCommit())
+            if (staged.Count == 0 || !canCommit())
                 return false;
 
             ReplaceParty(staged);
             staged.Clear();
             OrderHeroes();
+            RosterChanged?.Invoke();
             return true;
         }
         catch (System.InvalidOperationException exception)
@@ -206,7 +220,11 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         }
     }
 
-    internal void ClearParty() => ReplaceParty(System.Array.Empty<Hero>());
+    internal void ClearParty()
+    {
+        ReplaceParty(System.Array.Empty<Hero>());
+        RosterChanged?.Invoke();
+    }
 
     void ReplaceParty(IEnumerable<Hero> replacement)
     {
@@ -229,6 +247,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(party, hero)) return;
+        RosterChanged?.Invoke();
+        if (party.Count > 0)
+            m_GameManager.Campaign?.HeroDepartureCommitted();
         if (party.Count == 0)
         {
             m_GameManager.GameOver(Unit.Value);
@@ -241,6 +262,9 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
         if (hero == null || !PartyRetirement.Retire(party, hero)) return;
         EncounterLog.Add(EncounterEvent.Roster, "left the party.", hero);
         GameManager.DiscardActor(hero);
+        m_GameManager.Inventory?.RosterChanged();
+        m_GameManager.Campaign?.HeroDepartureCommitted();
+        RosterChanged?.Invoke();
     }
 
     public IReadOnlyList<Hero> GetHeroParty()

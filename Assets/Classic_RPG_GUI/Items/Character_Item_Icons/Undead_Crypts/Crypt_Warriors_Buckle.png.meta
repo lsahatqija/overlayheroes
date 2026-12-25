@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 7e416d2acb7497847b687a42e120c248
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1487717154323851944
+    second: Crypt_Warriors_Buckle_0
+  - first:
+      213: -5117615505637935616
+    second: Crypt_Warriors_Buckle_1
+  - first:
+      213: 235619081487193681
+    second: Crypt_Warriors_Buckle_2
+  - first:
+      213: 7513365814524322180
+    second: Crypt_Warriors_Buckle_3
+  - first:
+      213: 7907469204002320644
+    second: Crypt_Warriors_Buckle_4
+  - first:
+      213: -5876990293639695452
+    second: Crypt_Warriors_Buckle_5
+  - first:
+      213: -6977033273090275425
+    second: Crypt_Warriors_Buckle_6
+  - first:
+      213: 1329755972536922031
+    second: Crypt_Warriors_Buckle_7
+  - first:
+      213: 4539470766987008000
+    second: Crypt_Warriors_Buckle_8
+  - first:
+      213: 3346318995312362675
+    second: Crypt_Warriors_Buckle_9
+  - first:
+      213: 2466920875185119188
+    second: Crypt_Warriors_Buckle_10
+  - first:
+      213: 7339388928297498839
+    second: Crypt_Warriors_Buckle_11
+  - first:
+      213: -8147531792195465365
+    second: Crypt_Warriors_Buckle_12
+  - first:
+      213: -557285545950631465
+    second: Crypt_Warriors_Buckle_13
+  - first:
+      213: 5313054102884715473
+    second: Crypt_Warriors_Buckle_14
+  - first:
+      213: 2481647327441440453
+    second: Crypt_Warriors_Buckle_15
+  - first:
+      213: -6940635655012109198
+    second: Crypt_Warriors_Buckle_16
+  - first:
+      213: -3178784151057756862
+    second: Crypt_Warriors_Buckle_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_0
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 447
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa6abd9ede65a410800000000000000
+      internalID: 1487717154323851944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 447
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0067b69dfc39af8b0800000000000000
+      internalID: -5117615505637935616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 394
+        width: 223
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15619566e46154300800000000000000
+      internalID: 235619081487193681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_3
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 153
+        width: 285
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481294a9666d44860800000000000000
+      internalID: 7513365814524322180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 75
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40136e07859fcbd60800000000000000
+      internalID: 7907469204002320644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_5
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 89
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3ff2f277cb07ea0800000000000000
+      internalID: -5876990293639695452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_6
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 78
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f978f5b34399c2f90800000000000000
+      internalID: -6977033273090275425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_7
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 88
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf640df20e347210800000000000000
+      internalID: 1329755972536922031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_8
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 89
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008d7868c907ffe30800000000000000
+      internalID: 4539470766987008000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_9
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 29
+        width: 63
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b44cbc8563807e20800000000000000
+      internalID: 3346318995312362675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_10
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 94
+        width: 52
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df976637734c3220800000000000000
+      internalID: 2466920875185119188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_11
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 82
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d87b93385fbad560800000000000000
+      internalID: 7339388928297498839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_12
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 78
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fccf1a0072eee80800000000000000
+      internalID: -8147531792195465365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_13
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 78
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d92723afbf1448f0800000000000000
+      internalID: -557285545950631465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_14
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 83
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db00ea8e82cbb940800000000000000
+      internalID: 5313054102884715473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_15
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 78
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cec1f19815907220800000000000000
+      internalID: 2481647327441440453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_16
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 78
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274b79315a8edaf90800000000000000
+      internalID: -6940635655012109198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crypt_Warriors_Buckle_17
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 44
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d8f8218a0b2e3d0800000000000000
+      internalID: -3178784151057756862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Crypt_Warriors_Buckle_0: 1487717154323851944
+      Crypt_Warriors_Buckle_1: -5117615505637935616
+      Crypt_Warriors_Buckle_10: 2466920875185119188
+      Crypt_Warriors_Buckle_11: 7339388928297498839
+      Crypt_Warriors_Buckle_12: -8147531792195465365
+      Crypt_Warriors_Buckle_13: -557285545950631465
+      Crypt_Warriors_Buckle_14: 5313054102884715473
+      Crypt_Warriors_Buckle_15: 2481647327441440453
+      Crypt_Warriors_Buckle_16: -6940635655012109198
+      Crypt_Warriors_Buckle_17: -3178784151057756862
+      Crypt_Warriors_Buckle_2: 235619081487193681
+      Crypt_Warriors_Buckle_3: 7513365814524322180
+      Crypt_Warriors_Buckle_4: 7907469204002320644
+      Crypt_Warriors_Buckle_5: -5876990293639695452
+      Crypt_Warriors_Buckle_6: -6977033273090275425
+      Crypt_Warriors_Buckle_7: 1329755972536922031
+      Crypt_Warriors_Buckle_8: 4539470766987008000
+      Crypt_Warriors_Buckle_9: 3346318995312362675
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -16,6 +16,8 @@ public class HeroRecruiterMenu : Menu
     Button loadGame;
     Label loadError;
     IDisposable gameStateSubscription;
+    HeroManager roster;
+    readonly List<(VisualElement card, HeroClass heroClass)> recruitCards = new();
 
     internal bool HasStartupView => recruitList?.panel != null && loadGame != null;
     internal RecruitList RecruitCatalog => m_recruitList != null ? m_recruitList : RuntimeAssets.Catalog?.recruits;
@@ -46,7 +48,12 @@ public class HeroRecruiterMenu : Menu
         RefreshLoadGame();
     }
 
-    void OnDestroy() => gameStateSubscription?.Dispose();
+    void OnDestroy()
+    {
+        gameStateSubscription?.Dispose();
+        if (roster != null)
+            roster.RosterChanged -= RefreshRecruitCards;
+    }
 
     public override void ToggleMenu()
     {
@@ -59,9 +66,26 @@ public class HeroRecruiterMenu : Menu
         bool canLoad = m_GameManager?.CanLoadGame == true;
         ToolkitView.SetVisible(loadGame, canLoad);
         recruitList.SetEnabled(m_GameManager?.StartupReady == true);
+        HeroManager heroes = m_GameManager?.Heroes;
+        if (heroes != roster)
+        {
+            if (roster != null)
+                roster.RosterChanged -= RefreshRecruitCards;
+            roster = heroes;
+            if (roster != null)
+                roster.RosterChanged += RefreshRecruitCards;
+        }
+        RefreshRecruitCards();
         if (m_root?.Q<Label>("recruitPrompt") is Label prompt)
             prompt.text = canLoad ? "RECRUIT TO REPLACE SAVE" : "CLICK TO RECRUIT";
         ToolkitView.SetVisible(loadError, false);
+    }
+
+    void RefreshRecruitCards()
+    {
+        bool startsNewParty = m_GameManager?.ActiveMode?.StartsNewPartyOnRecruit == true;
+        foreach (var (card, heroClass) in recruitCards)
+            card.SetEnabled(startsNewParty || roster?.HasRecruited(heroClass) != true);
     }
 
     void LoadGame()
@@ -103,6 +127,7 @@ public class HeroRecruiterMenu : Menu
                     RecruitHero(pf);
             });
             recruitList.Add(card);
+            recruitCards.Add((card, data.HeroClass));
         }
     }
 

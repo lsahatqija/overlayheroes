@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 66bbb4ab8cb45a44d99d8fd86b13cbdb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3110507570260214401
+    second: Wraiths_Shroud_0
+  - first:
+      213: -5951499882843165911
+    second: Wraiths_Shroud_1
+  - first:
+      213: -7168401878427908724
+    second: Wraiths_Shroud_2
+  - first:
+      213: 523639059044146379
+    second: Wraiths_Shroud_3
+  - first:
+      213: -1664803936901043481
+    second: Wraiths_Shroud_4
+  - first:
+      213: 1516347308606555983
+    second: Wraiths_Shroud_5
+  - first:
+      213: 8247778756444531435
+    second: Wraiths_Shroud_6
+  - first:
+      213: 7475707195608424046
+    second: Wraiths_Shroud_7
+  - first:
+      213: 7764003617471649471
+    second: Wraiths_Shroud_8
+  - first:
+      213: 5589912854290465364
+    second: Wraiths_Shroud_9
+  - first:
+      213: -4088361638892898437
+    second: Wraiths_Shroud_10
+  - first:
+      213: 2934381468809530614
+    second: Wraiths_Shroud_11
+  - first:
+      213: -6496775757983830786
+    second: Wraiths_Shroud_12
+  - first:
+      213: -2809700263681642491
+    second: Wraiths_Shroud_13
+  - first:
+      213: 3149726288424138948
+    second: Wraiths_Shroud_14
+  - first:
+      213: 497622714975910420
+    second: Wraiths_Shroud_15
+  - first:
+      213: 6596702995720361440
+    second: Wraiths_Shroud_16
+  - first:
+      213: -8271485734081584562
+    second: Wraiths_Shroud_17
+  - first:
+      213: -2302437424118817702
+    second: Wraiths_Shroud_18
+  - first:
+      213: -5665058231395371147
+    second: Wraiths_Shroud_19
+  - first:
+      213: -4905599284444799697
+    second: Wraiths_Shroud_20
+  - first:
+      213: 8278699814396961829
+    second: Wraiths_Shroud_21
+  - first:
+      213: -6398386864839408899
+    second: Wraiths_Shroud_22
+  - first:
+      213: -6444599298721123101
+    second: Wraiths_Shroud_23
+  - first:
+      213: 2922317196177129910
+    second: Wraiths_Shroud_24
+  - first:
+      213: -3794599322382606072
+    second: Wraiths_Shroud_25
+  - first:
+      213: -4575696679664377426
+    second: Wraiths_Shroud_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wraiths_Shroud_0
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 431
+        width: 58
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182068ca72eba2b20800000000000000
+      internalID: 3110507570260214401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_1
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 452
+        width: 40
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92baa529366086da0800000000000000
+      internalID: -5951499882843165911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 450
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85cf0da878b48c90800000000000000
+      internalID: -7168401878427908724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 450
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc98d823f6544700800000000000000
+      internalID: 523639059044146379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_4
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 411
+        width: 37
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea6750d3ad65e8e0800000000000000
+      internalID: -1664803936901043481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_5
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 458
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f470d9dd7d52b0510800000000000000
+      internalID: 1516347308606555983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 452
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beaa3e3941ff57270800000000000000
+      internalID: 8247778756444531435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_7
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 450
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e521f161c0fb760800000000000000
+      internalID: 7475707195608424046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_8
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 449
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6de3697284fbb60800000000000000
+      internalID: 7764003617471649471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_9
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 400
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4528f55df1c539d40800000000000000
+      internalID: 5589912854290465364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_10
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 422
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77747020c83347c0800000000000000
+      internalID: -4088361638892898437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_11
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 419
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc81eb166409b820800000000000000
+      internalID: 2934381468809530614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_12
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 30
+        width: 256
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc21089ed0d6d5a0800000000000000
+      internalID: -6496775757983830786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_13
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 387
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5003fe12f70f109d0800000000000000
+      internalID: -2809700263681642491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_14
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 382
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8fa311f5316bb20800000000000000
+      internalID: 3149726288424138948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_15
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 85
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41afd460939e7e600800000000000000
+      internalID: 497622714975910420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_16
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 92
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5daac7c623c8b50800000000000000
+      internalID: 6596702995720361440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_17
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 59
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e422b5f8c87c53d80800000000000000
+      internalID: -8271485734081584562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_18
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 50
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c15d19c591c00e0800000000000000
+      internalID: -2302437424118817702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_19
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 33
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577b6c5ad8ba161b0800000000000000
+      internalID: -5665058231395371147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_20
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 53
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2dd148117fcbebb0800000000000000
+      internalID: -4905599284444799697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_21
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 34
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52429376e99d3e270800000000000000
+      internalID: 8278699814396961829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_22
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 47
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2c8b9eb0d5437a0800000000000000
+      internalID: -6398386864839408899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_23
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 58
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4feff251f2096a0800000000000000
+      internalID: -6444599298721123101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_24
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 54
+        width: 8
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1472fb1082e8820800000000000000
+      internalID: 2922317196177129910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_25
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 29
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801627c5500e65bc0800000000000000
+      internalID: -3794599322382606072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wraiths_Shroud_26
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1aba8ec1cdf70c0800000000000000
+      internalID: -4575696679664377426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Wraiths_Shroud_0: 3110507570260214401
+      Wraiths_Shroud_1: -5951499882843165911
+      Wraiths_Shroud_10: -4088361638892898437
+      Wraiths_Shroud_11: 2934381468809530614
+      Wraiths_Shroud_12: -6496775757983830786
+      Wraiths_Shroud_13: -2809700263681642491
+      Wraiths_Shroud_14: 3149726288424138948
+      Wraiths_Shroud_15: 497622714975910420
+      Wraiths_Shroud_16: 6596702995720361440
+      Wraiths_Shroud_17: -8271485734081584562
+      Wraiths_Shroud_18: -2302437424118817702
+      Wraiths_Shroud_19: -5665058231395371147
+      Wraiths_Shroud_2: -7168401878427908724
+      Wraiths_Shroud_20: -4905599284444799697
+      Wraiths_Shroud_21: 8278699814396961829
+      Wraiths_Shroud_22: -6398386864839408899
+      Wraiths_Shroud_23: -6444599298721123101
+      Wraiths_Shroud_24: 2922317196177129910
+      Wraiths_Shroud_25: -3794599322382606072
+      Wraiths_Shroud_26: -4575696679664377426
+      Wraiths_Shroud_3: 523639059044146379
+      Wraiths_Shroud_4: -1664803936901043481
+      Wraiths_Shroud_5: 1516347308606555983
+      Wraiths_Shroud_6: 8247778756444531435
+      Wraiths_Shroud_7: 7475707195608424046
+      Wraiths_Shroud_8: 7764003617471649471
+      Wraiths_Shroud_9: 5589912854290465364
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

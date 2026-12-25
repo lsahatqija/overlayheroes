@@ -4,7 +4,8 @@
   "references": [
     "OverlayHeroes.Phase0.Editor",
     "OverlayHeroes.Runtime",
-    "OverlayHeroes.Core"
+    "OverlayHeroes.Core",
+    "InitArgs"
   ],
   "includePlatforms": [
     "Editor"

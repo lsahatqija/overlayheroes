@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 94b0460e33969bd49bca52634a97a9f8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8724117744317146313
+    second: Monster_Trophy_Crypt_0
+  - first:
+      213: -1782451921317083136
+    second: Monster_Trophy_Crypt_1
+  - first:
+      213: 3368107032758422350
+    second: Monster_Trophy_Crypt_2
+  - first:
+      213: -2796815251570462431
+    second: Monster_Trophy_Crypt_3
+  - first:
+      213: -8609552925291823298
+    second: Monster_Trophy_Crypt_4
+  - first:
+      213: -6634225002761555546
+    second: Monster_Trophy_Crypt_5
+  - first:
+      213: 2106771898835799979
+    second: Monster_Trophy_Crypt_6
+  - first:
+      213: -125061647207440738
+    second: Monster_Trophy_Crypt_7
+  - first:
+      213: 6388809105611947313
+    second: Monster_Trophy_Crypt_8
+  - first:
+      213: 7782214200997889865
+    second: Monster_Trophy_Crypt_9
+  - first:
+      213: 8737904285528722485
+    second: Monster_Trophy_Crypt_10
+  - first:
+      213: -596381589605658127
+    second: Monster_Trophy_Crypt_11
+  - first:
+      213: 1555071965843477161
+    second: Monster_Trophy_Crypt_12
+  - first:
+      213: 3083857152602352478
+    second: Monster_Trophy_Crypt_13
+  - first:
+      213: 3558526907173370544
+    second: Monster_Trophy_Crypt_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_0
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 418
+        width: 21
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4a4b8bdda421970800000000000000
+      internalID: 8724117744317146313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 441
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008cea0eb657347e0800000000000000
+      internalID: -1782451921317083136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_2
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 460
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b8f05508bedbe20800000000000000
+      internalID: 3368107032758422350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 424
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1217fbbc857bf29d0800000000000000
+      internalID: -2796815251570462431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 412
+        width: 47
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f3e05da39b48880800000000000000
+      internalID: -8609552925291823298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_5
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 449
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1f166728f7ee3a0800000000000000
+      internalID: -6634225002761555546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_6
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 430
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf02ec31e1cc3d10800000000000000
+      internalID: 2106771898835799979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_7
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 451
+        width: 42
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9edc2f2811b34ef0800000000000000
+      internalID: -125061647207440738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_8
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 414
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13df7cd380c99a850800000000000000
+      internalID: 6388809105611947313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_9
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 29
+        width: 162
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947ca78759afffb60800000000000000
+      internalID: 7782214200997889865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_10
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 45
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c8d4cf6a5434970800000000000000
+      internalID: 8737904285528722485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_11
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 35
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1d8f0aa1a39b7f0800000000000000
+      internalID: -596381589605658127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_12
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 29
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2d44cb6b9b49510800000000000000
+      internalID: 1555071965843477161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_13
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 38
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b29e6cdbf0cca20800000000000000
+      internalID: 3083857152602352478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monster_Trophy_Crypt_14
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 99
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bafcb14e5d626130800000000000000
+      internalID: 3558526907173370544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Monster_Trophy_Crypt_0: 8724117744317146313
+      Monster_Trophy_Crypt_1: -1782451921317083136
+      Monster_Trophy_Crypt_10: 8737904285528722485
+      Monster_Trophy_Crypt_11: -596381589605658127
+      Monster_Trophy_Crypt_12: 1555071965843477161
+      Monster_Trophy_Crypt_13: 3083857152602352478
+      Monster_Trophy_Crypt_14: 3558526907173370544
+      Monster_Trophy_Crypt_2: 3368107032758422350
+      Monster_Trophy_Crypt_3: -2796815251570462431
+      Monster_Trophy_Crypt_4: -8609552925291823298
+      Monster_Trophy_Crypt_5: -6634225002761555546
+      Monster_Trophy_Crypt_6: 2106771898835799979
+      Monster_Trophy_Crypt_7: -125061647207440738
+      Monster_Trophy_Crypt_8: 6388809105611947313
+      Monster_Trophy_Crypt_9: 7782214200997889865
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

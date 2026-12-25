@@ -10,9 +10,24 @@ namespace OverlayHeroes.Runtime
 public class Enemy : Actor
 {
     [SerializeField] EnemyData m_enemyData;
+    Hero lastDamagingHero;
+    DropStats? lastHeroDropStats;
+
+    internal DropStats? DropCredit => lastDamagingHero != null && lastDamagingHero.IsAlive &&
+        lastDamagingHero.CombatantState != null ? DropStats.Read(lastDamagingHero) : lastHeroDropStats;
+
+    internal void RecordHeroDamage(Hero hero)
+    {
+        if (hero == null || hero.CombatantState == null)
+            return;
+        lastDamagingHero = hero;
+        lastHeroDropStats = DropStats.Read(hero);
+    }
 
     protected override void InitializeActorData(int initialLevel)
     {
+        lastDamagingHero = null;
+        lastHeroDropStats = null;
         ApplySpawnLevel(initialLevel);
         m_BaseAttributes = m_enemyData.enemyAttributes;
         m_BaseActorStats = m_enemyData.baseStats;

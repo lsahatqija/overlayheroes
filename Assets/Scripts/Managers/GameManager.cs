@@ -40,6 +40,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal HeroManager Heroes => m_HeroManager;
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
+    internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout { get; } =
+        new OverlayHeroes.Loadouts.PartyTarotLoadout(4);
+    public CampaignInventory Inventory => (activeMode as CampaignGameMode)?.Inventory;
     public WaveRewardQuality PendingReward => activeMode?.PendingReward ?? WaveRewardQuality.None;
     internal bool IsEncounterResting => CurrentGameState is GameState.Victory or GameState.Reward or GameState.Resting ||
         activeMode?.IsEncounterResting == true;
@@ -71,11 +74,12 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     }
 
     IGameMode CreateCampaign() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
-        m_EconomyManager, progressionDelays, moduleAsset: RuntimeAssets.Catalog?.campaignModule);
+        m_EconomyManager, progressionDelays, moduleAsset: RuntimeAssets.Catalog?.campaignModule,
+        itemDrops: CombatItemDrops.Create(RuntimeAssets.Catalog));
 
     IGameMode CreateChaos() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
         m_EconomyManager, progressionDelays, new CampaignCheckpoint("overlayheroes.modes.chaos.checkpoint"),
-        RuntimeAssets.Catalog?.campaignModule, chaos: true);
+        RuntimeAssets.Catalog?.campaignModule, chaos: true, itemDrops: CombatItemDrops.Create(RuntimeAssets.Catalog));
 
     internal bool TrySelectMode(GameModeSelection selection)
     {
@@ -193,9 +197,16 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     void OnDestroy() => OnDisable();
 
+    void OnApplicationQuit() => (activeMode as CampaignGameMode)?.ClaimWaveRewards(quitting: true);
+
+    internal CampaignGameMode Campaign => activeMode as CampaignGameMode;
+
+    public bool TryQueueUniqueReward(string occurrenceId, string templateId, int level) =>
+        Campaign?.TryQueueUniqueReward(occurrenceId, templateId, level) == true;
+
     private void LateUpdate()
     {
-        AdvanceWaveCountdown(Time.deltaTime);
+        AdvanceWaveCountdown(CurrentGameState == GameState.Reward ? Time.unscaledDeltaTime : Time.deltaTime);
         currentLevel = (m_LevelManager?.currentLevelInZone ?? 0) + 1;
     }
     internal void AdvanceWaveCountdown(float elapsed)

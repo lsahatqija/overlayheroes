@@ -46,7 +46,7 @@ public class StatusEffectHandler : MonoBehaviour
 
     private void Update()
     {
-        if (self == null || !self.IsAlive || self.IsDialogueActive)
+        if (self == null || !self.IsAlive || self.IsGameplayPaused)
             return;
 
         float poison = m_PoisonMeter;
@@ -167,9 +167,9 @@ public class StatusEffectHandler : MonoBehaviour
             do
             {
                 yield return null;
-                if (!self.IsDialogueActive)
+                if (!self.IsGameplayPaused)
                     remaining -= Time.deltaTime;
-            } while (remaining > 0f || self.IsDialogueActive);
+            } while (remaining > 0f || self.IsGameplayPaused);
             elapsedTime += tickDelay;
             if (tickDelay >= effect.TickInterval)
                 ProcessEffectTick(effect, status, elapsedTime);

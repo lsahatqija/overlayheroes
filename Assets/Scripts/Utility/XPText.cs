@@ -43,10 +43,20 @@ public class XPText : MonoBehaviour<EconomyManager>
         m_xpText = hud.Q<Label>("essence");
         essenceChanges = hud.Q("essenceChanges");
         essenceChangeSubscription = m_EconomyManager.EssenceChanged.Subscribe(ShowEssenceChange);
-        hud.Q<Button>("inventoryButton").SetEnabled(false);
         hud.Q<Label>("hideTooltip").text = $"Hide ({HideBehavior.Shortcut})";
         BindMenuButtons(hud);
         BindHealingPotion(hud);
+        InventoryView inventory = null;
+        var waveRewards = new WaveRewardView(hud, () => inventory.Open(game?.Campaign));
+        inventory = new InventoryView(hud, () => game?.Heroes?.GetHeroParty());
+        hud.Q<Button>("inventoryButton").clicked += () => inventory.Toggle(game?.Campaign);
+        hud.schedule.Execute(() =>
+        {
+            if (game == null)
+                Service.TryGetFor(this, out game);
+            waveRewards.Refresh(game?.Campaign);
+            inventory.Refresh(game?.Campaign);
+        }).Every(33);
         UpdateText(m_EconomyManager.Essence.Value);
     }
 
@@ -94,7 +104,7 @@ public class XPText : MonoBehaviour<EconomyManager>
         var party = heroManager == null ? null : heroManager.GetHeroParty();
         float remaining = heroManager == null ? 0f : heroManager.HealingPotionCooldownRemaining;
         bool coolingDown = remaining > 0f;
-        bool available = !coolingDown && party?.Count > 0;
+        bool available = !coolingDown && party?.Count > 0 && game.CurrentGameState != GameState.Reward;
         potionButton.SetEnabled(available);
         potionButton.EnableInClassList("healing-potion-cooling-down", coolingDown);
         ToolkitView.SetVisible(potionFill, coolingDown);

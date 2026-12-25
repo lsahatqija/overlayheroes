@@ -7,6 +7,7 @@ namespace OverlayHeroes.Runtime
 [Serializable]
 public class ActorStats
 {
+    internal float Luck { get; set; }
     internal ActorStats Copy() => (ActorStats)MemberwiseClone();
 
     public float s_MaximumHealth;

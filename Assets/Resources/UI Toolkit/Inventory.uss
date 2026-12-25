@@ -1,0 +1,170 @@
+.inventory-layer {
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.inventory-drawer {
+    width: 38%;
+    min-width: 500px;
+    max-width: 96%;
+    height: 29.167%;
+    min-height: 305px;
+}
+
+.inventory-window {
+    height: 100%;
+    padding: 18px;
+    color: #efe7d5;
+}
+
+.inventory-line {
+    flex-direction: row;
+    align-items: center;
+}
+
+.inventory-body {
+    align-items: stretch;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    padding-left: 120px;
+}
+
+.inventory-sidebar {
+    width: 108px;
+}
+
+.inventory-collection {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.inventory-window .rpg-dropdown {
+    width: 104px;
+    flex-shrink: 0;
+}
+
+.inventory-sort-controls {
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.inventory-sort-controls > * {
+    margin: 0 5px 0 0;
+}
+
+.inventory-window .inventory-sort-direction {
+    width: 32px;
+    height: 30px;
+    padding: 0;
+}
+
+.inventory-heroes {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+}
+
+.inventory-heroes .inventory-hero {
+    flex-basis: 25%;
+    flex-shrink: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 9px 0;
+}
+
+.inventory-portrait {
+    width: 48px;
+    max-width: 28%;
+    height: 48px;
+    flex-shrink: 0;
+    margin-right: 2px;
+    border-width: 2px;
+    border-color: #795734;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.inventory-controls {
+    flex-wrap: wrap;
+    margin: 4px 0;
+}
+
+.inventory-controls > * {
+    margin-right: 5px;
+}
+
+.inventory-controls Label {
+    min-width: 0;
+}
+
+.inventory-grid {
+    min-height: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.inventory-grid-row {
+    flex-shrink: 0;
+}
+
+.inventory-window .reward-item-slot,
+.inventory-hero .reward-item-slot {
+    margin: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.inventory-item-slot:hover .reward-item-icon {
+    -unity-background-image-tint-color: rgb(218, 218, 218);
+}
+
+.inventory-hero .reward-item-slot {
+    width: 48px;
+    max-width: 28%;
+    height: 48px;
+    margin-left: 4px;
+}
+
+.inventory-item-menu {
+    position: absolute;
+    width: 224px;
+    max-width: 96%;
+    padding: 8px;
+}
+
+.inventory-item-menu .rpg-button {
+    height: 28px;
+    margin: 1px 2px;
+    padding: 0 10px;
+}
+
+.inventory-confirmation-panel {
+    max-width: 94%;
+    justify-content: center;
+}
+
+.inventory-confirmation-panel Label {
+    white-space: normal;
+}
+
+.inventory-favorite {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #ffe088;
+    -unity-font-style: bold;
+}
+
+.inventory-pending {
+    opacity: 0.55;
+}
+
+.inventory-drag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.85;
+}

@@ -77,17 +77,20 @@ namespace OverlayHeroes.Loadouts
 
     public sealed class ItemBaseDefinition
     {
-        public ItemBaseDefinition(string id, string localizationKey, IReadOnlyList<CombatModifier> modifiers)
+        public ItemBaseDefinition(string id, string localizationKey, IReadOnlyList<CombatModifier> modifiers,
+            ItemTemplate template = null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(localizationKey))
                 throw new ArgumentException("Item definition id and localization key are required.");
             Id = id;
             LocalizationKey = localizationKey;
             Modifiers = modifiers ?? Array.Empty<CombatModifier>();
+            Template = template;
         }
         public string Id { get; }
         public string LocalizationKey { get; }
         public IReadOnlyList<CombatModifier> Modifiers { get; }
+        public ItemTemplate Template { get; }
     }
 
     public sealed class ItemAffixDefinition
@@ -119,6 +122,13 @@ namespace OverlayHeroes.Loadouts
         public IReadOnlyList<ItemBaseDefinition> BaseItems { get; }
         public IReadOnlyList<ItemAffixDefinition> Prefixes { get; }
         public IReadOnlyList<ItemAffixDefinition> Suffixes { get; }
+
+        public ItemBaseDefinition FindBase(string id)
+        {
+            foreach (ItemBaseDefinition definition in BaseItems)
+                if (definition.Id == id) return definition;
+            return null;
+        }
 
         private static IReadOnlyList<ItemBaseDefinition> CopyRequired(IReadOnlyList<ItemBaseDefinition> source, string name)
         {

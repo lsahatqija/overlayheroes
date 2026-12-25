@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: efce08ee8a2b5a04f8f88df3ce425f02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7799537687742569499
+    second: Coin_Crypt_0
+  - first:
+      213: -1256017942392029008
+    second: Coin_Crypt_1
+  - first:
+      213: 1534554408517057416
+    second: Coin_Crypt_2
+  - first:
+      213: -6404282903644240556
+    second: Coin_Crypt_3
+  - first:
+      213: 5725366558020271377
+    second: Coin_Crypt_4
+  - first:
+      213: -5414168062941248618
+    second: Coin_Crypt_5
+  - first:
+      213: 1467079328105021055
+    second: Coin_Crypt_6
+  - first:
+      213: -2008538283106023655
+    second: Coin_Crypt_7
+  - first:
+      213: 7606926183115440387
+    second: Coin_Crypt_8
+  - first:
+      213: -6395823712311947075
+    second: Coin_Crypt_9
+  - first:
+      213: -8708264451165288212
+    second: Coin_Crypt_10
+  - first:
+      213: 8984657830653551413
+    second: Coin_Crypt_11
+  - first:
+      213: 1294171689910758742
+    second: Coin_Crypt_12
+  - first:
+      213: 8395386689204027102
+    second: Coin_Crypt_13
+  - first:
+      213: 5823589000433872710
+    second: Coin_Crypt_14
+  - first:
+      213: 3484961659314536932
+    second: Coin_Crypt_15
+  - first:
+      213: -5892124112265143245
+    second: Coin_Crypt_16
+  - first:
+      213: 6777000523572879960
+    second: Coin_Crypt_17
+  - first:
+      213: -7040429931502141335
+    second: Coin_Crypt_18
+  - first:
+      213: -1648089552336263409
+    second: Coin_Crypt_19
+  - first:
+      213: -742007418076568233
+    second: Coin_Crypt_20
+  - first:
+      213: 8122298775825960725
+    second: Coin_Crypt_21
+  - first:
+      213: 8868975199728511810
+    second: Coin_Crypt_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Coin_Crypt_0
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 444
+        width: 59
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e325d5fbc972c390800000000000000
+      internalID: -7799537687742569499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_1
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 465
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0c438065ab19ee0800000000000000
+      internalID: -1256017942392029008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_2
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 455
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b3b28aa15db4510800000000000000
+      internalID: 1534554408517057416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_3
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 448
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4558d2761aa6f17a0800000000000000
+      internalID: -6404282903644240556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_4
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 443
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11df2bbdc86947f40800000000000000
+      internalID: 5725366558020271377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_5
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 458
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6934f1e05d20dd4b0800000000000000
+      internalID: -5414168062941248618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_6
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 455
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7eb40140ec1c5410800000000000000
+      internalID: 1467079328105021055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_7
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 421
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91741bdb21d3024e0800000000000000
+      internalID: -2008538283106023655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_8
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 433
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 301c6317f0b319960800000000000000
+      internalID: 7606926183115440387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_9
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 424
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db050ad58387d37a0800000000000000
+      internalID: -6395823712311947075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_10
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 433
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8812abe97062780800000000000000
+      internalID: -8708264451165288212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_11
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 433
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5336988b1baefac70800000000000000
+      internalID: 8984657830653551413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_12
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 29
+        width: 247
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d6f7f8b42d5f110800000000000000
+      internalID: 1294171689910758742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_13
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 41
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede7c0296b7628470800000000000000
+      internalID: 8395386689204027102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_14
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 52
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fabb8575b81d050800000000000000
+      internalID: 5823589000433872710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_15
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 39
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e18c4f3a221d5030800000000000000
+      internalID: 3484961659314536932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_16
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 51
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c1ce37658fa3ea0800000000000000
+      internalID: -5892124112265143245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_17
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 852a232f11ebc0e50800000000000000
+      internalID: 6777000523572879960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_18
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 40
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96089c2774e5b4e90800000000000000
+      internalID: -7040429931502141335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_19
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 49
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07e6fab84fc029e0800000000000000
+      internalID: -1648089552336263409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_20
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 56
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75567d04f2cd3b5f0800000000000000
+      internalID: -742007418076568233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_21
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 53
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f42bce3b338b070800000000000000
+      internalID: 8122298775825960725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin_Crypt_22
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 30
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b219d44fde41b70800000000000000
+      internalID: 8868975199728511810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Coin_Crypt_0: -7799537687742569499
+      Coin_Crypt_1: -1256017942392029008
+      Coin_Crypt_10: -8708264451165288212
+      Coin_Crypt_11: 8984657830653551413
+      Coin_Crypt_12: 1294171689910758742
+      Coin_Crypt_13: 8395386689204027102
+      Coin_Crypt_14: 5823589000433872710
+      Coin_Crypt_15: 3484961659314536932
+      Coin_Crypt_16: -5892124112265143245
+      Coin_Crypt_17: 6777000523572879960
+      Coin_Crypt_18: -7040429931502141335
+      Coin_Crypt_19: -1648089552336263409
+      Coin_Crypt_2: 1534554408517057416
+      Coin_Crypt_20: -742007418076568233
+      Coin_Crypt_21: 8122298775825960725
+      Coin_Crypt_22: 8868975199728511810
+      Coin_Crypt_3: -6404282903644240556
+      Coin_Crypt_4: 5725366558020271377
+      Coin_Crypt_5: -5414168062941248618
+      Coin_Crypt_6: 1467079328105021055
+      Coin_Crypt_7: -2008538283106023655
+      Coin_Crypt_8: 7606926183115440387
+      Coin_Crypt_9: -6395823712311947075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

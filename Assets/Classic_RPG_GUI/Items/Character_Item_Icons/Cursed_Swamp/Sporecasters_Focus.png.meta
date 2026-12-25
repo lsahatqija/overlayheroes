@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: b534a70355a903546a7149547fc66b9c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7419913764787810636
+    second: Sporecasters_Focus_0
+  - first:
+      213: -4770341660376826125
+    second: Sporecasters_Focus_1
+  - first:
+      213: -777773959419905019
+    second: Sporecasters_Focus_2
+  - first:
+      213: 4379705896266388015
+    second: Sporecasters_Focus_3
+  - first:
+      213: 3362023422789199437
+    second: Sporecasters_Focus_4
+  - first:
+      213: 7976172011636559211
+    second: Sporecasters_Focus_5
+  - first:
+      213: 1303769179115286630
+    second: Sporecasters_Focus_6
+  - first:
+      213: -8146139127902546573
+    second: Sporecasters_Focus_7
+  - first:
+      213: -4402947803761937175
+    second: Sporecasters_Focus_8
+  - first:
+      213: 7811579783076053263
+    second: Sporecasters_Focus_9
+  - first:
+      213: -951507000360728050
+    second: Sporecasters_Focus_10
+  - first:
+      213: 5308023836067038683
+    second: Sporecasters_Focus_11
+  - first:
+      213: -989627351067208252
+    second: Sporecasters_Focus_12
+  - first:
+      213: 7023437604169209559
+    second: Sporecasters_Focus_13
+  - first:
+      213: 1855575507229740521
+    second: Sporecasters_Focus_14
+  - first:
+      213: 8778983622228726719
+    second: Sporecasters_Focus_15
+  - first:
+      213: -2270025946425827968
+    second: Sporecasters_Focus_16
+  - first:
+      213: 5436094525934257064
+    second: Sporecasters_Focus_17
+  - first:
+      213: -398403763903428890
+    second: Sporecasters_Focus_18
+  - first:
+      213: -1658095966820839133
+    second: Sporecasters_Focus_19
+  - first:
+      213: -8418105178975225210
+    second: Sporecasters_Focus_20
+  - first:
+      213: -8030165915430060443
+    second: Sporecasters_Focus_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sporecasters_Focus_0
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 451
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be8ac94ebb270990800000000000000
+      internalID: -7419913764787810636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_1
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 456
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fefdf3c8875ccdb0800000000000000
+      internalID: -4770341660376826125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_2
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 405
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c3a3964bac435f0800000000000000
+      internalID: -777773959419905019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 447
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2254a7de47d7cc30800000000000000
+      internalID: 4379705896266388015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_4
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 458
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46a4e18d7e48ae20800000000000000
+      internalID: 3362023422789199437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_5
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 428
+        width: 97
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d820d5f2e01be60800000000000000
+      internalID: 7976172011636559211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_6
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 406
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660f446292be71210800000000000000
+      internalID: 1303769179115286630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_7
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 405
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375557e8f9913fe80800000000000000
+      internalID: -8146139127902546573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_8
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 29
+        width: 231
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4fe20ec4695e2c0800000000000000
+      internalID: -4402947803761937175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_9
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 98
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f010fd8dc6e486c60800000000000000
+      internalID: 7811579783076053263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_10
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 92
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a833aac619bc2f0800000000000000
+      internalID: -951507000360728050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_11
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 93
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd505184e83e9a940800000000000000
+      internalID: 5308023836067038683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_12
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 54
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5d0afda232442f0800000000000000
+      internalID: -989627351067208252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_13
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d650aa0a43487160800000000000000
+      internalID: 7023437604169209559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_14
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 87
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed0852b71450c910800000000000000
+      internalID: 1855575507229740521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_15
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 64
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb35ae3671735d970800000000000000
+      internalID: 8778983622228726719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_16
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d5e58cd6f3f70e0800000000000000
+      internalID: -2270025946425827968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_17
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 61
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3c1cf6b23e07b40800000000000000
+      internalID: 5436094525934257064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 59
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e68b5733e5987af0800000000000000
+      internalID: -398403763903428890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_19
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 69
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321d22ec0824df8e0800000000000000
+      internalID: -1658095966820839133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_20
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 83
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a3e45d0f1ec2b80800000000000000
+      internalID: -8418105178975225210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sporecasters_Focus_21
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e775345ae1f8090800000000000000
+      internalID: -8030165915430060443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sporecasters_Focus_0: -7419913764787810636
+      Sporecasters_Focus_1: -4770341660376826125
+      Sporecasters_Focus_10: -951507000360728050
+      Sporecasters_Focus_11: 5308023836067038683
+      Sporecasters_Focus_12: -989627351067208252
+      Sporecasters_Focus_13: 7023437604169209559
+      Sporecasters_Focus_14: 1855575507229740521
+      Sporecasters_Focus_15: 8778983622228726719
+      Sporecasters_Focus_16: -2270025946425827968
+      Sporecasters_Focus_17: 5436094525934257064
+      Sporecasters_Focus_18: -398403763903428890
+      Sporecasters_Focus_19: -1658095966820839133
+      Sporecasters_Focus_2: -777773959419905019
+      Sporecasters_Focus_20: -8418105178975225210
+      Sporecasters_Focus_21: -8030165915430060443
+      Sporecasters_Focus_3: 4379705896266388015
+      Sporecasters_Focus_4: 3362023422789199437
+      Sporecasters_Focus_5: 7976172011636559211
+      Sporecasters_Focus_6: 1303769179115286630
+      Sporecasters_Focus_7: -8146139127902546573
+      Sporecasters_Focus_8: -4402947803761937175
+      Sporecasters_Focus_9: 7811579783076053263
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

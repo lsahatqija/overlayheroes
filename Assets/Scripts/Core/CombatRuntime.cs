@@ -100,6 +100,7 @@ namespace OverlayHeroes.Combat
         public float ArcanePower { get; set; } = 1f;
         public float HolyPower { get; set; } = 1f;
         public float Discovery { get; set; }
+        public float Luck { get; set; }
         public bool UsesProgressionRatings { get; set; }
         public float CriticalChance { get; set; }
         public float CriticalMultiplier { get; set; }
@@ -249,6 +250,7 @@ namespace OverlayHeroes.Combat
             CombatStat.ArcanePower => stats.ArcanePower,
             CombatStat.HolyPower => stats.HolyPower,
             CombatStat.Discovery => stats.Discovery,
+            CombatStat.Luck => stats.Luck,
             CombatStat.CriticalChance => stats.CriticalChance,
             CombatStat.CriticalDamage => stats.CriticalMultiplier,
             CombatStat.AttackSpeed => stats.AttackSpeed,

@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 6f05f813a32c5c54cac2fe1d4a6b0dc1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8524417908740189482
+    second: Wizards_Unstable_Wand_0
+  - first:
+      213: 6211654430175943976
+    second: Wizards_Unstable_Wand_1
+  - first:
+      213: 1501755389252192301
+    second: Wizards_Unstable_Wand_2
+  - first:
+      213: 9049663612044354761
+    second: Wizards_Unstable_Wand_3
+  - first:
+      213: -5475431798473761572
+    second: Wizards_Unstable_Wand_4
+  - first:
+      213: 6082100858654547063
+    second: Wizards_Unstable_Wand_5
+  - first:
+      213: -9094843769286944251
+    second: Wizards_Unstable_Wand_6
+  - first:
+      213: 4112028885001816604
+    second: Wizards_Unstable_Wand_7
+  - first:
+      213: 2994825006969411313
+    second: Wizards_Unstable_Wand_8
+  - first:
+      213: -4944570738189647301
+    second: Wizards_Unstable_Wand_9
+  - first:
+      213: 8683954563317870233
+    second: Wizards_Unstable_Wand_10
+  - first:
+      213: 7802052266595437877
+    second: Wizards_Unstable_Wand_11
+  - first:
+      213: 9098049067254298674
+    second: Wizards_Unstable_Wand_12
+  - first:
+      213: 3956028443660071472
+    second: Wizards_Unstable_Wand_13
+  - first:
+      213: 4796958976450970908
+    second: Wizards_Unstable_Wand_14
+  - first:
+      213: 8204019792604445398
+    second: Wizards_Unstable_Wand_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_0
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 431
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d21098831f23b980800000000000000
+      internalID: -8524417908740189482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_1
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 474
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d5e122bca343650800000000000000
+      internalID: 6211654430175943976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_2
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 465
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28c7e3e19e47d410800000000000000
+      internalID: 1501755389252192301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 421
+        width: 40
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4aea4ab1dd69d70800000000000000
+      internalID: 9049663612044354761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_4
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 407
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcd7141acb5304b0800000000000000
+      internalID: -5475431798473761572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_5
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 454
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cd330b186f76450800000000000000
+      internalID: 6082100858654547063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_6
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 39
+        width: 175
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a1af347cf98c180800000000000000
+      internalID: -9094843769286944251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 415
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1acda40c7cd01930800000000000000
+      internalID: 4112028885001816604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_8
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 101
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f65ed00a71cf8920800000000000000
+      internalID: 2994825006969411313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_9
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 93
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b324a6f6c1b516bb0800000000000000
+      internalID: -4944570738189647301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_10
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 105
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ea1307aaa938870800000000000000
+      internalID: 8683954563317870233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 69
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53dc37d0335764c60800000000000000
+      internalID: 7802052266595437877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_12
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23834c25c63c24e70800000000000000
+      internalID: 9098049067254298674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_13
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 29
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03233b9d8e2a6e630800000000000000
+      internalID: 3956028443660071472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_14
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c154b7116c8329240800000000000000
+      internalID: 4796958976450970908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wizards_Unstable_Wand_15
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 41
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da367cd8888ad170800000000000000
+      internalID: 8204019792604445398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Wizards_Unstable_Wand_0: -8524417908740189482
+      Wizards_Unstable_Wand_1: 6211654430175943976
+      Wizards_Unstable_Wand_10: 8683954563317870233
+      Wizards_Unstable_Wand_11: 7802052266595437877
+      Wizards_Unstable_Wand_12: 9098049067254298674
+      Wizards_Unstable_Wand_13: 3956028443660071472
+      Wizards_Unstable_Wand_14: 4796958976450970908
+      Wizards_Unstable_Wand_15: 8204019792604445398
+      Wizards_Unstable_Wand_2: 1501755389252192301
+      Wizards_Unstable_Wand_3: 9049663612044354761
+      Wizards_Unstable_Wand_4: -5475431798473761572
+      Wizards_Unstable_Wand_5: 6082100858654547063
+      Wizards_Unstable_Wand_6: -9094843769286944251
+      Wizards_Unstable_Wand_7: 4112028885001816604
+      Wizards_Unstable_Wand_8: 2994825006969411313
+      Wizards_Unstable_Wand_9: -4944570738189647301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

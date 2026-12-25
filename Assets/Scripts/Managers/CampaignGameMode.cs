@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using OverlayHeroes.Core;
+using OverlayHeroes.Loadouts;
+using BigInteger = System.Numerics.BigInteger;
 using OverlayHeroes.Progression;
 using UnityEngine;
 
@@ -19,17 +21,37 @@ internal sealed class CampaignGameMode : IGameMode
     readonly CampaignCheckpoint checkpoint;
     readonly GameModeModuleAsset moduleAsset;
     readonly bool chaos;
+    readonly CombatItemDrops itemDrops;
+    readonly List<RolledItem> combatDrops = new List<RolledItem>();
+    readonly List<RolledItem> earnedUniques = new List<RolledItem>();
+    readonly List<RolledItem> waveItems = new List<RolledItem>();
+    readonly HashSet<string> uniqueOccurrences = new HashSet<string>(StringComparer.Ordinal);
+    string bossUniqueTemplateId;
+    internal const int DryWavesBeforeGuaranteedDrop = 3;
+    int highestDefeatedLevel;
+    EnemyDropInput? lastDefeatedEnemy;
+    int consecutiveDryWaves;
+    bool rewardTimerCancelled;
+    bool resolvingRewards;
+    internal const float RewardDuration = 10f;
+    internal IReadOnlyList<RolledItem> WaveItems => waveItems;
+    internal bool ShowsWaveRewards => CurrentGameState == GameState.Reward && !m_HeroManager.IsDialogueActive;
+    internal float RewardTimeRemaining => rewardTimerCancelled ? 0f : rewardSecondsRemaining;
+    internal Guid RewardWindowId { get; private set; }
+    internal bool RewardSaveFailed { get; private set; }
     IGameModeModule module;
     bool loadingSave;
     string dialogueRunId;
     CampaignSaveDto savedProgression;
+    HeroSave[] lastSavedParty;
     IGameModeHost host;
     bool running;
+    internal CampaignInventory Inventory { get; }
     GameState CurrentGameState => host.CurrentGameState;
 
     internal CampaignGameMode(LevelManager levels, HeroManager heroes, EnemyManager enemies,
         EconomyManager economy, ProgressionPresentationDelays delays, CampaignCheckpoint checkpoint = null,
-        GameModeModuleAsset moduleAsset = null, bool chaos = false)
+        GameModeModuleAsset moduleAsset = null, bool chaos = false, CombatItemDrops itemDrops = null)
     {
         m_LevelManager = levels;
         m_HeroManager = heroes;
@@ -39,6 +61,13 @@ internal sealed class CampaignGameMode : IGameMode
         this.checkpoint = checkpoint ?? new CampaignCheckpoint();
         this.moduleAsset = moduleAsset;
         this.chaos = chaos;
+        this.itemDrops = itemDrops;
+        Inventory = new CampaignInventory(
+            heroClass => m_HeroManager?.GetHeroParty()?.Any(hero =>
+                hero != null && hero.IsAlive && hero.GetHeroData()?.HeroClass == heroClass) == true,
+            amount => this.economy.CreditEssence(amount),
+            () => running,
+            (inventory, credit) => SaveParty(sale: credit, inventoryOverride: inventory));
     }
 
     public void Start(IGameModeHost host)
@@ -81,17 +110,23 @@ internal sealed class CampaignGameMode : IGameMode
     {
         if (loadingSave)
             return null;
-        if (StartsNewPartyOnRecruit || m_HeroManager.GetHeroParty().Count == 0 ||
+        if (StartsNewPartyOnRecruit ||
             prefab == null || !prefab.TryGetComponent(out Hero hero))
             return 0;
 
         HeroData data = hero.GetHeroData();
-        return data == null ? 0 : Mathf.Max(0, data.recruitmentEssenceCost);
+        IReadOnlyList<Hero> party = m_HeroManager.GetHeroParty();
+        if (data == null || party.Count == 0)
+            return 0;
+        if (m_HeroManager.HasRecruited(data.HeroClass))
+            return null;
+        return Mathf.Max(0, data.recruitmentEssenceCost);
     }
 
     public void AutoLevelHeroes()
     {
-        if (m_HeroManager.Leveling != LevelingMethod.Automatic || economy == null)
+        if (CurrentGameState == GameState.Reward || m_HeroManager.IsDialogueActive ||
+            m_HeroManager.Leveling != LevelingMethod.Automatic || economy == null)
             return;
 
         Hero next = null;
@@ -122,10 +157,23 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void AwardEnemyDefeat(Enemy enemy, DamageInfo damage)
     {
-        DialogueCoordinatorService.RecordEnemyDefeat(enemy.GetEnemyData().EnemyClass,
-            dialogueRunId, m_HeroManager.GetHeroParty());
-        if (damage?.Attacker is Hero hero && hero.CombatantState != null && damage.Target == enemy)
-            economy?.AwardEnemyDefeat(enemy, hero);
+        EnemyClass enemyClass = enemy.GetEnemyData().EnemyClass;
+        Hero killer = damage?.Target == enemy ? damage.Attacker as Hero : null;
+        bool hasDirectCredit = killer != null && killer.CombatantState != null;
+        if (running && encounterLifetime == EncounterLifetime.Active && CurrentGameState == GameState.Fight)
+        {
+            var input = new EnemyDropInput(enemyClass, enemy.currentLevel.Value,
+                hasDirectCredit ? DropStats.Read(killer) : enemy.DropCredit);
+            lastDefeatedEnemy = input;
+            highestDefeatedLevel = Mathf.Max(highestDefeatedLevel, input.Level);
+            RolledItem item = itemDrops?.Roll(input);
+            if (item != null)
+                combatDrops.Add(item);
+        }
+
+        DialogueCoordinatorService.RecordEnemyDefeat(enemyClass, dialogueRunId, m_HeroManager.GetHeroParty());
+        if (hasDirectCredit)
+            economy?.AwardEnemyDefeat(enemy, killer);
     }
 
     public bool PlayHeroQuip(DialogueTrigger trigger, Hero hero) =>
@@ -162,6 +210,9 @@ internal sealed class CampaignGameMode : IGameMode
 
         pendingEncounter = Guid.Empty;
         activeEncounter = encounter;
+        combatDrops.Clear();
+        highestDefeatedLevel = 0;
+        lastDefeatedEnemy = null;
         encounterLifetime = EncounterLifetime.Active;
         bool wasResting = waitingForNextWave;
         if (wasResting)
@@ -191,9 +242,12 @@ internal sealed class CampaignGameMode : IGameMode
 
         if (CurrentGameState == GameState.Reward)
         {
-            rewardSecondsRemaining -= elapsed;
-            if (rewardSecondsRemaining <= 0f)
-                BeginRest();
+            if (!rewardTimerCancelled)
+            {
+                rewardSecondsRemaining -= elapsed;
+                if (rewardSecondsRemaining <= 0f)
+                    ClaimWaveRewards();
+            }
             return;
         }
 
@@ -235,23 +289,164 @@ internal sealed class CampaignGameMode : IGameMode
         if (wave != null && m_EnemyManager.TrySpawnWave(wave, encounter))
         {
             activeReward = wave.RewardQuality;
+            bossUniqueTemplateId = wave.BossUniqueTemplateId;
             ActivateWave(encounter);
         }
         else if (CanCommitWave(encounter))
             SkipFailedWave(wave, encounter);
     }
 
-    public void SkipReward()
+    public void SkipReward() { }
+
+    void OpenWaveRewards(WaveRewardQuality quality)
     {
-        if (CurrentGameState != GameState.Reward || PendingReward == WaveRewardQuality.None)
+        PendingReward = quality;
+        RewardWindowId = Guid.NewGuid();
+        rewardSecondsRemaining = RewardDuration;
+        rewardTimerCancelled = false;
+        RewardSaveFailed = false;
+        RequestGameStateChange(GameState.Reward);
+    }
+
+    internal void CancelRewardTimer(Guid windowId)
+    {
+        if (windowId == RewardWindowId && ShowsWaveRewards)
+            rewardTimerCancelled = true;
+    }
+
+    internal bool TryQueueUniqueReward(string occurrenceId, string templateId, int level)
+    {
+        if (!running || savedProgression == null || string.IsNullOrWhiteSpace(occurrenceId) ||
+            uniqueOccurrences.Contains(occurrenceId))
+            return false;
+
+        RolledItem item = itemDrops?.GenerateUnique(templateId, level);
+        if (item == null)
+            return false;
+        uniqueOccurrences.Add(occurrenceId);
+        earnedUniques.Add(item);
+        if (SaveParty())
+            return true;
+
+        earnedUniques.Remove(item);
+        uniqueOccurrences.Remove(occurrenceId);
+        return false;
+    }
+
+    internal void ClaimWaveRewards(bool quitting = false)
+    {
+        ResolveWaveRewards(sell: false, quitting: quitting);
+    }
+
+    internal void OpenInventoryDuringRewards() => CancelRewardTimer(RewardWindowId);
+
+    internal void SellWaveRewards(string itemId = null)
+    {
+        ResolveWaveRewards(sell: true, itemId: itemId);
+    }
+
+    void ResolveWaveRewards(bool sell, string itemId = null, bool quitting = false)
+    {
+        if (!running || resolvingRewards || CurrentGameState != GameState.Reward ||
+            (!quitting && !ShowsWaveRewards))
             return;
-        rewardSecondsRemaining = 0f;
-        if (!m_HeroManager.IsDialogueActive)
-            BeginRest();
+
+        RolledItem[] selected = waveItems.Where(item => itemId == null || item.instanceId == itemId).ToArray();
+        if (selected.Length == 0)
+            return;
+
+        resolvingRewards = true;
+        try
+        {
+            BigInteger saleTotal = BigInteger.Zero;
+            OwnedItem[] autoSales = null;
+            if (sell)
+                foreach (RolledItem item in selected)
+                    saleTotal += item.essenceSaleValue;
+            else
+            {
+                selected = Inventory.PlanRewardClaim(selected, out autoSales);
+                rewardTimerCancelled = true;
+                if (selected.Length == 0)
+                {
+                    if (quitting)
+                        SaveParty();
+                    return;
+                }
+                foreach (OwnedItem item in autoSales)
+                    saleTotal += item.item.essenceSaleValue;
+            }
+
+            RolledItem[] remaining = waveItems.Except(selected).ToArray();
+            RewardSaveFailed = !SaveParty(remaining, sell ? null : selected, saleTotal, autoSales);
+            if (RewardSaveFailed)
+            {
+                rewardTimerCancelled = true;
+                return;
+            }
+
+            // The checkpoint already has the completed change when observers are notified.
+            waveItems.Clear();
+            waveItems.AddRange(remaining);
+            if (sell)
+                economy.CreditEssence(saleTotal);
+            else
+                Inventory.GrantRewards(selected, autoSales);
+            if (running && waveItems.Count == 0 && !quitting)
+                BeginRest();
+        }
+        finally
+        {
+            resolvingRewards = false;
+        }
+    }
+
+    WaveRewardSave CaptureWaveRewards(RolledItem[] pendingOverride = null) => new WaveRewardSave
+    {
+        pending = pendingOverride ?? waveItems.ToArray(),
+        earned = earnedUniques.ToArray(),
+        uniqueOccurrences = uniqueOccurrences.ToArray(),
+        consecutiveDryWaves = consecutiveDryWaves,
+        restLevelKey = m_LevelManager.GetLevelSaveKey(restDialogueLevel),
+        restContext = restContext,
+        restDelay = waveSecondsRemaining,
+        quality = PendingReward
+    };
+
+    void RestoreWaveRewards(WaveRewardSave save)
+    {
+        waveItems.Clear();
+        earnedUniques.Clear();
+        uniqueOccurrences.Clear();
+        consecutiveDryWaves = Mathf.Clamp(save?.consecutiveDryWaves ?? 0, 0, DryWavesBeforeGuaranteedDrop);
+        if (save == null)
+            return;
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        void RestoreItems(RolledItem[] source, List<RolledItem> target)
+        {
+            if (source == null) return;
+            foreach (RolledItem item in source)
+                if (Inventory.CanAdd(item) && seen.Add(item.instanceId))
+                    target.Add(item);
+        }
+
+        RestoreItems(save.pending, waveItems);
+        RestoreItems(save.earned, earnedUniques);
+        if (save.uniqueOccurrences != null)
+            uniqueOccurrences.UnionWith(save.uniqueOccurrences);
+        if (waveItems.Count > 0)
+        {
+            restDialogueLevel = m_LevelManager.FindSavedLevel(save.restLevelKey);
+            restContext = save.restContext;
+            waveSecondsRemaining = save.restDelay;
+            PendingReward = save.quality;
+        }
     }
 
     private void BeginRest()
     {
+        RewardWindowId = Guid.Empty;
         PendingReward = WaveRewardQuality.None;
         restDialogueSecondsRemaining = Constants.REST_DIALOGUE_SECONDS;
         Guid encounterAtRest = pendingEncounter;
@@ -298,6 +493,10 @@ internal sealed class CampaignGameMode : IGameMode
         encounterLifetime = EncounterLifetime.Cancelled;
         waveSecondsRemaining = 0f;
         rewardSecondsRemaining = 0f;
+        RewardWindowId = Guid.Empty;
+        combatDrops.Clear();
+        lastDefeatedEnemy = null;
+        waveItems.Clear();
         PendingReward = WaveRewardQuality.None;
         restDialogueLevel = null;
         m_HeroManager?.DialogueCoordinator?.Cancel();
@@ -334,11 +533,14 @@ internal sealed class CampaignGameMode : IGameMode
             if (!m_HeroManager.TryRestoreParty(save.heroes, () => CanStartRun))
                 return false;
             m_LevelManager.SetCampaign(progression, save.progression.chaosSeed);
+            Inventory.Restore(save.inventory);
             economy.RestoreEssence(essence, earned);
             if (!CanStartRun)
                 return false;
             SetDialogueRun(string.IsNullOrEmpty(save.dialogueRunId) ? dialogueRunId : save.dialogueRunId);
             savedProgression = save.progression;
+            lastSavedParty = save.heroes;
+            RestoreWaveRewards(save.waveRewards);
             BeginRun();
             return true;
         }
@@ -370,10 +572,14 @@ internal sealed class CampaignGameMode : IGameMode
 
         if (!StartsNewPartyOnRecruit)
         {
+            Inventory.RosterChanged();
             SaveParty();
             return;
         }
 
+        Inventory.Restore(null);
+        RestoreWaveRewards(null);
+        lastSavedParty = null;
         economy.RestoreEssence(0, 0);
         if (!CanStartRun)
             return;
@@ -384,6 +590,8 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void HeroLevelCommitted() => SaveParty();
 
+    internal void HeroDepartureCommitted() => SaveParty();
+
     void BeginRun()
     {
         if (!EncounterLog.Active)
@@ -392,9 +600,15 @@ internal sealed class CampaignGameMode : IGameMode
         if (!CanStartRun)
             return;
 
-        Guid encounter = ScheduleWave(m_LevelManager.GetCurrentWave(), progressionDelays.openingWave);
-        RequestGameStateChange(GameState.Fight);
-        if (CurrentGameState == GameState.Fight && (pendingEncounter == encounter || activeEncounter == encounter))
+        bool hasRewards = waveItems.Count > 0;
+        float delay = hasRewards ? waveSecondsRemaining : progressionDelays.openingWave;
+        Guid encounter = ScheduleWave(m_LevelManager.GetCurrentWave(), delay);
+        if (hasRewards)
+            OpenWaveRewards(PendingReward);
+        else
+            RequestGameStateChange(GameState.Fight);
+        if ((CurrentGameState == GameState.Fight || CurrentGameState == GameState.Reward) &&
+            (pendingEncounter == encounter || activeEncounter == encounter))
             RuntimeEvents.GameStarted.PublishSafely(Unit.Value, Debug.LogException);
     }
 
@@ -407,7 +621,8 @@ internal sealed class CampaignGameMode : IGameMode
         return SaveParty();
     }
 
-    bool SaveParty()
+    bool SaveParty(RolledItem[] pendingOverride = null, RolledItem[] claimed = null,
+        BigInteger sale = default, OwnedItem[] autoSales = null, InventorySave inventoryOverride = null)
     {
         if (!running || savedProgression == null)
             return true;
@@ -419,18 +634,26 @@ internal sealed class CampaignGameMode : IGameMode
                 level = hero.currentLevel.Value,
                 attributes = hero.GetAttributes()
             }).ToArray();
+        // A wiped party retries from its last saved roster. Inventory and earned rewards can still change.
         if (party.Length == 0)
-            return true;
+            party = lastSavedParty;
+        if (party == null || party.Length == 0)
+            return false;
 
-        return checkpoint.Save(new CampaignRunSave
+        bool saved = checkpoint.Save(new CampaignRunSave
         {
             version = CampaignRunSave.CurrentVersion,
             dialogueRunId = dialogueRunId,
             progression = savedProgression,
             heroes = party,
-            essence = economy.Essence.Value.ToString(CultureInfo.InvariantCulture),
-            essenceEarned = economy.EssenceEarned.ToString(CultureInfo.InvariantCulture)
+            inventory = inventoryOverride ?? Inventory.Capture(claimed, autoSales),
+            waveRewards = CaptureWaveRewards(pendingOverride),
+            essence = (economy.Essence.Value + sale).ToString(CultureInfo.InvariantCulture),
+            essenceEarned = (economy.EssenceEarned + sale).ToString(CultureInfo.InvariantCulture)
         });
+        if (saved)
+            lastSavedParty = party;
+        return saved;
     }
 
     public void PartyWiped()
@@ -454,6 +677,13 @@ internal sealed class CampaignGameMode : IGameMode
         if (encounter == Guid.Empty || encounter != activeEncounter || encounterLifetime != EncounterLifetime.Active ||
             CurrentGameState != GameState.Fight || waitingForNextWave)
             return;
+
+        IReadOnlyList<Hero> party = m_HeroManager.GetHeroParty();
+        if (party.Count > 0 && !party.Any(hero => hero != null && hero.IsAlive))
+        {
+            PartyWiped();
+            return;
+        }
 
         waitingForNextWave = true;
         RequestGameStateChange(GameState.Victory);
@@ -487,12 +717,40 @@ internal sealed class CampaignGameMode : IGameMode
         if (completedZone != null && (result.Step is ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted))
             DialogueCoordinatorService.RecordZoneCompletion(completedZone, dialogueRunId,
                 m_HeroManager.GetHeroParty());
-        if (savedProgression != null)
+        if (bossDefeated)
         {
-            savedProgression = m_LevelManager.CaptureCampaignCheckpoint();
-            SaveParty();
+            RolledItem unique = itemDrops?.GenerateUnique(bossUniqueTemplateId, highestDefeatedLevel);
+            if (unique != null)
+                combatDrops.Add(unique);
         }
+        ApplyGuaranteedDrop();
+        waveItems.AddRange(combatDrops);
+        waveItems.AddRange(earnedUniques);
+        combatDrops.Clear();
+        earnedUniques.Clear();
         ScheduleFollowingWave(result, completedLevel, true, reward);
+    }
+
+    private void ApplyGuaranteedDrop()
+    {
+        if (combatDrops.Count > 0)
+        {
+            consecutiveDryWaves = 0;
+            return;
+        }
+        if (lastDefeatedEnemy is not EnemyDropInput lastKill || itemDrops == null)
+            return;
+
+        consecutiveDryWaves = Mathf.Min(consecutiveDryWaves + 1, DryWavesBeforeGuaranteedDrop);
+        if (consecutiveDryWaves < DryWavesBeforeGuaranteedDrop)
+            return;
+
+        RolledItem item = itemDrops.GenerateGuaranteed(lastKill);
+        if (item != null)
+        {
+            combatDrops.Add(item);
+            consecutiveDryWaves = 0;
+        }
     }
 
     private void SkipFailedWave(EnemyWave wave, Guid encounter)
@@ -532,8 +790,15 @@ internal sealed class CampaignGameMode : IGameMode
 
         restDialogueLevel = completedLevel;
         PendingReward = reward;
-        rewardSecondsRemaining = reward == WaveRewardQuality.None ? Constants.EMPTY_REWARD_SECONDS : Constants.REWARD_SECONDS;
-        RequestGameStateChange(GameState.Reward);
+        if (savedProgression != null)
+        {
+            savedProgression = m_LevelManager.CaptureCampaignCheckpoint();
+            SaveParty();
+        }
+        if (waveItems.Count == 0)
+            BeginRest();
+        else
+            OpenWaveRewards(reward);
         if (pendingEncounter != nextEncounter)
             return;
 
@@ -567,7 +832,7 @@ internal sealed class CampaignGameMode : IGameMode
         switch (currentState)
         {
             case GameState.Menu:
-                return newState == GameState.Fight;
+                return newState == GameState.Fight || (newState == GameState.Reward && waveItems.Count > 0);
             case GameState.Fight:
                 return newState == GameState.Defeat || newState == GameState.Victory ||
                     (newState == GameState.Resting && encounterLifetime == EncounterLifetime.Preparing && waitingForNextWave);

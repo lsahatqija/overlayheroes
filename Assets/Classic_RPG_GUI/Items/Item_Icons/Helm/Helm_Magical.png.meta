@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 54bd60609651d864f97f1b4c5635b7ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3752091816206774338
+    second: Helm_Magical_0
+  - first:
+      213: 1428171411165805297
+    second: Helm_Magical_1
+  - first:
+      213: 7831357684538446790
+    second: Helm_Magical_2
+  - first:
+      213: 7979021369251272514
+    second: Helm_Magical_3
+  - first:
+      213: -7860043141248102305
+    second: Helm_Magical_4
+  - first:
+      213: -1554275965820415215
+    second: Helm_Magical_5
+  - first:
+      213: 4082487421882740316
+    second: Helm_Magical_6
+  - first:
+      213: -7159522668918800974
+    second: Helm_Magical_7
+  - first:
+      213: -7862032920419824820
+    second: Helm_Magical_8
+  - first:
+      213: 4408379980640834707
+    second: Helm_Magical_9
+  - first:
+      213: -7627222959676304201
+    second: Helm_Magical_10
+  - first:
+      213: 2525201840563930332
+    second: Helm_Magical_11
+  - first:
+      213: -4924853790313630813
+    second: Helm_Magical_12
+  - first:
+      213: 4332805193505158258
+    second: Helm_Magical_13
+  - first:
+      213: -6738575788661413134
+    second: Helm_Magical_14
+  - first:
+      213: -5720101269231959825
+    second: Helm_Magical_15
+  - first:
+      213: -2346552544383026219
+    second: Helm_Magical_16
+  - first:
+      213: 8212276435653518407
+    second: Helm_Magical_17
+  - first:
+      213: 5562777977554801354
+    second: Helm_Magical_18
+  - first:
+      213: 6495788391058336825
+    second: Helm_Magical_19
+  - first:
+      213: -5445842407753555142
+    second: Helm_Magical_20
+  - first:
+      213: -3934040198282192472
+    second: Helm_Magical_21
+  - first:
+      213: -1986883356654151294
+    second: Helm_Magical_22
+  - first:
+      213: -1828242216460821360
+    second: Helm_Magical_23
+  - first:
+      213: 5838512981692017541
+    second: Helm_Magical_24
+  - first:
+      213: -8720961468056674616
+    second: Helm_Magical_25
+  - first:
+      213: -6439749791176545614
+    second: Helm_Magical_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Helm_Magical_0
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 394
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240b7ad90ab121430800000000000000
+      internalID: 3752091816206774338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_1
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 418
+        width: 67
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1faf7e8e452e1d310800000000000000
+      internalID: 1428171411165805297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_2
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 466
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c390ff52529eac60800000000000000
+      internalID: 7831357684538446790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_3
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 428
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247197129ad2bbe60800000000000000
+      internalID: 7979021369251272514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_4
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 428
+        width: 79
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5059a648648be290800000000000000
+      internalID: -7860043141248102305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_5
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 436
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113d8567e3a1e6ae0800000000000000
+      internalID: -1554275965820415215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_6
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 425
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e22552ea8e7a830800000000000000
+      internalID: 4082487421882740316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_7
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 29
+        width: 238
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdfcbdb01444ac90800000000000000
+      internalID: -7159522668918800974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_8
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 56
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b03f5b6b274e290800000000000000
+      internalID: -7862032920419824820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_9
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 50
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3945a0d5c36bd2d30800000000000000
+      internalID: 4408379980640834707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_10
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 42
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b45ac10129a62690800000000000000
+      internalID: -7627222959676304201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_11
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 39
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4c9f4e1b15b0320800000000000000
+      internalID: 2525201840563930332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_12
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 39
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3be99129767abb0800000000000000
+      internalID: -4924853790313630813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_13
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 59
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274b7d70e57312c30800000000000000
+      internalID: 4332805193505158258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_14
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 39
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fae9c0d505cb72a0800000000000000
+      internalID: -6738575788661413134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_15
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 39
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe00b28b33e1e90b0800000000000000
+      internalID: -5720101269231959825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_16
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 39
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbb249b4ee5f6fd0800000000000000
+      internalID: -2346552544383026219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_17
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 40
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744607068edd7f170800000000000000
+      internalID: 8212276435653518407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_18
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 29
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac215840915f23d40800000000000000
+      internalID: 5562777977554801354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_19
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 51
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c6321202da52a50800000000000000
+      internalID: 6495788391058336825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_20
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 47
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a336717fe2b7c64b0800000000000000
+      internalID: -5445842407753555142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_21
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 51
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a95849784b7769c0800000000000000
+      internalID: -3934040198282192472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_22
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 60
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2895e743d1c2d64e0800000000000000
+      internalID: -1986883356654151294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_23
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 73
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cda7cf367c0a6e0800000000000000
+      internalID: -1828242216460821360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_24
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 100
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b62428f90960150800000000000000
+      internalID: 5838512981692017541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_25
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 81
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cedc9c10cbe8f680800000000000000
+      internalID: -8720961468056674616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Helm_Magical_26
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 109
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2baa6862fa961a6a0800000000000000
+      internalID: -6439749791176545614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Helm_Magical_0: 3752091816206774338
+      Helm_Magical_1: 1428171411165805297
+      Helm_Magical_10: -7627222959676304201
+      Helm_Magical_11: 2525201840563930332
+      Helm_Magical_12: -4924853790313630813
+      Helm_Magical_13: 4332805193505158258
+      Helm_Magical_14: -6738575788661413134
+      Helm_Magical_15: -5720101269231959825
+      Helm_Magical_16: -2346552544383026219
+      Helm_Magical_17: 8212276435653518407
+      Helm_Magical_18: 5562777977554801354
+      Helm_Magical_19: 6495788391058336825
+      Helm_Magical_2: 7831357684538446790
+      Helm_Magical_20: -5445842407753555142
+      Helm_Magical_21: -3934040198282192472
+      Helm_Magical_22: -1986883356654151294
+      Helm_Magical_23: -1828242216460821360
+      Helm_Magical_24: 5838512981692017541
+      Helm_Magical_25: -8720961468056674616
+      Helm_Magical_26: -6439749791176545614
+      Helm_Magical_3: 7979021369251272514
+      Helm_Magical_4: -7860043141248102305
+      Helm_Magical_5: -1554275965820415215
+      Helm_Magical_6: 4082487421882740316
+      Helm_Magical_7: -7159522668918800974
+      Helm_Magical_8: -7862032920419824820
+      Helm_Magical_9: 4408379980640834707
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

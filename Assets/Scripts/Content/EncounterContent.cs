@@ -62,6 +62,7 @@ namespace OverlayHeroes.Runtime
                 {
                     IsBossWave = wave.IsBossWave,
                     RewardQuality = wave.RewardQuality,
+                    BossUniqueTemplateId = wave.BossUniqueTemplateId,
                     m_Enemies = new List<GameObject>(wave.m_Enemies),
                     AuthoredLabel = label
                 };

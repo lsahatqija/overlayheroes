@@ -1,0 +1,1222 @@
+fileFormatVersion: 2
+guid: 07dcb0692e6974f40a0596d64274049a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4310630033291502084
+    second: Map_Kirathea_0
+  - first:
+      213: -773927941718244242
+    second: Map_Kirathea_1
+  - first:
+      213: -1318716707771676046
+    second: Map_Kirathea_2
+  - first:
+      213: 2738210200402039565
+    second: Map_Kirathea_3
+  - first:
+      213: -5361619155202342586
+    second: Map_Kirathea_4
+  - first:
+      213: -9129002761338486414
+    second: Map_Kirathea_5
+  - first:
+      213: -1561419515028575377
+    second: Map_Kirathea_6
+  - first:
+      213: -2067590600306028358
+    second: Map_Kirathea_7
+  - first:
+      213: 4790104488257499327
+    second: Map_Kirathea_8
+  - first:
+      213: -5286748346942553644
+    second: Map_Kirathea_9
+  - first:
+      213: 855019511679287910
+    second: Map_Kirathea_10
+  - first:
+      213: 7271887920971888894
+    second: Map_Kirathea_11
+  - first:
+      213: 815480569102114512
+    second: Map_Kirathea_12
+  - first:
+      213: -3247177644979766173
+    second: Map_Kirathea_13
+  - first:
+      213: 7265201606070072752
+    second: Map_Kirathea_14
+  - first:
+      213: -3191168711157568016
+    second: Map_Kirathea_15
+  - first:
+      213: 7284333074692294347
+    second: Map_Kirathea_16
+  - first:
+      213: -6387106157680440317
+    second: Map_Kirathea_17
+  - first:
+      213: 716993521604250481
+    second: Map_Kirathea_18
+  - first:
+      213: -1672166199562749411
+    second: Map_Kirathea_19
+  - first:
+      213: 4861651580373671465
+    second: Map_Kirathea_20
+  - first:
+      213: 5054366977734019139
+    second: Map_Kirathea_21
+  - first:
+      213: 3484208871304349757
+    second: Map_Kirathea_22
+  - first:
+      213: -3148331727456554405
+    second: Map_Kirathea_23
+  - first:
+      213: -3817787614515882802
+    second: Map_Kirathea_24
+  - first:
+      213: -7692164871609357500
+    second: Map_Kirathea_25
+  - first:
+      213: 541543617880257225
+    second: Map_Kirathea_26
+  - first:
+      213: 5770011628613054226
+    second: Map_Kirathea_27
+  - first:
+      213: 1811142800572474352
+    second: Map_Kirathea_28
+  - first:
+      213: -236412561663923176
+    second: Map_Kirathea_29
+  - first:
+      213: -3855103574166238955
+    second: Map_Kirathea_30
+  - first:
+      213: 5526321337738576151
+    second: Map_Kirathea_31
+  - first:
+      213: 2041960371253263245
+    second: Map_Kirathea_32
+  - first:
+      213: -5300115298014333677
+    second: Map_Kirathea_33
+  - first:
+      213: -5452198859898089392
+    second: Map_Kirathea_34
+  - first:
+      213: 5446514952317844365
+    second: Map_Kirathea_35
+  - first:
+      213: 6676950294589824791
+    second: Map_Kirathea_36
+  - first:
+      213: -165828985027345729
+    second: Map_Kirathea_37
+  - first:
+      213: -1241468228860118148
+    second: Map_Kirathea_38
+  - first:
+      213: 7821853213203500706
+    second: Map_Kirathea_39
+  - first:
+      213: 428616198250190655
+    second: Map_Kirathea_40
+  - first:
+      213: -6651536340915614473
+    second: Map_Kirathea_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Map_Kirathea_0
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 457
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd978bc2d09d24c0800000000000000
+      internalID: -4310630033291502084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_1
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 451
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64822033a47245f0800000000000000
+      internalID: -773927941718244242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 386
+        width: 74
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a85e1242af2bde0800000000000000
+      internalID: -1318716707771676046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_3
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 442
+        width: 63
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03905b6ba3100620800000000000000
+      internalID: 2738210200402039565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_4
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 466
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6410c3119c3b795b0800000000000000
+      internalID: -5361619155202342586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_5
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 433
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2710cd82b544f4180800000000000000
+      internalID: -9129002761338486414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_6
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 442
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6beb5d4939b45ae0800000000000000
+      internalID: -1561419515028575377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_7
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 441
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab092d7bd417e43e0800000000000000
+      internalID: -2067590600306028358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_8
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 453
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0b79b27aed97240800000000000000
+      internalID: 4790104488257499327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_9
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 450
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d10b9b8362b1a6b0800000000000000
+      internalID: -5286748346942553644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_10
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 425
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6620cad37b3addb00800000000000000
+      internalID: 855019511679287910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_11
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 437
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef8bbf7398feae460800000000000000
+      internalID: 7271887920971888894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_12
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 432
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de909ac14b215b00800000000000000
+      internalID: 815480569102114512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_13
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 428
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c346cd225bfe2d0800000000000000
+      internalID: -3247177644979766173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_14
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 432
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b577673e5e23d460800000000000000
+      internalID: 7265201606070072752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_15
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 432
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdac19f6f0b6b3d0800000000000000
+      internalID: -3191168711157568016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_16
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 432
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6c9ae5656271560800000000000000
+      internalID: 7284333074692294347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_17
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 433
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c4fb83ac07c57a0800000000000000
+      internalID: -6387106157680440317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_18
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 437
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b4a712fc543f900800000000000000
+      internalID: 716993521604250481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_19
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 432
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ab5a573b54bc8e0800000000000000
+      internalID: -1672166199562749411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_20
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 395
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e93edaa5e087340800000000000000
+      internalID: 4861651580373671465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_21
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 403
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3480d40bcf7b42640800000000000000
+      internalID: 5054366977734019139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_22
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 42
+        width: 261
+        height: 328
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d384c5122856a5030800000000000000
+      internalID: 3484208871304349757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_23
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 29
+        width: 57
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b523cd579f0ee44d0800000000000000
+      internalID: -3148331727456554405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_24
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 41
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec415e0646e740bc0800000000000000
+      internalID: -3817787614515882802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_25
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 71
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b6cf9ddc0ff3590800000000000000
+      internalID: -7692164871609357500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_26
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 39
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2f12e1d03f38700800000000000000
+      internalID: 541543617880257225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_27
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 49
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21faa516103331050800000000000000
+      internalID: 5770011628613054226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_28
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 64
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3e0a108c8722910800000000000000
+      internalID: 1811142800572474352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_29
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 46
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ce499170818bcf0800000000000000
+      internalID: -236412561663923176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_30
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 57
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5198b7979bbef7ac0800000000000000
+      internalID: -3855103574166238955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_31
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 87
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711c19a1aff61bc40800000000000000
+      internalID: 5526321337738576151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_32
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 38
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bb9fd8320865c10800000000000000
+      internalID: 2041960371253263245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_33
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 29
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315fd39b7353276b0800000000000000
+      internalID: -5300115298014333677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_34
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 57
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0501cfe1606e554b0800000000000000
+      internalID: -5452198859898089392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_35
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 57
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b32c40e78e59b40800000000000000
+      internalID: 5446514952317844365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_36
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 43
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f57fbbaea49ac50800000000000000
+      internalID: 6676950294589824791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_37
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 57
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb24bfdaa6bd2bdf0800000000000000
+      internalID: -165828985027345729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_38
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 44
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7bfbd2393b65cee0800000000000000
+      internalID: -1241468228860118148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_39
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 42
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae0e323e0ecc8c60800000000000000
+      internalID: 7821853213203500706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_40
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 38
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f375ea15920c2f500800000000000000
+      internalID: 428616198250190655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Map_Kirathea_41
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 29
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc8f1570fef0b3a0800000000000000
+      internalID: -6651536340915614473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Map_Kirathea_0: -4310630033291502084
+      Map_Kirathea_1: -773927941718244242
+      Map_Kirathea_10: 855019511679287910
+      Map_Kirathea_11: 7271887920971888894
+      Map_Kirathea_12: 815480569102114512
+      Map_Kirathea_13: -3247177644979766173
+      Map_Kirathea_14: 7265201606070072752
+      Map_Kirathea_15: -3191168711157568016
+      Map_Kirathea_16: 7284333074692294347
+      Map_Kirathea_17: -6387106157680440317
+      Map_Kirathea_18: 716993521604250481
+      Map_Kirathea_19: -1672166199562749411
+      Map_Kirathea_2: -1318716707771676046
+      Map_Kirathea_20: 4861651580373671465
+      Map_Kirathea_21: 5054366977734019139
+      Map_Kirathea_22: 3484208871304349757
+      Map_Kirathea_23: -3148331727456554405
+      Map_Kirathea_24: -3817787614515882802
+      Map_Kirathea_25: -7692164871609357500
+      Map_Kirathea_26: 541543617880257225
+      Map_Kirathea_27: 5770011628613054226
+      Map_Kirathea_28: 1811142800572474352
+      Map_Kirathea_29: -236412561663923176
+      Map_Kirathea_3: 2738210200402039565
+      Map_Kirathea_30: -3855103574166238955
+      Map_Kirathea_31: 5526321337738576151
+      Map_Kirathea_32: 2041960371253263245
+      Map_Kirathea_33: -5300115298014333677
+      Map_Kirathea_34: -5452198859898089392
+      Map_Kirathea_35: 5446514952317844365
+      Map_Kirathea_36: 6676950294589824791
+      Map_Kirathea_37: -165828985027345729
+      Map_Kirathea_38: -1241468228860118148
+      Map_Kirathea_39: 7821853213203500706
+      Map_Kirathea_4: -5361619155202342586
+      Map_Kirathea_40: 428616198250190655
+      Map_Kirathea_41: -6651536340915614473
+      Map_Kirathea_5: -9129002761338486414
+      Map_Kirathea_6: -1561419515028575377
+      Map_Kirathea_7: -2067590600306028358
+      Map_Kirathea_8: 4790104488257499327
+      Map_Kirathea_9: -5286748346942553644
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

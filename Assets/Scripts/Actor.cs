@@ -61,6 +61,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     protected float essenceMultiplier = 1.75f;
 
     internal bool IsDialogueActive => m_HeroManager != null && m_HeroManager.IsDialogueActive;
+    internal bool IsGameplayPaused => IsDialogueActive || m_GameManager?.CurrentGameState == GameState.Reward;
 
     private sealed class PendingCast
     {
@@ -92,9 +93,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     private void AdvanceCombat(float seconds)
     {
-        if (!IsInitialized || !IsAlive || IsDialogueActive || m_GameManager?.CurrentGameState == GameState.Reward)
+        if (!IsInitialized || !IsAlive || IsGameplayPaused)
             return;
 
+        AdvanceActorEffects(seconds);
+        if (!IsAlive)
+            return;
         bool wasRecovering = castTime < recoveryUntil;
         castTime += seconds;
         if (wasRecovering && castTime >= recoveryUntil)
@@ -200,6 +204,8 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
     }
 
     protected virtual void InitializeActorData(int initialLevel) { }
+    protected virtual void AdvanceActorEffects(float seconds) { }
+    protected virtual void ReleaseActorEffects() { }
 
     protected void InitializeAbilities(IReadOnlyList<Ability> authoredAbilities)
     {
@@ -236,6 +242,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
         retired = true;
         CombatantState?.Retire();
+        ReleaseActorEffects();
         StopAllCoroutines();
         abilityCooldowns.Clear();
         pendingCast = null;
@@ -349,6 +356,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
                 damage.CritChance, damage.CritMultiplier, damage.DamageType, damage.CanBeDodged, damage.FixedAmount,
                 damage.MinimumAmount));
 
+            if (result.Amount > 0f && this is Enemy enemy && attacker is Hero hero)
+                enemy.RecordHeroDamage(hero);
+
+            if (result.Killed)
+                BeforeDeathTeardown();
+
             DamageObject damageObject = new DamageObject(damage.Attacker, damage.Target, result.Amount,
                 result.Critical, result.Outcome, damage.DamageType);
             if (result.Killed && pendingCast != null)
@@ -417,6 +430,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         }
     }
 
+    protected virtual void BeforeDeathTeardown() { }
     protected virtual void Die(DamageInfo damage) { }
 
     public float HealthPercentage() =>
@@ -448,9 +462,12 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
 
     protected void ApplyLevelUpStats(ActorStats stats)
     {
-        float health = LevelUpRestoration.Calculate(CombatantState.Health, stats.s_MaximumHealth);
-        float stamina = LevelUpRestoration.Calculate(CombatantState.Stamina, stats.s_MaximumStamina);
-        CombatantState.UpdateBaseStatsAndResources(CombatantStateFactory.ToCombatStats(stats), health, stamina);
+        CombatStats combatStats = CombatantStateFactory.ToCombatStats(stats);
+        float health = LevelUpRestoration.Calculate(CombatantState.Health,
+            CombatantState.GetStat(CombatStat.MaximumHealth, combatStats));
+        float stamina = LevelUpRestoration.Calculate(CombatantState.Stamina,
+            CombatantState.GetStat(CombatStat.MaximumStamina, combatStats));
+        CombatantState.UpdateBaseStatsAndResources(combatStats, health, stamina);
         m_CurrentActorStats = stats.Copy();
     }
 
@@ -500,6 +517,7 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         snapshot.s_ArcaneEfficiency = Get(CombatStat.ArcanePower);
         snapshot.s_HolyPower = Get(CombatStat.HolyPower);
         snapshot.s_ItemDropChance = Get(CombatStat.Discovery);
+        snapshot.Luck = Get(CombatStat.Luck);
         snapshot.s_MaximumStamina = Get(CombatStat.MaximumStamina);
         snapshot.s_CriticalChance = Get(CombatStat.CriticalChance);
         snapshot.s_CriticalDamageMultiplier = Get(CombatStat.CriticalDamage);

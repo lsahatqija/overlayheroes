@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: 1a309eebaa4e7b548bd2f0caa68756eb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6065537445351268599
+    second: Horrors_Fungal_Heart_0
+  - first:
+      213: -5461121099455997080
+    second: Horrors_Fungal_Heart_1
+  - first:
+      213: -161796573869550852
+    second: Horrors_Fungal_Heart_2
+  - first:
+      213: 1594862496984301355
+    second: Horrors_Fungal_Heart_3
+  - first:
+      213: 521995652683685821
+    second: Horrors_Fungal_Heart_4
+  - first:
+      213: -634725011095268288
+    second: Horrors_Fungal_Heart_5
+  - first:
+      213: 8438975322361209847
+    second: Horrors_Fungal_Heart_6
+  - first:
+      213: 5223608318829740780
+    second: Horrors_Fungal_Heart_7
+  - first:
+      213: 797649218454901498
+    second: Horrors_Fungal_Heart_8
+  - first:
+      213: 7291835092178173995
+    second: Horrors_Fungal_Heart_9
+  - first:
+      213: 6795201079153437170
+    second: Horrors_Fungal_Heart_10
+  - first:
+      213: -5342351019356554159
+    second: Horrors_Fungal_Heart_11
+  - first:
+      213: 4719076069807339303
+    second: Horrors_Fungal_Heart_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_0
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 29
+        width: 247
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fd10e74d1e2dba0800000000000000
+      internalID: -6065537445351268599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 444
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86bd8875b433634b0800000000000000
+      internalID: -5461121099455997080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 445
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf251a09fde21cdf0800000000000000
+      internalID: -161796573869550852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_3
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 449
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f7756bdf6122610800000000000000
+      internalID: 1594862496984301355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_4
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 434
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf528cc7408e3700800000000000000
+      internalID: 521995652683685821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_5
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 429
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0445c9f17f00137f0800000000000000
+      internalID: -634725011095268288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_6
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 91
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3a0a518534d1570800000000000000
+      internalID: 8438975322361209847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_7
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 87
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce24f91171cfd7840800000000000000
+      internalID: 5223608318829740780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_8
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 77
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af25f51fcb1d11b00800000000000000
+      internalID: 797649218454901498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_9
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 68
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20020ee16dc13560800000000000000
+      internalID: 7291835092178173995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_10
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 64
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9aa4401676d4e50800000000000000
+      internalID: 6795201079153437170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_11
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 64
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c7ec98d082cd5b0800000000000000
+      internalID: -5342351019356554159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horrors_Fungal_Heart_12
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 57
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727b9e8cea68d7140800000000000000
+      internalID: 4719076069807339303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Horrors_Fungal_Heart_0: -6065537445351268599
+      Horrors_Fungal_Heart_1: -5461121099455997080
+      Horrors_Fungal_Heart_10: 6795201079153437170
+      Horrors_Fungal_Heart_11: -5342351019356554159
+      Horrors_Fungal_Heart_12: 4719076069807339303
+      Horrors_Fungal_Heart_2: -161796573869550852
+      Horrors_Fungal_Heart_3: 1594862496984301355
+      Horrors_Fungal_Heart_4: 521995652683685821
+      Horrors_Fungal_Heart_5: -634725011095268288
+      Horrors_Fungal_Heart_6: 8438975322361209847
+      Horrors_Fungal_Heart_7: 5223608318829740780
+      Horrors_Fungal_Heart_8: 797649218454901498
+      Horrors_Fungal_Heart_9: 7291835092178173995
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
