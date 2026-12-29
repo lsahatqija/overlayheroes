@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PointerType = UnityEngine.UIElements.PointerType;
 
 namespace OverlayHeroes.Runtime
 {
@@ -31,10 +32,12 @@ namespace OverlayHeroes.Runtime
         readonly Label status;
         CampaignGameMode campaign;
         InventorySnapshot snapshot;
+        VisualElement hoveredSlot;
         OwnedItem dragItem;
         int dragPointer;
         Vector2 dragStart;
         VisualElement preview;
+        string comparisonItemId;
         Action confirm;
         string contextItemId;
         Vector2 contextPosition;
@@ -177,8 +180,8 @@ namespace OverlayHeroes.Runtime
                     CancelConfirmation();
                 else if (contextItemId != null)
                     CloseContextMenu();
-                else if (inspector.ItemId != null)
-                    inspector.Close();
+                else if (hoveredSlot != null)
+                    CloseHoverInspect();
                 else
                     Close();
                 evt.StopPropagation();
@@ -212,6 +215,7 @@ namespace OverlayHeroes.Runtime
             CancelDrag();
             CancelConfirmation();
             CloseContextMenu();
+            hoveredSlot = null;
             inspector.Close();
             campaign = null;
             snapshot = null;
@@ -241,8 +245,6 @@ namespace OverlayHeroes.Runtime
             status.style.display = snapshot.PendingItemIds.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             BuildHeroes();
             BuildGrid();
-            if (inspector.ItemId != null && !snapshot.Items.Any(item => item.item.instanceId == inspector.ItemId))
-                inspector.Close();
             if (contextItemId != null)
                 OpenContextMenu(contextItemId, contextPosition);
         }
@@ -326,9 +328,27 @@ namespace OverlayHeroes.Runtime
                 return slot;
 
             slot.AddToClassList("inventory-item-slot");
-            slot.tooltip = ItemInspectorView.DisplayName(item.item);
             bool pending = IsPending(item);
             slot.EnableInClassList("inventory-pending", pending);
+            slot.RegisterCallback<PointerEnterEvent>(evt =>
+            {
+                if (evt.pointerType != PointerType.mouse || dragItem != null || confirm != null ||
+                    contextItemId != null)
+                    return;
+
+                hoveredSlot = slot;
+                inspector.Show(item.item, onHover: true);
+            });
+            slot.RegisterCallback<PointerLeaveEvent>(evt =>
+            {
+                if (evt.pointerType == PointerType.mouse && hoveredSlot == slot)
+                    CloseHoverInspect();
+            });
+            slot.RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                if (hoveredSlot == slot)
+                    CloseHoverInspect();
+            });
             slot.RegisterCallback<PointerDownEvent>(evt =>
             {
                 if (confirm != null)
@@ -341,6 +361,7 @@ namespace OverlayHeroes.Runtime
                 }
                 else if (evt.button == 0 && !pending && dragItem == null)
                 {
+                    CloseHoverInspect();
                     CloseContextMenu();
                     layer.Focus();
                     dragItem = item;
@@ -375,6 +396,7 @@ namespace OverlayHeroes.Runtime
 
         void OpenContextMenu(string itemId, Vector2 position)
         {
+            CloseHoverInspect();
             OwnedItem item = snapshot.Items.FirstOrDefault(owned => owned.item.instanceId == itemId);
             if (item == null)
             {
@@ -390,7 +412,6 @@ namespace OverlayHeroes.Runtime
 
             bool pending = IsPending(item);
             long revision = snapshot.Revision;
-            AddAction(contextMenu, "Inspect", true, () => inspector.Show(item.item));
             AddAction(contextMenu, item.favorite ? "Remove Favorite" : "Favorite", true,
                 () => campaign.Inventory.SetFavorite(revision, itemId, !item.favorite));
             AddAction(contextMenu, $"Sell ({item.item.essenceSaleValue})", !pending, () =>
@@ -415,6 +436,15 @@ namespace OverlayHeroes.Runtime
                 AddAction(equipActions, $"Equip to {hero}", !pending && hero != item.hero && freeSlot >= 0,
                     () => campaign.Inventory.Equip(revision, itemId, hero, freeSlot));
             }
+        }
+
+        void CloseHoverInspect()
+        {
+            if (hoveredSlot == null)
+                return;
+
+            hoveredSlot = null;
+            inspector.Close();
         }
 
         void PositionContextMenu()
@@ -473,7 +503,35 @@ namespace OverlayHeroes.Runtime
             }
             Vector2 local = layer.WorldToLocal(position);
             preview.style.translate = new Translate(local.x + 8f, local.y + 8f);
+            UpdateDragComparison(position);
             evt.StopPropagation();
+        }
+
+        void UpdateDragComparison(Vector2 position)
+        {
+            string itemId = null;
+            for (var target = layer.panel.Pick(position); target != null && target != layer; target = target.parent)
+            {
+                if (target.userData is EquipmentSlot slot)
+                {
+                    itemId = slot.ItemId;
+                    break;
+                }
+            }
+            if (itemId == dragItem.item.instanceId)
+                itemId = null;
+            if (itemId == comparisonItemId)
+                return;
+
+            comparisonItemId = itemId;
+            var equipped = itemId == null ? null : snapshot.Items.FirstOrDefault(item => item.item.instanceId == itemId);
+            if (equipped == null)
+                inspector.Close();
+            else
+            {
+                inspector.ShowComparison(dragItem.item, equipped.item);
+                preview.BringToFront();
+            }
         }
 
         void FinishDrag(PointerUpEvent evt)
@@ -498,7 +556,7 @@ namespace OverlayHeroes.Runtime
                             Equip();
                     }
                     else if (!snapshot.PendingItemIds.Contains(slot.ItemId))
-                        Ask("Replace Equipped Item?", Equip);
+                        Equip();
                     break;
                 }
                 if (target == grid && source.hero != HeroClass.None)
@@ -515,6 +573,11 @@ namespace OverlayHeroes.Runtime
         void CancelDrag()
         {
             dragItem = null;
+            if (comparisonItemId != null)
+            {
+                comparisonItemId = null;
+                inspector.Close();
+            }
             preview?.RemoveFromHierarchy();
             preview = null;
             layer.pickingMode = PickingMode.Ignore;

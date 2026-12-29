@@ -98,6 +98,24 @@
     width: 84px;
     height: 84px;
 }
+.item-inspector-comparison {
+    flex-direction: row;
+}
+.item-inspector-comparison .item-inspector {
+    width: 380px;
+    max-width: 46%;
+    margin: 0 6px;
+    padding: 16px;
+}
+.item-inspector-comparison .item-inspector-slot {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+.item-inspector-caption {
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
 .item-slot-level {
     position: absolute;
     right: 3px;

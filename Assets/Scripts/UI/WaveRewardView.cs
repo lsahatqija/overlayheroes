@@ -187,6 +187,7 @@ namespace OverlayHeroes.Runtime
     internal sealed class ItemInspectorView : VisualElement
     {
         readonly VisualElement window;
+        readonly VisualElement equippedWindow;
         internal string ItemId { get; private set; }
 
         internal ItemInspectorView()
@@ -195,10 +196,10 @@ namespace OverlayHeroes.Runtime
             AddToClassList("item-inspector-overlay");
             this.StretchToParentSize();
             focusable = true;
-            window = new VisualElement { name = "itemInspectorWindow" };
-            window.AddToClassList("item-inspector");
-            window.AddToClassList("rpg-panel");
+            window = CreateWindow("itemInspectorWindow");
             Add(window);
+            equippedWindow = CreateWindow("equippedItemInspectorWindow");
+            Add(equippedWindow);
             RegisterCallback<PointerDownEvent>(evt =>
             {
                 if (evt.target == this)
@@ -214,13 +215,61 @@ namespace OverlayHeroes.Runtime
             Close();
         }
 
-        internal void Show(RolledItem item)
+        internal void Show(RolledItem item, bool onHover = false)
         {
-            window.Clear();
+            EnableInClassList("item-inspector-comparison", false);
+            equippedWindow.style.display = DisplayStyle.None;
+            PopulateWindow(window, item);
             ItemId = item.instanceId;
+            style.backgroundColor = onHover ? new StyleColor(Color.clear) : new StyleColor(StyleKeyword.Null);
             style.display = DisplayStyle.Flex;
             BringToFront();
+
+            if (onHover)
+            {
+                ToolkitView.SetHierarchyPicking(this, false);
+                return;
+            }
+
+            pickingMode = PickingMode.Position;
+            window.pickingMode = PickingMode.Position;
+            var close = new Button(Close) { name = "closeItemInspector", tooltip = "Close item inspector" };
+            close.AddToClassList("close-button");
+            close.AddToClassList("item-inspector-close");
+            window.Add(close);
             Focus();
+        }
+
+        internal void ShowComparison(RolledItem dragged, RolledItem equipped)
+        {
+            ItemId = dragged.instanceId;
+            EnableInClassList("item-inspector-comparison", true);
+            PopulateWindow(window, dragged, "Dragged Item");
+            PopulateWindow(equippedWindow, equipped, "Equipped Item");
+            equippedWindow.style.display = DisplayStyle.Flex;
+            style.backgroundColor = Color.clear;
+            style.display = DisplayStyle.Flex;
+            ToolkitView.SetHierarchyPicking(this, false);
+            BringToFront();
+        }
+
+        static VisualElement CreateWindow(string name)
+        {
+            var card = new VisualElement { name = name };
+            card.AddToClassList("item-inspector");
+            card.AddToClassList("rpg-panel");
+            return card;
+        }
+
+        static void PopulateWindow(VisualElement window, RolledItem item, string caption = null)
+        {
+            window.Clear();
+            if (caption != null)
+            {
+                var label = new Label(caption);
+                label.AddToClassList("item-inspector-caption");
+                window.Add(label);
+            }
 
             var heading = new VisualElement();
             heading.AddToClassList("reward-row");
@@ -229,6 +278,7 @@ namespace OverlayHeroes.Runtime
             heading.Add(slot);
             var title = new Label(DisplayName(item));
             title.AddToClassList("reward-item-name");
+            title.style.unityFontStyleAndWeight = FontStyle.Bold;
             title.style.color = RarityColor(item.rarity);
             heading.Add(title);
             window.Add(heading);
@@ -256,11 +306,6 @@ namespace OverlayHeroes.Runtime
             if (properties.contentContainer.childCount == 0)
                 properties.Add(new Label("No effects"));
             window.Add(properties);
-
-            var close = new Button(Close) { name = "closeItemInspector", tooltip = "Close item inspector" };
-            close.AddToClassList("close-button");
-            close.AddToClassList("item-inspector-close");
-            window.Add(close);
         }
 
         static VisualElement CreateEffectLine(RolledItemModifier modifier)
@@ -268,10 +313,17 @@ namespace OverlayHeroes.Runtime
             bool multiplier = modifier.operation == ModifierOperation.Multiply;
             bool absolute = modifier.operation == ModifierOperation.Override;
             float amount = multiplier ? modifier.value - 1f : modifier.value;
-            bool percent = multiplier || (!absolute &&
-                modifier.stat is CombatStat.AttackSpeed or CombatStat.ActionSpeedMultiplier);
-            string number = absolute ? $"= {amount:0.####}" :
-                percent ? amount.ToString("+0.##%;-0.##%;0%") : amount.ToString("+0.####;-0.####;0");
+            bool percent = multiplier || modifier.stat is
+                CombatStat.AttackSpeed or CombatStat.ActionSpeedMultiplier or
+                CombatStat.CriticalChance or CombatStat.DodgeChance or CombatStat.Discovery or
+                CombatStat.AttackDamage or CombatStat.ArcanePower or CombatStat.HolyPower or
+                CombatStat.AlchemyEfficiency or CombatStat.HealingEfficiency or CombatStat.CriticalDamage or
+                CombatStat.PhysicalResistance or CombatStat.ArcaneResistance or CombatStat.HolyResistance or
+                CombatStat.PoisonResistance or CombatStat.FreezeResistance or CombatStat.CurseResistance or
+                CombatStat.BleedResistance;
+            string number = absolute
+                ? "= " + amount.ToString(percent ? "0.##%" : "0.##")
+                : amount.ToString(percent ? "+0.##%;-0.##%;0%" : "+0.##;-0.##;0");
             var line = new VisualElement();
             line.AddToClassList("item-effect-line");
             var value = new Label(number);
