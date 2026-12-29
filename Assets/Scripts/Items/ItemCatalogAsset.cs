@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using OverlayHeroes.Loadouts;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace OverlayHeroes.Runtime
         [SerializeField] private List<ItemBaseAsset> baseItems = new List<ItemBaseAsset>();
 
         public IReadOnlyList<ItemBaseAsset> BaseItems => baseItems;
+        internal IReadOnlyList<ItemBaseAsset> EnemyLootCandidates =>
+            baseItems.Where(item => item == null || item.HeroSource == HeroClass.None).ToArray();
 
         public Sprite ResolveIcon(RolledItem item)
         {

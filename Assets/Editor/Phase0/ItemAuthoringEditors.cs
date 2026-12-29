@@ -22,6 +22,12 @@ namespace OverlayHeroes.EditorTools
             ItemAuthoringGUI.Field(serializedObject, "levelScaling", "Level Scaling");
             ItemAuthoringGUI.Field(serializedObject, "excludeFromOrdinaryDrops", "Exclude from Ordinary Drops");
             ItemAuthoringGUI.Field(serializedObject, "dropSource", "Drop Source (None = Any Enemy)");
+            ItemAuthoringGUI.Field(serializedObject, "heroSource", "Associated Hero (None = Not a Hero Item)");
+            if (serializedObject.FindProperty("heroSource").intValue != (int)HeroClass.None)
+            {
+                ItemAuthoringGUI.Field(serializedObject, "heroMilestoneMetric", "Milestone Metric");
+                ItemAuthoringGUI.Field(serializedObject, "heroMilestoneInterval", "Milestone Interval");
+            }
             ItemAuthoringGUI.Errors(ItemAuthoringValidation.General(serializedObject));
 
             EditorGUILayout.Space();

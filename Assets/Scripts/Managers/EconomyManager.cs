@@ -63,7 +63,7 @@ public class EconomyManager : MonoBehaviour<GameSettings>
         float discovery = hero.CombatantState.GetStat(OverlayHeroes.Combat.CombatStat.Discovery);
         if (UnityEngine.Random.value < discovery)
         {
-            var catalog = RuntimeAssets.Catalog?.items?.BaseItems;
+            var catalog = RuntimeAssets.Catalog?.items?.EnemyLootCandidates;
             ItemBaseAsset item = catalog != null && catalog.Count > 0
                 ? catalog[UnityEngine.Random.Range(0, catalog.Count)] : null;
             if (item != null && UnityEngine.Random.value < .5f)

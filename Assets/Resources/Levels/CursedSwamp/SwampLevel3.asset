@@ -12,29 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: SwampLevel3
   m_EditorClassIdentifier: 
+  Testing: 0
   LevelId: swamp.level3
   LevelName: The Witch's Hollow
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
     - {fileID: 14898160758735826, guid: c56f7e888e454dd085e4a62230eab530, type: 3}
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
@@ -44,6 +55,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.witchs-brewing-flask
     m_Enemies:
     - {fileID: 14898160758735826, guid: bfbe81e19bf8edd4b9e204dd31895d37, type: 3}
   Conversations:

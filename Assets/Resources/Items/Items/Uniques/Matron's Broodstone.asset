@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bda8c708a32e4468953da6960a2e58, type: 3}
+  m_Name: Matron's Broodstone
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
+  itemId: boss.matrons-broodstone
+  nameKey: Matron's Broodstone
+  excludeFromOrdinaryDrops: 1
+  dropSource: 0
+  levelScaling: 1
+  icons:
+  - id: matrons_broodstone
+    sprite: {fileID: 21300000, guid: 28eb6b152032e9e47b0aace3115a0928, type: 3}
+  rarityTiers:
+  - rarity: 5
+    disabled: 0
+    rankModifier: 1
+    saleMultiplier: 6
+    positiveCount: 3
+    distinctPositives: 1
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 50dee88bd1e85a84e9ca56ca5e3f895f, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: 10d35bbcf9e56ef4785374c4d7d26da3, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: b6df3fd568c87054187a9e0cd58815f7, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: b50d5202ad2d66348bca2181f5489a54, type: 2}
+      weight: 1
+    negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
+    negativeEffects:
+    - affix: {fileID: 11400000, guid: 06a5bd97bb98b0843b25868ea920ee82, type: 2}
+      weight: 1
+  essenceSaleValue: 10

@@ -12,29 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: SwampLevel4
   m_EditorClassIdentifier: 
+  Testing: 0
   LevelId: swamp.level4
   LevelName: The Fungal Grove
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
     - {fileID: 14898160758735826, guid: 5df1860e97eb49208b16e03399e686dd, type: 3}
     - {fileID: 14898160758735826, guid: f2b81c8cdd544014b2d7720501b19587, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
@@ -44,6 +55,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.horrors-fungal-heart
     m_Enemies:
     - {fileID: 14898160758735826, guid: 325b571312c049b8a8add8dc4b90ec4f, type: 3}
   Conversations:

@@ -63,6 +63,14 @@ namespace OverlayHeroes.EditorTools
                 yield return "Base cost must be zero or greater.";
             if (!Positive(source.FindProperty("levelScaling").floatValue))
                 yield return "Level scaling must be finite and greater than zero.";
+            var enemy = (EnemyClass)source.FindProperty("dropSource").intValue;
+            var hero = (HeroClass)source.FindProperty("heroSource").intValue;
+            if (enemy != EnemyClass.None && hero != HeroClass.None)
+                yield return "An item cannot be associated with both an enemy drop source and a hero.";
+            if (hero != HeroClass.None &&
+                (source.FindProperty("heroMilestoneMetric").intValue == (int)HeroMilestoneMetric.None ||
+                 source.FindProperty("heroMilestoneInterval").intValue <= 0))
+                yield return "A hero item needs a milestone metric and a positive interval.";
         }
 
         internal static IEnumerable<string> Icons(SerializedObject source)

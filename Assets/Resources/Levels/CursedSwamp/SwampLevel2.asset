@@ -12,28 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: SwampLevel2
   m_EditorClassIdentifier: 
+  Testing: 0
+  LevelId: 
   LevelName: Drowned Bay
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
     - {fileID: 14898160758735826, guid: bfbe81e19bf8edd4b9e204dd31895d37, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: 024a4f2270992484fb4f983256cd82d4, type: 3}
     - {fileID: 14898160758735826, guid: bfbe81e19bf8edd4b9e204dd31895d37, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
     - {fileID: 14898160758735826, guid: 7eacb634456bcea49be0002ac7df2b50, type: 3}
@@ -43,6 +55,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.nymphs-tarnished-mirror
     m_Enemies:
     - {fileID: 14898160758735826, guid: 2f423fde91865ea469c5c1e97241e110, type: 3}
   Conversations:

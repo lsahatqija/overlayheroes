@@ -359,6 +359,9 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
             if (result.Amount > 0f && this is Enemy enemy && attacker is Hero hero)
                 enemy.RecordHeroDamage(hero);
 
+            if (result.Amount > 0f)
+                m_GameManager?.RecordHeroDamage(attacker, this, result.Amount);
+
             if (result.Killed)
                 BeforeDeathTeardown();
 

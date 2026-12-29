@@ -90,6 +90,28 @@ Each signature item can drop only from its listed enemy on a Rare, Epic, or Lege
 | Jailer | Jailer's Shackle | Strength, Physical Resistance, Maximum Stamina, Endurance | Physical Resistance, Maximum Stamina |
 | Incubus | Velvet Hidden Dagger | Dexterity, Critical Chance, Critical Damage, Attack Speed | Critical Chance, Attack Speed |
 
+## Boss Uniques
+
+Winning a boss wave guarantees its Unique reward at the highest defeated enemy level in that wave. Each item rolls three distinct bonuses with equal weights from the listed pool and always applies its listed drawback. The existing item-level scaling applies to all four modifiers.
+
+| Zone | Boss | Item | Possible bonuses | Drawback |
+| --- | --- | --- | --- | --- |
+| Undead Crypts | Death Knight | Conqueror's Broken Blade | Attack Damage, Strength, Critical Damage, Bleed Resistance | Attack Speed |
+| Undead Crypts | Necromancer | Necromancer's Grimoire | Arcane Power, Intelligence, Curse Resistance, Endurance | Holy Resistance |
+| Undead Crypts | Bone Golem | Crypt Golem's Core | Physical Resistance, Maximum Health, Constitution, Bleed Resistance | Dodge Chance |
+| Undead Crypts | Revenant King | Revenant King's Crown | Strength, Willpower, Curse Resistance, Maximum Stamina | Stamina Regeneration |
+| Undead Crypts | The Lich | Lich's Phylactery | Intelligence, Arcane Power, Arcane Resistance, Freeze Resistance | Maximum Health |
+| Cursed Swamp | Pestilent Croaker | Croaker's Venom Sac | Poison Resistance, Alchemy Efficiency, Dexterity, Attack Speed | Healing Efficiency |
+| Cursed Swamp | Plague Nymph | Nymph's Tarnished Mirror | Dodge Chance, Arcane Resistance, Curse Resistance, Luck | Physical Resistance |
+| Cursed Swamp | Swamp Witch | Witch's Brewing Flask | Alchemy Efficiency, Healing Efficiency, Health Regeneration, Poison Resistance | Attack Damage |
+| Cursed Swamp | Fungal Horror | Horror's Fungal Heart | Health Regeneration, Vitality, Poison Resistance, Curse Resistance | Action Speed Multiplier |
+| Cursed Swamp | Rotting Behemoth | Behemoth's Rotten Core | Maximum Health, Physical Resistance, Strength, Endurance | Attack Speed |
+| Demonic Abyss | Matron | Matron's Broodstone | Vitality, Health Regeneration, Healing Efficiency, Arcane Resistance | Maximum Stamina |
+| Demonic Abyss | Possessor | Mind's Eye | Willpower, Curse Resistance, Discovery, Critical Chance | Physical Resistance |
+| Demonic Abyss | Wizard | Wizard's Unstable Wand | Arcane Power, Intelligence, Critical Damage, Action Speed Multiplier | Arcane Resistance |
+| Demonic Abyss | Flesh Harvester | Harvester's Hook | Attack Damage, Attack Speed, Critical Chance, Critical Damage | Bleed Resistance |
+| Demonic Abyss | Overlord | Overlord's Signet | Strength, Arcane Power, Physical Resistance, Willpower | Holy Resistance |
+
 ## Test items
 
 The runtime catalog retains Crypt Relic and Guard Charm as test items excluded from ordinary drops. The Salvage definition exists as a separate asset outside the runtime catalog.

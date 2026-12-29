@@ -56,16 +56,18 @@ namespace OverlayHeroes.Runtime
         readonly ItemDropSettings settings;
         readonly IRandomSource random;
         readonly ItemGenerator generator;
+        internal IReadOnlyList<ItemBaseAsset> HeroItems { get; }
         readonly Dictionary<(EnemyClass, ItemRarity), string[]> ordinaryTemplates =
             new Dictionary<(EnemyClass, ItemRarity), string[]>();
 
         internal CombatItemDrops(ItemCatalog catalog, ItemDropSettings settings, IRandomSource random,
-            IReadOnlyDictionary<string, EnemyClass> dropSources = null)
+            IReadOnlyDictionary<string, EnemyClass> dropSources = null, IReadOnlyList<ItemBaseAsset> heroItems = null)
         {
             this.catalog = catalog;
             this.settings = settings;
             this.random = random;
             generator = new ItemGenerator(catalog, random);
+            HeroItems = heroItems ?? Array.Empty<ItemBaseAsset>();
             var sources = dropSources == null
                 ? new[] { EnemyClass.None }
                 : dropSources.Values.Append(EnemyClass.None).Distinct().ToArray();
@@ -132,8 +134,11 @@ namespace OverlayHeroes.Runtime
 
         static bool Passes(float draw, float chance) => chance >= 1f || draw < chance;
 
-        internal RolledItem GenerateUnique(string templateId, int level)
+        internal RolledItem GenerateUnique(string templateId, int level, HeroClass hero = HeroClass.None)
         {
+            ItemBaseAsset heroItem = HeroItems.FirstOrDefault(item => item.ItemId == templateId);
+            if ((heroItem?.HeroSource ?? HeroClass.None) != hero)
+                return null;
             if (string.IsNullOrEmpty(templateId) ||
                 catalog.FindBase(templateId)?.Template?.TryGetTier(ItemRarity.Unique, out _) != true)
                 return null;
@@ -148,8 +153,10 @@ namespace OverlayHeroes.Runtime
             {
                 return new CombatItemDrops(content.items.CreateCatalog(),
                     content.itemDropSettings ?? new ItemDropSettings(), new SeededRandomSource(Guid.NewGuid().GetHashCode()),
-                    content.items.BaseItems.Where(item => item != null && item.DropSource != EnemyClass.None)
-                        .ToDictionary(item => item.ItemId, item => item.DropSource, StringComparer.Ordinal));
+                    content.items.BaseItems.Where(item => item != null && item.HeroSource == HeroClass.None &&
+                            item.DropSource != EnemyClass.None)
+                        .ToDictionary(item => item.ItemId, item => item.DropSource, StringComparer.Ordinal),
+                    content.items.BaseItems.Where(item => item != null && item.HeroSource != HeroClass.None).ToArray());
             }
             catch (ArgumentException exception)
             {
@@ -166,9 +173,18 @@ namespace OverlayHeroes.Runtime
         public RolledItem[] pending;
         public RolledItem[] earned;
         public string[] uniqueOccurrences;
+        public HeroMilestoneProgress[] heroMilestones;
         public string restLevelKey;
         public RestDialogueContext restContext;
         public float restDelay;
         public WaveRewardQuality quality;
+    }
+
+    [Serializable]
+    internal sealed class HeroMilestoneProgress
+    {
+        public string templateId;
+        public double total;
+        public long awarded;
     }
 }

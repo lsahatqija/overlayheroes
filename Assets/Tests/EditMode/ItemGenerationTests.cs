@@ -126,16 +126,16 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void RuntimeRewardFixtureResolvesItsIconAndAllRarityFrames()
+        public void RuntimeBossRewardResolvesItsIconAndAllRarityFrames()
         {
             var content = RuntimeAssets.Catalog;
             Assert.That(content.itemRaritySlots, Has.Length.EqualTo(6));
             foreach (Sprite frame in content.itemRaritySlots)
                 Assert.That(frame != null, Is.True);
-            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0, 0, 0));
-            RolledItem item = generator.GenerateUnique("salvage", 1);
+            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0, 0, 0, 0, 0));
+            RolledItem item = generator.GenerateUnique("boss.crypt-golems-core", 1);
             Assert.That(content.items.ResolveIcon(item) != null, Is.True);
-            Assert.That(item.effects.Count, Is.EqualTo(2));
+            Assert.That(item.effects.Count, Is.EqualTo(4));
         }
 
         [Test]

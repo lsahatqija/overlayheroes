@@ -12,29 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: DemonLevel3
   m_EditorClassIdentifier: 
+  Testing: 0
+  LevelId: 
   LevelName: Tower of Fire
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 043dcb8dba0a0c04d95a09835b603be1, type: 3}
     - {fileID: 3219734406192892738, guid: a01dbe6d2be259646a5878b8c9ed466e, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 043dcb8dba0a0c04d95a09835b603be1, type: 3}
     - {fileID: 3219734406192892738, guid: 043dcb8dba0a0c04d95a09835b603be1, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 1f3b283d817d2e248a9c92a20c0a01ea, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
@@ -44,6 +56,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.wizards-unstable-wand
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 8535e97d1cbdfac418c1c546c767c1af, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}

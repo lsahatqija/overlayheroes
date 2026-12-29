@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
+    public enum HeroMilestoneMetric { None, Level, Kills, DamageDealt, HealingDealt, DamageTaken }
+
     [CreateAssetMenu(fileName = "New Item Base", menuName = "Items/Base Definition")]
     public sealed class ItemBaseAsset : ScriptableObject
     {
@@ -12,6 +14,9 @@ namespace OverlayHeroes.Runtime
         [SerializeField] private string nameKey;
         [SerializeField] private bool excludeFromOrdinaryDrops;
         [SerializeField] private EnemyClass dropSource;
+        [SerializeField] private HeroClass heroSource;
+        [SerializeField] private HeroMilestoneMetric heroMilestoneMetric;
+        [SerializeField, Min(0)] private int heroMilestoneInterval;
         [SerializeField, Min(0)] private float levelScaling = 1f;
         [SerializeField] private List<ItemIconEntry> icons = new List<ItemIconEntry>();
         [SerializeField] private List<ItemTierAuthoring> rarityTiers = new List<ItemTierAuthoring>();
@@ -19,6 +24,9 @@ namespace OverlayHeroes.Runtime
         public string ItemId => itemId;
         public string NameKey => nameKey;
         public EnemyClass DropSource => dropSource;
+        public HeroClass HeroSource => heroSource;
+        public HeroMilestoneMetric HeroMilestoneMetric => heroMilestoneMetric;
+        public int HeroMilestoneInterval => heroMilestoneInterval;
         [Min(0)] public int essenceSaleValue = 10;
 
         public ItemBaseDefinition CreateDefinition() => new ItemBaseDefinition(itemId, nameKey,
@@ -47,7 +55,8 @@ namespace OverlayHeroes.Runtime
                     throw new ArgumentException("Each icon entry needs a sprite.");
                 iconIds.Add(icon.id);
             }
-            return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers, excludeFromOrdinaryDrops);
+            return new ItemTemplate(iconIds, essenceSaleValue, levelScaling, tiers,
+                excludeFromOrdinaryDrops || heroSource != HeroClass.None);
         }
 
         [Serializable]
