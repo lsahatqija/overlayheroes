@@ -295,7 +295,7 @@ namespace OverlayHeroes.Phase0.Tests
             var drops = new CombatItemDrops(new ItemCatalog(new[] { ordinary, unique }, null, null),
                 new ItemDropSettings(), new FixedRandom(Enumerable.Repeat(draw, 100).ToArray()));
 
-            var rewards = drops.GenerateChaosItems(7);
+            var rewards = drops.GenerateDevItems(7);
             Assert.That(rewards.Length, Is.EqualTo(10));
             Assert.That(rewards.Select(item => item.instanceId).Distinct().Count(), Is.EqualTo(10));
             Assert.That(rewards.All(item => item.rarity == expected && item.level == 7), Is.True);

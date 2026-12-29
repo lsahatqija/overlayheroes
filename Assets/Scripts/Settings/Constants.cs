@@ -40,6 +40,7 @@ public class Constants
     public const float HEALING_POTION_MAX_COOLDOWN_SECONDS = 30f;
     public const float HEALING_POTION_TIER_WINDOW_SECONDS = 60f;
     public const int IdealAllocationPoints = 99;
+    public static bool Dev_Item_Proc { get; set; } = true;
     public static bool EnablePartialEnemyCatchUp { get; set; } = true;
 }
 }

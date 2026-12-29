@@ -90,8 +90,7 @@ public class SettingsMenu : Menu, IInitializable<GameManager, GameSettings>
         menuPlacement.choices = Enum.GetNames(typeof(MenuPlacement)).ToList();
         menuPlacement.SetValueWithoutNotify(GameSettings.CurrentMenuPlacement.ToString());
         menuPlacement.RegisterValueChangedCallback(_ => GameSettings.SetMenuPlacement((MenuPlacement)menuPlacement.index));
-        if (GameManager.DevelopmentModesAvailable)
-            BindGameMode();
+        BindGameMode();
         settingsReadySubscription = RuntimeEvents.SettingsReady.Subscribe(_ => InitializeValues());
         InitializeValues();
     }

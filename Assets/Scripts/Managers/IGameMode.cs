@@ -19,6 +19,7 @@ namespace OverlayHeroes.Runtime
         bool IsEncounterResting { get; }
         WaveRewardQuality PendingReward { get; }
         void SkipReward();
+        void GrantDevItems();
         bool CanCommitWave(Guid encounter);
         void WaveCompleted(Guid encounter);
         int? GetRecruitmentCost(GameObject prefab);

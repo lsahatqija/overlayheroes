@@ -34,8 +34,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     bool publishMenuAfterTick;
 
     internal bool StartupReady => startupReady;
-    internal static bool DevelopmentModesAvailable => Application.isEditor || Debug.isDebugBuild;
-    internal bool ChaosAvailable => startupReady && DevelopmentModesAvailable && m_LevelManager?.SupportsChaos == true;
+    internal bool ChaosAvailable => startupReady && m_LevelManager?.SupportsChaos == true;
     internal GameModeSelection SelectedMode { get; private set; }
     internal HeroManager Heroes => m_HeroManager;
     internal LevelManager Levels => m_LevelManager;
@@ -218,9 +217,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     private void LateUpdate()
     {
-        if (SelectedMode == GameModeSelection.Chaos && DevelopmentModesAvailable &&
-            Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F12))
-            Campaign?.GrantChaosItems();
+        if (Constants.Dev_Item_Proc && Input.GetKeyDown(KeyCode.F12) &&
+            (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
+            activeMode?.GrantDevItems();
 
         AdvanceWaveCountdown(CurrentGameState == GameState.Reward ? Time.unscaledDeltaTime : Time.deltaTime);
         currentLevel = (m_LevelManager?.currentLevelInZone ?? 0) + 1;
@@ -294,7 +293,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     internal void ActivateInitialMode()
     {
-        if (DevelopmentModesAvailable && m_LevelManager.SupportsChaos &&
+        if (m_LevelManager.SupportsChaos &&
             PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)
             SelectedMode = GameModeSelection.Chaos;
         modeFactory = SelectedMode == GameModeSelection.Chaos ? CreateChaos : CreateCampaign;

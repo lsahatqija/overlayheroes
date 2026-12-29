@@ -330,12 +330,12 @@ internal sealed class CampaignGameMode : IGameMode
         return false;
     }
 
-    internal void GrantChaosItems()
+    void IGameMode.GrantDevItems()
     {
-        if (!chaos || !running || savedProgression == null || resolvingRewards || itemDrops == null)
+        if (!running || savedProgression == null || resolvingRewards || itemDrops == null)
             return;
 
-        var rewards = itemDrops.GenerateChaosItems(m_LevelManager.currentLevelInZone + 1);
+        var rewards = itemDrops.GenerateDevItems(m_LevelManager.currentLevelInZone + 1);
         if (rewards.Length == 0)
             return;
 

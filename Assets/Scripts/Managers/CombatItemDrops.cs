@@ -100,7 +100,7 @@ namespace OverlayHeroes.Runtime
 
         internal RolledItem GenerateGuaranteed(EnemyDropInput input) => GenerateOrdinary(input, guarantee: true);
 
-        internal RolledItem[] GenerateChaosItems(int level)
+        internal RolledItem[] GenerateDevItems(int level)
         {
             // Each authored item/tier pair gets one entry, regardless of its usual source.
             var pool = new List<(string Id, ItemRarity Rarity)>();

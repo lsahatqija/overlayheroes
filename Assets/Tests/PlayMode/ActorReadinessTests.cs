@@ -157,6 +157,7 @@ namespace OverlayHeroes.Phase0.Tests
             public void PartyWiped() { }
             public bool CanReset() => host.CurrentGameState == GameState.Reward;
             public void SkipReward() { }
+            public void GrantDevItems() { }
             public bool CanCommitWave(Guid encounter) => false;
             public void WaveCompleted(Guid encounter) { }
             public int? GetRecruitmentCost(GameObject prefab) => null;
