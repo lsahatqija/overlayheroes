@@ -100,6 +100,29 @@ namespace OverlayHeroes.Runtime
 
         internal RolledItem GenerateGuaranteed(EnemyDropInput input) => GenerateOrdinary(input, guarantee: true);
 
+        internal RolledItem[] GenerateChaosItems(int level)
+        {
+            // Each authored item/tier pair gets one entry, regardless of its usual source.
+            var pool = new List<(string Id, ItemRarity Rarity)>();
+            foreach (var item in catalog.BaseItems)
+                for (var tier = ItemRarity.Common; tier <= ItemRarity.Unique; tier++)
+                    if (item.Template?.TryGetTier(tier, out _) == true)
+                        pool.Add((item.Id, tier));
+
+            if (pool.Count == 0)
+                return Array.Empty<RolledItem>();
+
+            var rewards = new RolledItem[10];
+            for (int i = 0; i < rewards.Length; i++)
+            {
+                var (id, rarity) = pool[Mathf.Min(pool.Count - 1, (int)(random.NextUnit() * pool.Count))];
+                rewards[i] = rarity == ItemRarity.Unique
+                    ? generator.GenerateUnique(id, level)
+                    : generator.GenerateOrdinary(id, rarity, level);
+            }
+            return rewards;
+        }
+
         private RolledItem GenerateOrdinary(EnemyDropInput input, bool guarantee)
         {
             ItemRarity rarity = RollRarity(input.Credit?.Luck ?? 0f, random.NextUnit());

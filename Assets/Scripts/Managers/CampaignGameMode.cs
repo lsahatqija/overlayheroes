@@ -23,7 +23,7 @@ internal sealed class CampaignGameMode : IGameMode
     readonly bool chaos;
     readonly CombatItemDrops itemDrops;
     readonly List<RolledItem> combatDrops = new List<RolledItem>();
-    readonly List<RolledItem> earnedUniques = new List<RolledItem>();
+    readonly List<RolledItem> earnedItems = new List<RolledItem>();
     readonly List<RolledItem> waveItems = new List<RolledItem>();
     readonly HashSet<string> uniqueOccurrences = new HashSet<string>(StringComparer.Ordinal);
     readonly Dictionary<string, HeroMilestoneProgress> heroMilestones = new Dictionary<string, HeroMilestoneProgress>();
@@ -325,9 +325,30 @@ internal sealed class CampaignGameMode : IGameMode
         if (SaveParty())
             return true;
 
-        earnedUniques.Remove(item);
+        earnedItems.Remove(item);
         uniqueOccurrences.Remove(occurrenceId);
         return false;
+    }
+
+    internal void GrantChaosItems()
+    {
+        if (!chaos || !running || savedProgression == null || resolvingRewards || itemDrops == null)
+            return;
+
+        var rewards = itemDrops.GenerateChaosItems(m_LevelManager.currentLevelInZone + 1);
+        if (rewards.Length == 0)
+            return;
+
+        // Keep overflow for the next reward window without selling existing gear.
+        var claimed = rewards.Take(CampaignInventory.Capacity - Inventory.Count).ToArray();
+        int previousCount = earnedItems.Count;
+        earnedItems.AddRange(rewards.Skip(claimed.Length));
+        if (!SaveParty(claimed: claimed))
+        {
+            earnedItems.RemoveRange(previousCount, earnedItems.Count - previousCount);
+            return;
+        }
+        Inventory.GrantRewards(claimed, Array.Empty<OwnedItem>());
     }
 
     RolledItem StageUniqueReward(string occurrenceId, string templateId, int level, HeroClass hero = HeroClass.None)
@@ -340,7 +361,7 @@ internal sealed class CampaignGameMode : IGameMode
         if (item != null)
         {
             uniqueOccurrences.Add(occurrenceId);
-            earnedUniques.Add(item);
+            earnedItems.Add(item);
         }
         return item;
     }
@@ -474,7 +495,7 @@ internal sealed class CampaignGameMode : IGameMode
     WaveRewardSave CaptureWaveRewards(RolledItem[] pendingOverride = null) => new WaveRewardSave
     {
         pending = pendingOverride ?? waveItems.ToArray(),
-        earned = earnedUniques.ToArray(),
+        earned = earnedItems.ToArray(),
         uniqueOccurrences = uniqueOccurrences.ToArray(),
         heroMilestones = heroMilestones.Values.ToArray(),
         consecutiveDryWaves = consecutiveDryWaves,
@@ -487,7 +508,7 @@ internal sealed class CampaignGameMode : IGameMode
     void RestoreWaveRewards(WaveRewardSave save)
     {
         waveItems.Clear();
-        earnedUniques.Clear();
+        earnedItems.Clear();
         uniqueOccurrences.Clear();
         heroMilestones.Clear();
         consecutiveDryWaves = Mathf.Clamp(save?.consecutiveDryWaves ?? 0, 0, DryWavesBeforeGuaranteedDrop);
@@ -504,7 +525,7 @@ internal sealed class CampaignGameMode : IGameMode
         }
 
         RestoreItems(save.pending, waveItems);
-        RestoreItems(save.earned, earnedUniques);
+        RestoreItems(save.earned, earnedItems);
         if (save.uniqueOccurrences != null)
             uniqueOccurrences.UnionWith(save.uniqueOccurrences);
         foreach (HeroMilestoneProgress progress in save.heroMilestones ?? Array.Empty<HeroMilestoneProgress>())
@@ -818,9 +839,9 @@ internal sealed class CampaignGameMode : IGameMode
         }
         ApplyGuaranteedDrop();
         waveItems.AddRange(combatDrops);
-        waveItems.AddRange(earnedUniques);
+        waveItems.AddRange(earnedItems);
         combatDrops.Clear();
-        earnedUniques.Clear();
+        earnedItems.Clear();
         ScheduleFollowingWave(result, completedLevel, true, reward);
     }
 

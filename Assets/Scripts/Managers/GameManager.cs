@@ -218,6 +218,10 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     private void LateUpdate()
     {
+        if (SelectedMode == GameModeSelection.Chaos && DevelopmentModesAvailable &&
+            Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F12))
+            Campaign?.GrantChaosItems();
+
         AdvanceWaveCountdown(CurrentGameState == GameState.Reward ? Time.unscaledDeltaTime : Time.deltaTime);
         currentLevel = (m_LevelManager?.currentLevelInZone ?? 0) + 1;
     }

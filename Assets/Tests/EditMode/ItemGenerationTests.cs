@@ -283,6 +283,24 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(sources.ContainsKey(Roll(EnemyClass.Lich, draw, 0).itemTypeId), Is.False);
         }
 
+        [TestCase(0f, ItemRarity.Common)]
+        [TestCase(1f, ItemRarity.Unique)]
+        public void ChaosRollsTenIndependentItemsIncludingRestrictedUniques(float draw, ItemRarity expected)
+        {
+            var ordinary = new ItemBaseDefinition("ordinary", "ordinary", null,
+                new ItemTemplate(new[] { "icon" }, 10, 1f, new[] { Tier(ItemRarity.Common, 0) }));
+            var unique = new ItemBaseDefinition("unique", "unique", null,
+                new ItemTemplate(new[] { "icon" }, 10, 1f, new[] { Tier(ItemRarity.Unique, 0) },
+                    excludeFromOrdinaryDrops: true));
+            var drops = new CombatItemDrops(new ItemCatalog(new[] { ordinary, unique }, null, null),
+                new ItemDropSettings(), new FixedRandom(Enumerable.Repeat(draw, 100).ToArray()));
+
+            var rewards = drops.GenerateChaosItems(7);
+            Assert.That(rewards.Length, Is.EqualTo(10));
+            Assert.That(rewards.Select(item => item.instanceId).Distinct().Count(), Is.EqualTo(10));
+            Assert.That(rewards.All(item => item.rarity == expected && item.level == 7), Is.True);
+        }
+
         [Test]
         public void CombatDropAddsBaseChanceAfterDiscoveryScalingAndUsesLuckForRarity()
         {
