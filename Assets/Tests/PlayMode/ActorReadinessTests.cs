@@ -2761,8 +2761,58 @@ namespace OverlayHeroes.Phase0.Tests
             }
         }
 
+        [Test]
+        public void HeroMilestonesQueueAtTheHeroLevelAndSurviveReload()
+        {
+            string key = "tests.hero-milestones." + Guid.NewGuid();
+            try
+            {
+                ItemBaseAsset[] knightItems = RuntimeAssets.Catalog.items.BaseItems
+                    .Where(item => item.HeroSource == HeroClass.Knight)
+                    .Select(item =>
+                    {
+                        var copy = Asset<ItemBaseAsset>();
+                        JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(item), copy);
+                        if (copy.HeroMilestoneMetric == HeroMilestoneMetric.DamageTaken)
+                            SetField(copy, "heroMilestoneInterval", 20);
+                        return copy;
+                    }).ToArray();
+                var catalog = new ItemCatalog(knightItems.Select(item => item.CreateDefinition()).ToArray(), null, null);
+                var drops = new CombatItemDrops(catalog, new ItemDropSettings { baseDropChance = 0f },
+                    new SeededRandomSource(2), heroItems: knightItems);
+                Hero hero = StartRewardCampaign(key, 0f, boss: false, drops: drops);
+                game.AdvanceWaveCountdown(5f);
+                Enemy enemy = enemies.m_Enemies.Single();
+                Assert.That(hero.TakeDamage(new DamageInfo(enemy, hero, 12f, 0f, 1f, DamageType.Physical, false)
+                    { FixedAmount = true }), Is.EqualTo(12f));
+                Assert.That(hero.TakeDamage(new DamageInfo(enemy, hero, 12f, 0f, 1f, DamageType.Physical, false)
+                    { FixedAmount = true }), Is.EqualTo(12f));
+                Assert.That(LevelingService.TryGrantLevels(hero, 8), Is.True);
+                Assert.That(LevelingService.TryGrantLevels(hero, 1), Is.True);
+                Assert.That(game.TryQueueUniqueReward("external", "hero.knight.orders-oathbound-brooch", 10), Is.False);
+
+                var checkpoint = new CampaignCheckpoint(key);
+                Assert.That(checkpoint.TryRead(out var before, out _, out _), Is.True);
+                Assert.That(before.waveRewards.earned.Select(item => item.level), Is.EqualTo(new[] { 1, 10 }));
+                Assert.That(before.waveRewards.heroMilestones.Single(progress =>
+                    progress.templateId == "hero.knight.knights-field-bandages").total, Is.EqualTo(24d));
+                var corpse = DefeatWaveEnemy(finishPresentation: false);
+                game.ResetGame();
+                FinishDeathPresentation(corpse);
+                Assert.That(game.TryLoadGame(), Is.True);
+                game.AdvanceWaveCountdown(5f);
+                DefeatWaveEnemy();
+                Assert.That(game.Campaign.WaveItems.Select(item => item.instanceId),
+                    Is.EqualTo(before.waveRewards.earned.Select(item => item.instanceId)));
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+        }
+
         Hero StartRewardCampaign(string key, float discovery, bool boss, int enemyCount = 1,
-            bool withGearEffects = false, int waveCount = 2)
+            bool withGearEffects = false, int waveCount = 2, CombatItemDrops drops = null)
         {
             Enemy prefab = EnemyTemplate("Reward fixture enemy", 1);
             var wave = new EnemyWave
@@ -2782,7 +2832,7 @@ namespace OverlayHeroes.Phase0.Tests
             game.RequestGameStateChange(GameState.Menu);
             Assert.That(game.ReplaceMode(() => new CampaignGameMode(levels, heroes, enemies, economy,
                 new ProgressionPresentationDelays(), new CampaignCheckpoint(key),
-                itemDrops: RewardFixtureDrops(discovery, withGearEffects))),
+                itemDrops: drops ?? RewardFixtureDrops(discovery, withGearEffects))),
                 Is.True);
 
             var heroPrefab = Template<Hero>("Reward fixture hero");

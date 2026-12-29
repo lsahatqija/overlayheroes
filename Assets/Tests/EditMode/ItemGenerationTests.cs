@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.EditorTools;
@@ -12,6 +13,37 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class ItemGenerationTests
     {
         private const string FixtureCatalog = "Assets/Tests/EditMode/ItemFixtures/Catalog.asset";
+
+        [TestCase(0, "Ring")]
+        [TestCase(1, "Brittle Ring")]
+        [TestCase(2, "Brittle Ring of Vigor")]
+        [TestCase(3, "Brittle Ring of Warded Vigor")]
+        [TestCase(4, "Brittle Ring of Warded Vigor and Taint")]
+        public void ItemNameUsesAffixOrderRegardlessOfLegacyKind(int count, string expected)
+        {
+            var item = new RolledItem { nameKey = "Ring" };
+            var effects = new[]
+            {
+                new RolledItemEffect { prefixName = "Brittle", suffixName = "Frailty", kind = ItemAffixKind.Suffix },
+                new RolledItemEffect { prefixName = "Robust", suffixName = "Vigor", kind = ItemAffixKind.Prefix },
+                new RolledItemEffect { prefixName = "Warded", suffixName = "Warding", kind = ItemAffixKind.Prefix },
+                new RolledItemEffect { prefixName = "Tainted", suffixName = "Taint", kind = ItemAffixKind.Suffix }
+            };
+            for (int i = 0; i < count; i++)
+                item.effects.Add(effects[i]);
+
+            var restored = JsonUtility.FromJson<RolledItem>(JsonUtility.ToJson(item));
+            Assert.That(ItemInspectorView.DisplayName(restored), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void LegacyItemNameUsesSavedNameFragments()
+        {
+            var item = new RolledItem { nameKey = "Ring" };
+            item.effects.Add(new RolledItemEffect { nameKey = "Sturdy", kind = ItemAffixKind.Prefix });
+            item.effects.Add(new RolledItemEffect { nameKey = "of Slowness", kind = ItemAffixKind.Suffix });
+            Assert.That(ItemInspectorView.DisplayName(item), Is.EqualTo("Sturdy Ring of Slowness"));
+        }
 
         [Test]
         public void AuthoredCatalogUsesWeightedPoolsAndPreservesDisabledTierSettings()
@@ -31,7 +63,7 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(rare.effects[0].kind, Is.EqualTo(ItemAffixKind.Prefix));
             Assert.That(rare.effects[0].modifiers[0].value, Is.EqualTo(4 * 1.21275f).Within(0.0001));
             Assert.That(rare.effects[1].kind, Is.EqualTo(ItemAffixKind.Suffix));
-            Assert.That(rare.effects[1].modifiers[0].value, Is.EqualTo(-3 * 1.21275f).Within(0.0001));
+            Assert.That(rare.effects[1].modifiers[0].value, Is.EqualTo(-3 * 1.05f * 1.05f).Within(0.0001));
             var weighted = new ItemGenerator(catalog.CreateCatalog(), new FixedRandom(0, .75f, .85f, 0))
                 .GenerateOrdinary("fixture.authoring", ItemRarity.Rare, 50);
             Assert.That(weighted.effects[0].effectId, Is.EqualTo("fixture.prefix"));
@@ -94,16 +126,16 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
-        public void RuntimeRewardFixtureResolvesItsIconAndAllRarityFrames()
+        public void RuntimeBossRewardResolvesItsIconAndAllRarityFrames()
         {
             var content = RuntimeAssets.Catalog;
             Assert.That(content.itemRaritySlots, Has.Length.EqualTo(6));
             foreach (Sprite frame in content.itemRaritySlots)
                 Assert.That(frame != null, Is.True);
-            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0, 0, 0));
-            RolledItem item = generator.GenerateUnique("salvage", 1);
+            var generator = new ItemGenerator(content.items.CreateCatalog(), new FixedRandom(0, 0, 0, 0, 0));
+            RolledItem item = generator.GenerateUnique("boss.crypt-golems-core", 1);
             Assert.That(content.items.ResolveIcon(item) != null, Is.True);
-            Assert.That(item.effects.Count, Is.EqualTo(2));
+            Assert.That(item.effects.Count, Is.EqualTo(4));
         }
 
         [Test]
@@ -130,6 +162,143 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(relic.effects[0].modifiers[0].stat, Is.EqualTo(CombatStat.Strength));
                 Assert.That(relic.effects.Count, Is.EqualTo(rarity >= ItemRarity.Rare ? 2 : 1));
             }
+        }
+
+        [Test]
+        public void OrdinaryItemsRollDistinctAffixesAndShareTheirIconPoolAcrossRarities()
+        {
+            var items = RuntimeAssets.Catalog.items;
+            var catalog = items.CreateCatalog();
+            var ordinaryItems = items.BaseItems
+                .Where(item => catalog.FindBase(item.ItemId).Template.TryGetTier(ItemRarity.Common, out _) &&
+                    !catalog.FindBase(item.ItemId).Template.ExcludeFromOrdinaryDrops)
+                .ToArray();
+            var equipmentIds = new[]
+            {
+                "boots", "breastplate", "gloves", "helm", "potion", "ring", "scroll", "sword", "talisman", "tome"
+            };
+            var worldFolders = new[]
+            {
+                ("candle", "Candle"), ("coin", "Coin"), ("gemstone", "Gemstone"), ("herb-fungus", "Herb_Fungus"),
+                ("key", "Key"), ("lantern", "Lantern"), ("map", "Map"), ("monster-trophy", "Monster_Trophy"),
+                ("relic-fragment", "Relic_Fragment"), ("tool", "Tool")
+            };
+            Assert.That(ordinaryItems.Select(item => item.ItemId),
+                Is.EquivalentTo(equipmentIds.Concat(worldFolders.Select(folder => folder.Item1))));
+
+            foreach (var item in ordinaryItems)
+            {
+                var iconIds = catalog.FindBase(item.ItemId).Template.IconIds;
+                string worldFolder = worldFolders.FirstOrDefault(folder => folder.Item1 == item.ItemId).Item2;
+                if (worldFolder == null)
+                {
+                    Assert.That(iconIds, Is.EquivalentTo(new[] { "basic", "mercantile", "magical", "heroic", "imperial", "gothic" }));
+                }
+                else
+                {
+                    string path = $"Assets/Classic_RPG_GUI/Items/World_Item_Icons/{worldFolder}";
+                    var expectedIcons = AssetDatabase.FindAssets("t:Texture2D", new[] { path })
+                        .Select(AssetDatabase.GUIDToAssetPath);
+                    Assert.That(iconIds.Select(id => AssetDatabase.GetAssetPath(item.ResolveIcon(id))),
+                        Is.EquivalentTo(expectedIcons));
+                }
+                float? drawbackValue = null;
+                for (ItemRarity rarity = ItemRarity.Common; rarity <= ItemRarity.Legendary; rarity++)
+                {
+                    int positiveCount = rarity < ItemRarity.Rare ? 1 : rarity == ItemRarity.Legendary ? 3 : 2;
+                    for (int index = 0; index < iconIds.Count; index++)
+                    {
+                        float iconDraw = (index + 0.5f) / iconIds.Count;
+                        var clean = new ItemGenerator(catalog, new FixedRandom(iconDraw, 0, 0, 0, 0))
+                            .GenerateOrdinary(item.ItemId, rarity, 10);
+                        Assert.That(clean.effects.Count, Is.EqualTo(positiveCount));
+                        Assert.That(clean.iconId, Is.EqualTo(iconIds[index]));
+                        Assert.That(items.ResolveIcon(clean), Is.Not.Null);
+                    }
+                    if (rarity < ItemRarity.Rare) continue;
+
+                    var mixed = new ItemGenerator(catalog, new FixedRandom(1, 1, 0, 0, 0, 0))
+                        .GenerateOrdinary(item.ItemId, rarity, 10);
+                    Assert.That(mixed.iconId, Is.EqualTo(iconIds[iconIds.Count - 1]));
+                    Assert.That(mixed.effects.Count, Is.EqualTo(positiveCount + (rarity == ItemRarity.Epic ? 2 : 1)));
+                    var drawback = mixed.effects[mixed.effects.Count - 1];
+                    float value = drawback.modifiers[0].value;
+                    Assert.That(value, Is.LessThan(0));
+                    drawbackValue ??= value;
+                    Assert.That(value, Is.EqualTo(drawbackValue.Value));
+                }
+            }
+        }
+
+        [Test]
+        public void EnemySignatureItemsRollOnlyForTheirSourceAtRareThroughLegendary()
+        {
+            var items = RuntimeAssets.Catalog.items;
+            var catalog = items.CreateCatalog();
+            var signatures = items.BaseItems.Where(item => item.DropSource != EnemyClass.None).ToArray();
+            Assert.That(signatures.Select(item => item.DropSource), Is.EquivalentTo(new[]
+            {
+                EnemyClass.Acolyte, EnemyClass.SkeletonArcher, EnemyClass.SkeletonSoldier, EnemyClass.Ghoul, EnemyClass.Wraith,
+                EnemyClass.BogZombie, EnemyClass.Drowner, EnemyClass.FungalFey, EnemyClass.SwampHag, EnemyClass.PlagueRat,
+                EnemyClass.HollowcapSentinel, EnemyClass.FungalMage, EnemyClass.FungalThrall, EnemyClass.ZombieBara,
+                EnemyClass.Sorcerer, EnemyClass.Succubus, EnemyClass.Hellhound, EnemyClass.HellKnight, EnemyClass.Imp,
+                EnemyClass.Jailer, EnemyClass.Incubus
+            }));
+            var sources = signatures.ToDictionary(item => item.ItemId, item => item.DropSource);
+            var settings = new ItemDropSettings();
+            RolledItem Roll(EnemyClass enemy, float rarityDraw, float drawbackDraw) =>
+                new CombatItemDrops(catalog, settings, new FixedRandom(0, rarityDraw, 1, 0, drawbackDraw, 0, 0, 0, 0), sources)
+                    .Roll(new EnemyDropInput(enemy, 10, null));
+
+            var tiers = new[]
+            {
+                (ItemRarity.Rare, .05f, 2, 3), (ItemRarity.Epic, .015f, 2, 4), (ItemRarity.Legendary, 0f, 3, 4)
+            };
+            foreach (var item in signatures)
+            {
+                var template = catalog.FindBase(item.ItemId).Template;
+                Assert.That(template.TryGetTier(ItemRarity.Common, out _), Is.False);
+                Assert.That(template.TryGetTier(ItemRarity.Uncommon, out _), Is.False);
+                Assert.That(template.TryGetTier(ItemRarity.Unique, out _), Is.False);
+                Assert.That(sources.ContainsKey(Roll(item.DropSource, .2f, 0).itemTypeId), Is.False);
+                float? drawback = null;
+                foreach (var (rarity, draw, cleanCount, mixedCount) in tiers)
+                {
+                    var clean = Roll(item.DropSource, draw, 0);
+                    var mixed = Roll(item.DropSource, draw, 1);
+                    Assert.That(clean.itemTypeId, Is.EqualTo(item.ItemId));
+                    Assert.That(mixed.itemTypeId, Is.EqualTo(item.ItemId));
+                    Assert.That(clean.rarity, Is.EqualTo(rarity));
+                    Assert.That(clean.effects.Count, Is.EqualTo(cleanCount));
+                    Assert.That(mixed.effects.Count, Is.EqualTo(mixedCount));
+                    Assert.That(AssetDatabase.GetAssetPath(items.ResolveIcon(clean)),
+                        Does.StartWith("Assets/Classic_RPG_GUI/Items/Character_Item_Icons/"));
+                    float value = mixed.effects.Last().modifiers[0].value;
+                    Assert.That(value, Is.LessThan(0));
+                    drawback ??= value;
+                    Assert.That(value, Is.EqualTo(drawback.Value));
+                }
+            }
+            foreach (var (_, draw, _, _) in tiers)
+                Assert.That(sources.ContainsKey(Roll(EnemyClass.Lich, draw, 0).itemTypeId), Is.False);
+        }
+
+        [TestCase(0f, ItemRarity.Common)]
+        [TestCase(1f, ItemRarity.Unique)]
+        public void ChaosRollsTenIndependentItemsIncludingRestrictedUniques(float draw, ItemRarity expected)
+        {
+            var ordinary = new ItemBaseDefinition("ordinary", "ordinary", null,
+                new ItemTemplate(new[] { "icon" }, 10, 1f, new[] { Tier(ItemRarity.Common, 0) }));
+            var unique = new ItemBaseDefinition("unique", "unique", null,
+                new ItemTemplate(new[] { "icon" }, 10, 1f, new[] { Tier(ItemRarity.Unique, 0) },
+                    excludeFromOrdinaryDrops: true));
+            var drops = new CombatItemDrops(new ItemCatalog(new[] { ordinary, unique }, null, null),
+                new ItemDropSettings(), new FixedRandom(Enumerable.Repeat(draw, 100).ToArray()));
+
+            var rewards = drops.GenerateChaosItems(7);
+            Assert.That(rewards.Length, Is.EqualTo(10));
+            Assert.That(rewards.Select(item => item.instanceId).Distinct().Count(), Is.EqualTo(10));
+            Assert.That(rewards.All(item => item.rarity == expected && item.level == 7), Is.True);
         }
 
         [Test]
@@ -276,7 +445,8 @@ namespace OverlayHeroes.Phase0.Tests
                 AssetDatabase.CreateAsset(affix, folder + "/Affix.asset");
                 var authoredAffix = new SerializedObject(affix);
                 authoredAffix.FindProperty("affixId").stringValue = "fixture-affix";
-                authoredAffix.FindProperty("nameKey").stringValue = "fixture.prefix";
+                authoredAffix.FindProperty("prefixName").stringValue = "Restorative";
+                authoredAffix.FindProperty("suffixName").stringValue = "Renewal";
                 SerializedProperty modifiers = authoredAffix.FindProperty("modifiers");
                 modifiers.arraySize = 1;
                 SerializedProperty affixValue = modifiers.GetArrayElementAtIndex(0).FindPropertyRelative("value");
@@ -333,6 +503,8 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(nextCommon.effects[0].modifiers[0].value, Is.EqualTo(4 * 1.05 * 1.001).Within(0.0001));
                 Assert.That(restored.instanceId, Is.EqualTo(rare.instanceId));
                 Assert.That(restored.essenceSaleValue, Is.EqualTo(10));
+                Assert.That(restored.effects[0].prefixName, Is.EqualTo("Restorative"));
+                Assert.That(restored.effects[0].suffixName, Is.EqualTo("Renewal"));
                 Assert.That(restored.effects[0].modifiers[0].value, Is.EqualTo(rare.effects[0].modifiers[0].value));
 
                 rareTier.FindPropertyRelative("negativeCount").intValue = 1;

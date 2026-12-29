@@ -31,7 +31,7 @@ The sample catalog in [ItemFixtures](../../Assets/Tests/EditMode/ItemFixtures) d
 
 ## Playable test loot
 
-The runtime item catalog contains **Guard Charm**, which raises maximum health and reduces attack speed, and **Crypt Relic**, which rolls Strength or maximum health and can reduce attack speed at Rare and above. Both can drop from Common through Legendary. The designated boss in Undead Crypts level 3 awards the Unique **Salvage** fixture.
+The runtime item catalog retains **Guard Charm** and **Crypt Relic** as authoring fixtures. Production boss rewards are listed in the [item and affix reference](item-affix-reference.md#boss-uniques).
 
 Defeat enemies and win the wave to open the reward window. Right-click a reward to inspect the roll, claim it, and open Inventory to test equipping, Favorites, and sales. To fill the grid quickly in a local test session, temporarily raise **Discovery Multiplier** on the Runtime Content Catalog, then restore it after testing.
 

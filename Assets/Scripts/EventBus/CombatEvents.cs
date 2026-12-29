@@ -13,6 +13,8 @@ namespace OverlayHeroes.Runtime
 
         internal static void PublishHealing(HealInfo applied)
         {
+            if (applied.Healer is Hero healer && applied.Target is Hero)
+                healer.m_GameManager?.RecordHeroHealing(healer, applied.HealAmount);
             EncounterLog.Heal(applied);
             HealingResolved.PublishSafely(applied, UnityEngine.Debug.LogException);
         }

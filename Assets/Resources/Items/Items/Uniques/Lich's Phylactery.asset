@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bda8c708a32e4468953da6960a2e58, type: 3}
+  m_Name: Lich's Phylactery
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
+  itemId: boss.lichs-phylactery
+  nameKey: Lich's Phylactery
+  excludeFromOrdinaryDrops: 1
+  dropSource: 0
+  levelScaling: 1
+  icons:
+  - id: lichs_phylactery
+    sprite: {fileID: 21300000, guid: c3bd2d244919c7e4ea8cad532c3e83fa, type: 3}
+  rarityTiers:
+  - rarity: 5
+    disabled: 0
+    rankModifier: 1
+    saleMultiplier: 6
+    positiveCount: 3
+    distinctPositives: 1
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 83b7e21fd2e226a4890d308f7b712f76, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: 8eb35564b1952be42914a960f1d95634, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: b50d5202ad2d66348bca2181f5489a54, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: 0c7ae909c1067c549885f93ee8eb44bd, type: 2}
+      weight: 1
+    negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
+    negativeEffects:
+    - affix: {fileID: 11400000, guid: 7163de9ad91ec164fa3cbc37482089d5, type: 2}
+      weight: 1
+  essenceSaleValue: 10

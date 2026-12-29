@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bda8c708a32e4468953da6960a2e58, type: 3}
+  m_Name: Wizard's Unstable Wand
+  m_EditorClassIdentifier: OverlayHeroes.Runtime::OverlayHeroes.Runtime.ItemBaseAsset
+  itemId: boss.wizards-unstable-wand
+  nameKey: Wizard's Unstable Wand
+  excludeFromOrdinaryDrops: 1
+  dropSource: 0
+  levelScaling: 1
+  icons:
+  - id: wizards_unstable_wand
+    sprite: {fileID: 21300000, guid: 6f05f813a32c5c54cac2fe1d4a6b0dc1, type: 3}
+  rarityTiers:
+  - rarity: 5
+    disabled: 0
+    rankModifier: 1
+    saleMultiplier: 6
+    positiveCount: 3
+    distinctPositives: 1
+    positiveEffects:
+    - affix: {fileID: 11400000, guid: 8eb35564b1952be42914a960f1d95634, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: 83b7e21fd2e226a4890d308f7b712f76, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: 02a346c482b44ff498d757a53dc5eed0, type: 2}
+      weight: 1
+    - affix: {fileID: 11400000, guid: ce5f73b33e2ba1449a203d4b344bea2d, type: 2}
+      weight: 1
+    negativeCount: 1
+    skipNegativeChance: 0
+    bonusPositiveWithNegative: 0
+    negativeEffects:
+    - affix: {fileID: 11400000, guid: 8f5ac6877b703ac488daa5b906fc3a9f, type: 2}
+      weight: 1
+  essenceSaleValue: 10

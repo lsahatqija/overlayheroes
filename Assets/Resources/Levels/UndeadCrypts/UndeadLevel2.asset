@@ -12,40 +12,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: UndeadLevel2
   m_EditorClassIdentifier: 
+  Testing: 0
+  LevelId: 
   LevelName: Necrotic Lab
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: a467103ae0c392943ab5cad3c8179714, type: 3}
     - {fileID: 1464232234106250975, guid: a467103ae0c392943ab5cad3c8179714, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: a467103ae0c392943ab5cad3c8179714, type: 3}
     - {fileID: 1464232234106250975, guid: a467103ae0c392943ab5cad3c8179714, type: 3}
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
     - {fileID: 1464232234106250975, guid: 2ffbdfe4c6929cd47b7fa626fa6f591a, type: 3}
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
     - {fileID: 1464232234106250975, guid: e8dcadbadbf6bfa4c9758655b472c30c, type: 3}
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 3fc976bb64e67f6408da570fc536da6e, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}
@@ -55,6 +71,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.necromancers-grimoire
     m_Enemies:
     - {fileID: 1464232234106250975, guid: ae6b1dd435ebfba478a48b9414c7dec0, type: 3}
     - {fileID: 1464232234106250975, guid: 9d509cbb9be80df4b981b9c3e38c8680, type: 3}

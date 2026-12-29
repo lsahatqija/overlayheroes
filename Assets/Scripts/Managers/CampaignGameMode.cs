@@ -23,9 +23,10 @@ internal sealed class CampaignGameMode : IGameMode
     readonly bool chaos;
     readonly CombatItemDrops itemDrops;
     readonly List<RolledItem> combatDrops = new List<RolledItem>();
-    readonly List<RolledItem> earnedUniques = new List<RolledItem>();
+    readonly List<RolledItem> earnedItems = new List<RolledItem>();
     readonly List<RolledItem> waveItems = new List<RolledItem>();
     readonly HashSet<string> uniqueOccurrences = new HashSet<string>(StringComparer.Ordinal);
+    readonly Dictionary<string, HeroMilestoneProgress> heroMilestones = new Dictionary<string, HeroMilestoneProgress>();
     string bossUniqueTemplateId;
     internal const int DryWavesBeforeGuaranteedDrop = 3;
     int highestDefeatedLevel;
@@ -169,6 +170,8 @@ internal sealed class CampaignGameMode : IGameMode
             RolledItem item = itemDrops?.Roll(input);
             if (item != null)
                 combatDrops.Add(item);
+            if (hasDirectCredit && IsMilestoneEnemy(enemy))
+                RecordHeroMilestone(killer, HeroMilestoneMetric.Kills, 1);
         }
 
         DialogueCoordinatorService.RecordEnemyDefeat(enemyClass, dialogueRunId, m_HeroManager.GetHeroParty());
@@ -316,21 +319,109 @@ internal sealed class CampaignGameMode : IGameMode
 
     internal bool TryQueueUniqueReward(string occurrenceId, string templateId, int level)
     {
-        if (!running || savedProgression == null || string.IsNullOrWhiteSpace(occurrenceId) ||
-            uniqueOccurrences.Contains(occurrenceId))
-            return false;
-
-        RolledItem item = itemDrops?.GenerateUnique(templateId, level);
+        RolledItem item = StageUniqueReward(occurrenceId, templateId, level);
         if (item == null)
             return false;
-        uniqueOccurrences.Add(occurrenceId);
-        earnedUniques.Add(item);
         if (SaveParty())
             return true;
 
-        earnedUniques.Remove(item);
+        earnedItems.Remove(item);
         uniqueOccurrences.Remove(occurrenceId);
         return false;
+    }
+
+    internal void GrantChaosItems()
+    {
+        if (!chaos || !running || savedProgression == null || resolvingRewards || itemDrops == null)
+            return;
+
+        var rewards = itemDrops.GenerateChaosItems(m_LevelManager.currentLevelInZone + 1);
+        if (rewards.Length == 0)
+            return;
+
+        // Keep overflow for the next reward window without selling existing gear.
+        var claimed = rewards.Take(CampaignInventory.Capacity - Inventory.Count).ToArray();
+        int previousCount = earnedItems.Count;
+        earnedItems.AddRange(rewards.Skip(claimed.Length));
+        if (!SaveParty(claimed: claimed))
+        {
+            earnedItems.RemoveRange(previousCount, earnedItems.Count - previousCount);
+            return;
+        }
+        Inventory.GrantRewards(claimed, Array.Empty<OwnedItem>());
+    }
+
+    RolledItem StageUniqueReward(string occurrenceId, string templateId, int level, HeroClass hero = HeroClass.None)
+    {
+        if (!running || savedProgression == null || string.IsNullOrWhiteSpace(occurrenceId) ||
+            uniqueOccurrences.Contains(occurrenceId))
+            return null;
+
+        RolledItem item = itemDrops?.GenerateUnique(templateId, level, hero);
+        if (item != null)
+        {
+            uniqueOccurrences.Add(occurrenceId);
+            earnedItems.Add(item);
+        }
+        return item;
+    }
+
+    bool StageHeroMilestone(ItemBaseAsset template, long milestone, int level)
+    {
+        string id = $"hero-milestone/{template.ItemId}/{milestone.ToString(CultureInfo.InvariantCulture)}";
+        return uniqueOccurrences.Contains(id) ||
+            StageUniqueReward(id, template.ItemId, level, template.HeroSource) != null;
+    }
+
+    HeroMilestoneProgress GetHeroMilestoneProgress(ItemBaseAsset template)
+    {
+        if (!heroMilestones.TryGetValue(template.ItemId, out HeroMilestoneProgress progress))
+        {
+            progress = new HeroMilestoneProgress { templateId = template.ItemId };
+            heroMilestones.Add(template.ItemId, progress);
+        }
+        return progress;
+    }
+
+    IEnumerable<ItemBaseAsset> HeroMilestoneItems(Hero hero, HeroMilestoneMetric metric)
+    {
+        HeroClass heroClass = hero.GetHeroData()?.HeroClass ?? HeroClass.None;
+        return (itemDrops?.HeroItems ?? Array.Empty<ItemBaseAsset>()).Where(item =>
+            item.HeroSource == heroClass && item.HeroMilestoneMetric == metric && item.HeroMilestoneInterval > 0);
+    }
+
+    internal void RecordHeroDamage(Actor attacker, Actor target, float amount)
+    {
+        if (attacker is Hero dealer && target is Enemy enemy && IsMilestoneEnemy(enemy))
+            RecordHeroMilestone(dealer, HeroMilestoneMetric.DamageDealt, amount);
+        else if (attacker is Enemy source && IsMilestoneEnemy(source) && target is Hero recipient)
+            RecordHeroMilestone(recipient, HeroMilestoneMetric.DamageTaken, amount);
+    }
+
+    static bool IsMilestoneEnemy(Enemy enemy) => enemy.GetEnemyData()?.EnemyClass != EnemyClass.TrainingDummy;
+
+    internal void RecordHeroMilestone(Hero hero, HeroMilestoneMetric metric, float amount)
+    {
+        if (!IsCombatActive() || savedProgression == null || !(amount > 0) || float.IsInfinity(amount))
+            return;
+
+        bool earned = false;
+        foreach (ItemBaseAsset template in HeroMilestoneItems(hero, metric))
+        {
+            HeroMilestoneProgress progress = GetHeroMilestoneProgress(template);
+            progress.total += amount;
+            // A single action crossing several thresholds earns one copy at the current hero level.
+            const double MaxMilestoneIndex = 9_007_199_254_740_991d;
+            long reached = (long)Math.Min(MaxMilestoneIndex, progress.total / template.HeroMilestoneInterval);
+            if (reached > progress.awarded && StageHeroMilestone(template, reached, hero.currentLevel.Value))
+            {
+                progress.awarded = reached;
+                earned = true;
+            }
+        }
+
+        if (earned)
+            SaveParty();
     }
 
     internal void ClaimWaveRewards(bool quitting = false)
@@ -404,8 +495,9 @@ internal sealed class CampaignGameMode : IGameMode
     WaveRewardSave CaptureWaveRewards(RolledItem[] pendingOverride = null) => new WaveRewardSave
     {
         pending = pendingOverride ?? waveItems.ToArray(),
-        earned = earnedUniques.ToArray(),
+        earned = earnedItems.ToArray(),
         uniqueOccurrences = uniqueOccurrences.ToArray(),
+        heroMilestones = heroMilestones.Values.ToArray(),
         consecutiveDryWaves = consecutiveDryWaves,
         restLevelKey = m_LevelManager.GetLevelSaveKey(restDialogueLevel),
         restContext = restContext,
@@ -416,8 +508,9 @@ internal sealed class CampaignGameMode : IGameMode
     void RestoreWaveRewards(WaveRewardSave save)
     {
         waveItems.Clear();
-        earnedUniques.Clear();
+        earnedItems.Clear();
         uniqueOccurrences.Clear();
+        heroMilestones.Clear();
         consecutiveDryWaves = Mathf.Clamp(save?.consecutiveDryWaves ?? 0, 0, DryWavesBeforeGuaranteedDrop);
         if (save == null)
             return;
@@ -432,9 +525,13 @@ internal sealed class CampaignGameMode : IGameMode
         }
 
         RestoreItems(save.pending, waveItems);
-        RestoreItems(save.earned, earnedUniques);
+        RestoreItems(save.earned, earnedItems);
         if (save.uniqueOccurrences != null)
             uniqueOccurrences.UnionWith(save.uniqueOccurrences);
+        foreach (HeroMilestoneProgress progress in save.heroMilestones ?? Array.Empty<HeroMilestoneProgress>())
+            if (progress != null && !string.IsNullOrEmpty(progress.templateId) &&
+                progress.total >= 0 && !double.IsInfinity(progress.total) && progress.awarded >= 0)
+                heroMilestones[progress.templateId] = progress;
         if (waveItems.Count > 0)
         {
             restDialogueLevel = m_LevelManager.FindSavedLevel(save.restLevelKey);
@@ -590,6 +687,23 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void HeroLevelCommitted() => SaveParty();
 
+    internal void HeroLevelCommitted(Hero hero, int previousLevel)
+    {
+        int level = hero.currentLevel.Value;
+        foreach (ItemBaseAsset template in HeroMilestoneItems(hero, HeroMilestoneMetric.Level))
+        {
+            int interval = template.HeroMilestoneInterval;
+            int reached = level / interval;
+            if (reached <= previousLevel / interval)
+                continue;
+
+            HeroMilestoneProgress progress = GetHeroMilestoneProgress(template);
+            if (reached > progress.awarded && StageHeroMilestone(template, reached, level))
+                progress.awarded = reached;
+        }
+        HeroLevelCommitted();
+    }
+
     internal void HeroDepartureCommitted() => SaveParty();
 
     void BeginRun()
@@ -725,9 +839,9 @@ internal sealed class CampaignGameMode : IGameMode
         }
         ApplyGuaranteedDrop();
         waveItems.AddRange(combatDrops);
-        waveItems.AddRange(earnedUniques);
+        waveItems.AddRange(earnedItems);
         combatDrops.Clear();
-        earnedUniques.Clear();
+        earnedItems.Clear();
         ScheduleFollowingWave(result, completedLevel, true, reward);
     }
 

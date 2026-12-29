@@ -20,6 +20,14 @@ namespace OverlayHeroes.EditorTools
             ItemAuthoringGUI.Field(serializedObject, "nameKey", "Name or Localization Key");
             ItemAuthoringGUI.Field(serializedObject, "essenceSaleValue", "Base Cost");
             ItemAuthoringGUI.Field(serializedObject, "levelScaling", "Level Scaling");
+            ItemAuthoringGUI.Field(serializedObject, "excludeFromOrdinaryDrops", "Exclude from Ordinary Drops");
+            ItemAuthoringGUI.Field(serializedObject, "dropSource", "Drop Source (None = Any Enemy)");
+            ItemAuthoringGUI.Field(serializedObject, "heroSource", "Associated Hero (None = Not a Hero Item)");
+            if (serializedObject.FindProperty("heroSource").intValue != (int)HeroClass.None)
+            {
+                ItemAuthoringGUI.Field(serializedObject, "heroMilestoneMetric", "Milestone Metric");
+                ItemAuthoringGUI.Field(serializedObject, "heroMilestoneInterval", "Milestone Interval");
+            }
             ItemAuthoringGUI.Errors(ItemAuthoringValidation.General(serializedObject));
 
             EditorGUILayout.Space();
@@ -113,6 +121,9 @@ namespace OverlayHeroes.EditorTools
             {
                 EditorGUILayout.PropertyField(tier.FindPropertyRelative("rankModifier"));
                 EditorGUILayout.PropertyField(tier.FindPropertyRelative("saleMultiplier"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("distinctPositives"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("skipNegativeChance"));
+                EditorGUILayout.PropertyField(tier.FindPropertyRelative("bonusPositiveWithNegative"));
                 DrawPool(tier, "positive", "Positive");
                 DrawPool(tier, "negative", "Negative");
             }
@@ -133,10 +144,7 @@ namespace OverlayHeroes.EditorTools
                 {
                     var entry = pool.GetArrayElementAtIndex(i);
                     var affix = entry.FindPropertyRelative("affix");
-                    string affixLabel = affix.objectReferenceValue is ItemAffixAsset asset
-                        ? $"Affix {i + 1} ({asset.Kind})"
-                        : $"Affix {i + 1}";
-                    EditorGUILayout.PropertyField(affix, new GUIContent(affixLabel));
+                    EditorGUILayout.PropertyField(affix, new GUIContent($"Affix {i + 1}"));
                     EditorGUILayout.PropertyField(entry.FindPropertyRelative("weight"), new GUIContent("Relative Weight"));
                     if (GUILayout.Button($"Remove Affix {i + 1}", EditorStyles.miniButton))
                     {
@@ -176,6 +184,9 @@ namespace OverlayHeroes.EditorTools
             tier.FindPropertyRelative("saleMultiplier").floatValue = 1;
             tier.FindPropertyRelative("positiveCount").intValue = 0;
             tier.FindPropertyRelative("negativeCount").intValue = 0;
+            tier.FindPropertyRelative("distinctPositives").boolValue = false;
+            tier.FindPropertyRelative("skipNegativeChance").floatValue = 0;
+            tier.FindPropertyRelative("bonusPositiveWithNegative").boolValue = false;
             tier.FindPropertyRelative("positiveEffects").ClearArray();
             tier.FindPropertyRelative("negativeEffects").ClearArray();
             return tier;

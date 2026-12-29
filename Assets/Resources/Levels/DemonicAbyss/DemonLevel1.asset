@@ -12,33 +12,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f7582d9392c464c87bf9c9c7c253bd, type: 3}
   m_Name: DemonLevel1
   m_EditorClassIdentifier: 
+  Testing: 0
+  LevelId: 
   LevelName: The Matron's Nest
   Waves:
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
     - {fileID: 3219734406192892738, guid: 0f7c8a440e3a4fc458bc9ecb5d0b5230, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
   - IsBossWave: 0
+    RewardQuality: 0
+    BossUniqueTemplateId: 
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 40cac78a1a8475f4ea400dbbdf390d40, type: 3}
     - {fileID: 3219734406192892738, guid: ff1733e2a97e3574dadb6317d2fcedeb, type: 3}
@@ -48,6 +62,7 @@ MonoBehaviour:
   bossWave:
     IsBossWave: 1
     RewardQuality: 3
+    BossUniqueTemplateId: boss.matrons-broodstone
     m_Enemies:
     - {fileID: 3219734406192892738, guid: 06d78998c6408e942a4cea6ef0e1ec7a, type: 3}
     - {fileID: 3219734406192892738, guid: 6b5b78c51b2ab0e4ba4153c723138639, type: 3}

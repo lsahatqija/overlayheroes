@@ -131,7 +131,8 @@ namespace OverlayHeroes.Runtime
             if (data == null || data.heroAttributes == null || data.baseStats == null)
                 return false;
 
-            int targetLevel = hero.currentLevel.Value + levels;
+            int previousLevel = hero.currentLevel.Value;
+            int targetLevel = previousLevel + levels;
             var result = CalculateHero(data, targetLevel, hero.GetAttributes(), hero.currentLevel.Value, choice);
             ActorStats stats = hero.DeriveEffectiveStats(result.Attributes, targetLevel);
             if (!(stats.s_MaximumHealth > 0f) || float.IsInfinity(stats.s_MaximumHealth) ||
@@ -146,7 +147,7 @@ namespace OverlayHeroes.Runtime
                     return false;
 
                 hero.ApplyLevelUp(targetLevel, result.Attributes, stats, result.NextCost);
-                hero.m_GameManager.HeroLevelCommitted();
+                hero.m_GameManager.HeroLevelCommitted(hero, previousLevel);
                 economy?.NotifyEssenceTransaction(-cost);
                 hero.NotifyLevelUp();
                 return true;

@@ -55,7 +55,19 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
         return issuingMode?.GetRecruitmentCost(prefab);
     }
     internal void AutoLevelHeroes() => activeMode?.AutoLevelHeroes();
-    internal void HeroLevelCommitted() => activeMode?.HeroLevelCommitted();
+    internal void HeroLevelCommitted(Hero hero, int previousLevel)
+    {
+        if (activeMode is CampaignGameMode campaign)
+            campaign.HeroLevelCommitted(hero, previousLevel);
+        else
+            activeMode?.HeroLevelCommitted();
+    }
+
+    internal void RecordHeroDamage(Actor attacker, Actor target, float amount) =>
+        Campaign?.RecordHeroDamage(attacker, target, amount);
+
+    internal void RecordHeroHealing(Hero hero, float amount) =>
+        Campaign?.RecordHeroMilestone(hero, HeroMilestoneMetric.HealingDealt, amount);
     internal void RecruitmentCommitted(IGameMode recruitingMode, Hero hero)
     {
         if (ReferenceEquals(recruitingMode, activeMode))
@@ -206,6 +218,10 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     private void LateUpdate()
     {
+        if (SelectedMode == GameModeSelection.Chaos && DevelopmentModesAvailable &&
+            Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F12))
+            Campaign?.GrantChaosItems();
+
         AdvanceWaveCountdown(CurrentGameState == GameState.Reward ? Time.unscaledDeltaTime : Time.deltaTime);
         currentLevel = (m_LevelManager?.currentLevelInZone ?? 0) + 1;
     }
