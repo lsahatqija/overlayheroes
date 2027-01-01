@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-12-HangedMan
   m_EditorClassIdentifier: 
+  cardId: TSO-12-HangedMan
   cardName: The Hanged Man
   cardSubtitle: Sacrificial Burden
   cardDescription: When a hero dies, enemies take a burst of damage.

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-02-HighPriestess
   m_EditorClassIdentifier: 
+  cardId: TSO-02-HighPriestess
   cardName: High Priestess
   cardSubtitle: Veil of Secrets
   cardDescription: 'Enemies deal reduced damage when above 75% health.

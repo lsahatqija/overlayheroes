@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-14-Temperance
   m_EditorClassIdentifier: 
+  cardId: TSO-14-Temperance
   cardName: Temperance
   cardSubtitle: Measured Flow
   cardDescription: "Heroes\u2019 damage and healing scale steadily over time during

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-16-Tower
   m_EditorClassIdentifier: 
+  cardId: TSO-16-Tower
   cardName: The Tower
   cardSubtitle: Sudden Collapse
   cardDescription: Enemies below 50% health take increased damage.

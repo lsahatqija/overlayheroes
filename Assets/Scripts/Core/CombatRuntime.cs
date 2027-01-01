@@ -3,6 +3,23 @@ using System.Collections.Generic;
 
 namespace OverlayHeroes.Runtime
 {
+    [Serializable]
+    public enum EnemyTags
+    {
+        Undead,
+        Ghost,
+        Beast,
+        Humanoid,
+        Knight,
+        Plant,
+        Construct,
+        Dragon,
+        Demon,
+        Angel,
+        Horror,
+        Psychic
+    }
+
     public enum DamageType
     {
         Physical,

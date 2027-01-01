@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-20-Judgement
   m_EditorClassIdentifier: 
+  cardId: TSO-20-Judgement
   cardName: Judgement
   cardSubtitle: Echoes of the Fallen
   cardDescription: When enemies die, heroes gain stacking damage for the rest of

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-06-Lovers
   m_EditorClassIdentifier: 
+  cardId: TSO-06-Lovers
   cardName: The Lovers
   cardSubtitle: Bond of Blades
   cardDescription: Heroes deal bonus damage when standing next to another hero.

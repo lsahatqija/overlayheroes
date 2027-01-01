@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-13-Death
   m_EditorClassIdentifier: 
+  cardId: TSO-13-Death
   cardName: Death
   cardSubtitle: Inevitable End
   cardDescription: Enemies killed explode in a small AoE, damaging nearby foes.

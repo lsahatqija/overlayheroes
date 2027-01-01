@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-11-Justice
   m_EditorClassIdentifier: 
+  cardId: TSO-11-Justice
   cardName: Justice
   cardSubtitle: Shield of Equity
   cardDescription: When enemies land critical hits, their damage is reduced for the

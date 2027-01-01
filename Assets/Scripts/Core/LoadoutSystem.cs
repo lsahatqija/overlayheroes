@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using OverlayHeroes.Combat;
+using OverlayHeroes.Runtime;
 
 namespace OverlayHeroes.Loadouts
 {
@@ -33,10 +34,127 @@ namespace OverlayHeroes.Loadouts
 
     public sealed class TarotDefinition
     {
-        public TarotDefinition(EffectDefinition effect) => Effect = effect ?? throw new ArgumentNullException(nameof(effect));
+        public const int MaxRank = 6;
+        private readonly TarotRankDefinition[] ranks;
+
+        public TarotDefinition(EffectDefinition effect)
+        {
+            ranks = new[] { new TarotRankDefinition(effect) };
+        }
+
+        public TarotDefinition(TarotMilestone unlock, IReadOnlyList<TarotRankDefinition> ranks)
+        {
+            Unlock = unlock ?? throw new ArgumentNullException(nameof(unlock));
+            if (ranks == null || ranks.Count != MaxRank)
+                throw new ArgumentException($"Tarot cards require {MaxRank} ranks.", nameof(ranks));
+            this.ranks = new TarotRankDefinition[MaxRank];
+            TarotMilestone previous = null;
+            for (int index = 0; index < MaxRank; index++)
+            {
+                TarotRankDefinition rank = ranks[index] ?? throw new ArgumentException("Missing tarot rank.", nameof(ranks));
+                TarotMilestone milestone = rank.Milestone;
+                if (index == 0 ? milestone != null : milestone == null)
+                    throw new ArgumentException("Only ranks above one require a rank milestone.", nameof(ranks));
+                if (previous != null && (!previous.SameCondition(milestone) || milestone.Count <= previous.Count))
+                    throw new ArgumentException("Rank milestones must use the same condition and increasing thresholds.", nameof(ranks));
+                if (index > 0 && rank.Effect.Id != this.ranks[0].Effect.Id)
+                    throw new ArgumentException("All ranks must use the same card ID.", nameof(ranks));
+                this.ranks[index] = rank;
+                previous = milestone;
+            }
+        }
+
         public string Id => Effect.Id;
         public string LocalizationKey => Effect.LocalizationKey;
+        public EffectDefinition Effect => ranks[0].Effect;
+        public TarotMilestone Unlock { get; }
+        public int RankCount => ranks.Length;
+
+        public TarotRankDefinition GetRank(int rank)
+        {
+            if (rank < 1 || rank > ranks.Length) throw new ArgumentOutOfRangeException(nameof(rank));
+            return ranks[rank - 1];
+        }
+    }
+
+    public enum TarotTarget { HeroParty, EnemyParty }
+
+    public enum TarotEffectTrigger
+    {
+        Always, TargetHealthAbove, TargetHealthBelow, MinimumLivingHeroes,
+        FirstHeroDeath, FirstEnemyDeath, EncounterInterval, EnemyCombatTime,
+        EncounterStarted, EachEnemyDeath
+    }
+
+    public enum TarotEffectKind { StatModifiers, DamageDealtMultiplier, DamageTakenMultiplier, RestoreHealthFraction }
+
+    public sealed class TarotRankDefinition
+    {
+        public TarotRankDefinition(EffectDefinition effect, TarotMilestone milestone = null,
+            TarotTarget target = TarotTarget.HeroParty, TarotEffectTrigger trigger = TarotEffectTrigger.Always,
+            TarotEffectKind kind = TarotEffectKind.StatModifiers, float triggerThreshold = 0f,
+            float magnitude = 0f, int maxStacks = 1, DamageType? damageType = null)
+        {
+            Effect = effect ?? throw new ArgumentNullException(nameof(effect));
+            if (maxStacks < 1) throw new ArgumentOutOfRangeException(nameof(maxStacks));
+            Milestone = milestone;
+            Target = target;
+            Trigger = trigger;
+            Kind = kind;
+            TriggerThreshold = triggerThreshold;
+            Magnitude = magnitude;
+            MaxStacks = maxStacks;
+            DamageType = damageType;
+        }
+
         public EffectDefinition Effect { get; }
+        public TarotMilestone Milestone { get; }
+        public TarotTarget Target { get; }
+        public TarotEffectTrigger Trigger { get; }
+        public TarotEffectKind Kind { get; }
+        public float TriggerThreshold { get; }
+        public float Magnitude { get; }
+        public int MaxStacks { get; }
+        public DamageType? DamageType { get; }
+    }
+
+    public enum TarotMilestoneMetric
+    {
+        WaveClears, Dodges, TypedHits, AllStartingHeroesAboveHealth, SurvivorBelowHealth,
+        HeroLevelReached, DeathlessWaveClears, DistinctHeroesRecruited,
+        WaveClearsWithMinimumSurvivors, WaveClearsWithExactSurvivors,
+        WaveClearsWithinTime, EnemyPhysicalHitsSurvived, CriticalHits, WaveClearsWithEnemyCritical,
+        DeathlessWaveClearsWithLowHealth, TaggedEnemyKills, WaveClearsAtLeastTime,
+        EffectiveAllyHealsReceived, WaveClearsWithHarmfulStatusTypes, ZonesCleared,
+        EnemyKills, EnteredNewGamePlus, NewGamePlusWaveClears
+    }
+
+    public sealed class TarotMilestone
+    {
+        public TarotMilestone(TarotMilestoneMetric metric, int count, float conditionThreshold = 0f,
+            EnemyTags? enemyTag = null, DamageType? damageType = null)
+        {
+            if (count < 1) throw new ArgumentOutOfRangeException(nameof(count));
+            if ((metric == TarotMilestoneMetric.TaggedEnemyKills) != enemyTag.HasValue)
+                throw new ArgumentException("Tagged kills require an enemy tag.", nameof(enemyTag));
+            if ((metric == TarotMilestoneMetric.TypedHits) != damageType.HasValue)
+                throw new ArgumentException("Typed hits require a damage type.", nameof(damageType));
+            Metric = metric;
+            Count = count;
+            ConditionThreshold = conditionThreshold;
+            EnemyTag = enemyTag;
+            DamageType = damageType;
+        }
+
+        public TarotMilestoneMetric Metric { get; }
+        public int Count { get; }
+        public float ConditionThreshold { get; }
+        public EnemyTags? EnemyTag { get; }
+        public DamageType? DamageType { get; }
+
+        internal bool SameCondition(TarotMilestone other) =>
+            Metric == other.Metric && ConditionThreshold == other.ConditionThreshold &&
+            EnemyTag == other.EnemyTag && DamageType == other.DamageType;
     }
 
     public sealed class TarotCatalog

@@ -83,20 +83,4 @@ public enum EnemyRank
     Boss
 }
 
-[Serializable]
-public enum EnemyTags
-{
-    Undead,
-    Ghost,
-    Beast,
-    Humanoid,
-    Knight,
-    Plant,
-    Construct,
-    Dragon,
-    Demon,
-    Angel,
-    Horror,
-    Psychic
-}
 }

@@ -3,11 +3,60 @@ using NUnit.Framework;
 using OverlayHeroes.Combat;
 using OverlayHeroes.Dialogue;
 using OverlayHeroes.Loadouts;
+using OverlayHeroes.Runtime;
 
 namespace OverlayHeroes.Phase0.Tests
 {
     public sealed class Phase6LoadoutDialogueTests
     {
+        [Test]
+        public void TarotAssetsHaveExplicitUniqueIds()
+        {
+            TarotCard[] cards = UnityEngine.Resources.LoadAll<TarotCard>("TarotCards");
+            Assert.That(cards, Has.Length.EqualTo(22));
+            var definitions = new List<TarotDefinition>();
+            foreach (TarotCard card in cards)
+            {
+                Assert.That(card.cardId, Is.Not.Null.And.Not.Empty, card.name);
+                TarotDefinition definition = card.CreateDefinition();
+                Assert.That(definition.Id, Is.EqualTo(card.cardId));
+                definitions.Add(definition);
+            }
+            var catalog = new TarotCatalog(definitions);
+            Assert.That(catalog.Definitions, Has.Count.EqualTo(cards.Length));
+        }
+
+        [Test]
+        public void RankedTarotRequiresSixOrderedRanksWithOneCardId()
+        {
+            var death = new TarotMilestone(TarotMilestoneMetric.TaggedEnemyKills, 10, enemyTag: EnemyTags.Undead);
+            int[] thresholds = { 0, 20, 50, 100, 175, 300 };
+            var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
+            for (int index = 0; index < ranks.Length; index++)
+            {
+                TarotMilestone milestone = index == 0 ? null : new TarotMilestone(
+                    TarotMilestoneMetric.TaggedEnemyKills, thresholds[index], enemyTag: EnemyTags.Undead);
+                ranks[index] = new TarotRankDefinition(Effect("tarot.death", index), milestone,
+                    TarotTarget.EnemyParty, TarotEffectTrigger.FirstEnemyDeath);
+            }
+
+            var card = new TarotDefinition(death, ranks);
+            Assert.That(card.Id, Is.EqualTo("tarot.death"));
+            Assert.That(card.Unlock.EnemyTag, Is.EqualTo(EnemyTags.Undead));
+            for (int index = 0; index < ranks.Length; index++)
+                Assert.That(card.GetRank(index + 1), Is.SameAs(ranks[index]));
+            Assert.That(card.GetRank(6).Target, Is.EqualTo(TarotTarget.EnemyParty));
+            Assert.Throws<System.ArgumentException>(() => new TarotDefinition(death, new[] { ranks[0] }));
+            Assert.Throws<System.ArgumentException>(() => new TarotCatalog(new[] { card, card }));
+
+            TarotRankDefinition lastRank = ranks[5];
+            ranks[5] = null;
+            Assert.Throws<System.ArgumentException>(() => new TarotDefinition(death, ranks));
+            ranks[5] = ranks[4];
+            Assert.Throws<System.ArgumentException>(() => new TarotDefinition(death, ranks));
+            Assert.That(card.GetRank(6), Is.SameAs(lastRank));
+        }
+
         [Test]
         public void MigratedBossDialogueAssetsLoadFromTheCatalog()
         {

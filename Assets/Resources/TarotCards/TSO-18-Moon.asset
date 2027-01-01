@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-18-Moon
   m_EditorClassIdentifier: 
+  cardId: TSO-18-Moon
   cardName: The Moon
   cardSubtitle: Illusory Haze
   cardDescription: Enemies have a chance to miss their attacks.

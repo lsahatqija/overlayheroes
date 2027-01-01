@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-10-Wheel
   m_EditorClassIdentifier: 
+  cardId: TSO-10-Wheel
   cardName: The Wheel
   cardSubtitle: Twist of Fate
   cardDescription: At the start of each wave, one random hero gains a random stat

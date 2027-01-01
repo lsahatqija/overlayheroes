@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f4144d98e32f124181f0806f451d29c, type: 3}
   m_Name: TSO-05-Hierophant
   m_EditorClassIdentifier: 
+  cardId: TSO-05-Hierophant
   cardName: The Hierophant
   cardSubtitle: Sanctified Order
   cardDescription: When a hero falls, surviving heroes gain a temporary defense buff.

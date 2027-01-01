@@ -1,0 +1,130 @@
+# Tarot implementation tasks
+
+## 1. Define the authored card and milestone model
+
+**Dependencies** None
+
+**Planned work**
+
+- Define stable card IDs, six authored ranks, party targets, effect timing, and typed unlock and rank conditions. Compile the schema and run its focused Edit Mode tests.
+
+**Acceptance criteria**
+
+- [x] All 22 existing assets have explicit, unique IDs matching their previous asset-name IDs.
+- [x] Ranked cards resolve all six ranks. Validation rejects duplicate IDs, missing ranks, and unordered thresholds.
+
+**Status** Implementation complete. The Edit Mode test project compiled and a standalone check verified the schema and asset IDs. Unity batch mode exited before running the focused Edit Mode tests. The project had an active Unity lock during verification.
+
+## 2. Build the global collection save
+
+**Dependencies** 1
+
+**Planned work**
+
+- Add versioned player-wide storage for ownership, ranks, and counters. Initialize a fresh collection when no save exists.
+
+**Acceptance criteria**
+
+- [ ] Unlocks, ranks, and counters survive restart, campaign reset, and mode changes.
+
+## 3. Verify shared progression with The Fool
+
+**Dependencies** 2
+
+**Planned work**
+
+- Wire successful wave clears and dodge credit into progression. Show the unlock and next milestone. Apply the authored rank through the four-slot loadout.
+
+**Acceptance criteria**
+
+- [ ] The first wave clear unlocks the card. Eligible dodges count once per successful encounter. Rank-up refreshes the equipped bonus and survives restart and a new campaign.
+
+## 4. Verify tag tracking and enemy targeting with Death
+
+**Dependencies** 3
+
+**Planned work**
+
+- Read enemy tags on defeat and apply Death’s first-kill debuff through shared enemy targeting.
+
+**Acceptance criteria**
+
+- [ ] An Undead defeat counts once per eligible card even when it has multiple tags. Eligible enemies inherit the active debuff. Removal and encounter end clear the modifiers.
+
+## 5. Connect remaining milestone events
+
+**Dependencies** 3
+
+**Planned work**
+
+- Connect hero, damage, healing, status, timed-clear, boss, zone, and NG+ events. Verify which events each playable mode produces.
+
+**Acceptance criteria**
+
+- [ ] Each qualifying event advances the intended milestone. Training targets, failed attempts, and duplicate events produce no credit. NG+ milestones require NG+.
+
+## 6. Implement conditional combat effects
+
+**Dependencies** 4
+
+**Planned work**
+
+- Connect typed vulnerabilities, health and roster thresholds, and per-enemy elapsed time to combat resolution.
+
+**Acceptance criteria**
+
+- [ ] Effects activate at the authored conditions, apply to the intended damage types and targets, and combine correctly with other modifiers.
+
+## 7. Implement encounter-triggered effects
+
+**Dependencies** 4
+
+**Planned work**
+
+- Add first-death triggers, wave-start healing, Judgement stacks, and Temperance’s 30-second intervals.
+
+**Acceptance criteria**
+
+- [ ] Triggers fire at the authored moment. Stack caps hold, and modifiers reset correctly on encounter end and loadout changes.
+
+## 8. Author the full deck
+
+**Dependencies** 5, 6, 7
+
+**Planned work**
+
+- Rewrite all 22 assets using the approved unlocks, thresholds, and effects. Give each card a stable ID and update its player-facing description.
+
+**Acceptance criteria**
+
+- [ ] Every card has six valid ranks. Each rank resolves to the authored target and value, and its description matches the effect.
+
+## 9. Finish collection and loadout UI
+
+**Dependencies** 3, 8
+
+**Planned work**
+
+- Show locked-card requirements, rank colors, current effects, and next-rank progress. Persist slots separately from ownership using the agreed loadout scope.
+
+**Acceptance criteria**
+
+- [ ] The UI reflects saved card progress. Equipped slots restore correctly after restart and mode changes according to the chosen scope.
+
+## 10. Verify the release flow
+
+**Dependencies** 8, 9
+
+**Planned work**
+
+- Run Unity Edit Mode and Play Mode tests, smoke-test a build, and check milestone pacing against campaign content.
+
+**Acceptance criteria**
+
+- [ ] A fresh profile can unlock and rank cards through T6. Restart, campaign reset, mode switching, and NG+ preserve eligible progress. Combat modifiers clean up correctly.
+
+## Verification checkpoints
+
+- [ ] After task 3, earn, equip, rank up, and reload one card.
+- [ ] After tasks 4 and 5, verify tag credit, mode behavior, and replay safety.
+- [ ] After tasks 6 and 7, verify effects and cleanup before authoring the full deck.
