@@ -21,6 +21,9 @@ namespace OverlayHeroes.Runtime
 
         internal TarotCard GetCard(int slot) => cards[slot];
 
+        internal bool IsEquipped(TarotCard card) => card != null &&
+            Array.Exists(cards, equipped => equipped != null && equipped.cardId == card.cardId);
+
         internal void Restore(IEnumerable<TarotCard> catalog)
         {
             if (!file.TryRead(out PlayerSave profile))
@@ -53,14 +56,13 @@ namespace OverlayHeroes.Runtime
             Changed?.Invoke();
         }
 
-        internal bool TryEquip(TarotCard card)
+        internal bool TryEquip(TarotCard card, int? targetSlot = null)
         {
-            if (card == null || string.IsNullOrWhiteSpace(card.cardId) ||
-                Array.Exists(cards, equipped => equipped != null && equipped.cardId == card.cardId))
+            if (card == null || string.IsNullOrWhiteSpace(card.cardId) || IsEquipped(card))
                 return false;
 
-            int slot = Array.FindIndex(cards, equipped => equipped == null);
-            if (slot < 0)
+            int slot = targetSlot ?? Array.FindIndex(cards, equipped => equipped == null);
+            if (slot < 0 || slot >= SlotCount || cards[slot] != null)
                 return false;
 
             if (!file.TryRead(out PlayerSave profile))
@@ -96,13 +98,16 @@ namespace OverlayHeroes.Runtime
             return file.TryUpdate(profile => profile.tarotLoadout = ids);
         }
 
-        internal void RefreshProgress(TarotDefinition definition, int previousRank, int rank)
+        internal void RefreshProgress(IReadOnlyList<(TarotDefinition Card, int PreviousRank, int Rank)> changes)
         {
-            if (rank != previousRank && rank > 0)
+            foreach (var change in changes)
             {
-                int slot = Array.FindIndex(cards, card => card != null && card.cardId == definition.Id);
+                if (change.Rank == change.PreviousRank || change.Rank <= 0)
+                    continue;
+
+                int slot = Array.FindIndex(cards, card => card != null && card.cardId == change.Card.Id);
                 if (slot >= 0)
-                    Effects.Equip(slot, definition.AtRank(rank));
+                    Effects.Equip(slot, change.Card.AtRank(change.Rank));
             }
             Changed?.Invoke();
         }

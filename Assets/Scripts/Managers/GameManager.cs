@@ -41,10 +41,6 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
     internal TarotCollectionStore TarotCollection { get; } = new TarotCollectionStore();
-    internal const string FoolId = "TSO-00-TheFool";
-    internal OverlayHeroes.Loadouts.TarotDefinition Fool { get; private set; }
-    internal const string DeathId = "TSO-13-Death";
-    internal OverlayHeroes.Loadouts.TarotDefinition Death { get; private set; }
     readonly Dictionary<string, string> rankedTarotNames = new Dictionary<string, string>(StringComparer.Ordinal);
     internal IReadOnlyList<TarotDefinition> RankedTarot { get; private set; } = Array.Empty<TarotDefinition>();
     internal string GetRankedTarotName(string id) => rankedTarotNames.TryGetValue(id, out string name) ? name : id;
@@ -316,8 +312,6 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
         }
         var catalog = new TarotCatalog(ranked);
         RankedTarot = catalog.Definitions;
-        Fool = catalog.Find(FoolId);
-        Death = catalog.Find(DeathId);
         EquippedTarot.Restore(tarotCards);
         if (m_LevelManager.SupportsChaos &&
             PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)

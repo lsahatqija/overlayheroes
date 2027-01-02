@@ -1,19 +1,40 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
-  <ui:VisualElement name="root" class="detail-root" picking-mode="Ignore">
-    <ui:VisualElement name="detailBook" class="detail-book">
-      <ui:VisualElement class="detail-page detail-left">
-        <ui:VisualElement name="cardImage" class="detail-art" />
+  <ui:Style src="Tarot.uss" />
+  <ui:VisualElement name="root" class="tarot-inspector" picking-mode="Ignore">
+    <ui:VisualElement name="detailBook" class="tarot-inspector-surface rpg-panel">
+      <ui:VisualElement class="tarot-inspector-art">
+        <ui:VisualElement name="cardFrame" class="tarot-inspector-frame" picking-mode="Ignore">
+          <ui:VisualElement name="cardImage" class="tarot-art" picking-mode="Ignore" />
+        </ui:VisualElement>
       </ui:VisualElement>
-      <ui:VisualElement class="detail-page detail-right">
-        <ui:Button name="closeButton" tooltip="Close" class="close-button" />
-        <ui:Label name="cardName" class="rpg-title" />
-        <ui:Label name="cardSubtitle" class="rpg-heading" />
-        <ui:VisualElement class="rule" />
-        <ui:VisualElement class="tarot-copy-section"><ui:Label name="cardDescription" class="rpg-copy" /></ui:VisualElement>
-        <ui:VisualElement class="rule" />
-        <ui:VisualElement class="tarot-copy-section"><ui:Label name="cardFlavor" class="rpg-copy" /></ui:VisualElement>
+      <ui:VisualElement class="tarot-inspector-body">
+        <ui:Label name="cardName" class="tarot-inspector-title" />
+        <ui:Label name="cardSubtitle" class="tarot-inspector-subtitle" />
+        <ui:VisualElement class="tarot-inspector-status">
+          <ui:Label name="cardRank" class="tarot-rank-label" />
+          <ui:Label name="cardEquipped" text="Equipped" class="tarot-equipped-label" />
+        </ui:VisualElement>
+        <ui:ScrollView name="cardDetails" class="tarot-inspector-scroll">
+          <ui:VisualElement class="tarot-effect-section">
+            <ui:Label name="effectHeading" text="Current Effect" class="tarot-section-title" />
+            <ui:Label name="cardDescription" class="tarot-effect-copy" />
+          </ui:VisualElement>
+          <ui:VisualElement name="progressSection" class="tarot-progress-section">
+            <ui:VisualElement class="tarot-progress-header">
+              <ui:Label name="progressHeading" class="tarot-section-title" />
+              <ui:Label name="progressCount" class="tarot-progress-count" />
+            </ui:VisualElement>
+            <ui:Label name="progressRequirement" class="tarot-requirement-copy" />
+            <ui:VisualElement name="progressTrack" class="tarot-progress-track" picking-mode="Ignore">
+              <ui:VisualElement name="progressFill" class="tarot-progress-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="nextEffect" class="tarot-preview-copy" />
+          </ui:VisualElement>
+          <ui:Label name="cardFlavor" class="tarot-flavor" />
+        </ui:ScrollView>
       </ui:VisualElement>
+      <ui:Button name="closeButton" tooltip="Close card inspection" class="close-button tarot-inspector-close" />
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

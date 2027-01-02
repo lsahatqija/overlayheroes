@@ -15,9 +15,376 @@ MonoBehaviour:
   cardId: TSO-21-World
   cardName: The World
   cardSubtitle: Perfect Harmony
-  cardDescription: All hero attributes are slightly increased
+  cardDescription: "All heroes gain 1/2/3/4/5/6% to each primary attribute by rank."
   cardFlavorText: "The bards of Kirathea sing that Arbarea was once whole \u2014
     sea, mountain, and flame in unbroken harmony. Every region now clutches its own
     fragment, but in the World card the circle closes. To hold it is to glimpse Arbarea
     not as it is, but as it was \u2014 and perhaps as it must be again."
   cardSprite: {fileID: 21300000, guid: 611dbdc3509cffd47a26b3df7c638fd8, type: 3}
+  unlockMilestone:
+    metric: 21
+    count: 1
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 22
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+  - milestone:
+      metric: 22
+      count: 20
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+  - milestone:
+      metric: 22
+      count: 48
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+  - milestone:
+      metric: 22
+      count: 100
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+  - milestone:
+      metric: 22
+      count: 180
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+  - milestone:
+      metric: 22
+      count: 300
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 22
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 23
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 24
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 25
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 26
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 27
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 28
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 29
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0
+    - stat: 30
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-21-World
+      stackingPolicy: 0

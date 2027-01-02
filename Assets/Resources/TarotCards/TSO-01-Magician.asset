@@ -17,21 +17,106 @@ MonoBehaviour:
   cardNameKey: 
   cardName: The Magician
   cardSubtitle: Arcane Conduit
-  cardDescription: 'Hero attacks have a chance to apply a random status effect.
-
-    Increased
-    Magic Efficiency and Magic Resistance.'
+  cardDescription: "Enemies take 4/6/8/10/12/15% more Arcane damage by rank."
   cardFlavorText: "In Veleshkrai, the elder sorcerers of the Cult of the Moon claimed
     the stars could be bound into flesh. They spoke of channels carved in the soul,
     conduits through which celestial fire might pour. Few lived long with such gifts
     \u2014 but their legends still burn in the skies."
   cardSprite: {fileID: 21300000, guid: 00d9fa995300fb845af4761538b65f7d, type: 3}
-  activation: 0
-  cooldownSeconds: 0
-  charges: 0
-  modifiers:
-  - stat: 0
-    operation: 0
-    value: 1
-    stackingGroup: 
-    stackingPolicy: 0
+  unlockMilestone:
+    metric: 2
+    count: 10
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 1
+  ranks:
+  - milestone:
+      metric: 2
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.04
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 120
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.06
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 320
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.08
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 720
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.1
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 1400
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.12
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 2600
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 1
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.15
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 1
+    modifiers: []

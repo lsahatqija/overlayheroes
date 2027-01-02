@@ -15,9 +15,136 @@ MonoBehaviour:
   cardId: TSO-04-Emperor
   cardName: The Emperor
   cardSubtitle: Iron Authority
-  cardDescription: All heroes gain bonus Constitution.
+  cardDescription: "All heroes gain 4/6/8/10/13/16% Maximum Health by rank."
   cardFlavorText: Once he ruled Thergjak with scepter and sword. Now the Revenant
     King strides in rusted armor, his crown fused to bone. He remembers every oath
     sworn beneath his throne, and in death he enforces them still, raising legions
     from dust to answer his call.
   cardSprite: {fileID: 21300000, guid: 58036792303117d44a73c7444fdb282f, type: 3}
+  unlockMilestone:
+    metric: 5
+    count: 10
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 6
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0
+  - milestone:
+      metric: 6
+      count: 20
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0
+  - milestone:
+      metric: 6
+      count: 48
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.08
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0
+  - milestone:
+      metric: 6
+      count: 100
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.1
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0
+  - milestone:
+      metric: 6
+      count: 180
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.13
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0
+  - milestone:
+      metric: 6
+      count: 300
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 20
+      operation: 1
+      value: 1.16
+      stackingGroup: TSO-04-Emperor
+      stackingPolicy: 0

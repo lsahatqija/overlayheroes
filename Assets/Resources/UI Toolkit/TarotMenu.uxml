@@ -1,19 +1,22 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="OverlayTheme.uss" />
+  <ui:Style src="Tarot.uss" />
   <ui:VisualElement name="root" class="drawer-layer" picking-mode="Ignore">
-    <ui:VisualElement name="cardList" class="tarot-list-drawer rpg-panel">
-      <ui:Label text="CARD COLLECTION" class="rpg-title" />
-      <ui:ScrollView name="cardScroll" mode="Horizontal" class="tarot-scroll" />
-    </ui:VisualElement>
-    <ui:VisualElement name="drawer" class="bottom-drawer tarot-drawer rpg-panel">
-      <ui:Label text="EQUIPPED TAROT" class="rpg-title" />
-      <ui:VisualElement class="row drawer-close-actions" picking-mode="Ignore">
-        <ui:Button name="closeMenuButton" text="CLOSE" class="rpg-button" />
-        <ui:Button name="closeAllButton" text="CLOSE ALL" class="rpg-button" />
+    <ui:VisualElement name="drawer" class="tarot-drawer" picking-mode="Ignore">
+      <ui:VisualElement name="cardList" class="tarot-collection rpg-panel">
+        <ui:Label text="Card Collection" class="tarot-panel-title" />
+        <ui:ScrollView name="cardScroll" mode="Horizontal" class="tarot-scroll" />
       </ui:VisualElement>
-      <ui:VisualElement name="equippedCards" class="tarot-equipped" />
-      <ui:Label name="itemName" class="rpg-heading" />
-      <ui:Button name="cardListButton" text="CARDS ▲" tooltip="Open card collection" class="rpg-button card-list-button" />
+      <ui:VisualElement class="tarot-loadout rpg-panel">
+        <ui:VisualElement class="tarot-header">
+          <ui:Label text="Equipped Tarot" class="tarot-panel-title" />
+          <ui:Button name="cardListButton" text="Cards" tooltip="Open card collection" class="rpg-button tarot-control" />
+          <ui:Button name="closeMenuButton" text="Close" class="rpg-button tarot-control" />
+          <ui:Button name="closeAllButton" text="Close All" class="rpg-button tarot-control" />
+        </ui:VisualElement>
+        <ui:VisualElement name="equippedCards" class="tarot-equipped" />
+        <ui:Label name="itemName" class="tarot-loadout-message" />
+      </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

@@ -15,9 +15,136 @@ MonoBehaviour:
   cardId: TSO-09-Hermit
   cardName: The Hermit
   cardSubtitle: Solitary Insight
-  cardDescription: The hero with the lowest current health gains bonus Willpower
+  cardDescription: "All heroes gain 8/12/16/20/25/30% Stamina Regeneration by rank."
   cardFlavorText: In the caves of Gurashta, hermits carved runes by fading torchlight.
     Some returned decades later with eyes hollowed by visions, whispering truths
     no council would hear. Others never emerged, their bones left among the echoes,
     their wisdom buried in stone
   cardSprite: {fileID: 21300000, guid: 292c750fb149fb64584da68891f410e2, type: 3}
+  unlockMilestone:
+    metric: 9
+    count: 1
+    conditionThreshold: 1
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 9
+      count: 1
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.08
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0
+  - milestone:
+      metric: 9
+      count: 6
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.12
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0
+  - milestone:
+      metric: 9
+      count: 15
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.16
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0
+  - milestone:
+      metric: 9
+      count: 30
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.2
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0
+  - milestone:
+      metric: 9
+      count: 54
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.25
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0
+  - milestone:
+      metric: 9
+      count: 90
+      conditionThreshold: 1
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 1
+      operation: 1
+      value: 1.3
+      stackingGroup: TSO-09-Hermit
+      stackingPolicy: 0

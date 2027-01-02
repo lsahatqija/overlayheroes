@@ -45,7 +45,7 @@ namespace OverlayHeroes.Phase0.Tests
                 TarotCollectionStore.ApplyWaveClear(collection, definition, 1);
                 Assert.That(progress.rank, Is.EqualTo(2));
                 Assert.That(store.TrySave(collection), Is.True);
-                loadout.RefreshProgress(definition, 1, progress.rank);
+                loadout.RefreshProgress(new[] { (definition, 1, progress.rank) });
                 Assert.That(hero.Evaluate(CombatStat.DodgeChance, 0f), Is.EqualTo(.03f).Within(.0001f));
 
                 var restarted = new SavedTarotLoadout(new PlayerSaveFile(path));
@@ -512,11 +512,166 @@ namespace OverlayHeroes.Phase0.Tests
             {
                 Assert.That(card.cardId, Is.Not.Null.And.Not.Empty, card.name);
                 TarotDefinition definition = card.CreateDefinition();
-                Assert.That(definition.Id, Is.EqualTo(card.cardId));
+                Assert.That(definition.Id, Is.EqualTo(card.name));
+                Assert.That(definition.RankCount, Is.EqualTo(TarotDefinition.MaxRank), card.name);
+                Assert.That(definition.Unlock, Is.Not.Null, card.name);
                 definitions.Add(definition);
             }
             var catalog = new TarotCatalog(definitions);
             Assert.That(catalog.Definitions, Has.Count.EqualTo(cards.Length));
+        }
+
+        [Test]
+        public void TarotDeckResolvesApprovedRanksAndConditions()
+        {
+            var hero = TarotTarget.HeroParty;
+            var enemy = TarotTarget.EnemyParty;
+            int[] shortWaves = { 9, 24, 45, 75, 120 };
+            int[] partyWaves = { 20, 48, 100, 180, 300 };
+            int[] longWaves = { 25, 60, 125, 225, 375 };
+            int[] typedHits = { 120, 320, 720, 1400, 2600 };
+            int[] taggedKills = { 20, 50, 100, 175, 300 };
+            float[] damage = { 4, 6, 8, 10, 12, 15 };
+            float[] chance = { 2, 3, 4, 5, 6, 8 };
+            float[] speed = { 3, 5, 7, 9, 11, 14 };
+            float[] regen = { 8, 12, 16, 20, 25, 30 };
+            float[] healthDamage = { 6, 9, 12, 15, 18, 22 };
+            float[] stacked = { 1, 1.5f, 2, 2.5f, 3, 4 };
+            var multiply = ModifierOperation.Multiply;
+            var add = ModifierOperation.Add;
+            var incoming = TarotEffectKind.DamageTakenMultiplier;
+            var outgoing = TarotEffectKind.DamageDealtMultiplier;
+
+            TarotMilestone Waves(int count = 1) => new TarotMilestone(TarotMilestoneMetric.WaveClears, count);
+            TarotMilestone Typed(DamageType type, int count) =>
+                new TarotMilestone(TarotMilestoneMetric.TypedHits, count, damageType: type);
+            TarotMilestone Kills(EnemyTags tag, int count = 1) =>
+                new TarotMilestone(TarotMilestoneMetric.TaggedEnemyKills, count, enemyTag: tag);
+
+            void CheckCondition(TarotMilestone actual, TarotMilestone expected, string label)
+            {
+                Assert.That(actual.Metric, Is.EqualTo(expected.Metric), label);
+                Assert.That(actual.ConditionThreshold, Is.EqualTo(expected.ConditionThreshold), label);
+                Assert.That(actual.EnemyTag, Is.EqualTo(expected.EnemyTag), label);
+                Assert.That(actual.DamageType, Is.EqualTo(expected.DamageType), label);
+            }
+
+            void Check(string id, TarotMilestone unlock, TarotMilestone upgrade, int[] thresholds,
+                float[] percentages, TarotTarget expectedTarget, TarotEffectTrigger trigger = TarotEffectTrigger.Always,
+                TarotEffectKind kind = TarotEffectKind.StatModifiers, float condition = 0f, int stacks = 1,
+                DamageType? damageType = null, CombatStat[] stats = null, ModifierOperation operation = ModifierOperation.Multiply,
+                bool reduction = false)
+            {
+                TarotCard asset = UnityEngine.Resources.Load<TarotCard>("TarotCards/" + id);
+                Assert.That(asset, Is.Not.Null, id);
+                TarotDefinition card = asset.CreateDefinition();
+                Assert.That(card.Id, Is.EqualTo(id));
+                Assert.That(card.RankCount, Is.EqualTo(6), id);
+                CheckCondition(card.Unlock, unlock, id);
+                Assert.That(TarotPresentation.Requirement(card.Unlock), Is.Not.Empty, id);
+                Assert.That(card.Unlock.Count, Is.EqualTo(unlock.Count), id);
+                Assert.That(asset.cardDescription, Does.Contain(string.Join("/", System.Array.ConvertAll(percentages,
+                    value => value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)))), id);
+
+                for (int rank = 1; rank <= card.RankCount; rank++)
+                {
+                    TarotRankDefinition current = card.GetRank(rank);
+                    string label = $"{id}, rank {rank}";
+                    if (rank > 1)
+                    {
+                        CheckCondition(current.Milestone, upgrade, label);
+                        Assert.That(TarotPresentation.Requirement(current.Milestone), Is.Not.Empty, label);
+                        Assert.That(current.Milestone.Count, Is.EqualTo(thresholds[rank - 2]), label);
+                    }
+                    Assert.That(TarotPresentation.Effect(current), Is.Not.Empty, label);
+                    Assert.That(current.Target, Is.EqualTo(expectedTarget), label);
+                    Assert.That(current.Kind, Is.EqualTo(kind), label);
+                    Assert.That(current.Trigger, Is.EqualTo(trigger), label);
+                    Assert.That(current.TriggerThreshold, Is.EqualTo(condition), label);
+                    Assert.That(current.MaxStacks, Is.EqualTo(stacks), label);
+                    Assert.That(current.DamageType, Is.EqualTo(damageType), label);
+                    float fraction = percentages[rank - 1] * (reduction ? -.01f : .01f);
+
+                    if (kind == TarotEffectKind.StatModifiers)
+                    {
+                        Assert.That(current.Effect.Modifiers, Has.Count.EqualTo(stats.Length), label);
+                        for (int modifier = 0; modifier < stats.Length; modifier++)
+                        {
+                            CombatModifier entry = current.Effect.Modifiers[modifier];
+                            Assert.That(entry.Stat, Is.EqualTo(stats[modifier]), label);
+                            Assert.That(entry.Operation, Is.EqualTo(operation), label);
+                            float expected = operation == ModifierOperation.Add ? fraction : 1f + fraction;
+                            Assert.That(entry.Value, Is.EqualTo(expected).Within(.0001f), label);
+                        }
+                    }
+                    else
+                    {
+                        Assert.That(current.Effect.Modifiers, Is.Empty, label);
+                        float expected = kind == TarotEffectKind.RestoreHealthFraction ? fraction : 1f + fraction;
+                        Assert.That(current.Magnitude, Is.EqualTo(expected).Within(.0001f), label);
+                    }
+                }
+            }
+
+            Check("TSO-00-TheFool", Waves(), new TarotMilestone(TarotMilestoneMetric.Dodges, 1),
+                new[] { 60, 160, 360, 720, 1400 }, chance, hero, stats: new[] { CombatStat.DodgeChance }, operation: add);
+            Check("TSO-01-Magician", Typed(DamageType.Arcane, 10), Typed(DamageType.Arcane, 1),
+                typedHits, damage, enemy, kind: incoming, damageType: DamageType.Arcane);
+            var healthy = new TarotMilestone(TarotMilestoneMetric.AllStartingHeroesAboveHealth, 1, .75f);
+            Check("TSO-02-HighPriestess", healthy, healthy, shortWaves, healthDamage, enemy,
+                TarotEffectTrigger.TargetHealthAbove, outgoing, .75f, reduction: true);
+            var wounded = new TarotMilestone(TarotMilestoneMetric.SurvivorBelowHealth, 1, .5f);
+            Check("TSO-03-Empress", wounded, wounded, shortWaves, regen, hero, stats: new[] { CombatStat.HealthRegeneration });
+            Check("TSO-04-Emperor", new TarotMilestone(TarotMilestoneMetric.HeroLevelReached, 10),
+                new TarotMilestone(TarotMilestoneMetric.DeathlessWaveClears, 1), partyWaves,
+                new[] { 4f, 6f, 8f, 10f, 13f, 16f }, hero, stats: new[] { CombatStat.MaximumHealth });
+            Check("TSO-05-Hierophant", Typed(DamageType.Holy, 10), Typed(DamageType.Holy, 1),
+                typedHits, damage, enemy, kind: incoming, damageType: DamageType.Holy);
+            Check("TSO-06-Lovers", new TarotMilestone(TarotMilestoneMetric.DistinctHeroesRecruited, 2),
+                new TarotMilestone(TarotMilestoneMetric.WaveClearsWithMinimumSurvivors, 1, 2f), partyWaves, speed,
+                hero, TarotEffectTrigger.MinimumLivingHeroes, condition: 2f, stats: new[] { CombatStat.AttackDamage });
+            var quick = new TarotMilestone(TarotMilestoneMetric.WaveClearsWithinTime, 1, 30f);
+            Check("TSO-07-Chariot", quick, quick, shortWaves, speed, hero, stats: new[] { CombatStat.ActionSpeedMultiplier });
+            Check("TSO-08-Strength", new TarotMilestone(TarotMilestoneMetric.EnemyPhysicalHitsSurvived, 50),
+                new TarotMilestone(TarotMilestoneMetric.EnemyPhysicalHitsSurvived, 1),
+                new[] { 400, 1000, 2000, 3600, 6000 }, damage, hero, kind: incoming, damageType: DamageType.Physical, reduction: true);
+            var alone = new TarotMilestone(TarotMilestoneMetric.WaveClearsWithExactSurvivors, 1, 1f);
+            Check("TSO-09-Hermit", alone, alone, new[] { 6, 15, 30, 54, 90 }, regen,
+                hero, stats: new[] { CombatStat.StaminaRegeneration });
+            Check("TSO-10-Wheel", new TarotMilestone(TarotMilestoneMetric.CriticalHits, 10),
+                new TarotMilestone(TarotMilestoneMetric.CriticalHits, 1), new[] { 100, 240, 520, 1000, 1800 }, chance,
+                hero, stats: new[] { CombatStat.CriticalChance }, operation: add);
+            var enemyCrit = new TarotMilestone(TarotMilestoneMetric.WaveClearsWithEnemyCritical, 1);
+            Check("TSO-11-Justice", enemyCrit, enemyCrit, new[] { 15, 36, 75, 135, 225 }, chance, enemy,
+                stats: new[] { CombatStat.CriticalChance }, operation: add, reduction: true);
+            Check("TSO-12-HangedMan", new TarotMilestone(TarotMilestoneMetric.DeathlessWaveClearsWithLowHealth, 1, .25f),
+                Waves(), longWaves, new[] { 7f, 10f, 13f, 16f, 20f, 25f }, hero,
+                TarotEffectTrigger.FirstHeroDeath, incoming, reduction: true);
+            Check("TSO-13-Death", Kills(EnemyTags.Undead, 10), Kills(EnemyTags.Undead), taggedKills,
+                damage, enemy, TarotEffectTrigger.FirstEnemyDeath, outgoing, reduction: true);
+            var slow = new TarotMilestone(TarotMilestoneMetric.WaveClearsAtLeastTime, 1, 40f);
+            Check("TSO-14-Temperance", slow, slow, shortWaves, stacked, hero, TarotEffectTrigger.EncounterInterval,
+                condition: 30f, stacks: 4, stats: new[] { CombatStat.AttackDamage, CombatStat.HealingEfficiency });
+            Check("TSO-15-Devil", Kills(EnemyTags.Demon, 10), Kills(EnemyTags.Demon), taggedKills,
+                new[] { 5f, 7f, 9f, 11f, 14f, 18f }, enemy, TarotEffectTrigger.EnemyCombatTime, incoming, 20f);
+            Check("TSO-16-Tower", Kills(EnemyTags.Horror, 3), Kills(EnemyTags.Horror), new[] { 6, 15, 30, 55, 90 },
+                healthDamage, enemy, TarotEffectTrigger.TargetHealthBelow, incoming, .35f);
+            Check("TSO-17-Star", new TarotMilestone(TarotMilestoneMetric.EffectiveAllyHealsReceived, 20),
+                new TarotMilestone(TarotMilestoneMetric.EffectiveAllyHealsReceived, 1), new[] { 160, 400, 880, 1600, 2800 },
+                new[] { 6f, 9f, 12f, 15f, 19f, 24f }, hero, stats: new[] { CombatStat.HealingEfficiency });
+            var harmful = new TarotMilestone(TarotMilestoneMetric.WaveClearsWithHarmfulStatusTypes, 1, 2f);
+            Check("TSO-18-Moon", harmful, harmful, shortWaves, speed, enemy,
+                stats: new[] { CombatStat.ActionSpeedMultiplier }, reduction: true);
+            Check("TSO-19-Sun", new TarotMilestone(TarotMilestoneMetric.ZonesCleared, 1), Waves(), longWaves,
+                new[] { 3f, 4f, 5f, 6f, 8f, 10f }, hero, TarotEffectTrigger.EncounterStarted, TarotEffectKind.RestoreHealthFraction);
+            Check("TSO-20-Judgement", new TarotMilestone(TarotMilestoneMetric.EnemyKills, 50),
+                new TarotMilestone(TarotMilestoneMetric.EnemyKills, 1), new[] { 75, 175, 350, 650, 1000 },
+                stacked, hero, TarotEffectTrigger.EachEnemyDeath, stacks: 4, stats: new[] { CombatStat.AttackDamage });
+            Check("TSO-21-World", new TarotMilestone(TarotMilestoneMetric.EnteredNewGamePlus, 1),
+                new TarotMilestone(TarotMilestoneMetric.NewGamePlusWaveClears, 1), partyWaves,
+                new[] { 1f, 2f, 3f, 4f, 5f, 6f }, hero, stats: new[] { CombatStat.Vitality, CombatStat.Strength,
+                    CombatStat.Dexterity, CombatStat.Intelligence, CombatStat.Faith, CombatStat.Endurance,
+                    CombatStat.Willpower, CombatStat.Constitution, CombatStat.Luck });
         }
 
         [Test]

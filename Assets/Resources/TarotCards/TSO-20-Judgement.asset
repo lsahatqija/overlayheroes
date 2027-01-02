@@ -15,10 +15,136 @@ MonoBehaviour:
   cardId: TSO-20-Judgement
   cardName: Judgement
   cardSubtitle: Echoes of the Fallen
-  cardDescription: When enemies die, heroes gain stacking damage for the rest of
-    the wave
+  cardDescription: "Each enemy defeated grants living heroes 1/1.5/2/2.5/3/4% Attack Damage per stack by rank. Up to four stacks per wave."
   cardFlavorText: In the black groves of Krendaj, the Tribunal gathers. They call
     upon spirits to weigh the deeds of mortals, and each condemned foe adds its cry
     to the chorus. Warriors who march beneath their gaze strike as if a thousand
     unseen voices carried their blades.
   cardSprite: {fileID: 21300000, guid: a8208c6f14fea8545b3681313fab2ee6, type: 3}
+  unlockMilestone:
+    metric: 20
+    count: 50
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 20
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.01
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0
+  - milestone:
+      metric: 20
+      count: 75
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.015
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0
+  - milestone:
+      metric: 20
+      count: 175
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.02
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0
+  - milestone:
+      metric: 20
+      count: 350
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.025
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0
+  - milestone:
+      metric: 20
+      count: 650
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0
+  - milestone:
+      metric: 20
+      count: 1000
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 9
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 4
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 2
+      operation: 1
+      value: 1.04
+      stackingGroup: TSO-20-Judgement
+      stackingPolicy: 0

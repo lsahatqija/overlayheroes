@@ -1,7 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
-using UnityEngine.UIElements;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace OverlayHeroes.Runtime
 {
@@ -10,95 +10,105 @@ public class TarotMenu : Menu
 {
     [SerializeField] List<TarotCard> tarotCards = new List<TarotCard>();
 
-    VisualElement equippedContainer;
+    readonly CardSlot[] equippedSlots = new CardSlot[SavedTarotLoadout.SlotCount];
+    readonly Dictionary<TarotCard, CardSlot> collectionSlots = new Dictionary<TarotCard, CardSlot>();
+    VisualElement drawer;
     ScrollView cardListContent;
     VisualElement cardList;
     Button cardListButton;
     Label itemNameText;
     IDisposable equippedSubscription;
     SavedTarotLoadout loadout;
+    TarotCollectionSave collection;
+    int? selectedSlot;
 
     protected override void Start()
     {
         base.Start();
         m_root = ToolkitView.Mount(this, "TarotMenu").Q("root");
-        ToolkitView.SetOpen(m_root.Q("drawer"), m_menuOpen);
+        drawer = m_root.Q("drawer");
+        drawer.pickingMode = PickingMode.Ignore;
         BindCloseButtons();
-        equippedContainer = m_root.Q("equippedCards");
+        VisualElement equippedContainer = m_root.Q("equippedCards");
         cardList = m_root.Q("cardList");
         cardListContent = m_root.Q<ScrollView>("cardScroll");
         cardListContent.AddManipulator(new HorizontalDragScrollManipulator(cardListContent));
         cardListButton = m_root.Q<Button>("cardListButton");
         itemNameText = m_root.Q<Label>("itemName");
         cardListButton.clicked += ToggleCardList;
-        InitializeMenu();
-    }
 
-    void InitializeMenu()
-    {
-        foreach (TarotCard s in tarotCards)
+        for (int slot = 0; slot < equippedSlots.Length; slot++)
         {
-            Button card = CreateCard(s, () => EquipCard(s));
-            card.AddToClassList("collection-card");
-            ConfigureCardInteraction(card, s);
-            cardListContent.Add(card);
+            int index = slot;
+            var frame = CreateSlot($"tarotSlot{index + 1}", () => ActivateSlot(index));
+            equippedSlots[index] = frame;
+            equippedContainer.Add(frame.Button);
         }
 
-        SetCardListOpen(false);
+        foreach (TarotCard card in tarotCards)
+        {
+            if (card == null || collectionSlots.ContainsKey(card))
+                continue;
+
+            var frame = CreateSlot(card.cardId, () => EquipCard(card));
+            collectionSlots.Add(card, frame);
+            cardListContent.Add(frame.Button);
+        }
 
         equippedSubscription = RuntimeEvents.TarotCardEquipped.Subscribe(EquipCard);
         loadout = m_GameManager?.EquippedTarot;
         if (loadout != null)
-        {
-            loadout.Changed += RefreshEquippedCards;
-            RefreshEquippedCards();
-        }
-
-        itemNameText.text = "";
+            loadout.Changed += RefreshSlots;
+        SetCardListOpen(false);
+        RefreshSlots();
     }
 
     private void OnDestroy()
     {
         equippedSubscription?.Dispose();
         if (loadout != null)
-            loadout.Changed -= RefreshEquippedCards;
+            loadout.Changed -= RefreshSlots;
     }
 
     public override void ToggleMenu()
     {
         base.ToggleMenu();
+        drawer.pickingMode = PickingMode.Ignore;
 
-        if (!m_menuOpen)
+        if (m_menuOpen)
+            RefreshSlots();
+        else
             SetCardListOpen(false);
     }
 
-    public void ToggleCardList()
-    {
-        SetCardListOpen(!cardList.ClassListContains("is-open"));
-    }
+    public void ToggleCardList() => SetCardListOpen(!cardList.ClassListContains("is-open"));
 
     void SetCardListOpen(bool open)
     {
         ToolkitView.SetOpen(cardList, open);
-        ToolkitView.SetHierarchyPicking(cardList, open);
-        cardList.SetEnabled(open);
-        cardListButton.text = open ? "CARDS ▼" : "CARDS ▲";
+        cardListButton.text = open ? "Hide Cards" : "Cards";
+        cardListButton.tooltip = open ? "Close card collection" : "Open card collection";
+        if (!open)
+            selectedSlot = null;
+        UpdateSlotSelection();
     }
 
     public void EquipCard(TarotCard card)
     {
-        if (m_GameManager?.StartupReady != true || loadout == null)
+        if (m_GameManager?.StartupReady != true || loadout == null || card == null)
             return;
 
-        if (card != null && (card.cardId == GameManager.FoolId || card.cardId == GameManager.DeathId) &&
-            m_GameManager.TarotCollection.TryLoad(out TarotCollectionSave collection) &&
-            (TarotCollectionStore.FindCard(collection, card.cardId)?.rank ?? 0) == 0)
+        if (RankOf(card) == 0 || loadout.IsEquipped(card))
         {
             RuntimeEvents.TarotCardInspect.Publish(card);
             return;
         }
 
-        loadout.TryEquip(card);
+        if (loadout.TryEquip(card, selectedSlot))
+            return;
+
+        ShowItemName(Array.Exists(equippedSlots, slot => slot.Card == null)
+            ? $"Could not equip {card.cardName}." : "All four tarot slots are filled.");
     }
 
     public void UnequipCard(int index)
@@ -116,46 +126,124 @@ public class TarotMenu : Menu
         }
     }
 
+    void ActivateSlot(int slot)
+    {
+        if (loadout == null)
+            return;
+
+        if (loadout.GetCard(slot) != null)
+        {
+            loadout.TryUnequip(slot);
+            return;
+        }
+
+        selectedSlot = slot;
+        SetCardListOpen(true);
+    }
+
     public void ShowItemName(string itemName)
     {
-        if (itemNameText != null)
-            itemNameText.text = itemName;
+        if (itemNameText == null)
+            return;
+
+        itemNameText.text = !string.IsNullOrEmpty(itemName) ? itemName
+            : selectedSlot.HasValue ? $"Choose a card for slot {selectedSlot.Value + 1}."
+            : Array.Exists(equippedSlots, slot => slot?.Card == null) ? "Select an empty slot or open the card collection."
+            : "Right-click a card to inspect it.";
     }
 
-    Button CreateCard(TarotCard card, System.Action action)
+    void RefreshSlots()
     {
-        Button button = new Button(action) { text = card.cardName };
-        button.AddToClassList("tarot-card");
-        ToolkitView.SetSprite(button, card.cardSprite);
-        return button;
-    }
+        collection = null;
+        if (m_GameManager != null)
+            m_GameManager.TarotCollection.TryLoad(out collection);
 
-    void RefreshEquippedCards()
-    {
-        equippedContainer.Clear();
-        for (int slot = 0; slot < SavedTarotLoadout.SlotCount; slot++)
+        for (int slot = 0; slot < equippedSlots.Length; slot++)
         {
-            TarotCard equipped = loadout.GetCard(slot);
-            if (equipped == null)
-                continue;
-
-            int equippedSlot = slot;
-            Button button = CreateCard(equipped, () => loadout.TryUnequip(equippedSlot));
-            button.AddToClassList("equipped-card");
-            ConfigureCardInteraction(button, equipped);
-            equippedContainer.Add(button);
+            TarotCard card = loadout?.GetCard(slot);
+            equippedSlots[slot].Bind(card, RankOf(card), slot);
         }
+
+        foreach (var pair in collectionSlots)
+            pair.Value.Bind(pair.Key, RankOf(pair.Key), null, loadout?.IsEquipped(pair.Key) == true);
+
+        if (selectedSlot.HasValue && loadout?.GetCard(selectedSlot.Value) != null)
+            selectedSlot = null;
+
+        UpdateSlotSelection();
     }
 
-    void ConfigureCardInteraction(VisualElement element, TarotCard card)
+    void UpdateSlotSelection()
     {
-        element.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(card.cardName));
-        element.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(""));
-        element.RegisterCallback<PointerUpEvent>(evt =>
+        for (int slot = 0; slot < equippedSlots.Length; slot++)
+            equippedSlots[slot].Button.EnableInClassList("is-selected", selectedSlot == slot);
+        ShowItemName(null);
+    }
+
+    int RankOf(TarotCard card)
+    {
+        if (card == null) return 0;
+        return card.ranks == null || card.ranks.Count == 0 ? 1
+            : collection == null ? 0 : TarotCollectionStore.FindCard(collection, card.cardId)?.rank ?? 0;
+    }
+
+    CardSlot CreateSlot(string id, Action activate)
+    {
+        var frame = new CardSlot(id, activate);
+        frame.Button.RegisterCallback<PointerEnterEvent>(_ => ShowItemName(frame.Card?.cardName));
+        frame.Button.RegisterCallback<PointerLeaveEvent>(_ => ShowItemName(null));
+        frame.Button.RegisterCallback<FocusInEvent>(_ => ShowItemName(frame.Card?.cardName));
+        frame.Button.RegisterCallback<FocusOutEvent>(_ => ShowItemName(null));
+        frame.Button.RegisterCallback<PointerUpEvent>(evt =>
         {
-            if (evt.button == 1)
-                RuntimeEvents.TarotCardInspect.Publish(card);
+            if (evt.button == 1 && frame.Card != null)
+            {
+                RuntimeEvents.TarotCardInspect.Publish(frame.Card);
+                evt.StopPropagation();
+            }
         });
+        return frame;
+    }
+
+    sealed class CardSlot
+    {
+        private readonly VisualElement artwork;
+        private readonly Label label;
+        internal Button Button { get; }
+        internal TarotCard Card { get; private set; }
+
+        internal CardSlot(string id, Action activate)
+        {
+            Button = new Button(activate) { name = id };
+            Button.AddToClassList("tarot-slot");
+            artwork = new VisualElement { pickingMode = PickingMode.Ignore };
+            artwork.AddToClassList("tarot-art");
+            label = new Label { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("tarot-slot-label");
+            Button.Add(artwork);
+            Button.Add(label);
+        }
+
+        internal void Bind(TarotCard card, int rank, int? slot, bool alreadyEquipped = false)
+        {
+            Card = card;
+            ToolkitView.SetSprite(Button, TarotPresentation.Frame(rank));
+            ToolkitView.SetSprite(artwork, card != null ? card.cardSprite : null);
+            Button.EnableInClassList("is-empty", card == null);
+            Button.EnableInClassList("is-locked", card != null && rank == 0);
+
+            if (card == null)
+            {
+                label.text = "Empty";
+                Button.tooltip = $"Slot {slot.GetValueOrDefault() + 1}: choose a card";
+                return;
+            }
+
+            label.text = rank == 0 ? "Locked" : TarotPresentation.RankNumeral(rank);
+            string action = slot.HasValue ? "Click to remove" : rank == 0 || alreadyEquipped ? "Click to inspect" : "Click to equip";
+            string rankText = rank == 0 ? "Locked" : TarotPresentation.RankLabel(rank);
+            Button.tooltip = $"{card.cardName} ({rankText}). {action}.";
+        }
     }
 
     sealed class HorizontalDragScrollManipulator : PointerManipulator

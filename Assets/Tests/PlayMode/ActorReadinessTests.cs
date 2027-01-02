@@ -2478,26 +2478,168 @@ namespace OverlayHeroes.Phase0.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator TarotMenuShowsRankFramesAndInspectorProgressInSavedSlotOrder()
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.tarot-ui." + Guid.NewGuid() + ".json");
+            var file = new PlayerSaveFile(path);
+            var store = new TarotCollectionStore(path);
+            TarotCard fool = Resources.Load<TarotCard>("TarotCards/TSO-00-TheFool");
+            TarotCard death = Resources.Load<TarotCard>("TarotCards/TSO-13-Death");
+            TarotCard world = Resources.Load<TarotCard>("TarotCards/TSO-21-World");
+            TarotCard[] cards = { fool, death, world };
+            TarotDefinition[] definitions = cards.Select(card => card.CreateDefinition()).ToArray();
+            var loadout = new SavedTarotLoadout(file);
+            try
+            {
+                Assert.That(file.TryUpdate(profile =>
+                {
+                    var waves = new List<TarotWaveClear>
+                    {
+                        new TarotWaveClear(Guid.NewGuid(), 0, null),
+                        new TarotWaveClear(Guid.NewGuid(), 72, new Dictionary<EnemyTags, long> { { EnemyTags.Undead, 6 } })
+                    };
+                    TarotCollectionStore.SettleWaveClears(profile, new CampaignRunSave(), definitions, waves,
+                        new List<(TarotDefinition, int, int)>());
+                    var owned = TarotCollectionStore.GetCollection(profile);
+                    owned.cards = owned.cards.Concat(new[]
+                    {
+                        new TarotCardProgress { cardId = world.cardId, rank = 6, counters = System.Array.Empty<TarotMilestoneCounter>() }
+                    }).ToArray();
+                    profile.tarotLoadout = new[] { "", "", world.cardId, "" };
+                }), Is.True);
+
+                loadout.Restore(cards);
+                SetField(game, "<TarotCollection>k__BackingField", store);
+                SetField(game, "<EquippedTarot>k__BackingField", loadout);
+                SetField(game, "<RankedTarot>k__BackingField", definitions);
+
+                var menuHost = Root("Tarot menu test", false);
+                var inspectHost = Root("Tarot inspector test", false);
+                var menu = Sisus.Init.AddComponentExtensions.AddComponent<TarotMenu, GameManager>(menuHost, game);
+                var inspector = Sisus.Init.AddComponentExtensions.AddComponent<TarotDetailMenu, GameManager>(inspectHost, game);
+                SetField(menu, "tarotCards", cards.ToList());
+                menuHost.SetActive(true);
+                inspectHost.SetActive(true);
+                yield return null;
+                menu.ToggleMenu();
+                yield return null;
+
+                var root = menuHost.GetComponent<UIDocument>().rootVisualElement;
+                var detail = inspectHost.GetComponent<UIDocument>().rootVisualElement;
+                var slots = root.Q("equippedCards");
+                var palette = RuntimeAssets.Catalog;
+                for (int rank = 1; rank <= TarotDefinition.MaxRank; rank++)
+                    Assert.That(TarotPresentation.Frame(rank), Is.SameAs(palette.itemRaritySlots[rank - 1]));
+                Assert.That(slots.childCount, Is.EqualTo(4));
+                Assert.That(slots[0].resolvedStyle.backgroundImage.sprite, Is.SameAs(palette.emptyItemSlot));
+                Assert.That(slots[2].resolvedStyle.backgroundImage.sprite, Is.SameAs(palette.itemRaritySlots[5]));
+                Assert.That(slots[0].worldBound.width, Is.GreaterThan(40f));
+                Assert.That(slots[3].worldBound.xMax, Is.LessThanOrEqualTo(root.worldBound.xMax));
+
+                SubmitInventoryButton(root.Q<Button>("tarotSlot2"));
+                yield return null;
+                Assert.That(root.Q("cardList").ClassListContains("is-open"), Is.True);
+                Assert.That(slots[1].ClassListContains("is-selected"), Is.True);
+                Assert.That(root.Q<Button>(fool.cardId).resolvedStyle.backgroundImage.sprite,
+                    Is.SameAs(palette.itemRaritySlots[1]));
+                SubmitInventoryButton(root.Q<Button>(fool.cardId));
+                yield return null;
+                Assert.That(loadout.GetCard(0), Is.Null);
+                Assert.That(loadout.GetCard(1), Is.SameAs(fool));
+                Assert.That(loadout.GetCard(2), Is.SameAs(world));
+                Assert.That(slots[1].resolvedStyle.backgroundImage.sprite, Is.SameAs(palette.itemRaritySlots[1]));
+
+                SubmitInventoryButton(root.Q<Button>(death.cardId));
+                yield return null;
+                Assert.That(detail.Q<Label>("cardRank").text, Is.EqualTo("Locked"));
+                Assert.That(detail.Q<Label>("effectHeading").text, Is.EqualTo("Rank I Effect"));
+                Assert.That(detail.Q<Label>("cardDescription").text, Does.Contain("4% less damage"));
+                Assert.That(detail.Q<Label>("progressRequirement").text, Does.Contain("Undead"));
+                Assert.That(detail.Q<Label>("progressCount").text, Is.EqualTo("6 / 10"));
+                Assert.That(detail.Q("nextEffect").ClassListContains("is-hidden"), Is.True);
+
+                inspector.OpenCard(fool);
+                Assert.That(detail.Q<Label>("cardRank").text, Is.EqualTo("Rank II"));
+                Assert.That(detail.Q<Label>("cardDescription").text, Does.Contain("3 percentage points"));
+                Assert.That(detail.Q<Label>("progressCount").text, Is.EqualTo("72 / 160"));
+                Assert.That(detail.Q<Label>("nextEffect").text, Does.Contain("4 percentage points"));
+                yield return null;
+
+                Assert.That(file.TryUpdate(profile =>
+                {
+                    var progress = TarotCollectionStore.FindCard(TarotCollectionStore.GetCollection(profile), fool.cardId);
+                    progress.rank = 3;
+                    progress.counters.Single(counter => counter.milestoneId == "Dodges").count = 160;
+                }), Is.True);
+                loadout.RefreshProgress(new[] { (definitions[0], 2, 3) });
+                yield return null;
+                Assert.That(detail.Q<Label>("cardRank").text, Is.EqualTo("Rank III"));
+                Assert.That(detail.Q<Label>("progressCount").text, Is.EqualTo("160 / 360"));
+                Assert.That(slots[1].resolvedStyle.backgroundImage.sprite, Is.SameAs(palette.itemRaritySlots[2]));
+
+                inspector.OpenCard(world);
+                Assert.That(detail.Q<Label>("progressHeading").text, Is.EqualTo("Max Rank"));
+                Assert.That(detail.Q("progressTrack").ClassListContains("is-hidden"), Is.True);
+                Assert.That(detail.Q<Label>("cardDescription").text, Does.Contain("each primary attribute"));
+                var restored = new SavedTarotLoadout(new PlayerSaveFile(path));
+                restored.Restore(cards);
+                Assert.That(restored.GetCard(0), Is.Null);
+                Assert.That(restored.GetCard(1), Is.SameAs(fool));
+                Assert.That(restored.GetCard(2), Is.SameAs(world));
+                Assert.That(restored.GetCard(3), Is.Null);
+
+                inspector.CloseMenu();
+                const string gameModePreference = "overlayheroes.gameMode";
+                bool hadModePreference = PlayerPrefs.HasKey(gameModePreference);
+                int previousModePreference = PlayerPrefs.GetInt(gameModePreference);
+                try
+                {
+                    var wave = new EnemyWave { m_Enemies = new List<GameObject> { EnemyTemplate("Test enemy", 1).gameObject } };
+                    var level = Asset<LevelSO>();
+                    level.Waves = new List<EnemyWave> { wave };
+                    level.preBossWaveCount = 1;
+                    level.bossWave = wave;
+                    var zone = Asset<ZoneSO>();
+                    zone.levels = new List<LevelSO> { level };
+                    Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
+                    Assert.That(game.TrySelectMode(GameModeSelection.Chaos), Is.True);
+                    Assert.That(loadout.GetCard(1), Is.SameAs(fool));
+                    Assert.That(game.TrySelectMode(GameModeSelection.Adventure), Is.True);
+                    Assert.That(loadout.GetCard(2), Is.SameAs(world));
+                    Assert.That(slots[1].style.backgroundImage.value.sprite, Is.SameAs(palette.itemRaritySlots[2]));
+                }
+                finally
+                {
+                    if (hadModePreference)
+                        PlayerPrefs.SetInt(gameModePreference, previousModePreference);
+                    else
+                        PlayerPrefs.DeleteKey(gameModePreference);
+                    PlayerPrefs.Save();
+                }
+
+                yield return null;
+                var equippedButton = root.Q<Button>("tarotSlot2");
+                equippedButton.Focus();
+                SubmitInventoryButton(equippedButton);
+                Assert.That(loadout.GetCard(1), Is.Null, "Selecting an equipped slot unequips its card.");
+                Assert.That(slots[1].style.backgroundImage.value.sprite, Is.SameAs(palette.emptyItemSlot));
+                restored.Restore(cards);
+                Assert.That(restored.GetCard(1), Is.Null);
+                Assert.That(restored.GetCard(2), Is.SameAs(world));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void TarotEncounterEffectsUseTheCampaignClockAndRosterEvents(bool chaos)
         {
             string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.tarot-effects." + Guid.NewGuid() + ".json");
-            TarotDefinition Card(string id, TarotEffectTrigger trigger, TarotEffectKind kind,
-                float magnitude = 0f, float interval = 0f, int maxStacks = 1, float attackMultiplier = 1f)
-            {
-                var modifiers = kind == TarotEffectKind.StatModifiers
-                    ? new[] { new CombatModifier(id, CombatStat.AttackDamage, ModifierOperation.Multiply,
-                        attackMultiplier, id, ModifierStackingPolicy.Stack) }
-                    : null;
-                var effect = new EffectDefinition(id, id, EffectActivation.Triggered, modifiers);
-                var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
-                for (int index = 0; index < ranks.Length; index++)
-                    ranks[index] = new TarotRankDefinition(effect,
-                        index == 0 ? null : new TarotMilestone(TarotMilestoneMetric.WaveClears, index),
-                        TarotTarget.HeroParty, trigger, kind, interval, magnitude, maxStacks);
-                return new TarotDefinition(new TarotMilestone(TarotMilestoneMetric.WaveClears, 1), ranks).AtRank(1);
-            }
+            TarotDefinition Card(string id) => Resources.Load<TarotCard>("TarotCards/" + id).CreateDefinition().AtRank(6);
 
             try
             {
@@ -2509,12 +2651,10 @@ namespace OverlayHeroes.Phase0.Tests
                 hero.TakeDamage(new DamageInfo(null, hero, missingHealth, 0f, 1f, DamageType.Physical, false)
                     { FixedAmount = true });
                 float before = state.Health;
-                var sun = Card("sun", TarotEffectTrigger.EncounterStarted, TarotEffectKind.RestoreHealthFraction, .1f);
-                var temperance = Card("temperance", TarotEffectTrigger.EncounterInterval,
-                    TarotEffectKind.StatModifiers, interval: 30f, maxStacks: 4, attackMultiplier: 1.04f);
-                var judgement = Card("judgement", TarotEffectTrigger.EachEnemyDeath,
-                    TarotEffectKind.StatModifiers, maxStacks: 4, attackMultiplier: 1.05f);
-                var hangedMan = Card("hanged-man", TarotEffectTrigger.FirstHeroDeath, TarotEffectKind.DamageTakenMultiplier, .75f);
+                var sun = Card("TSO-19-Sun");
+                var temperance = Card("TSO-14-Temperance");
+                var judgement = Card("TSO-20-Judgement");
+                var hangedMan = Card("TSO-12-HangedMan");
                 game.TarotLoadout.Equip(0, sun);
                 game.TarotLoadout.Equip(1, temperance);
                 game.TarotLoadout.Equip(2, judgement);
@@ -2544,13 +2684,48 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(state.Modifiers.Evaluate(CombatStat.IncomingDamageMultiplier, 1f, DamageType.Physical),
                     Is.EqualTo(.75f).Within(.001f));
                 Defeat(roster[0]);
-                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline * 1.04f * 1.05f).Within(.001f));
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline * 1.04f * 1.04f).Within(.001f));
                 Defeat(roster[1]);
                 FinishDeathPresentation(roster[1]);
                 Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
                 Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline).Within(.001f));
                 Assert.That(state.Modifiers.Evaluate(CombatStat.IncomingDamageMultiplier, 1f, DamageType.Physical),
                     Is.EqualTo(1f));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void TheWorldRankSixChangesDerivedStatsWithoutChangingAllocatedPoints()
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.tarot-world." + Guid.NewGuid() + ".json");
+            try
+            {
+                Hero hero = StartRewardCampaign(path, 0f, boss: false);
+                Assert.That(LevelingService.TryGrantLevels(hero, 99), Is.True);
+                Attributes allocated = hero.GetAttributes().Copy();
+                CombatantState state = hero.CombatantState;
+                float health = state.MaximumHealth;
+                float attack = state.GetStat(CombatStat.AttackDamage);
+                TarotDefinition world = Resources.Load<TarotCard>("TarotCards/TSO-21-World").CreateDefinition();
+                game.TarotLoadout.Equip(0, world.AtRank(6));
+
+                foreach (AttributeList attribute in Attributes.Kinds)
+                {
+                    var stat = CombatStat.Vitality + ((int)attribute - (int)AttributeList.Vitality);
+                    Assert.That(state.Modifiers.Evaluate(stat, allocated[attribute]),
+                        Is.EqualTo(allocated[attribute] * 1.06f).Within(.0001f), attribute.ToString());
+                    Assert.That(hero.GetAttributes()[attribute], Is.EqualTo(allocated[attribute]), attribute.ToString());
+                }
+                Assert.That(state.MaximumHealth, Is.GreaterThan(health));
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.GreaterThan(attack));
+
+                game.TarotLoadout.Unequip(0);
+                Assert.That(state.MaximumHealth, Is.EqualTo(health).Within(.0001f));
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(attack).Within(.0001f));
             }
             finally
             {

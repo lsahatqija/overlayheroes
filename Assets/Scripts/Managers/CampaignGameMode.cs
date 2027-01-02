@@ -914,8 +914,8 @@ internal sealed class CampaignGameMode : IGameMode
                         EncounterLog.Add(EncounterEvent.Progress, $"Tarot unlocked: {cardName}.");
                     else if (change.Rank > change.PreviousRank)
                         EncounterLog.Add(EncounterEvent.Progress, $"{cardName} reached rank {change.Rank}.");
-                    tarotHost.EquippedTarot.RefreshProgress(change.Card, change.PreviousRank, change.Rank);
                 }
+                tarotHost.EquippedTarot.RefreshProgress(tarotChanges);
             }
         }
         return saved;

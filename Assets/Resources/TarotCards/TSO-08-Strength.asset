@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-08-Strength
   cardName: Strength
   cardSubtitle: Unyielding Resolve
-  cardDescription: Heroes gain damage reduction while under a status effect
+  cardDescription: "All heroes take 4/6/8/10/12/15% less Physical damage by rank."
   cardFlavorText: When the chasm tore Thurrik in two, miners laid down pick and hammer
     to take up arms. The Wardens were born of stone and survival, their bodies tempered
     by cave dust and flame. To this day, they endure wounds that would break others,
     standing unyielding as the mountains that shaped them.
   cardSprite: {fileID: 21300000, guid: d87ed59bd35b087408d31a224bc069b6, type: 3}
+  unlockMilestone:
+    metric: 11
+    count: 50
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 11
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.96
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 11
+      count: 400
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.94
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 11
+      count: 1000
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.92
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 11
+      count: 2000
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.9
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 11
+      count: 3600
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.88
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 11
+      count: 6000
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.85
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 0
+    modifiers: []

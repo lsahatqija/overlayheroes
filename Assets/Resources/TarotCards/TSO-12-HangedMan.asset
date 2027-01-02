@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-12-HangedMan
   cardName: The Hanged Man
   cardSubtitle: Sacrificial Burden
-  cardDescription: When a hero dies, enemies take a burst of damage.
+  cardDescription: "After the first hero dies, surviving heroes take 7/10/13/16/20/25% less damage by rank for the rest of the wave."
   cardFlavorText: "Mjegullin\xEB remembers its traitors upon the gallows. When the
     city fell to shadow, the condemned hung as carrion, swaying above the broken
     streets. Yet the people whispered that their spirits lashed out at conquerors,
     that each hanging cursed those who placed the noose."
   cardSprite: {fileID: 21300000, guid: 8bc9fb6a70d0a0941bfc9a553739a966, type: 3}
+  unlockMilestone:
+    metric: 14
+    count: 1
+    conditionThreshold: 0.25
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 0
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.93
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 25
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.9
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 60
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.87
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 125
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.84
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 225
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.8
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 375
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 4
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 0.75
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []

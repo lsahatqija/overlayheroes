@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-05-Hierophant
   cardName: The Hierophant
   cardSubtitle: Sanctified Order
-  cardDescription: When a hero falls, surviving heroes gain a temporary defense buff.
+  cardDescription: "Enemies take 4/6/8/10/12/15% more Holy damage by rank."
   cardFlavorText: "In Ezgroth, the Knights of the Dawn swore their lives to the Cult
     of the Sun. When necromancers poured from Nokon\u2019s shadow, it was their discipline
     that held the line. Even as brothers fell, the order stood unbroken \u2014 a
     wall of faith that endured until the valley burned with light."
   cardSprite: {fileID: 21300000, guid: 60386cebbf30a8e4891593cc7020d52c, type: 3}
+  unlockMilestone:
+    metric: 2
+    count: 10
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 2
+  ranks:
+  - milestone:
+      metric: 2
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.04
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 120
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.06
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 320
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.08
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 720
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.1
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 1400
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.12
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []
+  - milestone:
+      metric: 2
+      count: 2600
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 2
+    target: 1
+    trigger: 0
+    kind: 2
+    triggerThreshold: 0
+    magnitude: 1.15
+    maxStacks: 1
+    filterDamageType: 1
+    damageType: 2
+    modifiers: []

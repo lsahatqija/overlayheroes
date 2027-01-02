@@ -15,9 +15,136 @@ MonoBehaviour:
   cardId: TSO-07-Chariot
   cardName: The Chariot
   cardSubtitle: Unstoppable Advance
-  cardDescription: Heroes gain increased Attack Speed every 10 seconds
+  cardDescription: "All heroes gain 3/5/7/9/11/14% Action Speed by rank."
   cardFlavorText: The Firehawk Riders of Trelseth descend from the slopes of Nokon
     with wings of flame. Their mounts, bred in ash and storm, strike terror as they
     sweep across the plains. To charge in their wake is to ride with fire itself,
     relentless, unbound, and ever-swifter
   cardSprite: {fileID: 21300000, guid: 444121d2d9c15774199f3a77a80d63b7, type: 3}
+  unlockMilestone:
+    metric: 10
+    count: 1
+    conditionThreshold: 30
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 10
+      count: 1
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.03
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0
+  - milestone:
+      metric: 10
+      count: 9
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.05
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0
+  - milestone:
+      metric: 10
+      count: 24
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.07
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0
+  - milestone:
+      metric: 10
+      count: 45
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.09
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0
+  - milestone:
+      metric: 10
+      count: 75
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.11
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0
+  - milestone:
+      metric: 10
+      count: 120
+      conditionThreshold: 30
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 19
+      operation: 1
+      value: 1.14
+      stackingGroup: TSO-07-Chariot
+      stackingPolicy: 0

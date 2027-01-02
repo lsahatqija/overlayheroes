@@ -125,7 +125,13 @@
 
 **Acceptance criteria**
 
-- [ ] Every card has six valid ranks. Each rank resolves to the authored target and value, and its description matches the effect.
+- [x] Every card has six valid ranks. Each rank resolves to the authored target and value, and its description matches the effect.
+
+**Status** Complete. All 22 existing assets retain their stable IDs and now have six ranks, approved milestones, and player-facing effect descriptions. Each card resolves to the appropriate hero or enemy target and uses the existing shared collection.
+
+**Verification** Compared all 132 rank effect values and 110 upgrade thresholds against the balance table. The full Unity suites passed all 165 Edit Mode and 91 Play Mode tests. The authored Sun, Temperance, Judgement, and Hanged Man ran through the Adventure and Chaos combat fixtures. The World applied its primary-attribute modifiers and restored the derived stats on removal.
+
+**Content coverage** Only three Adventure zones are authored, with at least seven more planned. Current tag counts describe the authored rosters. Evaluate tag milestone pacing in Step 10 against the expanded zone and enemy roster. Arcane hits are available through the Sorceress and Herald. Holy hits and effective ally healing are available through the Cleric and Battlebard.
 
 ## 9. Finish collection and loadout UI
 
@@ -137,9 +143,11 @@
 
 **Acceptance criteria**
 
-- [ ] The UI reflects saved card progress. Equipped slots restore correctly after restart and mode changes according to the chosen scope.
+- [x] The UI reflects saved card progress. Equipped slots restore correctly after restart and mode changes according to the chosen scope.
 
-**Status** Equip and unequip now save the four shared slots to `progression.json` by card ID. Startup restores the slots before the initial mode starts. The Edit Mode test project compiled, and a standalone smoke test with substitute Unity types verified that slot positions and removals survive a new process. Unity batch mode exited before running the focused test. In-game verification and the collection UI work remain open.
+**Status** Complete. The loadout shows four fixed positions. Empty slots use the black inventory frame, and ranks I through VI use the same white, green, blue, purple, orange, and red frames as items. Selecting an empty slot chooses where to equip the next card. Locked cards open the inspector, which shows the rank I effect and unlock requirement. Unlocked cards show their current effect, next-rank requirement, saved progress, and next effect.
+
+**Verification** Reviewed the rendered collection, loadout, and inspector in Unity. The UI test verified all six rank frames, live rank and progress updates, exact slot restoration from the save, and slot persistence across Adventure and Chaos switches. The full Unity suites passed all 165 Edit Mode and 92 Play Mode tests.
 
 ## 10. Verify the release flow
 

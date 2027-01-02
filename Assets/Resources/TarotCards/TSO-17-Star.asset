@@ -15,9 +15,136 @@ MonoBehaviour:
   cardId: TSO-17-Star
   cardName: The Star
   cardSubtitle: Beacon of Kirathea
-  cardDescription: Heroes gain bonus healing received
+  cardDescription: "All heroes receive 6/9/12/15/19/24% more healing by rank."
   cardFlavorText: "On Kirathea\u2019s cliffs, singers raise their voices to the night,
     guiding ships and spirits alike. Their chorus is said to draw down the stars
     themselves, weaving starlight into song. Mariners swear it was this light that
     spared them when all other beacons failed."
   cardSprite: {fileID: 21300000, guid: 4d01443130e00874a9da17da4b2a37e8, type: 3}
+  unlockMilestone:
+    metric: 17
+    count: 20
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 17
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.06
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0
+  - milestone:
+      metric: 17
+      count: 160
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.09
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0
+  - milestone:
+      metric: 17
+      count: 400
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.12
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0
+  - milestone:
+      metric: 17
+      count: 880
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.15
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0
+  - milestone:
+      metric: 17
+      count: 1600
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.19
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0
+  - milestone:
+      metric: 17
+      count: 2800
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 6
+      operation: 1
+      value: 1.24
+      stackingGroup: TSO-17-Star
+      stackingPolicy: 0

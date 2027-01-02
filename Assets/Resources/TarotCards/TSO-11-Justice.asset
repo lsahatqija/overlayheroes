@@ -15,10 +15,136 @@ MonoBehaviour:
   cardId: TSO-11-Justice
   cardName: Justice
   cardSubtitle: Shield of Equity
-  cardDescription: When enemies land critical hits, their damage is reduced for the
-    rest of the wave.
+  cardDescription: "Enemies lose 2/3/4/5/6/8 percentage points of Critical Chance by rank, down to zero."
   cardFlavorText: "Borenalta\u2019s shields stand heavy, Beranthis\u2019 blades strike
     true. Justice is their shared legacy \u2014 not of mercy, but of burden. The
     Stonewardens say each judgment must weigh like granite, crushing the proud until
     only truth remains."
   cardSprite: {fileID: 21300000, guid: 04ff5ef36ebff1746a6452d3c508f194, type: 3}
+  unlockMilestone:
+    metric: 13
+    count: 1
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 13
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.02
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0
+  - milestone:
+      metric: 13
+      count: 15
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.03
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0
+  - milestone:
+      metric: 13
+      count: 36
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.04
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0
+  - milestone:
+      metric: 13
+      count: 75
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.05
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0
+  - milestone:
+      metric: 13
+      count: 135
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.06
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0
+  - milestone:
+      metric: 13
+      count: 225
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 1
+    trigger: 0
+    kind: 0
+    triggerThreshold: 0
+    magnitude: 0
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers:
+    - stat: 16
+      operation: 0
+      value: -0.08
+      stackingGroup: TSO-11-Justice
+      stackingPolicy: 0

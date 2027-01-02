@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-19-Sun
   cardName: The Sun
   cardSubtitle: Radiant Dawn
-  cardDescription: Heroes heal a portion of their health at the start of each wave
+  cardDescription: "At combat start, living heroes recover 3/4/5/6/8/10% of maximum health by rank, up to their missing health."
   cardFlavorText: "In Verthandi\u2019s highlands, the Cult of the Sun waits each
     dawn with chants of fire. Their hymns recall the first sunrise after Thergjak\u2019s
     fall, when light broke the empire\u2019s chains. To walk in the Sun\u2019s gaze
     is to be renewed, as shadows are burned away"
   cardSprite: {fileID: 21300000, guid: 8775b4ef527051a45b8478d589f95dd0, type: 3}
+  unlockMilestone:
+    metric: 19
+    count: 1
+    conditionThreshold: 0
+    enemyTag: 0
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 0
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.03
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 25
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.04
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 60
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.05
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 125
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.06
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 225
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.08
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 0
+      count: 375
+      conditionThreshold: 0
+      enemyTag: 0
+      damageType: 0
+    target: 0
+    trigger: 8
+    kind: 3
+    triggerThreshold: 0
+    magnitude: 0.1
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []

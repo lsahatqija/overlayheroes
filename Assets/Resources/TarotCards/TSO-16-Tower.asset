@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-16-Tower
   cardName: The Tower
   cardSubtitle: Sudden Collapse
-  cardDescription: Enemies below 50% health take increased damage.
+  cardDescription: "Enemies below 35% health take 6/9/12/15/18/22% more damage by rank."
   cardFlavorText: "When Arbavale tore itself from the empire, the Tower fell. White
     stone crashed into the sea, banners burned in the harbor, and imperial generals
     drowned in their own hubris. Every collapse since has borne the same lesson \u2014
     no wall stands forever"
   cardSprite: {fileID: 21300000, guid: 091f68967646883468b18be7ad29bb3c, type: 3}
+  unlockMilestone:
+    metric: 15
+    count: 3
+    conditionThreshold: 0
+    enemyTag: 10
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 15
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.06
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 6
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.09
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 15
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.12
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 30
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.15
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 55
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.18
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 90
+      conditionThreshold: 0
+      enemyTag: 10
+      damageType: 0
+    target: 1
+    trigger: 2
+    kind: 2
+    triggerThreshold: 0.35
+    magnitude: 1.22
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []

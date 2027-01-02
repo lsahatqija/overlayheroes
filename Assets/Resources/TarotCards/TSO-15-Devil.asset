@@ -15,9 +15,106 @@ MonoBehaviour:
   cardId: TSO-15-Devil
   cardName: The Devil
   cardSubtitle: Chains of Vice
-  cardDescription: Enemies take more damage the longer they remain alive
+  cardDescription: "Each enemy takes 5/7/9/11/14/18% more damage by rank after 20 seconds alive in combat."
   cardFlavorText: "The Overlord is no mere fiend, but Arbarea\u2019s most faithful
     jailer. He binds with desire, not iron, coaxing mortals to forge their own chains.
     His dominion is built not on conquest but surrender, each life a link, each soul
     a shackle."
   cardSprite: {fileID: 21300000, guid: e27cc7b72731ad1408d1c589dc5a3447, type: 3}
+  unlockMilestone:
+    metric: 15
+    count: 10
+    conditionThreshold: 0
+    enemyTag: 8
+    damageType: 0
+  ranks:
+  - milestone:
+      metric: 15
+      count: 1
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.05
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 20
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.07
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 50
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.09
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 100
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.11
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 175
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.14
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []
+  - milestone:
+      metric: 15
+      count: 300
+      conditionThreshold: 0
+      enemyTag: 8
+      damageType: 0
+    target: 1
+    trigger: 7
+    kind: 2
+    triggerThreshold: 20
+    magnitude: 1.18
+    maxStacks: 1
+    filterDamageType: 0
+    damageType: 0
+    modifiers: []

@@ -1277,12 +1277,6 @@
     white-space: nowrap;
 }
 
-.tarot-copy-section {
-    flex-grow: 1;
-    flex-basis: 0;
-    overflow: hidden;
-}
-
 .settings-drawer {
     left: 20.6%;
     right: 20.6%;
@@ -1410,85 +1404,6 @@
     -unity-background-image-tint-color: rgb(216, 187, 148);
 }
 
-.tarot-drawer {
-    left: 31%;
-    right: 31%;
-}
-
-.tarot-equipped {
-    width: 610px;
-    height: 205px;
-    align-self: center;
-    padding-left: 22px;
-    padding-right: 22px;
-    flex-direction: row;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.tarot-card {
-    width: 125px;
-    height: 188px;
-    flex-shrink: 0;
-    margin: 4px 7px;
-    padding: 8px;
-    color: transparent;
-    -unity-background-scale-mode: scale-to-fit;
-    background-color: rgb(33, 23, 19);
-    border-width: 4px;
-    border-color: rgb(110, 81, 55);
-    transition-duration: 0.12s;
-}
-
-.tarot-card:hover {
-    border-color: rgb(224, 182, 108);
-    scale: 1.03 1.03;
-}
-
-.tarot-card:active {
-    -unity-background-image-tint-color: rgb(182, 140, 87);
-    scale: 0.98 0.98;
-}
-
-.tarot-card.locked {
-    opacity: 0.35;
-}
-
-.collection-card {
-    width: 72px;
-    height: 108px;
-    margin-left: 5px;
-    margin-right: 5px;
-}
-
-.tarot-list-drawer {
-    position: absolute;
-    left: 35%;
-    right: 35%;
-    bottom: 110px;
-    height: 220px;
-    overflow: hidden;
-    opacity: 0;
-    transition-duration: 0.28s;
-}
-
-.tarot-list-drawer.is-open {
-    bottom: 335px;
-    opacity: 1;
-}
-
-.card-list-button {
-    position: absolute;
-    right: 28px;
-    top: 24px;
-    width: 112px;
-    height: 36px;
-    min-width: 0;
-    padding-left: 6px;
-    padding-right: 6px;
-    font-size: 11px;
-}
-
 .quit-confirmation {
     position: absolute;
     left: 35%;
@@ -1499,19 +1414,6 @@
 
 .quit-confirmation > .row {
     justify-content: center;
-}
-
-.tarot-scroll {
-    flex-grow: 1;
-    overflow: hidden;
-}
-
-.tarot-scroll .unity-scroll-view__content-viewport {
-    overflow: hidden;
-}
-
-.tarot-scroll .unity-scroll-view__content-container {
-    flex-direction: row;
 }
 
 .hud-controls {
