@@ -77,7 +77,11 @@
 
 **Acceptance criteria**
 
-- [ ] Each qualifying event advances the intended milestone. Training targets, failed attempts, and duplicate events produce no credit. NG+ milestones require NG+.
+- [x] Each qualifying event advances the intended milestone. Training targets, failed attempts, and duplicate events produce no credit. NG+ milestones require NG+.
+
+**Status** Complete. Ranked card definitions receive typed combat and successful-wave credit in Adventure and Chaos, including boss waves. Committed recruitments add distinct hero classes to the shared collection, and committed level-ups update its highest hero level. Adventure?s first-zone clear unlocks The Sun. Adventure?s base campaign completion unlocks The World, and only waves that started in Adventure NG+ advance its ranks. Full-deck card authoring remains in Step 8.
+
+**Verification** Focused Unity Edit Mode tests passed for conditions, tag and hit filtering, progression, and save retries. Five Unity Play Mode cases passed, covering Adventure?s NG+ boundary, a full Chaos cycle, training targets, abandoned waves, and defeats.
 
 ## 6. Implement conditional combat effects
 
@@ -89,7 +93,11 @@
 
 **Acceptance criteria**
 
-- [ ] Effects activate at the authored conditions, apply to the intended damage types and targets, and combine correctly with other modifiers.
+- [x] Effects activate at the authored conditions, apply to the intended damage types and targets, and combine correctly with other modifiers.
+
+**Status** Complete. Incoming and outgoing modifiers evaluate damage type and live health at resolution. Roster conditions reflect the living party, and each enemy?s timer begins when it joins the active encounter. Separate cards multiply together. Chaos click damage retains its fixed amount.
+
+**Verification** Unity Edit Mode tests passed for damage-type filters, exact health and time boundaries, live roster changes, late enemies, mid-wave swapping, and combined modifiers.
 
 ## 7. Implement encounter-triggered effects
 
@@ -101,7 +109,11 @@
 
 **Acceptance criteria**
 
-- [ ] Triggers fire at the authored moment. Stack caps hold, and modifiers reset correctly on encounter end and loadout changes.
+- [x] Triggers fire at the authored moment. Stack caps hold, and modifiers reset correctly on encounter end and loadout changes.
+
+**Status** Complete. Wave start and first-death triggers fire once per wave. Judgement and Temperance add their bonuses within each card and cap at four stacks. The shared combat clock pauses outside active combat, including during dialogue. Unequipping clears that card?s effects and stacks. Re-equipping waits for a subsequent qualifying defeat or interval, and does not replay wave start or first death.
+
+**Verification** Unity Edit Mode and Play Mode tests passed for capped starting heals, first deaths, interval timing through dialogue, stack caps, reinforcements, swaps, and wave cleanup in Adventure and Chaos. The full Edit Mode suite passed all 164 tests. Full Play Mode passed 86 of 90. Its remaining failures were in two inventory UI tests, the paid-upgrade/free-grant test?s recruit assertion, and the ascend-quip modifier row count. Full-deck card authoring remains in Step 8.
 
 ## 8. Author the full deck
 

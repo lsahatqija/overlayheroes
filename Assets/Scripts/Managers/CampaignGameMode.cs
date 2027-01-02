@@ -50,10 +50,14 @@ internal sealed class CampaignGameMode : IGameMode
     bool running;
     GameManager tarotHost;
     IDisposable tarotDamageSubscription;
-    long encounterDodges;
-    Dictionary<EnemyTags, long> encounterTaggedKills = new Dictionary<EnemyTags, long>();
+    IDisposable tarotHealSubscription;
+    IDisposable tarotStatusSubscription;
+    TarotWaveClear tarotWave;
+    Hero[] startingTarotHeroes = Array.Empty<Hero>();
+    readonly HashSet<HeroClass> pendingTarotRecruitments = new HashSet<HeroClass>();
+    int pendingTarotHeroLevel;
     readonly List<TarotWaveClear> pendingTarotClears = new List<TarotWaveClear>();
-    TarotDefinition[] trackedTarot = Array.Empty<TarotDefinition>();
+    IReadOnlyList<TarotDefinition> trackedTarot = Array.Empty<TarotDefinition>();
     internal CampaignInventory Inventory { get; }
     GameState CurrentGameState => host.CurrentGameState;
 
@@ -82,9 +86,13 @@ internal sealed class CampaignGameMode : IGameMode
     {
         this.host = host;
         tarotHost = host as GameManager;
-        trackedTarot = new[] { tarotHost?.Fool, tarotHost?.Death }.Where(card => card != null).ToArray();
-        if (tarotHost?.Fool != null)
-            tarotDamageSubscription = CombatEvents.DamageResolved.Subscribe(RecordTarotDodge);
+        trackedTarot = tarotHost?.RankedTarot ?? Array.Empty<TarotDefinition>();
+        if (trackedTarot.Count > 0)
+        {
+            tarotDamageSubscription = CombatEvents.DamageResolved.Subscribe(RecordTarotDamage);
+            tarotHealSubscription = CombatEvents.HealingResolved.Subscribe(RecordTarotHealing);
+            tarotStatusSubscription = CombatEvents.StatusActivated.Subscribe(RecordTarotStatus);
+        }
         SetDialogueRun(Guid.NewGuid().ToString("N"));
         if (m_LevelManager != null && m_LevelManager.zones.Count > 0)
             m_LevelManager.RestartCampaign(chaos);
@@ -94,10 +102,14 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void Stop(bool restarting)
     {
-        if (pendingTarotClears.Count > 0)
+        if (HasPendingTarotProgress)
             SaveParty();
         tarotDamageSubscription?.Dispose();
         tarotDamageSubscription = null;
+        tarotHealSubscription?.Dispose();
+        tarotHealSubscription = null;
+        tarotStatusSubscription?.Dispose();
+        tarotStatusSubscription = null;
         running = false;
         module?.Dispose();
         module = null;
@@ -112,11 +124,65 @@ internal sealed class CampaignGameMode : IGameMode
             m_EnemyManager.ResetEnemies();
     }
 
-    void RecordTarotDodge(DamageObject damage)
+    bool HasPendingTarotProgress => pendingTarotClears.Count > 0 ||
+        pendingTarotRecruitments.Count > 0 || pendingTarotHeroLevel > 0;
+
+    void RecordTarotDamage(DamageObject damage)
     {
-        if (IsCombatActive() && damage.Outcome == DamageOutcome.Dodge &&
-            damage.Attacker is Enemy && damage.Target is Hero)
-            encounterDodges++;
+        if (tarotWave == null || !IsCombatActive() || !tarotWave.DamageEvents.Add(damage))
+            return;
+
+        if (damage.Attacker is Enemy enemy && IsMilestoneEnemy(enemy) && damage.Target is Hero hero)
+        {
+            if (damage.Outcome == DamageOutcome.Dodge)
+                tarotWave.Dodges++;
+            else if (damage.Outcome == DamageOutcome.Hit && damage.DamageAmount > 0f)
+            {
+                tarotWave.EnemyCriticalHit |= damage.Crit;
+                if (damage.DamageType == DamageType.Physical && hero.IsAlive)
+                    tarotWave.PhysicalHitsSurvived++;
+            }
+        }
+        else if (damage.Attacker is Hero && damage.Target is Enemy target && IsMilestoneEnemy(target) &&
+            damage.Outcome == DamageOutcome.Hit && damage.DamageAmount > 0f)
+        {
+            tarotWave.RecordHeroHit(damage.DamageType, damage.Crit);
+        }
+    }
+
+    void RecordTarotHealing(HealInfo heal)
+    {
+        if (tarotWave != null && IsCombatActive() && m_EnemyManager.GetEnemyList().Count > 0 &&
+            heal.Healer is Hero && heal.Target is Hero && heal.Healer != heal.Target && heal.HealAmount > 0f &&
+            tarotWave.HealingEvents.Add(heal))
+            tarotWave.EffectiveAllyHeals++;
+    }
+
+    void RecordTarotStatus(StatusEffectInfo status)
+    {
+        if (tarotWave != null && IsCombatActive() && status.Caster is Enemy enemy && IsMilestoneEnemy(enemy) &&
+            status.Target is Hero && status.EffectType != StatusEffectType.None)
+            tarotWave.HarmfulStatuses.Add(status.EffectType);
+    }
+
+    internal void RecordTarotHeroDeath()
+    {
+        if (!IsCombatActive() || m_EnemyManager.GetEnemyList().Count == 0)
+            return;
+        if (tarotWave != null)
+            tarotWave.HeroDied = true;
+        tarotHost?.TarotLoadout.OnHeroDefeated();
+    }
+
+    void CaptureTarotSurvivors()
+    {
+        Hero[] survivors = m_HeroManager.GetHeroParty().Where(hero => hero != null && hero.IsAlive).ToArray();
+        tarotWave.Survivors = survivors.Length;
+        tarotWave.LowestSurvivorHealth = survivors.Length > 0 ? survivors.Min(hero => hero.HealthPercentage()) : 1f;
+        tarotWave.AllStartingHeroesSurvived = startingTarotHeroes.Length > 0 &&
+            startingTarotHeroes.All(hero => survivors.Contains(hero));
+        if (tarotWave.AllStartingHeroesSurvived)
+            tarotWave.LowestStartingHeroHealth = startingTarotHeroes.Min(hero => hero.HealthPercentage());
     }
 
     void RequestGameStateChange(GameState state) => host.RequestGameStateChange(this, state);
@@ -188,9 +254,12 @@ internal sealed class CampaignGameMode : IGameMode
         {
             if (IsMilestoneEnemy(enemy))
             {
-                TarotWaveClear.RecordTags(encounterTaggedKills, enemyData.enemyTags);
-                tarotHost?.TarotLoadout.OnFirstEnemyDeath();
+                tarotWave?.RecordEnemyDefeat(enemyData.enemyTags);
+                tarotHost?.TarotLoadout.OnEnemyDefeated();
             }
+
+            if (tarotWave != null && m_EnemyManager.GetEnemyList().Count == 0)
+                CaptureTarotSurvivors();
 
             var input = new EnemyDropInput(enemyClass, enemy.currentLevel.Value,
                 hasDirectCredit ? DropStats.Read(killer) : enemy.DropCredit);
@@ -242,8 +311,14 @@ internal sealed class CampaignGameMode : IGameMode
 
         pendingEncounter = Guid.Empty;
         activeEncounter = encounter;
-        encounterDodges = 0;
-        encounterTaggedKills = new Dictionary<EnemyTags, long>();
+        if (trackedTarot.Count > 0)
+        {
+            tarotWave = new TarotWaveClear(encounter, 0, null)
+            {
+                StartedInAdventureNewGamePlus = !chaos && m_LevelManager.NewGamePlusCycle > 0
+            };
+            startingTarotHeroes = m_HeroManager.GetHeroParty().Where(hero => hero != null && hero.IsAlive).ToArray();
+        }
         combatDrops.Clear();
         highestDefeatedLevel = 0;
         lastDefeatedEnemy = null;
@@ -256,6 +331,10 @@ internal sealed class CampaignGameMode : IGameMode
         if (activeEncounter == encounter && CurrentGameState == GameState.Fight)
         {
             EncounterLog.Spawn(m_LevelManager, m_EnemyManager.GetEnemyList());
+            tarotHost?.TarotLoadout.BeginEncounter();
+            if (activeEncounter != encounter || CurrentGameState != GameState.Fight)
+                return;
+
             LevelSO level = m_LevelManager.GetCurrentLevel();
             if (m_LevelManager.inBossWave)
             {
@@ -270,6 +349,12 @@ internal sealed class CampaignGameMode : IGameMode
 
     public void Tick(float elapsed)
     {
+        if (IsCombatActive() && m_EnemyManager.GetEnemyList().Count > 0)
+        {
+            if (tarotWave != null)
+                tarotWave.CombatSeconds += elapsed;
+            tarotHost?.TarotLoadout.AdvanceEncounter(elapsed);
+        }
         module?.Tick();
         if (encounterLifetime != EncounterLifetime.Preparing || m_HeroManager.IsDialogueActive)
             return;
@@ -618,8 +703,8 @@ internal sealed class CampaignGameMode : IGameMode
         pendingWave = null;
         pendingEncounter = Guid.Empty;
         activeEncounter = Guid.Empty;
-        encounterDodges = 0;
-        encounterTaggedKills = new Dictionary<EnemyTags, long>();
+        tarotWave = null;
+        startingTarotHeroes = Array.Empty<Hero>();
         tarotHost?.TarotLoadout.EndEncounter();
         encounterLifetime = EncounterLifetime.Cancelled;
         waveSecondsRemaining = 0f;
@@ -701,6 +786,14 @@ internal sealed class CampaignGameMode : IGameMode
         if (!running || !m_HeroManager.GetHeroParty().Contains(hero))
             return;
 
+        if (trackedTarot.Count > 0)
+        {
+            HeroClass heroClass = hero.GetHeroData()?.HeroClass ?? HeroClass.None;
+            if (heroClass != HeroClass.None)
+                pendingTarotRecruitments.Add(heroClass);
+            pendingTarotHeroLevel = Math.Max(pendingTarotHeroLevel, hero.currentLevel.Value);
+        }
+
         if (!StartsNewPartyOnRecruit)
         {
             Inventory.RosterChanged();
@@ -724,6 +817,8 @@ internal sealed class CampaignGameMode : IGameMode
     internal void HeroLevelCommitted(Hero hero, int previousLevel)
     {
         int level = hero.currentLevel.Value;
+        if (trackedTarot.Count > 0)
+            pendingTarotHeroLevel = Math.Max(pendingTarotHeroLevel, level);
         foreach (ItemBaseAsset template in HeroMilestoneItems(hero, HeroMilestoneMetric.Level))
         {
             int interval = template.HeroMilestoneInterval;
@@ -789,7 +884,7 @@ internal sealed class CampaignGameMode : IGameMode
             return false;
 
         var tarotChanges = new List<(TarotDefinition Card, int PreviousRank, int Rank)>();
-        bool settleTarot = trackedTarot.Length > 0 && pendingTarotClears.Count > 0;
+        bool settleTarot = trackedTarot.Count > 0 && HasPendingTarotProgress;
         bool saved = checkpoint.Save(new CampaignRunSave
         {
             version = CampaignRunSave.CurrentVersion,
@@ -801,7 +896,8 @@ internal sealed class CampaignGameMode : IGameMode
             essence = (economy.Essence.Value + sale).ToString(CultureInfo.InvariantCulture),
             essenceEarned = (economy.EssenceEarned + sale).ToString(CultureInfo.InvariantCulture)
         }, settleTarot ? (profile, campaign) =>
-            TarotCollectionStore.SettleWaveClears(profile, campaign, trackedTarot, pendingTarotClears, tarotChanges)
+            TarotCollectionStore.SettleWaveClears(profile, campaign, trackedTarot, pendingTarotClears, tarotChanges,
+                pendingTarotRecruitments, pendingTarotHeroLevel)
             : null);
         if (saved)
         {
@@ -809,9 +905,11 @@ internal sealed class CampaignGameMode : IGameMode
             if (settleTarot)
             {
                 pendingTarotClears.Clear();
+                pendingTarotRecruitments.Clear();
+                pendingTarotHeroLevel = 0;
                 foreach (var change in tarotChanges)
                 {
-                    string cardName = change.Card.Id == GameManager.FoolId ? "The Fool" : "Death";
+                    string cardName = tarotHost.GetRankedTarotName(change.Card.Id);
                     if (change.PreviousRank == 0 && change.Rank > 0)
                         EncounterLog.Add(EncounterEvent.Progress, $"Tarot unlocked: {cardName}.");
                     else if (change.Rank > change.PreviousRank)
@@ -882,8 +980,16 @@ internal sealed class CampaignGameMode : IGameMode
             return;
         ZoneSO completedZone = m_LevelManager.CurrentCampaignZone;
         ProgressionResult result = m_LevelManager.CompleteEncounter();
-        if (trackedTarot.Length > 0)
-            pendingTarotClears.Add(new TarotWaveClear(encounter, encounterDodges, encounterTaggedKills));
+        if (tarotWave != null && tarotWave.EnemyKills > 0)
+        {
+            bool completedZoneBoundary = result.Step is ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted;
+            tarotWave.ClearedFirstAdventureZone = !chaos && completedZoneBoundary && result.CompletedEncounter.Zone == 0;
+            tarotWave.EnteredAdventureNewGamePlus = !chaos && !tarotWave.StartedInAdventureNewGamePlus &&
+                result.Step == ProgressionStep.CycleCompleted;
+            pendingTarotClears.Add(tarotWave);
+        }
+        tarotWave = null;
+        startingTarotHeroes = Array.Empty<Hero>();
         if (completedZone != null && (result.Step is ProgressionStep.ZoneCompleted or ProgressionStep.CycleCompleted))
             DialogueCoordinatorService.RecordZoneCompletion(completedZone, dialogueRunId,
                 m_HeroManager.GetHeroParty());

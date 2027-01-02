@@ -165,7 +165,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
                 rosterEncounter = encounter;
             enemies.AddRange(staged);
             foreach (Enemy enemy in staged)
-                m_GameManager.TarotLoadout.AddEnemy(enemy.CombatantState.Modifiers);
+                m_GameManager.TarotLoadout.AddEnemy(enemy.CombatantState);
             OrderEnemies();
             return true;
         }

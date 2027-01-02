@@ -82,7 +82,7 @@ public sealed class TarotRankAuthoring
     public TarotEffectKind kind;
     [Tooltip("Health fraction, seconds, or living hero count required by the selected trigger.")]
     public float triggerThreshold;
-    [Tooltip("Multiplier factor or fraction of maximum health restored.")]
+    [Tooltip("Multiplier factor per stack for damage effects, or the fraction of maximum health restored.")]
     public float magnitude;
     [Min(1)] public int maxStacks = 1;
     public bool filterDamageType;

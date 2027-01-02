@@ -40,7 +40,7 @@ public class Hero : Actor
         CombatantState.Modifiers.Changed += RefreshAttributeModifiers;
         if (m_GameManager?.Inventory is CampaignInventory inventory)
             AttachEquipment(inventory);
-        m_GameManager?.TarotLoadout.AddHero(CombatantState.Modifiers);
+        m_GameManager?.TarotLoadout.AddHero(CombatantState, RestoreTarotHealth);
     }
 
     #region Leveling

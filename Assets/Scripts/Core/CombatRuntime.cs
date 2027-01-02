@@ -418,7 +418,9 @@ namespace OverlayHeroes.Combat
                 damage *= critical ? Math.Max(0f, request.CriticalMultiplier) : 1f;
                 damage *= 1f - StatCurves.DamageReduction(target.Resistance(request.DamageType));
                 damage = Math.Max(request.MinimumAmount, damage);
-                damage *= Math.Max(0f, request.Source?.Modifiers.Evaluate(CombatStat.OutgoingDamageMultiplier, 1f) ?? 1f);
+                damage *= Math.Max(0f, request.Source?.Modifiers.Evaluate(
+                    CombatStat.OutgoingDamageMultiplier, 1f, request.DamageType) ?? 1f);
+                damage *= Math.Max(0f, target.Modifiers.Evaluate(CombatStat.IncomingDamageMultiplier, 1f, request.DamageType));
 
                 if (target.PreventOneShot && damage >= target.Health && target.Health > target.MaximumHealth * .9f)
                     damage = Math.Max(0f, target.Health - 1f);

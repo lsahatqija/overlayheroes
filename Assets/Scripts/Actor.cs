@@ -387,11 +387,17 @@ public class Actor : MonoBehaviour<GameManager, HeroManager, EnemyManager>
         return 0f;
     }
 
-    internal float RestoreCastResources(float health, float stamina)
-    {
-        if (!CanReceiveAbilityEffects)
-            return 0f;
+    internal float RestoreCastResources(float health, float stamina) =>
+        CanReceiveAbilityEffects ? RestoreResources(health, stamina) : 0f;
 
+    internal void RestoreTarotHealth(float health)
+    {
+        if (IsAlive)
+            RestoreResources(health, 0f);
+    }
+
+    private float RestoreResources(float health, float stamina)
+    {
         float staminaBefore = CombatantState.Stamina;
         float appliedHealing = m_CombatResolver.RestoreHealth(CombatantState, health);
         m_CombatResolver.RestoreStamina(CombatantState, stamina);

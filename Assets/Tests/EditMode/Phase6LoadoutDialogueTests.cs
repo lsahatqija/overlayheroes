@@ -128,10 +128,98 @@ namespace OverlayHeroes.Phase0.Tests
             Assert.That(TarotCollectionStore.GetCount(progress, upgrade), Is.Zero);
             clears.Add(new TarotWaveClear(System.Guid.NewGuid(), 60,
                 new Dictionary<EnemyTags, long> { { EnemyTags.Undead, 20 } }));
+            clears.Add(clears[0]);
+            clears.Add(clears[1]);
             Settle();
             Assert.That(progress.rank, Is.EqualTo(2));
             Assert.That(TarotCollectionStore.FindCard(collection, fool.Id).rank, Is.EqualTo(2));
             Assert.That(TarotCollectionStore.GetCount(progress, upgrade), Is.EqualTo(20));
+        }
+
+        [TestCase(TarotMilestoneMetric.WaveClears, 0f, 1)]
+        [TestCase(TarotMilestoneMetric.Dodges, 0f, 4)]
+        [TestCase(TarotMilestoneMetric.TypedHits, 0f, 2)]
+        [TestCase(TarotMilestoneMetric.AllStartingHeroesAboveHealth, .75f, 0)]
+        [TestCase(TarotMilestoneMetric.AllStartingHeroesAboveHealth, .70f, 1)]
+        [TestCase(TarotMilestoneMetric.SurvivorBelowHealth, .25f, 0)]
+        [TestCase(TarotMilestoneMetric.SurvivorBelowHealth, .50f, 1)]
+        [TestCase(TarotMilestoneMetric.DeathlessWaveClears, 0f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithMinimumSurvivors, 2f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithExactSurvivors, 1f, 0)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithExactSurvivors, 2f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithinTime, 30f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithinTime, 29f, 0)]
+        [TestCase(TarotMilestoneMetric.EnemyPhysicalHitsSurvived, 0f, 3)]
+        [TestCase(TarotMilestoneMetric.CriticalHits, 0f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithEnemyCritical, 0f, 1)]
+        [TestCase(TarotMilestoneMetric.DeathlessWaveClearsWithLowHealth, .50f, 1)]
+        [TestCase(TarotMilestoneMetric.TaggedEnemyKills, 0f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsAtLeastTime, 30f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsAtLeastTime, 40f, 0)]
+        [TestCase(TarotMilestoneMetric.EffectiveAllyHealsReceived, 0f, 2)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithHarmfulStatusTypes, 2f, 1)]
+        [TestCase(TarotMilestoneMetric.WaveClearsWithHarmfulStatusTypes, 3f, 0)]
+        [TestCase(TarotMilestoneMetric.EnemyKills, 0f, 2)]
+        public void TarotWaveCreditsOnlyMatchingMilestones(TarotMilestoneMetric metric, float threshold, long expected)
+        {
+            var wave = new TarotWaveClear(System.Guid.NewGuid(), 4, null)
+            {
+                CombatSeconds = 30,
+                Survivors = 2,
+                AllStartingHeroesSurvived = true,
+                LowestStartingHeroHealth = .75f,
+                LowestSurvivorHealth = .25f,
+                PhysicalHitsSurvived = 3,
+                EnemyCriticalHit = true,
+                EffectiveAllyHeals = 2
+            };
+            wave.RecordHeroHit(DamageType.Arcane, true);
+            wave.RecordHeroHit(DamageType.Arcane, false);
+            wave.RecordHeroHit(DamageType.Holy, false);
+            wave.RecordEnemyDefeat(new[] { EnemyTags.Demon, EnemyTags.Demon, EnemyTags.Horror });
+            wave.RecordEnemyDefeat(new[] { EnemyTags.Beast });
+            wave.HarmfulStatuses.Add(StatusEffectType.Poison);
+            wave.HarmfulStatuses.Add(StatusEffectType.Poison);
+            wave.HarmfulStatuses.Add(StatusEffectType.Freeze);
+
+            var milestone = new TarotMilestone(metric, 1, threshold,
+                metric == TarotMilestoneMetric.TaggedEnemyKills ? EnemyTags.Demon : (EnemyTags?)null,
+                metric == TarotMilestoneMetric.TypedHits ? DamageType.Arcane : (DamageType?)null);
+            Assert.That(wave.GetCredit(milestone), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void TarotHeroUnlocksUseCommittedDistinctClassesAndHighestLevel()
+        {
+            var profile = new PlayerSave();
+            var run = new CampaignRunSave();
+            TarotDefinition emperor = MilestoneCard("emperor", TarotMilestoneMetric.HeroLevelReached, 10);
+            TarotDefinition lovers = MilestoneCard("lovers", TarotMilestoneMetric.DistinctHeroesRecruited, 2);
+            var cards = new[] { emperor, lovers };
+            void Commit(int level, params HeroClass[] recruited) =>
+                TarotCollectionStore.SettleWaveClears(profile, run, cards, new List<TarotWaveClear>(),
+                    new List<(TarotDefinition, int, int)>(), recruited, level);
+
+            Commit(9, HeroClass.Knight, HeroClass.Knight);
+            Commit(8, HeroClass.Knight);
+            var collection = TarotCollectionStore.GetCollection(profile);
+            Assert.That(TarotCollectionStore.FindCard(collection, emperor.Id).rank, Is.Zero);
+            Assert.That(TarotCollectionStore.FindCard(collection, lovers.Id).rank, Is.Zero);
+            Assert.That(collection.highestHeroLevel, Is.EqualTo(9));
+            Assert.That(collection.recruitedHeroes, Is.EqualTo(new[] { HeroClass.Knight }));
+            Commit(10, HeroClass.Battlebard);
+            Assert.That(TarotCollectionStore.FindCard(collection, emperor.Id).rank, Is.EqualTo(1));
+            Assert.That(TarotCollectionStore.FindCard(collection, lovers.Id).rank, Is.EqualTo(1));
+        }
+
+        private static TarotDefinition MilestoneCard(string id, TarotMilestoneMetric unlock, int count)
+        {
+            var effect = new EffectDefinition(id, id, EffectActivation.Passive, null);
+            var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
+            ranks[0] = new TarotRankDefinition(effect);
+            for (int index = 1; index < ranks.Length; index++)
+                ranks[index] = new TarotRankDefinition(effect, new TarotMilestone(TarotMilestoneMetric.WaveClears, index));
+            return new TarotDefinition(new TarotMilestone(unlock, count), ranks);
         }
 
         [Test]
@@ -148,13 +236,14 @@ namespace OverlayHeroes.Phase0.Tests
                 resolver.Damage(new DamageRequest(source, target, 100f, 0f, 1f, type, canBeDodged: false)).Amount;
 
             loadout.AddHero(hero.Modifiers);
-            loadout.AddEnemy(survivor.Modifiers);
+            loadout.AddEnemy(survivor);
             loadout.Equip(0, death.AtRank(6));
+            loadout.BeginEncounter();
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
 
-            loadout.OnFirstEnemyDeath();
-            loadout.OnFirstEnemyDeath();
-            loadout.AddEnemy(reinforcement.Modifiers);
+            loadout.OnEnemyDefeated();
+            loadout.OnEnemyDefeated();
+            loadout.AddEnemy(reinforcement);
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(85f));
             Assert.That(Hit(reinforcement, hero, DamageType.Arcane), Is.EqualTo(85f));
             Assert.That(Hit(hero, survivor, DamageType.Holy), Is.EqualTo(100f));
@@ -164,14 +253,189 @@ namespace OverlayHeroes.Phase0.Tests
             loadout.Unequip(0);
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
             loadout.Equip(0, death.AtRank(1));
-            loadout.OnFirstEnemyDeath();
+            loadout.OnEnemyDefeated();
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
 
             loadout.EndEncounter();
-            loadout.OnFirstEnemyDeath();
+            loadout.BeginEncounter();
+            loadout.OnEnemyDefeated();
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(96f));
             loadout.EndEncounter();
             Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
+        }
+
+        [Test]
+        public void TarotDamageEffectsCombineByTypeAndLiveHealthWhileFixedClicksBypassThem()
+        {
+            using var loadout = new PartyTarotLoadout(4);
+            var stats = new CombatStats { MaximumHealth = 1000f };
+            var hero = new CombatantState("hero", CombatFaction.Heroes, stats);
+            var enemy = new CombatantState("enemy", CombatFaction.Enemies, stats);
+            var resolver = new CombatResolver(new SeededRandomSource(3), new ManualCombatClock());
+            float Hit(CombatantState source, CombatantState target, DamageType type, bool fixedAmount = false) =>
+                resolver.Damage(new DamageRequest(source, target, 100f, 0f, 1f, type, false, fixedAmount)).Amount;
+            void SetHealth(float health) => enemy.UpdateBaseStatsAndResources(stats, health, 0f);
+
+            loadout.AddHero(hero);
+            loadout.AddEnemy(enemy);
+            loadout.Equip(0, CombatCard("magician", TarotTarget.EnemyParty, TarotEffectTrigger.Always,
+                TarotEffectKind.DamageTakenMultiplier, 1.2f, damageType: DamageType.Arcane));
+            loadout.Equip(1, CombatCard("tower", TarotTarget.EnemyParty, TarotEffectTrigger.TargetHealthBelow,
+                TarotEffectKind.DamageTakenMultiplier, 1.2f, .35f));
+            loadout.Equip(2, CombatCard("priestess", TarotTarget.EnemyParty, TarotEffectTrigger.TargetHealthAbove,
+                TarotEffectKind.DamageDealtMultiplier, .8f, .75f));
+            loadout.Equip(3, CombatCard("strength", TarotTarget.HeroParty, TarotEffectTrigger.Always,
+                TarotEffectKind.DamageTakenMultiplier, .9f, damageType: DamageType.Physical));
+            loadout.BeginEncounter();
+
+            Assert.That(Hit(enemy, hero, DamageType.Physical), Is.EqualTo(72f).Within(.001f));
+            Assert.That(Hit(enemy, hero, DamageType.Holy), Is.EqualTo(80f).Within(.001f));
+            SetHealth(750f);
+            Assert.That(Hit(enemy, hero, DamageType.Physical), Is.EqualTo(90f).Within(.001f));
+            SetHealth(350f);
+            Assert.That(Hit(hero, enemy, DamageType.Arcane), Is.EqualTo(120f).Within(.001f));
+            SetHealth(349f);
+            Assert.That(Hit(hero, enemy, DamageType.Arcane), Is.EqualTo(144f).Within(.001f));
+            SetHealth(349f);
+            Assert.That(Hit(hero, enemy, DamageType.Holy), Is.EqualTo(120f).Within(.001f));
+            SetHealth(349f);
+            Assert.That(Hit(null, enemy, DamageType.Arcane, fixedAmount: true), Is.EqualTo(100f).Within(.001f));
+        }
+
+        [Test]
+        public void TarotRosterAndEnemyTimeConditionsStayCurrentThroughMidWaveSwaps()
+        {
+            using var loadout = new PartyTarotLoadout(2);
+            var stats = new CombatStats { MaximumHealth = 1000f, AttackDamage = 100f };
+            var hero = new CombatantState("hero", CombatFaction.Heroes, stats);
+            var ally = new CombatantState("ally", CombatFaction.Heroes, stats);
+            var enemy = new CombatantState("enemy", CombatFaction.Enemies, stats);
+            var lateEnemy = new CombatantState("late", CombatFaction.Enemies, stats);
+            var resolver = new CombatResolver(new SeededRandomSource(3), new ManualCombatClock());
+            float Hit(CombatantState target) => resolver.Damage(
+                new DamageRequest(hero, target, 100f, 0f, 1f, DamageType.Physical, false)).Amount;
+
+            var lovers = CombatCard("lovers", TarotTarget.HeroParty, TarotEffectTrigger.MinimumLivingHeroes,
+                threshold: 2f, modifiers: new[] { Multiply("lovers", CombatStat.AttackDamage, 1.14f) });
+            var devil = CombatCard("devil", TarotTarget.EnemyParty, TarotEffectTrigger.EnemyCombatTime,
+                TarotEffectKind.DamageTakenMultiplier, 1.18f, 20f);
+            loadout.Equip(0, lovers);
+            loadout.AddHero(hero);
+            loadout.AddEnemy(enemy);
+            loadout.BeginEncounter();
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(100f));
+            loadout.AddHero(ally);
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(114f).Within(.001f));
+            ally.Retire();
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(100f));
+
+            loadout.AdvanceEncounter(19d);
+            loadout.AddEnemy(lateEnemy);
+            loadout.Equip(1, devil);
+            Assert.That(Hit(enemy), Is.EqualTo(100f));
+            loadout.AdvanceEncounter(1d);
+            Assert.That(Hit(enemy), Is.EqualTo(118f).Within(.001f));
+            Assert.That(Hit(lateEnemy), Is.EqualTo(100f));
+            loadout.Unequip(1);
+            Assert.That(Hit(enemy), Is.EqualTo(100f));
+            loadout.Equip(1, devil);
+            Assert.That(Hit(enemy), Is.EqualTo(118f).Within(.001f));
+            loadout.AdvanceEncounter(19d);
+            Assert.That(Hit(lateEnemy), Is.EqualTo(118f).Within(.001f));
+            loadout.EndEncounter();
+            Assert.That(Hit(enemy), Is.EqualTo(100f));
+            Assert.That(Hit(lateEnemy), Is.EqualTo(100f));
+        }
+
+        [Test]
+        public void TarotWaveTriggersCapStacksAndDoNotReplayOnReequip()
+        {
+            using var loadout = new PartyTarotLoadout(4);
+            var stats = new CombatStats { MaximumHealth = 100f, AttackDamage = 100f };
+            var hero = new CombatantState("hero", CombatFaction.Heroes, stats, 95f);
+            var enemy = new CombatantState("enemy", CombatFaction.Enemies, stats);
+            var resolver = new CombatResolver(new SeededRandomSource(3), new ManualCombatClock());
+            float HitHero() => resolver.Damage(
+                new DamageRequest(enemy, hero, 10f, 0f, 1f, DamageType.Physical, false)).Amount;
+
+            var sun = CombatCard("sun", TarotTarget.HeroParty, TarotEffectTrigger.EncounterStarted,
+                TarotEffectKind.RestoreHealthFraction, .1f);
+            var hangedMan = CombatCard("hanged", TarotTarget.HeroParty, TarotEffectTrigger.FirstHeroDeath,
+                TarotEffectKind.DamageTakenMultiplier, .75f);
+            var judgement = CombatCard("judgement", TarotTarget.HeroParty, TarotEffectTrigger.EachEnemyDeath,
+                maxStacks: 4, modifiers: new[] { Multiply("judgement", CombatStat.AttackDamage, 1.05f) });
+            var temperance = CombatCard("temperance", TarotTarget.HeroParty, TarotEffectTrigger.EncounterInterval,
+                threshold: 30f, maxStacks: 4, modifiers: new[]
+                {
+                    Multiply("temperance", CombatStat.AttackDamage, 1.04f),
+                    Multiply("temperance", CombatStat.HealingEfficiency, 1.04f)
+                });
+
+            loadout.AddHero(hero);
+            loadout.Equip(0, sun);
+            loadout.Equip(1, hangedMan);
+            loadout.Equip(2, judgement);
+            loadout.Equip(3, temperance);
+            loadout.BeginEncounter();
+            Assert.That(hero.Health, Is.EqualTo(100f));
+
+            loadout.OnHeroDefeated();
+            Assert.That(HitHero(), Is.EqualTo(7.5f).Within(.001f));
+            loadout.Unequip(1);
+            loadout.Equip(1, hangedMan);
+            loadout.OnHeroDefeated();
+            Assert.That(HitHero(), Is.EqualTo(10f).Within(.001f));
+            loadout.Unequip(0);
+            loadout.Equip(0, sun);
+            Assert.That(hero.Health, Is.EqualTo(82.5f).Within(.001f));
+
+            for (int kill = 0; kill < 6; kill++) loadout.OnEnemyDefeated();
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(120f).Within(.001f));
+            loadout.AdvanceEncounter(29d);
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1f));
+            loadout.AdvanceEncounter(1d);
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1.04f).Within(.001f));
+            loadout.AdvanceEncounter(150d);
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(139.2f).Within(.001f));
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1.16f).Within(.001f));
+
+            loadout.Equip(2, judgement);
+            loadout.OnEnemyDefeated();
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(121.8f).Within(.001f));
+            loadout.AdvanceEncounter(15d);
+            loadout.Equip(3, temperance);
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1f));
+            loadout.AdvanceEncounter(14d);
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1f));
+            loadout.AdvanceEncounter(1d);
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1.04f).Within(.001f));
+
+            loadout.EndEncounter();
+            Assert.That(hero.GetStat(CombatStat.AttackDamage), Is.EqualTo(100f));
+            Assert.That(hero.GetStat(CombatStat.HealingEfficiency), Is.EqualTo(1f));
+            var newHero = new CombatantState("new", CombatFaction.Heroes, stats, 50f);
+            loadout.BeginEncounter();
+            loadout.AddHero(newHero);
+            Assert.That(hero.Health, Is.EqualTo(92.5f).Within(.001f));
+            Assert.That(newHero.Health, Is.EqualTo(50f));
+        }
+
+        private static CombatModifier Multiply(string id, CombatStat stat, float factor) =>
+            new CombatModifier(id, stat, ModifierOperation.Multiply, factor, id, ModifierStackingPolicy.Stack);
+
+        private static TarotDefinition CombatCard(string id, TarotTarget target, TarotEffectTrigger trigger,
+            TarotEffectKind kind = TarotEffectKind.StatModifiers, float magnitude = 0f, float threshold = 0f,
+            int maxStacks = 1, DamageType? damageType = null, CombatModifier[] modifiers = null)
+        {
+            var effect = new EffectDefinition(id, id, EffectActivation.Triggered, modifiers);
+            var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
+            for (int index = 0; index < ranks.Length; index++)
+            {
+                var milestone = index == 0 ? null : new TarotMilestone(TarotMilestoneMetric.WaveClears, index);
+                ranks[index] = new TarotRankDefinition(effect, milestone, target, trigger, kind,
+                    threshold, magnitude, maxStacks, damageType);
+            }
+            return new TarotDefinition(new TarotMilestone(TarotMilestoneMetric.WaveClears, 1), ranks).AtRank(1);
         }
 
         [Test]

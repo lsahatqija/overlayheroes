@@ -247,6 +247,7 @@ public class HeroManager : MonoBehaviour<GameSettings, HeroSpawnPositionService>
     internal void HeroDied(Hero hero)
     {
         if (!PartyRetirement.Retire(party, hero)) return;
+        m_GameManager.Campaign?.RecordTarotHeroDeath();
         RosterChanged?.Invoke();
         if (party.Count > 0)
             m_GameManager.Campaign?.HeroDepartureCommitted();

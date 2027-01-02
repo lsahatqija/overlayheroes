@@ -297,7 +297,9 @@ namespace OverlayHeroes.Loadouts
         public int SlotCount => equipped.Length;
         public EffectDefinition Get(int slot) { ValidateSlot(slot); return equipped[slot]; }
 
-        public void Equip(int slot, EffectDefinition definition)
+        public void Equip(int slot, EffectDefinition definition) => Equip(slot, definition, null, null);
+
+        internal void Equip(int slot, EffectDefinition definition, DamageType? damageType, Func<bool> condition)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             Unequip(slot);
@@ -305,7 +307,7 @@ namespace OverlayHeroes.Loadouts
             handles[slot] = new List<IDisposable>();
             if (definition.Activation != EffectActivation.Passive) return;
             foreach (CombatModifier modifier in definition.Modifiers)
-                handles[slot].Add(target.Apply(modifier));
+                handles[slot].Add(target.Apply(modifier, damageType, condition));
         }
 
         public void Unequip(int slot)
@@ -331,111 +333,284 @@ namespace OverlayHeroes.Loadouts
     public sealed class PartyTarotLoadout : IDisposable
     {
         private readonly TarotDefinition[] equipped;
-        private readonly Dictionary<ModifierSet, ModifierLoadout> heroes = new Dictionary<ModifierSet, ModifierLoadout>();
-
-        private readonly Dictionary<ModifierSet, ModifierLoadout> enemies = new Dictionary<ModifierSet, ModifierLoadout>();
-        private readonly EffectDefinition[] activeEnemyEffects;
-        private bool enemyDeathTriggered;
+        private readonly EffectDefinition[] appliedEffects;
+        private readonly int[] stacks;
+        private readonly Dictionary<ModifierSet, Member> members = new Dictionary<ModifierSet, Member>();
+        private bool encounterActive;
+        private bool firstEnemyDefeated;
+        private bool firstHeroDefeated;
+        private double combatSeconds;
 
         public PartyTarotLoadout(int slotCount)
         {
             if (slotCount < 1) throw new ArgumentOutOfRangeException(nameof(slotCount));
             equipped = new TarotDefinition[slotCount];
-            activeEnemyEffects = new EffectDefinition[slotCount];
+            appliedEffects = new EffectDefinition[slotCount];
+            stacks = new int[slotCount];
         }
 
-        public void AddEnemy(ModifierSet enemy)
-        {
-            if (enemies.ContainsKey(enemy)) return;
-            var loadout = new ModifierLoadout(equipped.Length, enemy);
-            enemies.Add(enemy, loadout);
-            for (int slot = 0; slot < equipped.Length; slot++)
-                if (activeEnemyEffects[slot] != null) loadout.Equip(slot, activeEnemyEffects[slot]);
-        }
+        public void AddHero(ModifierSet hero) => AddMember(TarotTarget.HeroParty, hero);
+        public void AddHero(CombatantState hero, Action<float> restoreHealth = null) =>
+            AddMember(TarotTarget.HeroParty, hero.Modifiers, hero, restoreHealth);
 
-        public void RemoveEnemy(ModifierSet enemy)
+        public void AddEnemy(CombatantState enemy) => AddMember(TarotTarget.EnemyParty, enemy.Modifiers, enemy);
+
+        public void RemoveHero(ModifierSet hero) => RemoveMember(hero, TarotTarget.HeroParty);
+        public void RemoveEnemy(ModifierSet enemy) => RemoveMember(enemy, TarotTarget.EnemyParty);
+
+        private void AddMember(TarotTarget target, ModifierSet modifiers, CombatantState combatant = null,
+            Action<float> restoreHealth = null)
         {
-            if (enemy != null && enemies.TryGetValue(enemy, out ModifierLoadout loadout))
+            if (modifiers == null) throw new ArgumentNullException(nameof(modifiers));
+            if (members.ContainsKey(modifiers)) return;
+            var member = new Member(target, new ModifierLoadout(equipped.Length, modifiers), combatant, restoreHealth)
             {
-                loadout.Dispose();
-                enemies.Remove(enemy);
+                JoinedAt = combatSeconds
+            };
+            members.Add(modifiers, member);
+            for (int slot = 0; slot < equipped.Length; slot++)
+                ApplyToMember(slot, member);
+        }
+
+        private void RemoveMember(ModifierSet modifiers, TarotTarget target)
+        {
+            if (modifiers != null && members.TryGetValue(modifiers, out Member member) && member.Target == target)
+            {
+                members.Remove(modifiers);
+                member.Loadout.Dispose();
             }
         }
 
-        public void OnFirstEnemyDeath()
+        public void BeginEncounter()
         {
-            if (enemyDeathTriggered) return;
-            enemyDeathTriggered = true;
+            EndEncounter();
+            encounterActive = true;
+            foreach (Member member in members.Values)
+                member.JoinedAt = 0d;
+
             for (int slot = 0; slot < equipped.Length; slot++)
             {
                 TarotRankDefinition rank = equipped[slot]?.GetRank(1);
-                if (rank == null || rank.Target != TarotTarget.EnemyParty ||
-                    rank.Trigger != TarotEffectTrigger.FirstEnemyDeath ||
-                    rank.Kind != TarotEffectKind.DamageDealtMultiplier || rank.DamageType.HasValue)
-                    continue;
-
-                var modifier = new CombatModifier(rank.Effect.Id, CombatStat.OutgoingDamageMultiplier,
-                    ModifierOperation.Multiply, rank.Magnitude, rank.Effect.Id, ModifierStackingPolicy.Stack);
-                var effect = new EffectDefinition(rank.Effect.Id, rank.Effect.LocalizationKey,
-                    EffectActivation.Passive, new[] { modifier });
-                activeEnemyEffects[slot] = effect;
-                foreach (ModifierLoadout loadout in enemies.Values) loadout.Equip(slot, effect);
+                if (rank == null) continue;
+                if (IsContinuous(rank.Trigger))
+                    RefreshSlot(slot);
+                else if (rank.Trigger == TarotEffectTrigger.EncounterStarted)
+                {
+                    if (rank.Kind == TarotEffectKind.RestoreHealthFraction)
+                    {
+                        foreach (Member member in new List<Member>(members.Values))
+                            if (encounterActive && member.Target == rank.Target && member.Combatant?.IsAlive == true)
+                                member.RestoreHealth(rank.Magnitude);
+                    }
+                    else
+                        AddStacks(slot, 1);
+                }
             }
+        }
+
+        public void AdvanceEncounter(double seconds)
+        {
+            if (!encounterActive || !(seconds > 0d) || double.IsInfinity(seconds)) return;
+            double previous = combatSeconds;
+            combatSeconds += seconds;
+            for (int slot = 0; slot < equipped.Length; slot++)
+            {
+                TarotRankDefinition rank = equipped[slot]?.GetRank(1);
+                if (rank?.Trigger != TarotEffectTrigger.EncounterInterval || !(rank.TriggerThreshold > 0f)) continue;
+
+                double intervals = Math.Floor(combatSeconds / rank.TriggerThreshold) -
+                    Math.Floor(previous / rank.TriggerThreshold);
+                AddStacks(slot, (int)Math.Min(rank.MaxStacks - stacks[slot], intervals));
+            }
+        }
+
+        public void OnEnemyDefeated()
+        {
+            if (!encounterActive) return;
+            if (!firstEnemyDefeated)
+            {
+                firstEnemyDefeated = true;
+                Trigger(TarotEffectTrigger.FirstEnemyDeath);
+            }
+            Trigger(TarotEffectTrigger.EachEnemyDeath);
+        }
+
+        public void OnHeroDefeated()
+        {
+            if (!encounterActive || firstHeroDefeated) return;
+            firstHeroDefeated = true;
+            Trigger(TarotEffectTrigger.FirstHeroDeath);
+        }
+
+        private void Trigger(TarotEffectTrigger trigger)
+        {
+            for (int slot = 0; slot < equipped.Length; slot++)
+                if (equipped[slot]?.GetRank(1).Trigger == trigger)
+                    AddStacks(slot, 1);
+        }
+
+        private void AddStacks(int slot, int count)
+        {
+            int added = Math.Min(equipped[slot].GetRank(1).MaxStacks - stacks[slot], count);
+            if (added <= 0) return;
+            stacks[slot] += added;
+            RefreshSlot(slot);
         }
 
         public void EndEncounter()
         {
-            enemyDeathTriggered = false;
-            for (int slot = 0; slot < equipped.Length; slot++) ClearEnemyEffect(slot);
-        }
-
-        private void ClearEnemyEffect(int slot)
-        {
-            activeEnemyEffects[slot] = null;
-            foreach (ModifierLoadout loadout in enemies.Values) loadout.Unequip(slot);
-        }
-
-        public void AddHero(ModifierSet hero)
-        {
-            if (hero == null) throw new ArgumentNullException(nameof(hero));
-            if (heroes.ContainsKey(hero)) return;
-            var loadout = new ModifierLoadout(equipped.Length, hero);
-            heroes.Add(hero, loadout);
+            encounterActive = firstEnemyDefeated = firstHeroDefeated = false;
+            combatSeconds = 0d;
             for (int slot = 0; slot < equipped.Length; slot++)
-                if (equipped[slot]?.GetRank(1).Target == TarotTarget.HeroParty) loadout.Equip(slot, equipped[slot].Effect);
-        }
-
-        public void RemoveHero(ModifierSet hero)
-        {
-            if (hero != null && heroes.TryGetValue(hero, out ModifierLoadout loadout))
-            { loadout.Dispose(); heroes.Remove(hero); }
+            {
+                stacks[slot] = 0;
+                if (equipped[slot]?.GetRank(1).Trigger != TarotEffectTrigger.Always)
+                    RefreshSlot(slot);
+            }
         }
 
         public void Equip(int slot, TarotDefinition card)
         {
             if (card == null) throw new ArgumentNullException(nameof(card));
-            if (slot < 0 || slot >= equipped.Length) throw new ArgumentOutOfRangeException(nameof(slot));
-            Unequip(slot);
+            ValidateSlot(slot);
             equipped[slot] = card;
-            if (card.GetRank(1).Target == TarotTarget.HeroParty)
-                foreach (ModifierLoadout loadout in heroes.Values) loadout.Equip(slot, card.Effect);
+            stacks[slot] = 0;
+            RefreshSlot(slot);
         }
 
         public void Unequip(int slot)
         {
-            if (slot < 0 || slot >= equipped.Length) throw new ArgumentOutOfRangeException(nameof(slot));
+            ValidateSlot(slot);
             equipped[slot] = null;
-            foreach (ModifierLoadout loadout in heroes.Values) loadout.Unequip(slot);
-            ClearEnemyEffect(slot);
+            stacks[slot] = 0;
+            RefreshSlot(slot);
+        }
+
+        private void RefreshSlot(int slot)
+        {
+            TarotRankDefinition rank = equipped[slot]?.GetRank(1);
+            appliedEffects[slot] = null;
+            if (rank != null && (rank.Trigger == TarotEffectTrigger.Always ||
+                (encounterActive && (IsContinuous(rank.Trigger) || stacks[slot] > 0))))
+                appliedEffects[slot] = CreateEffect(rank, Math.Max(1, stacks[slot]));
+
+            foreach (Member member in members.Values)
+                ApplyToMember(slot, member);
+        }
+
+        private void ApplyToMember(int slot, Member member)
+        {
+            EffectDefinition effect = appliedEffects[slot];
+            TarotRankDefinition rank = equipped[slot]?.GetRank(1);
+            if (effect == null || rank.Target != member.Target)
+            {
+                member.Loadout.Unequip(slot);
+                return;
+            }
+
+            Func<bool> condition = rank.Trigger switch
+            {
+                TarotEffectTrigger.TargetHealthAbove => () => member.HealthFraction > rank.TriggerThreshold,
+                TarotEffectTrigger.TargetHealthBelow => () => member.HealthFraction < rank.TriggerThreshold,
+                TarotEffectTrigger.MinimumLivingHeroes => () => LivingHeroCount() >= rank.TriggerThreshold,
+                TarotEffectTrigger.EnemyCombatTime => () => combatSeconds - member.JoinedAt >= rank.TriggerThreshold,
+                _ => null
+            };
+            member.Loadout.Equip(slot, effect, rank.DamageType, condition);
+        }
+
+        private int LivingHeroCount()
+        {
+            int count = 0;
+            foreach (Member member in members.Values)
+                if (member.Target == TarotTarget.HeroParty && (member.Combatant?.IsAlive ?? true))
+                    count++;
+            return count;
+        }
+
+        private static bool IsContinuous(TarotEffectTrigger trigger) => trigger == TarotEffectTrigger.TargetHealthAbove ||
+            trigger == TarotEffectTrigger.TargetHealthBelow || trigger == TarotEffectTrigger.MinimumLivingHeroes ||
+            trigger == TarotEffectTrigger.EnemyCombatTime;
+
+        private static EffectDefinition CreateEffect(TarotRankDefinition rank, int count)
+        {
+            EffectDefinition effect = rank.Effect;
+            switch (rank.Kind)
+            {
+                case TarotEffectKind.StatModifiers:
+                    if (rank.Trigger == TarotEffectTrigger.Always || effect.Activation == EffectActivation.Active)
+                        return effect;
+
+                    var modifiers = new List<CombatModifier>(effect.Modifiers.Count);
+                    foreach (CombatModifier modifier in effect.Modifiers)
+                    {
+                        float value = modifier.Operation switch
+                        {
+                            ModifierOperation.Multiply => ScaleMultiplier(modifier.Value, count),
+                            ModifierOperation.Add => modifier.Value * count,
+                            _ => modifier.Value
+                        };
+                        modifiers.Add(new CombatModifier(modifier.SourceId, modifier.Stat, modifier.Operation, value,
+                            modifier.StackingGroup, modifier.StackingPolicy));
+                    }
+                    return new EffectDefinition(effect.Id, effect.LocalizationKey, EffectActivation.Passive, modifiers);
+                case TarotEffectKind.DamageDealtMultiplier:
+                case TarotEffectKind.DamageTakenMultiplier:
+                    CombatStat stat = rank.Kind == TarotEffectKind.DamageDealtMultiplier
+                        ? CombatStat.OutgoingDamageMultiplier : CombatStat.IncomingDamageMultiplier;
+                    var damage = new CombatModifier(effect.Id, stat, ModifierOperation.Multiply,
+                        ScaleMultiplier(rank.Magnitude, count), effect.Id, ModifierStackingPolicy.Stack);
+                    return new EffectDefinition(effect.Id, effect.LocalizationKey, EffectActivation.Passive, new[] { damage });
+                default:
+                    return null;
+            }
+        }
+
+        private static float ScaleMultiplier(float factor, int count) => 1f + (factor - 1f) * count;
+
+        private void ValidateSlot(int slot)
+        {
+            if (slot < 0 || slot >= equipped.Length) throw new ArgumentOutOfRangeException(nameof(slot));
         }
 
         public TarotDefinition Get(int slot) => equipped[slot];
+
         public void Dispose()
         {
+            foreach (Member member in members.Values)
+                member.Loadout.Dispose();
+            members.Clear();
             EndEncounter();
-            enemies.Clear();
-            foreach (ModifierLoadout loadout in heroes.Values) loadout.Dispose();
-            heroes.Clear();
+        }
+
+        private sealed class Member
+        {
+            private readonly Action<float> restoreHealth;
+
+            public Member(TarotTarget target, ModifierLoadout loadout, CombatantState combatant, Action<float> restoreHealth)
+            {
+                Target = target;
+                Loadout = loadout;
+                Combatant = combatant;
+                this.restoreHealth = restoreHealth;
+            }
+
+            public TarotTarget Target { get; }
+            public ModifierLoadout Loadout { get; }
+            public CombatantState Combatant { get; }
+            public double JoinedAt { get; set; }
+
+            public float HealthFraction => Combatant != null && Combatant.MaximumHealth > 0f
+                ? Combatant.Health / Combatant.MaximumHealth : 0f;
+
+            public void RestoreHealth(float fraction)
+            {
+                float amount = Math.Max(0f, Combatant.MaximumHealth * fraction);
+                if (restoreHealth != null)
+                    restoreHealth(amount);
+                else
+                    Combatant.ApplyHealing(amount);
+            }
         }
     }
 

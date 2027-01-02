@@ -2366,6 +2366,181 @@ namespace OverlayHeroes.Phase0.Tests
             button.SendEvent(submit);
         }
 
+        [TestCase(false, false, false, false)]
+        [TestCase(true, false, false, false)]
+        [TestCase(false, true, false, false)]
+        [TestCase(false, false, true, false)]
+        [TestCase(false, false, false, true)]
+        public void TarotMilestonesSettleOnlyForEligibleClears(bool chaos, bool training, bool abandoned, bool failed)
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.tarot." + Guid.NewGuid() + ".json");
+            TarotDefinition Card(string id, TarotMilestone unlock, TarotMilestoneMetric upgrade)
+            {
+                var effect = new EffectDefinition(id, id, EffectActivation.Passive, null);
+                var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
+                ranks[0] = new TarotRankDefinition(effect);
+                for (int index = 1; index < ranks.Length; index++)
+                    ranks[index] = new TarotRankDefinition(effect, new TarotMilestone(upgrade, index));
+                return new TarotDefinition(unlock, ranks);
+            }
+
+            TarotDefinition magician = Card("magician",
+                new TarotMilestone(TarotMilestoneMetric.TypedHits, 2, damageType: DamageType.Arcane),
+                TarotMilestoneMetric.WaveClears);
+            TarotDefinition chariot = Card("chariot", new TarotMilestone(TarotMilestoneMetric.WaveClearsWithinTime, 1, 30),
+                TarotMilestoneMetric.WaveClears);
+            TarotDefinition sun = Card("sun", new TarotMilestone(TarotMilestoneMetric.ZonesCleared, 1),
+                TarotMilestoneMetric.WaveClears);
+            TarotDefinition world = Card("world", new TarotMilestone(TarotMilestoneMetric.EnteredNewGamePlus, 1),
+                TarotMilestoneMetric.NewGamePlusWaveClears);
+
+            TarotCardProgress Read(TarotDefinition card)
+            {
+                Assert.That(new TarotCollectionStore(path).TryLoad(out var collection), Is.True);
+                return TarotCollectionStore.FindCard(collection, card.Id);
+            }
+
+            try
+            {
+                SetField(game, "<RankedTarot>k__BackingField", new[] { magician, chariot, sun, world });
+                Hero hero = StartRewardCampaign(path, 1f, boss: false, waveCount: 1, chaos: chaos,
+                    enemyClass: training ? EnemyClass.TrainingDummy : EnemyClass.SkeletonSoldier);
+
+                Enemy Fight(float seconds)
+                {
+                    game.AdvanceWaveCountdown(100f);
+                    Enemy target = enemies.m_Enemies.Single();
+                    FinishIntro(target);
+                    game.AdvanceWaveCountdown(seconds);
+                    var hit = new DamageObject(hero, target, 1f, false, DamageOutcome.Hit, DamageType.Arcane);
+                    CombatEvents.DamageResolved.Publish(hit);
+                    CombatEvents.DamageResolved.Publish(hit);
+                    target.TakeDamage(new DamageInfo(hero, target, 10000f, 0f, 1f, DamageType.Arcane, false));
+                    return target;
+                }
+
+                Enemy first = Fight(30f);
+                Assert.That(Read(magician), Is.Null);
+                if (abandoned)
+                    game.ResetGame();
+                else if (failed)
+                    game.Campaign.PartyWiped();
+                FinishDeathPresentation(first);
+
+                bool eligible = !training && !abandoned && !failed;
+                Assert.That(Read(magician)?.rank ?? 0, Is.EqualTo(eligible ? 1 : 0));
+                Assert.That(TarotCollectionStore.GetCount(Read(magician), magician.Unlock, unlocking: true),
+                    Is.EqualTo(eligible ? 2 : 0));
+                Assert.That(Read(chariot)?.rank ?? 0, Is.EqualTo(eligible ? 1 : 0));
+                bool adventureBoundary = eligible && !chaos;
+                Assert.That(Read(sun)?.rank ?? 0, Is.EqualTo(adventureBoundary ? 1 : 0));
+                Assert.That(Read(world)?.rank ?? 0, Is.EqualTo(adventureBoundary ? 1 : 0));
+
+                if (adventureBoundary)
+                {
+                    Assert.That(TarotCollectionStore.GetCount(Read(world), world.GetRank(2).Milestone), Is.Zero);
+                    game.Campaign.ClaimWaveRewards();
+                    FinishDeathPresentation(Fight(40f));
+                    Assert.That(Read(world).rank, Is.EqualTo(2));
+                }
+                else if (chaos)
+                {
+                    for (int wave = 0; wave < 10 && levels.NewGamePlusCycle == 0; wave++)
+                    {
+                        game.Campaign.ClaimWaveRewards();
+                        FinishDeathPresentation(Fight(30f));
+                    }
+                    Assert.That(levels.NewGamePlusCycle, Is.EqualTo(1));
+                    Assert.That(Read(sun), Is.Null);
+                    Assert.That(Read(world), Is.Null);
+                }
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TarotEncounterEffectsUseTheCampaignClockAndRosterEvents(bool chaos)
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.tarot-effects." + Guid.NewGuid() + ".json");
+            TarotDefinition Card(string id, TarotEffectTrigger trigger, TarotEffectKind kind,
+                float magnitude = 0f, float interval = 0f, int maxStacks = 1, float attackMultiplier = 1f)
+            {
+                var modifiers = kind == TarotEffectKind.StatModifiers
+                    ? new[] { new CombatModifier(id, CombatStat.AttackDamage, ModifierOperation.Multiply,
+                        attackMultiplier, id, ModifierStackingPolicy.Stack) }
+                    : null;
+                var effect = new EffectDefinition(id, id, EffectActivation.Triggered, modifiers);
+                var ranks = new TarotRankDefinition[TarotDefinition.MaxRank];
+                for (int index = 0; index < ranks.Length; index++)
+                    ranks[index] = new TarotRankDefinition(effect,
+                        index == 0 ? null : new TarotMilestone(TarotMilestoneMetric.WaveClears, index),
+                        TarotTarget.HeroParty, trigger, kind, interval, magnitude, maxStacks);
+                return new TarotDefinition(new TarotMilestone(TarotMilestoneMetric.WaveClears, 1), ranks).AtRank(1);
+            }
+
+            try
+            {
+                Hero hero = StartRewardCampaign(path, 1f, boss: false, enemyCount: 2, chaos: chaos);
+                Hero ally = RecruitEquipmentFixture(HeroClass.Cleric);
+                CombatantState state = hero.CombatantState;
+                float baseline = state.GetStat(CombatStat.AttackDamage);
+                float missingHealth = state.MaximumHealth * .25f;
+                hero.TakeDamage(new DamageInfo(null, hero, missingHealth, 0f, 1f, DamageType.Physical, false)
+                    { FixedAmount = true });
+                float before = state.Health;
+                var sun = Card("sun", TarotEffectTrigger.EncounterStarted, TarotEffectKind.RestoreHealthFraction, .1f);
+                var temperance = Card("temperance", TarotEffectTrigger.EncounterInterval,
+                    TarotEffectKind.StatModifiers, interval: 30f, maxStacks: 4, attackMultiplier: 1.04f);
+                var judgement = Card("judgement", TarotEffectTrigger.EachEnemyDeath,
+                    TarotEffectKind.StatModifiers, maxStacks: 4, attackMultiplier: 1.05f);
+                var hangedMan = Card("hanged-man", TarotEffectTrigger.FirstHeroDeath, TarotEffectKind.DamageTakenMultiplier, .75f);
+                game.TarotLoadout.Equip(0, sun);
+                game.TarotLoadout.Equip(1, temperance);
+                game.TarotLoadout.Equip(2, judgement);
+                game.TarotLoadout.Equip(3, hangedMan);
+                game.AdvanceWaveCountdown(5f);
+                Assert.That(state.Health, Is.EqualTo(before + state.MaximumHealth * .1f).Within(.001f));
+
+                Enemy[] roster = enemies.m_Enemies.ToArray();
+                Assert.That(roster, Has.Length.EqualTo(2));
+                FinishIntro(roster);
+                game.AdvanceWaveCountdown(29f);
+                var dialogueHost = Root("Tarot test dialogue", false);
+                var dialogue = Sisus.Init.AddComponentExtensions.AddComponent<DialogueCoordinatorService, HeroManager>(
+                    dialogueHost, heroes);
+                dialogueHost.SetActive(true);
+                SetField(dialogue, "<BlocksGameplay>k__BackingField", true);
+                game.AdvanceWaveCountdown(100f);
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline));
+                SetField(dialogue, "<BlocksGameplay>k__BackingField", false);
+                game.AdvanceWaveCountdown(1f);
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline * 1.04f).Within(.001f));
+
+                void Defeat(Actor target) => target.TakeDamage(
+                    new DamageInfo(null, target, 10000f, 0f, 1f, DamageType.Physical, false) { FixedAmount = true });
+
+                Defeat(ally);
+                Assert.That(state.Modifiers.Evaluate(CombatStat.IncomingDamageMultiplier, 1f, DamageType.Physical),
+                    Is.EqualTo(.75f).Within(.001f));
+                Defeat(roster[0]);
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline * 1.04f * 1.05f).Within(.001f));
+                Defeat(roster[1]);
+                FinishDeathPresentation(roster[1]);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+                Assert.That(state.GetStat(CombatStat.AttackDamage), Is.EqualTo(baseline).Within(.001f));
+                Assert.That(state.Modifiers.Evaluate(CombatStat.IncomingDamageMultiplier, 1f, DamageType.Physical),
+                    Is.EqualTo(1f));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void DeathDebuffFollowsCampaignEnemyRosterAndClearsOnUnequipAndWaveEnd(bool chaos)
@@ -2870,9 +3045,12 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         Hero StartRewardCampaign(string key, float discovery, bool boss, int enemyCount = 1,
-            bool withGearEffects = false, int waveCount = 2, CombatItemDrops drops = null, bool chaos = false)
+            bool withGearEffects = false, int waveCount = 2, CombatItemDrops drops = null, bool chaos = false,
+            EnemyClass enemyClass = EnemyClass.None)
         {
             Enemy prefab = EnemyTemplate("Reward fixture enemy", 1);
+            if (enemyClass != EnemyClass.None)
+                prefab.GetEnemyData().EnemyClass = enemyClass;
             var wave = new EnemyWave
             {
                 IsBossWave = boss,

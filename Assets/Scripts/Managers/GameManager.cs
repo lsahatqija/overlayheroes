@@ -3,6 +3,7 @@ using Sisus.Init;
 using System;
 using OverlayHeroes.Core;
 using System.Collections.Generic;
+using OverlayHeroes.Loadouts;
 
 namespace OverlayHeroes.Runtime
 {
@@ -44,6 +45,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal OverlayHeroes.Loadouts.TarotDefinition Fool { get; private set; }
     internal const string DeathId = "TSO-13-Death";
     internal OverlayHeroes.Loadouts.TarotDefinition Death { get; private set; }
+    readonly Dictionary<string, string> rankedTarotNames = new Dictionary<string, string>(StringComparer.Ordinal);
+    internal IReadOnlyList<TarotDefinition> RankedTarot { get; private set; } = Array.Empty<TarotDefinition>();
+    internal string GetRankedTarotName(string id) => rankedTarotNames.TryGetValue(id, out string name) ? name : id;
     internal SavedTarotLoadout EquippedTarot { get; } = new SavedTarotLoadout(new PlayerSaveFile());
     internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout => EquippedTarot.Effects;
     public CampaignInventory Inventory => (activeMode as CampaignGameMode)?.Inventory;
@@ -299,8 +303,21 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal void ActivateInitialMode()
     {
         TarotCard[] tarotCards = Resources.LoadAll<TarotCard>("TarotCards");
-        Fool = System.Array.Find(tarotCards, card => card.cardId == FoolId)?.CreateDefinition();
-        Death = System.Array.Find(tarotCards, card => card.cardId == DeathId)?.CreateDefinition();
+        var ranked = new List<TarotDefinition>();
+        rankedTarotNames.Clear();
+        foreach (TarotCard card in tarotCards)
+        {
+            if (card.ranks == null || card.ranks.Count == 0)
+                continue;
+
+            TarotDefinition definition = card.CreateDefinition();
+            rankedTarotNames.Add(definition.Id, card.cardName);
+            ranked.Add(definition);
+        }
+        var catalog = new TarotCatalog(ranked);
+        RankedTarot = catalog.Definitions;
+        Fool = catalog.Find(FoolId);
+        Death = catalog.Find(DeathId);
         EquippedTarot.Restore(tarotCards);
         if (m_LevelManager.SupportsChaos &&
             PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)

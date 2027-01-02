@@ -1,3 +1,4 @@
+using OverlayHeroes.Runtime;
 using System;
 using System.Collections.Generic;
 
@@ -36,7 +37,8 @@ namespace OverlayHeroes.Combat
         Willpower,
         Constitution,
         Luck,
-        OutgoingDamageMultiplier
+        OutgoingDamageMultiplier,
+        IncomingDamageMultiplier
     }
 
     public enum ModifierOperation { Add, Multiply, Override }
@@ -94,12 +96,14 @@ namespace OverlayHeroes.Combat
         public uint Version { get; private set; }
         public event Action<CombatStat> Changed;
 
-        public IDisposable Apply(CombatModifier modifier)
+        public IDisposable Apply(CombatModifier modifier) => Apply(modifier, null, null);
+
+        internal IDisposable Apply(CombatModifier modifier, DamageType? damageType, Func<bool> condition)
         {
             if (modifier.StackingPolicy != ModifierStackingPolicy.Stack)
                 RemoveGroup(modifier.Stat, modifier.StackingGroup);
 
-            var entry = new Entry(Guid.NewGuid(), modifier);
+            var entry = new Entry(Guid.NewGuid(), modifier, damageType, condition);
             entries.Add(entry);
             Version++;
             Changed?.Invoke(modifier.Stat);
@@ -112,7 +116,7 @@ namespace OverlayHeroes.Combat
             foreach (Entry entry in entries)
             {
                 CombatModifier modifier = entry.Modifier;
-                if (modifier.Stat != stat)
+                if (!entry.Matches(stat, null))
                     continue;
 
                 float neutral = modifier.Operation switch
@@ -129,17 +133,17 @@ namespace OverlayHeroes.Combat
             return directions;
         }
 
-        public float Evaluate(CombatStat stat, float baseValue)
+        public float Evaluate(CombatStat stat, float baseValue, DamageType? damageType = null)
         {
             float value = baseValue;
             for (int i = 0; i < entries.Count; i++)
-                if (entries[i].Modifier.Stat == stat && entries[i].Modifier.Operation == ModifierOperation.Add)
+                if (entries[i].Modifier.Operation == ModifierOperation.Add && entries[i].Matches(stat, damageType))
                     value += entries[i].Modifier.Value;
             for (int i = 0; i < entries.Count; i++)
-                if (entries[i].Modifier.Stat == stat && entries[i].Modifier.Operation == ModifierOperation.Multiply)
+                if (entries[i].Modifier.Operation == ModifierOperation.Multiply && entries[i].Matches(stat, damageType))
                     value *= entries[i].Modifier.Value;
             for (int i = 0; i < entries.Count; i++)
-                if (entries[i].Modifier.Stat == stat && entries[i].Modifier.Operation == ModifierOperation.Override)
+                if (entries[i].Modifier.Operation == ModifierOperation.Override && entries[i].Matches(stat, damageType))
                     value = entries[i].Modifier.Value;
             return value;
         }
@@ -157,7 +161,7 @@ namespace OverlayHeroes.Combat
             foreach (Entry entry in entries)
             {
                 CombatModifier modifier = entry.Modifier;
-                if (modifier.Stat != stat)
+                if (!entry.Matches(stat, null))
                     continue;
 
                 switch (modifier.Operation)
@@ -195,9 +199,22 @@ namespace OverlayHeroes.Combat
 
         private readonly struct Entry
         {
-            public Entry(Guid id, CombatModifier modifier) { Id = id; Modifier = modifier; }
+            private readonly DamageType? damageType;
+            private readonly Func<bool> condition;
+
+            public Entry(Guid id, CombatModifier modifier, DamageType? damageType, Func<bool> condition)
+            {
+                Id = id;
+                Modifier = modifier;
+                this.damageType = damageType;
+                this.condition = condition;
+            }
+
             public Guid Id { get; }
             public CombatModifier Modifier { get; }
+
+            public bool Matches(CombatStat stat, DamageType? type) => Modifier.Stat == stat &&
+                (!damageType.HasValue || damageType == type) && (condition == null || condition());
         }
 
         private sealed class Handle : IDisposable
