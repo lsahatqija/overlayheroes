@@ -14,6 +14,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyClass: 1
   EnemyName: Training Dummy
+  logColor: {r: 0, g: 0, b: 0, a: 0}
   EnemyType: 0
+  baseStats:
+    s_MaximumHealth: 0
+    s_HealthRegeneration: 0
+    s_HealthRegenerationMultiplier: 0
+    s_MaximumStamina: 0
+    s_StaminaRegeneration: 0
+    s_StaminaRegenerationMultiplier: 1
+    s_AttackDamage: 0
+    s_AttackSpeed: 1
+    s_CriticalChance: 0
+    s_CriticalDamageMultiplier: 0
+    s_DodgeChance: 0
+    s_ArcaneEfficiency: 1
+    s_HolyPower: 1
+    s_MiracleEfficiency: 0
+    s_AlchemyEfficiency: 0
+    s_PhysicalResistance: 0
+    s_ArcaneResistance: 0
+    s_MiracleResistance: 0
+    s_ResistanceCurse: 0
+    s_ResistanceFreeze: 0
+    s_ResistancePoison: 0
+    s_ResistanceBleed: 0
+    s_ItemDropChance: 0
+  enemyAttributes:
+    Vitality: 1
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
+  idealAllocation:
+    Vitality: 1
+    Strength: 1
+    Dexterity: 1
+    Intelligence: 1
+    Faith: 1
+    Endurance: 1
+    Willpower: 1
+    Constitution: 1
+    Luck: 1
   abilities: []
+  essenceReward: 0
   positionPreference: 1
+  EnemyPortrait: {fileID: 0}
+  DetailArt: {fileID: 0}
+  enemyTags: 00000000

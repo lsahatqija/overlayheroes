@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Numerics;
 using OverlayHeroes.Progression;
-using UnityEngine;
 
 namespace OverlayHeroes.Runtime
 {
@@ -30,59 +29,56 @@ namespace OverlayHeroes.Runtime
 
     internal sealed class CampaignCheckpoint
     {
-        internal const string SaveKey = "campaign";
-        private readonly string preferenceKey;
+        private readonly PlayerSaveFile file;
+        private readonly bool chaos;
 
-        internal CampaignCheckpoint(string preferenceKey = "overlayheroes.modes." + SaveKey + ".checkpoint")
+        internal CampaignCheckpoint(string path = null, bool chaos = false)
+            : this(new PlayerSaveFile(path), chaos)
         {
-            this.preferenceKey = preferenceKey;
+        }
+
+        internal CampaignCheckpoint(PlayerSaveFile file, bool chaos = false)
+        {
+            this.file = file;
+            this.chaos = chaos;
         }
 
         internal bool TryRead(out CampaignRunSave save, out BigInteger essence, out BigInteger essenceEarned)
         {
             save = null;
             essence = essenceEarned = BigInteger.Zero;
-            if (!PlayerPrefs.HasKey(preferenceKey))
+            if (!file.TryRead(out PlayerSave profile))
                 return false;
 
-            try
-            {
-                save = JsonUtility.FromJson<CampaignRunSave>(PlayerPrefs.GetString(preferenceKey));
-                return save?.version == CampaignRunSave.CurrentVersion &&
-                    save.progression?.version == CampaignSaveDto.CurrentVersion &&
-                    save.heroes?.Length > 0 &&
-                    BigInteger.TryParse(save.essence, NumberStyles.None, CultureInfo.InvariantCulture, out essence) &&
-                    BigInteger.TryParse(save.essenceEarned, NumberStyles.None, CultureInfo.InvariantCulture, out essenceEarned);
-            }
-            catch (ArgumentException)
-            {
+            CampaignRunSave[] slot = chaos ? profile.chaos : profile.adventure;
+            if (slot.Length == 0 || !TryValidate(slot[0], out essence, out essenceEarned))
                 return false;
-            }
+
+            save = slot[0];
+            return true;
         }
 
         internal bool Save(CampaignRunSave save)
         {
-            string previous = PlayerPrefs.HasKey(preferenceKey) ? PlayerPrefs.GetString(preferenceKey) : null;
-            bool staged = false;
-            try
+            return IsValid(save) && file.TryUpdate(profile =>
             {
-                PlayerPrefs.SetString(preferenceKey, JsonUtility.ToJson(save));
-                staged = true;
-                PlayerPrefs.Save();
-                return true;
-            }
-            catch (PlayerPrefsException exception)
-            {
-                if (staged)
-                {
-                    if (previous == null)
-                        PlayerPrefs.DeleteKey(preferenceKey);
-                    else
-                        PlayerPrefs.SetString(preferenceKey, previous);
-                }
-                Debug.LogWarning($"Campaign checkpoint could not be saved. {exception.Message}");
-                return false;
-            }
+                if (chaos)
+                    profile.chaos = new[] { save };
+                else
+                    profile.adventure = new[] { save };
+            });
+        }
+
+        internal static bool IsValid(CampaignRunSave save) => TryValidate(save, out _, out _);
+
+        private static bool TryValidate(CampaignRunSave save, out BigInteger essence, out BigInteger essenceEarned)
+        {
+            essence = essenceEarned = BigInteger.Zero;
+            return save?.version == CampaignRunSave.CurrentVersion &&
+                save.progression?.version == CampaignSaveDto.CurrentVersion &&
+                save.heroes?.Length > 0 &&
+                BigInteger.TryParse(save.essence, NumberStyles.None, CultureInfo.InvariantCulture, out essence) &&
+                BigInteger.TryParse(save.essenceEarned, NumberStyles.None, CultureInfo.InvariantCulture, out essenceEarned);
         }
     }
 }

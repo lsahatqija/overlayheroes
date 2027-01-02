@@ -27,6 +27,14 @@
 
 - [ ] Unlocks, ranks, and counters survive restart, campaign reset, and mode changes.
 
+**Status** Implementation complete. The shared tarot collection lives in the versioned `progression.json` file alongside the Adventure and Chaos checkpoints. The game imports legacy PlayerPrefs saves when the JSON file is missing.
+
+**Verification**
+
+- [x] Edit Mode and Play Mode test projects compile.
+- [x] A standalone smoke test verified that campaign checkpoints and tarot progress reload from JSON in a new process using a substitute for Unity's serializer.
+- [ ] Verify tarot persistence through a game restart, campaign reset, and mode switch in Unity. Batch mode exited before running the focused tests.
+
 ## 3. Verify shared progression with The Fool
 
 **Dependencies** 2
@@ -110,6 +118,8 @@
 **Acceptance criteria**
 
 - [ ] The UI reflects saved card progress. Equipped slots restore correctly after restart and mode changes according to the chosen scope.
+
+**Status** Equip and unequip now save the four shared slots to `progression.json` by card ID. Startup restores the slots before the initial mode starts. The Edit Mode test project compiled, and a standalone smoke test with substitute Unity types verified that slot positions and removals survive a new process. Unity batch mode exited before running the focused test. In-game verification and the collection UI work remain open.
 
 ## 10. Verify the release flow
 

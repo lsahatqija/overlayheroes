@@ -24,8 +24,7 @@ namespace OverlayHeroes.Phase0.Tests
         {
             if (campaignTestKey == null)
                 return;
-            PlayerPrefs.DeleteKey(campaignTestKey);
-            PlayerPrefs.Save();
+            System.IO.File.Delete(campaignTestKey);
             campaignTestKey = null;
         }
 
@@ -630,7 +629,7 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.Inconclusive("The baseline scene has no HeroRecruiterMenu component. Resolve the bootstrap smoke failure before running this regression.");
 
             var game = recruiter.m_GameManager;
-            campaignTestKey = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            campaignTestKey = System.IO.Path.Combine(Application.temporaryCachePath, $"OverlayHeroes.Tests.{Guid.NewGuid()}" + ".json");
             var checkpoint = new CampaignCheckpoint(campaignTestKey);
             Assert.That(game.ReplaceMode(() => new CampaignGameMode(
                 UnityEngine.Object.FindFirstObjectByType<LevelManager>(),

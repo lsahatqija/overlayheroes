@@ -192,7 +192,7 @@ namespace OverlayHeroes.Phase0.Tests
             zone.levels = new List<LevelSO> { level };
             Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
 
-            string key = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, $"OverlayHeroes.Tests.{Guid.NewGuid()}" + ".json");
             var checkpoint = new CampaignCheckpoint(key);
             var savedEssence = BigInteger.Parse("123456789012345678901234567890");
             checkpoint.Save(new CampaignRunSave
@@ -264,7 +264,7 @@ namespace OverlayHeroes.Phase0.Tests
                     Assert.That(levels.curWaveInLevel, Is.Zero);
                     Assert.That(game.Inventory.Grant(new RolledItem { instanceId = "replacement-gear" }), Is.True);
                     game.ResetGame();
-                    PlayerPrefs.DeleteKey(key);
+                    System.IO.File.Delete(key);
                     Assert.That(game.CanLoadGame, Is.False);
                     Assert.That(game.Inventory.Count, Is.Zero);
                 }
@@ -273,8 +273,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
-                PlayerPrefs.Save();
+                System.IO.File.Delete(key);
             }
         }
 
@@ -683,7 +682,7 @@ namespace OverlayHeroes.Phase0.Tests
 
             const string modePreference = "overlayheroes.gameMode";
             int previousMode = PlayerPrefs.GetInt(modePreference, -1);
-            string checkpointKey = $"OverlayHeroes.Tests.{Guid.NewGuid()}";
+            string checkpointKey = System.IO.Path.Combine(Application.temporaryCachePath, $"OverlayHeroes.Tests.{Guid.NewGuid()}" + ".json");
             var checkpoint = new CampaignCheckpoint(checkpointKey);
             try
             {
@@ -712,7 +711,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(checkpointKey);
+                System.IO.File.Delete(checkpointKey);
                 if (previousMode < 0)
                     PlayerPrefs.DeleteKey(modePreference);
                 else
@@ -1965,7 +1964,7 @@ namespace OverlayHeroes.Phase0.Tests
         [UnityTest]
         public IEnumerator WaveRewardsUiShowsCountdownAndRightClickCancelsIt()
         {
-            string key = "tests.wave-ui." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-ui." + Guid.NewGuid() + ".json");
             try
             {
                 StartRewardCampaign(key, 1f, boss: false);
@@ -2038,14 +2037,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [UnityTest]
         public IEnumerator InventoryGridPacksRowsAndOpensOverWaveRewards()
         {
-            string key = "tests.inventory-ui." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-ui." + Guid.NewGuid() + ".json");
             try
             {
                 StartRewardCampaign(key, 1f, boss: false);
@@ -2190,14 +2189,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [UnityTest]
         public IEnumerator InventoryInspectorShowsRarityAndTracksFavoriteAndDeferredSale()
         {
-            string key = "tests.inventory-inspector." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-inspector." + Guid.NewGuid() + ".json");
             try
             {
                 StartRewardCampaign(key, 1f, boss: false);
@@ -2250,7 +2249,7 @@ namespace OverlayHeroes.Phase0.Tests
                         Is.EqualTo(sprite));
                     var text = inspector.Query<Label>().ToList().Select(label => label.text).ToArray();
                     Assert.That(text.Any(label => label.Contains("Essence") || label.Contains("Level ")), Is.False);
-                    Assert.That(text, Does.Contain("Triggered · Cooldown 3s"));
+                    Assert.That(text, Does.Contain("Triggered Â· Cooldown 3s"));
                     Assert.That(text, Does.Contain($"+{rarity + 1}"));
                     var penalty = inspector.Q<Label>(className: "item-effect-negative");
                     Assert.That(penalty.text, Is.EqualTo("-12%"));
@@ -2323,7 +2322,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
@@ -2375,7 +2374,7 @@ namespace OverlayHeroes.Phase0.Tests
         [TestCase("quit-cancelled")]
         public void WaveRewardsResolveExactlyOnce(string action)
         {
-            string key = "tests.wave-rewards." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-rewards." + Guid.NewGuid() + ".json");
             try
             {
                 StartRewardCampaign(key, 1f, boss: false, enemyCount: 2);
@@ -2451,7 +2450,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
@@ -2461,7 +2460,7 @@ namespace OverlayHeroes.Phase0.Tests
         {
             const string preference = "Inventory.AutoSell";
             int previous = PlayerPrefs.GetInt(preference, -1);
-            string key = "tests.wave-capacity." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-capacity." + Guid.NewGuid() + ".json");
             try
             {
                 PlayerPrefs.DeleteKey(preference);
@@ -2509,7 +2508,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
                 if (previous < 0)
                     PlayerPrefs.DeleteKey(preference);
                 else
@@ -2521,7 +2520,7 @@ namespace OverlayHeroes.Phase0.Tests
         [Test]
         public void ThirdDryVictoryForcesAnItemAndKeepsTheStreakAcrossReload()
         {
-            string key = "tests.wave-drop-grace." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-drop-grace." + Guid.NewGuid() + ".json");
             try
             {
                 StartRewardCampaign(key, 0f, boss: false, waveCount: 5);
@@ -2551,14 +2550,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [Test]
         public void WaveRewardsKeepTheLastDamagingHeroAcrossPlayerClicks()
         {
-            string key = "tests.wave-credit." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-credit." + Guid.NewGuid() + ".json");
             try
             {
                 Hero hero = StartRewardCampaign(key, 0f, boss: false);
@@ -2577,7 +2576,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
@@ -2585,7 +2584,7 @@ namespace OverlayHeroes.Phase0.Tests
         [TestCase(true)]
         public void WaveRewardsRetainEarnedUniquesAcrossDefeatOrAbortAndReload(bool mutualWipe)
         {
-            string key = "tests.wave-unique." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.wave-unique." + Guid.NewGuid() + ".json");
             try
             {
                 Hero hero = StartRewardCampaign(key, 0f, boss: mutualWipe);
@@ -2638,14 +2637,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [Test]
         public void EquipmentCooldownSurvivesReequippingAndResetsOnCampaignLoad()
         {
-            string key = "tests.inventory-cooldown." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-cooldown." + Guid.NewGuid() + ".json");
             try
             {
                 Hero hero = StartRewardCampaign(key, 0f, boss: false);
@@ -2672,7 +2671,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
@@ -2680,7 +2679,7 @@ namespace OverlayHeroes.Phase0.Tests
         [TestCase(true)]
         public void SavedGearReturnsWithAnAbsentOrMissingHero(bool missingPrefab)
         {
-            string key = "tests.inventory-absent-hero." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-absent-hero." + Guid.NewGuid() + ".json");
             try
             {
                 Hero wearer = StartRewardCampaign(key, 0f, boss: false);
@@ -2710,14 +2709,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [Test]
         public void ClaimedGearSurvivesReloadAndPersistsUnequipAndSaleBeforeNextWave()
         {
-            string key = "tests.inventory-checkpoint." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-checkpoint." + Guid.NewGuid() + ".json");
             try
             {
                 Hero hero = StartRewardCampaign(key, 1f, boss: false, withGearEffects: true);
@@ -2758,14 +2757,14 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 
         [Test]
         public void HeroMilestonesQueueAtTheHeroLevelAndSurviveReload()
         {
-            string key = "tests.hero-milestones." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.hero-milestones." + Guid.NewGuid() + ".json");
             try
             {
                 ItemBaseAsset[] knightItems = RuntimeAssets.Catalog.items.BaseItems
@@ -2808,7 +2807,7 @@ namespace OverlayHeroes.Phase0.Tests
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
             }
         }
 

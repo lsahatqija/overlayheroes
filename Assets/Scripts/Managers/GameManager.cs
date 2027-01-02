@@ -39,8 +39,9 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal HeroManager Heroes => m_HeroManager;
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
-    internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout { get; } =
-        new OverlayHeroes.Loadouts.PartyTarotLoadout(4);
+    internal TarotCollectionStore TarotCollection { get; } = new TarotCollectionStore();
+    internal SavedTarotLoadout EquippedTarot { get; } = new SavedTarotLoadout(new PlayerSaveFile());
+    internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout => EquippedTarot.Effects;
     public CampaignInventory Inventory => (activeMode as CampaignGameMode)?.Inventory;
     public WaveRewardQuality PendingReward => activeMode?.PendingReward ?? WaveRewardQuality.None;
     internal bool IsEncounterResting => CurrentGameState is GameState.Victory or GameState.Reward or GameState.Resting ||
@@ -89,7 +90,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
         itemDrops: CombatItemDrops.Create(RuntimeAssets.Catalog));
 
     IGameMode CreateChaos() => new CampaignGameMode(m_LevelManager, m_HeroManager, m_EnemyManager,
-        m_EconomyManager, progressionDelays, new CampaignCheckpoint("overlayheroes.modes.chaos.checkpoint"),
+        m_EconomyManager, progressionDelays, new CampaignCheckpoint(chaos: true),
         RuntimeAssets.Catalog?.campaignModule, chaos: true, itemDrops: CombatItemDrops.Create(RuntimeAssets.Catalog));
 
     internal bool TrySelectMode(GameModeSelection selection)
@@ -293,6 +294,7 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     internal void ActivateInitialMode()
     {
+        EquippedTarot.Restore(Resources.LoadAll<TarotCard>("TarotCards"));
         if (m_LevelManager.SupportsChaos &&
             PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)
             SelectedMode = GameModeSelection.Chaos;

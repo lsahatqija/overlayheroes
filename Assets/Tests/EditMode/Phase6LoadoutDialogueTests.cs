@@ -10,6 +10,110 @@ namespace OverlayHeroes.Phase0.Tests
     public sealed class Phase6LoadoutDialogueTests
     {
         [Test]
+        public void TarotLoadoutSavesEachChangeAndRestoresExactSlots()
+        {
+            string path = System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            var file = new PlayerSaveFile(path);
+            var fool = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-00-TheFool");
+            var death = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-13-Death");
+            var catalog = new[] { fool, death };
+            try
+            {
+                System.IO.File.WriteAllText(path, "{\"version\":1,\"adventure\":[],\"chaos\":[],\"tarot\":[]}");
+                var loadout = new SavedTarotLoadout(file);
+                loadout.Restore(catalog);
+                Assert.That(loadout.GetCard(0), Is.Null);
+
+                Assert.That(loadout.TryEquip(fool), Is.True);
+                Assert.That(file.TryRead(out var saved), Is.True);
+                Assert.That(saved.tarotLoadout, Is.EqualTo(new[] { fool.cardId, "", "", "" }));
+
+                Assert.That(loadout.TryEquip(death), Is.True);
+                Assert.That(loadout.TryEquip(death), Is.False);
+                Assert.That(loadout.TryUnequip(0), Is.True);
+
+                var restored = new SavedTarotLoadout(new PlayerSaveFile(path));
+                restored.Restore(catalog);
+                Assert.That(restored.GetCard(0), Is.Null);
+                Assert.That(restored.GetCard(1), Is.SameAs(death));
+                Assert.That(restored.Effects.Get(1).Id, Is.EqualTo(death.cardId));
+
+                Assert.That(restored.TryUnequip(1), Is.True);
+                loadout.Restore(catalog);
+                Assert.That(loadout.GetCard(1), Is.Null);
+                Assert.That(loadout.Effects.Get(1), Is.Null);
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void TarotCollectionStartsEmptyAndReloadsRanksAndCounters()
+        {
+            string key = System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath, "overlayheroes.tests.tarot." + System.Guid.NewGuid() + ".json");
+            try
+            {
+                var store = new TarotCollectionStore(key);
+                Assert.That(store.TryLoad(out var collection), Is.True);
+                Assert.That(collection.cards, Is.Empty);
+                collection.cards = new[]
+                {
+                    new TarotCardProgress
+                    {
+                        cardId = "TSO-00-TheFool",
+                        rank = 3,
+                        counters = new[] { new TarotMilestoneCounter { milestoneId = "dodges", count = 24 } }
+                    },
+                    new TarotCardProgress
+                    {
+                        cardId = "TSO-13-Death",
+                        rank = 0,
+                        counters = new[] { new TarotMilestoneCounter { milestoneId = "undead", count = 7 } }
+                    }
+                };
+                Assert.That(store.TrySave(collection), Is.True);
+
+                Assert.That(new TarotCollectionStore(key).TryLoad(out var loaded), Is.True);
+                Assert.That(loaded.cards, Has.Length.EqualTo(2));
+                Assert.That(loaded.cards[0].cardId, Is.EqualTo("TSO-00-TheFool"));
+                Assert.That(loaded.cards[0].rank, Is.EqualTo(3));
+                Assert.That(loaded.cards[0].counters[0].milestoneId, Is.EqualTo("dodges"));
+                Assert.That(loaded.cards[0].counters[0].count, Is.EqualTo(24));
+                Assert.That(loaded.cards[1].rank, Is.Zero);
+                Assert.That(loaded.cards[1].counters[0].count, Is.EqualTo(7));
+            }
+            finally
+            {
+                System.IO.File.Delete(key);
+            }
+        }
+
+        [TestCase("not json")]
+        [TestCase("{\"version\":99,\"cards\":[]}")]
+        public void TarotCollectionProtectsUnreadableSaves(string savedJson)
+        {
+            string key = System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath, "overlayheroes.tests.tarot." + System.Guid.NewGuid() + ".json");
+            try
+            {
+                System.IO.File.WriteAllText(key, savedJson);
+                var store = new TarotCollectionStore(key);
+                Assert.That(store.TryLoad(out _), Is.False);
+                Assert.That(store.TrySave(new TarotCollectionSave
+                {
+                    version = TarotCollectionSave.CurrentVersion,
+                    cards = System.Array.Empty<TarotCardProgress>()
+                }), Is.False);
+                Assert.That(System.IO.File.ReadAllText(key), Is.EqualTo(savedJson));
+            }
+            finally
+            {
+                System.IO.File.Delete(key);
+            }
+        }
+
+        [Test]
         public void TarotAssetsHaveExplicitUniqueIds()
         {
             TarotCard[] cards = UnityEngine.Resources.LoadAll<TarotCard>("TarotCards");

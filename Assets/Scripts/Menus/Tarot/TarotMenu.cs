@@ -8,18 +8,15 @@ namespace OverlayHeroes.Runtime
 
 public class TarotMenu : Menu
 {
-    // replace this with card SOs
-    //[SerializeField] List<Sprite> cardSprites = new List<Sprite>();
     [SerializeField] List<TarotCard> tarotCards = new List<TarotCard>();
 
-    readonly List<TarotCard> equippedCards = new List<TarotCard>();
-    readonly Dictionary<TarotCard, int> modifierSlots = new Dictionary<TarotCard, int>();
     VisualElement equippedContainer;
     ScrollView cardListContent;
     VisualElement cardList;
     Button cardListButton;
     Label itemNameText;
     IDisposable equippedSubscription;
+    SavedTarotLoadout loadout;
 
     protected override void Start()
     {
@@ -50,6 +47,12 @@ public class TarotMenu : Menu
         SetCardListOpen(false);
 
         equippedSubscription = RuntimeEvents.TarotCardEquipped.Subscribe(EquipCard);
+        loadout = m_GameManager?.EquippedTarot;
+        if (loadout != null)
+        {
+            loadout.Changed += RefreshEquippedCards;
+            RefreshEquippedCards();
+        }
 
         itemNameText.text = "";
     }
@@ -57,8 +60,8 @@ public class TarotMenu : Menu
     private void OnDestroy()
     {
         equippedSubscription?.Dispose();
-        foreach (int slot in modifierSlots.Values)
-            m_GameManager?.TarotLoadout.Unequip(slot);
+        if (loadout != null)
+            loadout.Changed -= RefreshEquippedCards;
     }
 
     public override void ToggleMenu()
@@ -84,30 +87,23 @@ public class TarotMenu : Menu
 
     public void EquipCard(TarotCard card)
     {
-        if (card == null || equippedCards.Count >= 4 || equippedCards.Contains(card)) return;
-        if (m_GameManager != null && card.modifiers?.Count > 0)
-        {
-            var loadout = m_GameManager.TarotLoadout;
-            for (int slot = 0; slot < 4; slot++)
-            {
-                if (loadout.Get(slot) != null)
-                    continue;
-                loadout.Equip(slot, card.CreateDefinition());
-                modifierSlots.Add(card, slot);
-                break;
-            }
-        }
-        equippedCards.Add(card);
-        Button equipped = CreateCard(card, () => Unequip(card));
-        equipped.AddToClassList("equipped-card");
-        ConfigureCardInteraction(equipped, card);
-        equippedContainer.Add(equipped);
+        if (m_GameManager?.StartupReady == true)
+            loadout?.TryEquip(card);
     }
 
     public void UnequipCard(int index)
     {
-        if (index >= 0 && index < equippedCards.Count)
-            Unequip(equippedCards[index]);
+        if (loadout == null || index < 0)
+            return;
+
+        for (int slot = 0; slot < SavedTarotLoadout.SlotCount; slot++)
+        {
+            if (loadout.GetCard(slot) != null && index-- == 0)
+            {
+                loadout.TryUnequip(slot);
+                return;
+            }
+        }
     }
 
     public void ShowItemName(string itemName)
@@ -124,15 +120,17 @@ public class TarotMenu : Menu
         return button;
     }
 
-    void Unequip(TarotCard card)
+    void RefreshEquippedCards()
     {
-        if (modifierSlots.Remove(card, out int slot))
-            m_GameManager?.TarotLoadout.Unequip(slot);
-        equippedCards.Remove(card);
         equippedContainer.Clear();
-        foreach (TarotCard equipped in equippedCards)
+        for (int slot = 0; slot < SavedTarotLoadout.SlotCount; slot++)
         {
-            Button button = CreateCard(equipped, () => Unequip(equipped));
+            TarotCard equipped = loadout.GetCard(slot);
+            if (equipped == null)
+                continue;
+
+            int equippedSlot = slot;
+            Button button = CreateCard(equipped, () => loadout.TryUnequip(equippedSlot));
             button.AddToClassList("equipped-card");
             ConfigureCardInteraction(button, equipped);
             equippedContainer.Add(button);

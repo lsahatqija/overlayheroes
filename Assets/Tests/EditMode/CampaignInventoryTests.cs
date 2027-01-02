@@ -242,9 +242,67 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         [Test]
+        public void ProgressionFileMigratesBothModesAndTarotAndCanBeCopied()
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, Guid.NewGuid() + ".json");
+            string copiedPath = path + ".copy";
+            try
+            {
+                var legacyCampaign = new CampaignRunSave
+                {
+                    version = CampaignRunSave.CurrentVersion,
+                    progression = new CampaignSaveDto(),
+                    heroes = new[] { new HeroSave { heroClass = HeroClass.Knight, level = 1 } },
+                    essence = "12",
+                    essenceEarned = "12"
+                };
+                var legacyTarot = new TarotCollectionSave
+                {
+                    version = TarotCollectionSave.CurrentVersion,
+                    cards = new[]
+                    {
+                        new TarotCardProgress
+                        {
+                            cardId = "TSO-00-TheFool",
+                            rank = 1,
+                            counters = Array.Empty<TarotMilestoneCounter>()
+                        }
+                    }
+                };
+                var file = new PlayerSaveFile(path, key => key switch
+                {
+                    PlayerSaveFile.LegacyAdventureKey => JsonUtility.ToJson(legacyCampaign),
+                    PlayerSaveFile.LegacyChaosKey => JsonUtility.ToJson(legacyCampaign),
+                    PlayerSaveFile.LegacyTarotKey => JsonUtility.ToJson(legacyTarot),
+                    _ => null
+                });
+
+                Assert.That(file.TryRead(out var migrated), Is.True);
+                Assert.That(migrated.adventure[0].essence, Is.EqualTo("12"));
+                Assert.That(migrated.chaos[0].essence, Is.EqualTo("12"));
+                Assert.That(migrated.tarot[0].cards[0].rank, Is.EqualTo(1));
+                Assert.That(System.IO.File.Exists(path), Is.True);
+
+                legacyCampaign.essence = "35";
+                Assert.That(new CampaignCheckpoint(file, chaos: true).Save(legacyCampaign), Is.True);
+                System.IO.File.Copy(path, copiedPath);
+
+                Assert.That(new PlayerSaveFile(copiedPath).TryRead(out var copied), Is.True);
+                Assert.That(copied.adventure[0].essence, Is.EqualTo("12"));
+                Assert.That(copied.chaos[0].essence, Is.EqualTo("35"));
+                Assert.That(copied.tarot[0].cards[0].rank, Is.EqualTo(1));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+                System.IO.File.Delete(copiedPath);
+            }
+        }
+
+        [Test]
         public void CheckpointReadsOlderSavesAndDeletesQueuedRewardsWithTheCampaign()
         {
-            string key = "tests.inventory-checkpoint." + Guid.NewGuid();
+            string key = System.IO.Path.Combine(Application.temporaryCachePath, "tests.inventory-checkpoint." + Guid.NewGuid() + ".json");
             try
             {
                 var checkpoint = new CampaignCheckpoint(key);
@@ -274,13 +332,12 @@ namespace OverlayHeroes.Phase0.Tests
                 Assert.That(restored.waveRewards.earned.Single().instanceId, Is.EqualTo("earned"));
                 Assert.That(restored.waveRewards.uniqueOccurrences, Does.Contain("fixture:cycle0"));
 
-                PlayerPrefs.DeleteKey(key);
+                System.IO.File.Delete(key);
                 Assert.That(checkpoint.TryRead(out _, out _, out _), Is.False);
             }
             finally
             {
-                PlayerPrefs.DeleteKey(key);
-                PlayerPrefs.Save();
+                System.IO.File.Delete(key);
             }
         }
 

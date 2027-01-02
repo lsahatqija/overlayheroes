@@ -1,6 +1,6 @@
 # Global tarot implementation plan
 
-All campaigns and game modes share one tarot collection, including unlocks, ranks, and milestone counters. Each of the 22 existing cards gets a stable ID and six hand-authored tiers. The four equipped slots remain a separate loadout preference. The proposed default is to remember the selection per mode outside campaign checkpoints.
+All campaigns and game modes share one tarot collection, including unlocks, ranks, and milestone counters. Each of the 22 existing cards gets a stable ID and six hand-authored tiers. The four equipped slots use one shared selection stored separately from collection ownership and campaign checkpoints in `progression.json`.
 
 Use the existing party modifier handles for passive effects. Add enemy roster targeting and use combat or encounter hooks for conditional effects. Track milestone eligibility through shared combat events and mode-specific encounter outcomes. The World requires NG+ wave clears, while tag milestones use authored enemy tags.
 
@@ -10,6 +10,6 @@ The Fool and Death are integration checks for the shared card system. Use The Fo
 
 The accepted design includes Death for Undead, The Devil for Demon, and The Tower for Horror. Temperance ticks every 30 seconds and caps at four stacks. The Hanged Man unlocks on a clear with all starting heroes alive and at least one below 25% health. Use the agreed revised rank thresholds and keep Judgement's original thresholds.
 
-Before the full content pass, check which modes emit qualifying encounter outcomes and measure tag frequency and access to Arcane, Holy, and ally healing. Confirm the per-mode loadout default, which encounters permit swapping, and how modes without wave clears settle progress. These are planning decisions and do not change the approved milestones.
+Before the full content pass, check which modes emit qualifying encounter outcomes and measure tag frequency and access to Arcane, Holy, and ally healing. Confirm which encounters permit swapping and how modes without wave clears settle progress.
 
 See [the implementation checklist](todo.md) for dependencies and verification.
