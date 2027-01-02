@@ -42,6 +42,10 @@ namespace OverlayHeroes.Loadouts
             ranks = new[] { new TarotRankDefinition(effect) };
         }
 
+        private TarotDefinition(TarotRankDefinition rank) => ranks = new[] { rank };
+
+        public TarotDefinition AtRank(int rank) => new TarotDefinition(GetRank(rank));
+
         public TarotDefinition(TarotMilestone unlock, IReadOnlyList<TarotRankDefinition> ranks)
         {
             Unlock = unlock ?? throw new ArgumentNullException(nameof(unlock));
@@ -329,10 +333,66 @@ namespace OverlayHeroes.Loadouts
         private readonly TarotDefinition[] equipped;
         private readonly Dictionary<ModifierSet, ModifierLoadout> heroes = new Dictionary<ModifierSet, ModifierLoadout>();
 
+        private readonly Dictionary<ModifierSet, ModifierLoadout> enemies = new Dictionary<ModifierSet, ModifierLoadout>();
+        private readonly EffectDefinition[] activeEnemyEffects;
+        private bool enemyDeathTriggered;
+
         public PartyTarotLoadout(int slotCount)
         {
             if (slotCount < 1) throw new ArgumentOutOfRangeException(nameof(slotCount));
             equipped = new TarotDefinition[slotCount];
+            activeEnemyEffects = new EffectDefinition[slotCount];
+        }
+
+        public void AddEnemy(ModifierSet enemy)
+        {
+            if (enemies.ContainsKey(enemy)) return;
+            var loadout = new ModifierLoadout(equipped.Length, enemy);
+            enemies.Add(enemy, loadout);
+            for (int slot = 0; slot < equipped.Length; slot++)
+                if (activeEnemyEffects[slot] != null) loadout.Equip(slot, activeEnemyEffects[slot]);
+        }
+
+        public void RemoveEnemy(ModifierSet enemy)
+        {
+            if (enemy != null && enemies.TryGetValue(enemy, out ModifierLoadout loadout))
+            {
+                loadout.Dispose();
+                enemies.Remove(enemy);
+            }
+        }
+
+        public void OnFirstEnemyDeath()
+        {
+            if (enemyDeathTriggered) return;
+            enemyDeathTriggered = true;
+            for (int slot = 0; slot < equipped.Length; slot++)
+            {
+                TarotRankDefinition rank = equipped[slot]?.GetRank(1);
+                if (rank == null || rank.Target != TarotTarget.EnemyParty ||
+                    rank.Trigger != TarotEffectTrigger.FirstEnemyDeath ||
+                    rank.Kind != TarotEffectKind.DamageDealtMultiplier || rank.DamageType.HasValue)
+                    continue;
+
+                var modifier = new CombatModifier(rank.Effect.Id, CombatStat.OutgoingDamageMultiplier,
+                    ModifierOperation.Multiply, rank.Magnitude, rank.Effect.Id, ModifierStackingPolicy.Stack);
+                var effect = new EffectDefinition(rank.Effect.Id, rank.Effect.LocalizationKey,
+                    EffectActivation.Passive, new[] { modifier });
+                activeEnemyEffects[slot] = effect;
+                foreach (ModifierLoadout loadout in enemies.Values) loadout.Equip(slot, effect);
+            }
+        }
+
+        public void EndEncounter()
+        {
+            enemyDeathTriggered = false;
+            for (int slot = 0; slot < equipped.Length; slot++) ClearEnemyEffect(slot);
+        }
+
+        private void ClearEnemyEffect(int slot)
+        {
+            activeEnemyEffects[slot] = null;
+            foreach (ModifierLoadout loadout in enemies.Values) loadout.Unequip(slot);
         }
 
         public void AddHero(ModifierSet hero)
@@ -342,7 +402,7 @@ namespace OverlayHeroes.Loadouts
             var loadout = new ModifierLoadout(equipped.Length, hero);
             heroes.Add(hero, loadout);
             for (int slot = 0; slot < equipped.Length; slot++)
-                if (equipped[slot] != null) loadout.Equip(slot, equipped[slot].Effect);
+                if (equipped[slot]?.GetRank(1).Target == TarotTarget.HeroParty) loadout.Equip(slot, equipped[slot].Effect);
         }
 
         public void RemoveHero(ModifierSet hero)
@@ -355,8 +415,10 @@ namespace OverlayHeroes.Loadouts
         {
             if (card == null) throw new ArgumentNullException(nameof(card));
             if (slot < 0 || slot >= equipped.Length) throw new ArgumentOutOfRangeException(nameof(slot));
+            Unequip(slot);
             equipped[slot] = card;
-            foreach (ModifierLoadout loadout in heroes.Values) loadout.Equip(slot, card.Effect);
+            if (card.GetRank(1).Target == TarotTarget.HeroParty)
+                foreach (ModifierLoadout loadout in heroes.Values) loadout.Equip(slot, card.Effect);
         }
 
         public void Unequip(int slot)
@@ -364,10 +426,17 @@ namespace OverlayHeroes.Loadouts
             if (slot < 0 || slot >= equipped.Length) throw new ArgumentOutOfRangeException(nameof(slot));
             equipped[slot] = null;
             foreach (ModifierLoadout loadout in heroes.Values) loadout.Unequip(slot);
+            ClearEnemyEffect(slot);
         }
 
         public TarotDefinition Get(int slot) => equipped[slot];
-        public void Dispose() { foreach (ModifierLoadout loadout in heroes.Values) loadout.Dispose(); heroes.Clear(); }
+        public void Dispose()
+        {
+            EndEncounter();
+            enemies.Clear();
+            foreach (ModifierLoadout loadout in heroes.Values) loadout.Dispose();
+            heroes.Clear();
+        }
     }
 
     public sealed class ActiveEffectState : IDisposable

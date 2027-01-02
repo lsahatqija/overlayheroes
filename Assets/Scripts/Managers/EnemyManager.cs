@@ -161,8 +161,11 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             }
 
             pendingWipe = null;
-            rosterEncounter = encounter;
+            if (encounter != Guid.Empty)
+                rosterEncounter = encounter;
             enemies.AddRange(staged);
+            foreach (Enemy enemy in staged)
+                m_GameManager.TarotLoadout.AddEnemy(enemy.CombatantState.Modifiers);
             OrderEnemies();
             return true;
         }
@@ -180,6 +183,7 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
     internal void EnemyDied(Enemy enemy, DamageInfo damage)
     {
         if (!PartyRetirement.Retire(enemies, enemy)) return;
+        m_GameManager.TarotLoadout.RemoveEnemy(enemy.CombatantState?.Modifiers);
         if (enemies.Count == 0)
         {
             Guid encounter = rosterEncounter;
@@ -265,7 +269,10 @@ public class EnemyManager : MonoBehaviour<GameSettings, EnemySpawnPositionServic
             Enemy enemy = enemies[last];
             enemies.RemoveAt(last);
             if (enemy != null)
+            {
+                m_GameManager?.TarotLoadout.RemoveEnemy(enemy.CombatantState?.Modifiers);
                 GameManager.DiscardActor(enemy);
+            }
         }
     }
 }

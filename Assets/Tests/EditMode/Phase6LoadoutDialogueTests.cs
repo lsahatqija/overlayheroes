@@ -23,11 +23,42 @@ namespace OverlayHeroes.Phase0.Tests
                 var loadout = new SavedTarotLoadout(file);
                 loadout.Restore(catalog);
                 Assert.That(loadout.GetCard(0), Is.Null);
+                Assert.That(loadout.TryEquip(fool), Is.False);
 
+                var definition = fool.CreateDefinition();
+                var store = new TarotCollectionStore(path);
+                Assert.That(store.TryLoad(out var collection), Is.True);
+                TarotCollectionStore.ApplyWaveClear(collection, definition, 100);
+                var progress = TarotCollectionStore.FindCard(collection, fool.cardId);
+                Assert.That(progress.rank, Is.EqualTo(1));
+                Assert.That(TarotCollectionStore.GetCount(progress, TarotMilestoneMetric.Dodges), Is.Zero);
+                Assert.That(store.TrySave(collection), Is.True);
                 Assert.That(loadout.TryEquip(fool), Is.True);
+                var hero = new ModifierSet();
+                loadout.Effects.AddHero(hero);
+                Assert.That(hero.Evaluate(CombatStat.DodgeChance, 0f), Is.EqualTo(.02f).Within(.0001f));
                 Assert.That(file.TryRead(out var saved), Is.True);
                 Assert.That(saved.tarotLoadout, Is.EqualTo(new[] { fool.cardId, "", "", "" }));
 
+                TarotCollectionStore.ApplyWaveClear(collection, definition, 59);
+                Assert.That(progress.rank, Is.EqualTo(1));
+                TarotCollectionStore.ApplyWaveClear(collection, definition, 1);
+                Assert.That(progress.rank, Is.EqualTo(2));
+                Assert.That(store.TrySave(collection), Is.True);
+                loadout.RefreshProgress(definition, 1, progress.rank);
+                Assert.That(hero.Evaluate(CombatStat.DodgeChance, 0f), Is.EqualTo(.03f).Within(.0001f));
+
+                var restarted = new SavedTarotLoadout(new PlayerSaveFile(path));
+                restarted.Restore(catalog);
+                Assert.That(restarted.GetCard(0), Is.SameAs(fool));
+                Assert.That(restarted.Effects.Get(0).Effect.Modifiers[0].Value, Is.EqualTo(.03f).Within(.0001f));
+
+                Assert.That(loadout.TryEquip(death), Is.False);
+                var taggedKills = new Dictionary<EnemyTags, long> { { EnemyTags.Undead, 10 } };
+                var wave = new TarotWaveClear(System.Guid.NewGuid(), 0, taggedKills);
+                Assert.That(file.TryUpdate(profile => TarotCollectionStore.SettleWaveClears(profile,
+                    new CampaignRunSave(), new[] { death.CreateDefinition() }, new List<TarotWaveClear> { wave },
+                    new List<(TarotDefinition, int, int)>())), Is.True);
                 Assert.That(loadout.TryEquip(death), Is.True);
                 Assert.That(loadout.TryEquip(death), Is.False);
                 Assert.That(loadout.TryUnequip(0), Is.True);
@@ -47,6 +78,100 @@ namespace OverlayHeroes.Phase0.Tests
             {
                 System.IO.File.Delete(path);
             }
+        }
+
+        [Test]
+        public void DeathAssetUsesUndeadKillsForUnlockAndEveryUpgrade()
+        {
+            var death = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-13-Death").CreateDefinition();
+            Assert.That(death.Unlock.Metric, Is.EqualTo(TarotMilestoneMetric.TaggedEnemyKills));
+            Assert.That(death.Unlock.EnemyTag, Is.EqualTo(EnemyTags.Undead));
+            Assert.That(death.Unlock.Count, Is.EqualTo(10));
+
+            int[] thresholds = { 20, 50, 100, 175, 300 };
+            for (int rank = 2; rank <= death.RankCount; rank++)
+            {
+                TarotMilestone milestone = death.GetRank(rank).Milestone;
+                Assert.That(milestone.Metric, Is.EqualTo(TarotMilestoneMetric.TaggedEnemyKills));
+                Assert.That(milestone.EnemyTag, Is.EqualTo(EnemyTags.Undead));
+                Assert.That(milestone.Count, Is.EqualTo(thresholds[rank - 2]));
+            }
+        }
+
+        [Test]
+        public void DeathSettlesTaggedKillsOnceAlongsideFoolAndStartsRankingOnFollowingWave()
+        {
+            var death = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-13-Death").CreateDefinition();
+            var fool = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-00-TheFool").CreateDefinition();
+            var profile = new PlayerSave();
+            var run = new CampaignRunSave();
+            var cards = new[] { fool, death };
+            var kills = new Dictionary<EnemyTags, long>();
+            for (int index = 0; index < 10; index++)
+                TarotWaveClear.RecordTags(kills, new[] { EnemyTags.Undead, EnemyTags.Knight, EnemyTags.Undead });
+            TarotWaveClear.RecordTags(kills, new[] { EnemyTags.Knight, EnemyTags.Humanoid });
+
+            var clears = new List<TarotWaveClear> { new TarotWaveClear(System.Guid.NewGuid(), 0, kills) };
+            void Settle() => TarotCollectionStore.SettleWaveClears(profile, run, cards, clears,
+                new List<(TarotDefinition, int, int)>());
+
+            Settle();
+            var collection = TarotCollectionStore.GetCollection(profile);
+            var progress = TarotCollectionStore.FindCard(collection, death.Id);
+            var upgrade = death.GetRank(2).Milestone;
+            Assert.That(TarotCollectionStore.FindCard(collection, fool.Id).rank, Is.EqualTo(1));
+            Assert.That(progress.rank, Is.EqualTo(1));
+            Assert.That(TarotCollectionStore.GetCount(progress, death.Unlock, unlocking: true), Is.EqualTo(10));
+            Assert.That(TarotCollectionStore.GetCount(progress, upgrade), Is.Zero);
+
+            Settle();
+            Assert.That(TarotCollectionStore.GetCount(progress, upgrade), Is.Zero);
+            clears.Add(new TarotWaveClear(System.Guid.NewGuid(), 60,
+                new Dictionary<EnemyTags, long> { { EnemyTags.Undead, 20 } }));
+            Settle();
+            Assert.That(progress.rank, Is.EqualTo(2));
+            Assert.That(TarotCollectionStore.FindCard(collection, fool.Id).rank, Is.EqualTo(2));
+            Assert.That(TarotCollectionStore.GetCount(progress, upgrade), Is.EqualTo(20));
+        }
+
+        [Test]
+        public void DeathReducesDamageFromSurvivingAndNewEnemiesUntilRemovalOrWaveEnd()
+        {
+            var death = UnityEngine.Resources.Load<TarotCard>("TarotCards/TSO-13-Death").CreateDefinition();
+            using var loadout = new PartyTarotLoadout(4);
+            var stats = new CombatStats { MaximumHealth = 2000f };
+            var hero = new CombatantState("hero", CombatFaction.Heroes, stats, 2000f, 0f);
+            var survivor = new CombatantState("survivor", CombatFaction.Enemies, stats, 2000f, 0f);
+            var reinforcement = new CombatantState("reinforcement", CombatFaction.Enemies, stats, 2000f, 0f);
+            var resolver = new CombatResolver(new SeededRandomSource(42), new ManualCombatClock());
+            float Hit(CombatantState source, CombatantState target, DamageType type) =>
+                resolver.Damage(new DamageRequest(source, target, 100f, 0f, 1f, type, canBeDodged: false)).Amount;
+
+            loadout.AddHero(hero.Modifiers);
+            loadout.AddEnemy(survivor.Modifiers);
+            loadout.Equip(0, death.AtRank(6));
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
+
+            loadout.OnFirstEnemyDeath();
+            loadout.OnFirstEnemyDeath();
+            loadout.AddEnemy(reinforcement.Modifiers);
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(85f));
+            Assert.That(Hit(reinforcement, hero, DamageType.Arcane), Is.EqualTo(85f));
+            Assert.That(Hit(hero, survivor, DamageType.Holy), Is.EqualTo(100f));
+
+            loadout.RemoveEnemy(reinforcement.Modifiers);
+            Assert.That(Hit(reinforcement, hero, DamageType.Arcane), Is.EqualTo(100f));
+            loadout.Unequip(0);
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
+            loadout.Equip(0, death.AtRank(1));
+            loadout.OnFirstEnemyDeath();
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
+
+            loadout.EndEncounter();
+            loadout.OnFirstEnemyDeath();
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(96f));
+            loadout.EndEncounter();
+            Assert.That(Hit(survivor, hero, DamageType.Physical), Is.EqualTo(100f));
         }
 
         [Test]

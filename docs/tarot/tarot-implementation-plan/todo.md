@@ -45,7 +45,11 @@
 
 **Acceptance criteria**
 
-- [ ] The first wave clear unlocks the card. Eligible dodges count once per successful encounter. Rank-up refreshes the equipped bonus and survives restart and a new campaign.
+- [x] The first wave clear unlocks the card. Eligible dodges count once per successful encounter. Rank-up refreshes the equipped bonus and survives restart and a new campaign.
+
+**Status** Complete. Adventure and Chaos save successful wave awards and the campaign checkpoint together in `progression.json`. Dodge milestones start with the wave after the unlock. The tarot menu shows the unlock requirement or the next dodge milestone, and equipped bonuses refresh when the saved rank increases.
+
+**Verification** Play Mode verification was confirmed by the user. Edit Mode and Play Mode test projects compile. A separate-process smoke test with a substitute for Unity's serializer verified unlock, duplicate settlement, rank-up, bonus replacement, and loadout restoration after writing new campaign and mode checkpoints. The focused Edit Mode batch run exited before executing the tests.
 
 ## 4. Verify tag tracking and enemy targeting with Death
 
@@ -57,7 +61,11 @@
 
 **Acceptance criteria**
 
-- [ ] An Undead defeat counts once per eligible card even when it has multiple tags. Eligible enemies inherit the active debuff. Removal and encounter end clear the modifiers.
+- [x] An Undead defeat counts once per eligible card even when it has multiple tags. Eligible enemies inherit the active debuff. Removal and encounter end clear the modifiers.
+
+**Status** Implementation complete. Adventure and Chaos settle tagged kills in the same checkpoint write as The Fool. Death unlocks at 10 Undead defeats, and rank progress starts on the following wave. When equipped at the first enemy death, Death reduces the outgoing damage of surviving enemies and reinforcements until unequipped or the wave ends.
+
+**Verification** The user verified Death?s unlock and rank-up tracking in game. All 16 focused Unity Edit Mode tests passed, including tagged credit, retry protection, and outgoing damage. Both Unity Play Mode cases passed in Adventure and Chaos, covering the first death, reinforcements, unequipping, wave transitions, and cleanup on defeat.
 
 ## 5. Connect remaining milestone events
 

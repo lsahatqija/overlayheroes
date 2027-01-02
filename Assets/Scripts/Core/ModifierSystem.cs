@@ -35,7 +35,8 @@ namespace OverlayHeroes.Combat
         Endurance,
         Willpower,
         Constitution,
-        Luck
+        Luck,
+        OutgoingDamageMultiplier
     }
 
     public enum ModifierOperation { Add, Multiply, Override }

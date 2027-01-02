@@ -43,7 +43,7 @@ namespace OverlayHeroes.Runtime
                     continue;
                 }
 
-                TarotDefinition definition = CreateDefinition(card);
+                TarotDefinition definition = GetEquippedDefinition(card, TarotCollectionStore.GetCollection(profile));
                 if (definition != null)
                     Effects.Equip(slot, definition);
                 else
@@ -63,7 +63,10 @@ namespace OverlayHeroes.Runtime
             if (slot < 0)
                 return false;
 
-            TarotDefinition definition = CreateDefinition(card);
+            if (!file.TryRead(out PlayerSave profile))
+                return false;
+
+            TarotDefinition definition = GetEquippedDefinition(card, TarotCollectionStore.GetCollection(profile));
             if (definition == null || !TrySaveSlot(slot, card))
                 return false;
 
@@ -91,6 +94,29 @@ namespace OverlayHeroes.Runtime
                 ids[index] = (index == slot ? card : cards[index])?.cardId ?? string.Empty;
 
             return file.TryUpdate(profile => profile.tarotLoadout = ids);
+        }
+
+        internal void RefreshProgress(TarotDefinition definition, int previousRank, int rank)
+        {
+            if (rank != previousRank && rank > 0)
+            {
+                int slot = Array.FindIndex(cards, card => card != null && card.cardId == definition.Id);
+                if (slot >= 0)
+                    Effects.Equip(slot, definition.AtRank(rank));
+            }
+            Changed?.Invoke();
+        }
+
+        private static TarotDefinition GetEquippedDefinition(TarotCard card, TarotCollectionSave collection)
+        {
+            TarotDefinition definition = CreateDefinition(card);
+            if (definition?.Unlock == null)
+                return definition;
+
+            int rank = TarotCollectionStore.FindCard(collection, definition.Id)?.rank ?? 0;
+            return rank > 0 && rank <= definition.RankCount
+                ? definition.AtRank(rank)
+                : null;
         }
 
         private static TarotDefinition CreateDefinition(TarotCard card)

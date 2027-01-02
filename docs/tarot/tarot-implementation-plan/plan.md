@@ -12,4 +12,4 @@ The accepted design includes Death for Undead, The Devil for Demon, and The Towe
 
 Before the full content pass, check which modes emit qualifying encounter outcomes and measure tag frequency and access to Arcane, Holy, and ally healing. Confirm which encounters permit swapping and how modes without wave clears settle progress.
 
-See [the implementation checklist](todo.md) for dependencies and verification.
+See [the balance decisions](balance.md) for equipped effects, unlock conditions, and rank thresholds, and [the implementation checklist](todo.md) for dependencies and verification.

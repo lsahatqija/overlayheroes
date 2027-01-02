@@ -2366,6 +2366,64 @@ namespace OverlayHeroes.Phase0.Tests
             button.SendEvent(submit);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DeathDebuffFollowsCampaignEnemyRosterAndClearsOnUnequipAndWaveEnd(bool chaos)
+        {
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, "tests.death." + Guid.NewGuid() + ".json");
+            try
+            {
+                StartRewardCampaign(path, 1f, boss: false, enemyCount: 2, chaos: chaos);
+                TarotDefinition death = Resources.Load<TarotCard>("TarotCards/TSO-13-Death").CreateDefinition();
+                game.TarotLoadout.Equip(0, death.AtRank(6));
+                game.AdvanceWaveCountdown(5f);
+                Enemy[] roster = enemies.m_Enemies.ToArray();
+                Assert.That(roster, Has.Length.EqualTo(2));
+
+                float DamageMultiplier(Enemy enemy) =>
+                    enemy.CombatantState.Modifiers.Evaluate(CombatStat.OutgoingDamageMultiplier, 1f);
+                void Defeat(Enemy enemy)
+                {
+                    FinishIntro(enemy);
+                    enemy.TakeDamage(new DamageInfo(null, enemy, 10000f, 0f, 1f, DamageType.Physical, false));
+                }
+
+                Assert.That(DamageMultiplier(roster[1]), Is.EqualTo(1f));
+                Defeat(roster[0]);
+                Assert.That(DamageMultiplier(roster[1]), Is.EqualTo(.85f).Within(.0001f));
+
+                Enemy reinforcementPrefab = EnemyTemplate("Death reinforcement", 1);
+                enemies.SpawnWave(new EnemyWave { m_Enemies = new List<GameObject> { reinforcementPrefab.gameObject } });
+                Enemy reinforcement = enemies.m_Enemies.Single(enemy => enemy != roster[1]);
+                Assert.That(DamageMultiplier(reinforcement), Is.EqualTo(.85f).Within(.0001f));
+
+                game.TarotLoadout.Unequip(0);
+                Assert.That(DamageMultiplier(roster[1]), Is.EqualTo(1f));
+                Assert.That(DamageMultiplier(reinforcement), Is.EqualTo(1f));
+                game.TarotLoadout.Equip(0, death.AtRank(6));
+                Defeat(roster[1]);
+                Assert.That(DamageMultiplier(reinforcement), Is.EqualTo(1f));
+                Defeat(reinforcement);
+                FinishDeathPresentation(reinforcement);
+                Assert.That(game.CurrentGameState, Is.EqualTo(GameState.Reward));
+
+                game.Campaign.ClaimWaveRewards();
+                game.AdvanceWaveCountdown(100f);
+                Enemy[] nextRoster = enemies.m_Enemies.ToArray();
+                Assert.That(nextRoster, Has.Length.EqualTo(2));
+                Assert.That(DamageMultiplier(nextRoster[1]), Is.EqualTo(1f));
+                Defeat(nextRoster[0]);
+                Assert.That(DamageMultiplier(nextRoster[1]), Is.EqualTo(.85f).Within(.0001f));
+
+                game.Campaign.PartyWiped();
+                Assert.That(DamageMultiplier(nextRoster[1]), Is.EqualTo(1f));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
         [TestCase("claim")]
         [TestCase("sell-last")]
         [TestCase("sell-all")]
@@ -2812,7 +2870,7 @@ namespace OverlayHeroes.Phase0.Tests
         }
 
         Hero StartRewardCampaign(string key, float discovery, bool boss, int enemyCount = 1,
-            bool withGearEffects = false, int waveCount = 2, CombatItemDrops drops = null)
+            bool withGearEffects = false, int waveCount = 2, CombatItemDrops drops = null, bool chaos = false)
         {
             Enemy prefab = EnemyTemplate("Reward fixture enemy", 1);
             var wave = new EnemyWave
@@ -2826,12 +2884,14 @@ namespace OverlayHeroes.Phase0.Tests
             level.preBossWaveCount = boss ? 0 : waveCount;
             level.Waves = boss ? new List<EnemyWave>() : new List<EnemyWave> { wave };
             level.bossWave = boss ? wave : null;
+            if (chaos && !boss)
+                level.bossWave = new EnemyWave { IsBossWave = true, m_Enemies = new List<GameObject> { prefab.gameObject } };
             var zone = Asset<ZoneSO>();
             zone.levels = new List<LevelSO> { level };
             Assert.That(levels.TryInitializeLevelManager(new[] { zone }, 2), Is.True);
             game.RequestGameStateChange(GameState.Menu);
             Assert.That(game.ReplaceMode(() => new CampaignGameMode(levels, heroes, enemies, economy,
-                new ProgressionPresentationDelays(), new CampaignCheckpoint(key),
+                new ProgressionPresentationDelays(), new CampaignCheckpoint(key, chaos: chaos), chaos: chaos,
                 itemDrops: drops ?? RewardFixtureDrops(discovery, withGearEffects))),
                 Is.True);
 

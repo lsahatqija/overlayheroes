@@ -11,6 +11,7 @@ namespace OverlayHeroes.Runtime
         internal const int CurrentVersion = 1;
         public int version;
         public string dialogueRunId;
+        public string lastTarotEncounter;
         public CampaignSaveDto progression;
         public HeroSave[] heroes;
         public InventorySave inventory;
@@ -58,10 +59,13 @@ namespace OverlayHeroes.Runtime
             return true;
         }
 
-        internal bool Save(CampaignRunSave save)
+        internal bool Save(CampaignRunSave save, Action<PlayerSave, CampaignRunSave> settleTarot = null)
         {
             return IsValid(save) && file.TryUpdate(profile =>
             {
+                var previous = chaos ? profile.chaos : profile.adventure;
+                save.lastTarotEncounter = previous.Length == 0 ? null : previous[0].lastTarotEncounter;
+                settleTarot?.Invoke(profile, save);
                 if (chaos)
                     profile.chaos = new[] { save };
                 else

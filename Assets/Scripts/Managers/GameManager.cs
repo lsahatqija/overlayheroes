@@ -40,6 +40,10 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
     internal LevelManager Levels => m_LevelManager;
     internal IGameMode ActiveMode => activeMode;
     internal TarotCollectionStore TarotCollection { get; } = new TarotCollectionStore();
+    internal const string FoolId = "TSO-00-TheFool";
+    internal OverlayHeroes.Loadouts.TarotDefinition Fool { get; private set; }
+    internal const string DeathId = "TSO-13-Death";
+    internal OverlayHeroes.Loadouts.TarotDefinition Death { get; private set; }
     internal SavedTarotLoadout EquippedTarot { get; } = new SavedTarotLoadout(new PlayerSaveFile());
     internal OverlayHeroes.Loadouts.PartyTarotLoadout TarotLoadout => EquippedTarot.Effects;
     public CampaignInventory Inventory => (activeMode as CampaignGameMode)?.Inventory;
@@ -294,7 +298,10 @@ public class GameManager : MonoBehaviour<LevelManager, EconomyManager>, IGameMod
 
     internal void ActivateInitialMode()
     {
-        EquippedTarot.Restore(Resources.LoadAll<TarotCard>("TarotCards"));
+        TarotCard[] tarotCards = Resources.LoadAll<TarotCard>("TarotCards");
+        Fool = System.Array.Find(tarotCards, card => card.cardId == FoolId)?.CreateDefinition();
+        Death = System.Array.Find(tarotCards, card => card.cardId == DeathId)?.CreateDefinition();
+        EquippedTarot.Restore(tarotCards);
         if (m_LevelManager.SupportsChaos &&
             PlayerPrefs.GetInt(GameModePreference) == (int)GameModeSelection.Chaos)
             SelectedMode = GameModeSelection.Chaos;

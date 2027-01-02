@@ -15,10 +15,85 @@ MonoBehaviour:
   cardId: TSO-00-TheFool
   cardName: The Fool
   cardSubtitle: "Wanderer\u2019s Step"
-  cardDescription: Heroes gain a small boost to Dodge chance at the start of each
-    wave.
+  cardDescription: All heroes gain Dodge Chance while The Fool is equipped.
   cardFlavorText: "Countless nameless wanderers walked Arbarea\u2019s forgotten roads,
     their fates unrecorded. Bards whisper of one such fool who stepped from cliff
     to cloud, never falling, never returning. His tale endures not as warning, but
     as promise \u2014 that chance itself favors the reckless."
   cardSprite: {fileID: 21300000, guid: 3cc49754eda5a864aafd1c70b97cc463, type: 3}
+  unlockMilestone:
+    metric: 0
+    count: 1
+  ranks:
+  - milestone:
+      metric: 1
+      count: 1
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.02
+      stackingPolicy: 0
+  - milestone:
+      metric: 1
+      count: 60
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.03
+      stackingPolicy: 0
+  - milestone:
+      metric: 1
+      count: 160
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.04
+      stackingPolicy: 0
+  - milestone:
+      metric: 1
+      count: 360
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.05
+      stackingPolicy: 0
+  - milestone:
+      metric: 1
+      count: 720
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.06
+      stackingPolicy: 0
+  - milestone:
+      metric: 1
+      count: 1400
+    target: 0
+    trigger: 0
+    kind: 0
+    maxStacks: 1
+    modifiers:
+    - stat: 5
+      operation: 0
+      value: 0.08
+      stackingPolicy: 0

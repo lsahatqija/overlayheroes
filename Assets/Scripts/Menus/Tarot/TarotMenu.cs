@@ -87,8 +87,18 @@ public class TarotMenu : Menu
 
     public void EquipCard(TarotCard card)
     {
-        if (m_GameManager?.StartupReady == true)
-            loadout?.TryEquip(card);
+        if (m_GameManager?.StartupReady != true || loadout == null)
+            return;
+
+        if (card != null && (card.cardId == GameManager.FoolId || card.cardId == GameManager.DeathId) &&
+            m_GameManager.TarotCollection.TryLoad(out TarotCollectionSave collection) &&
+            (TarotCollectionStore.FindCard(collection, card.cardId)?.rank ?? 0) == 0)
+        {
+            RuntimeEvents.TarotCardInspect.Publish(card);
+            return;
+        }
+
+        loadout.TryEquip(card);
     }
 
     public void UnequipCard(int index)
