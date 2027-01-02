@@ -113,7 +113,7 @@
 
 **Status** Complete. Wave start and first-death triggers fire once per wave. Judgement and Temperance add their bonuses within each card and cap at four stacks. The shared combat clock pauses outside active combat, including during dialogue. Unequipping clears that card?s effects and stacks. Re-equipping waits for a subsequent qualifying defeat or interval, and does not replay wave start or first death.
 
-**Verification** Unity Edit Mode and Play Mode tests passed for capped starting heals, first deaths, interval timing through dialogue, stack caps, reinforcements, swaps, and wave cleanup in Adventure and Chaos. The full Edit Mode suite passed all 164 tests. Full Play Mode passed 86 of 90. Its remaining failures were in two inventory UI tests, the paid-upgrade/free-grant test?s recruit assertion, and the ascend-quip modifier row count. Full-deck card authoring remains in Step 8.
+**Verification** Unity Edit Mode and Play Mode tests passed for capped starting heals, first deaths, interval timing through dialogue, stack caps, reinforcements, swaps, and wave cleanup in Adventure and Chaos. The full Edit Mode suite passed all 164 tests. The full Play Mode suite passed all 90 tests after updating the inventory interaction assertions, recruiting a distinct class in the leveling fixture, and isolating the ascend-quip layout fixture from persisted tarot effects. Full-deck card authoring remains in Step 8.
 
 ## 8. Author the full deck
 

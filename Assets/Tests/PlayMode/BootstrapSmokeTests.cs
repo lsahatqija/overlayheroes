@@ -261,6 +261,9 @@ namespace OverlayHeroes.Phase0.Tests
                 RecruitFirstHero();
                 dialogueMode.SetValue(null, DialogueMode.Quips);
                 var hero = UnityEngine.Object.FindFirstObjectByType<Hero>();
+                // Bootstrap restores the player's saved tarot. Isolate the five modifiers for this layout test in memory.
+                for (int slot = 0; slot < SavedTarotLoadout.SlotCount; slot++)
+                    hero.m_GameManager.TarotLoadout.Unequip(slot);
                 foreach (var stat in new[] { CombatStat.AttackDamage, CombatStat.ArcanePower, CombatStat.HolyPower,
                              CombatStat.HealingEfficiency, CombatStat.StaminaRegeneration })
                     modifiers.Add(hero.ApplyModifier(new CombatModifier("quip-test", stat, ModifierOperation.Add,
